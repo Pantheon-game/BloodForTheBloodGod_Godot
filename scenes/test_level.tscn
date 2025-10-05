@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://cy5u07j4pdqld"]
+
+[ext_resource type="PackedScene" uid="uid://dc1uo7vdux2y0" path="res://scenes/main_char.tscn" id="1_2venv"]
+
+[sub_resource type="Environment" id="Environment_2venv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2venv"]
+albedo_color = Color(0.63500285, 0.30113667, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paw1w"]
+albedo_color = Color(1, 0, 0, 1)
+
+[node name="test_level" type="Node3D"]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2venv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.99998355, 0.0020477974, 0.0053613614, -0.0020477972, -0.7453713, 0.6666465, 0.0053613614, -0.6666465, -0.74535483, 0.021798594, 21.142532, -7.096384)
+
+[node name="Player" parent="." instance=ExtResource("1_2venv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2886218, 0)
+
+[node name="floor" type="CSGBox3D" parent="."]
+transform = Transform3D(46.242172, 0, -1.4901161e-08, 0, 1, 0, -2.9802322e-08, 0, 50.980186, 0, 0, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_2venv")
+
+[node name="wall" type="CSGBox3D" parent="."]
+transform = Transform3D(2.2783084, 0, -2.7939677e-09, 0, 3.694963, 0, 0, 0, 2.9545777, 1.1309148, 2.3656936, 7.0622516)
+use_collision = true
+material = SubResource("StandardMaterial3D_paw1w")

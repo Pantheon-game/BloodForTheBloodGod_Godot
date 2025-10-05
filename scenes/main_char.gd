@@ -1,0 +1,71 @@
+extends CharacterBody3D
+
+@export var _spring_arm : SpringArm3D
+@export var camera : Camera3D
+@export var anim_player : AnimationPlayer
+
+@export var walk_speed := 8.0
+@export var run_speed := 16.0
+var speed = walk_speed
+var running : bool = false
+@export var air_control := 3.0
+@export var jump_pow := 10.0
+@export var gravity := 20.0
+@export var sens := 0.01
+@export var fov := 90
+const fov_mult := 1.5
+
+
+ 
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+func _unhandled_input(event: InputEvent) -> void:
+	#camera input
+	if event is InputEventMouseMotion: 
+		_spring_arm.rotate_x(event.relative.y * sens)
+		rotate_y(-event.relative.x * sens)
+		_spring_arm.rotation.x = clamp(_spring_arm.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+
+func _physics_process(delta: float) -> void:
+	#gravity
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	elif Input.is_action_just_pressed("jump"):
+		velocity.y = jump_pow
+	#checking if is sprinting
+	if Input.is_action_pressed("sprint"):
+		speed = run_speed
+		running = true
+	else:
+		speed = walk_speed
+		running = false
+	
+	#getting the direction to walk from camera
+	var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
+	var forward = -camera.global_transform.basis.z
+	forward.y = 0
+	forward = forward.normalized()
+
+	var right = camera.global_transform.basis.x
+	right.y = 0
+	right = right.normalized()
+
+	# Combine input with camera direction
+	var move_dir = (_dir.x * right + _dir.y * forward).normalized()
+	#Apply change fully if on ground, less if in the air
+	if is_on_floor():
+		if move_dir:
+			velocity.x = move_dir.x * speed
+			velocity.z = move_dir.z * speed
+		else:
+			velocity.x = 0.0
+			velocity.z = 0.0
+	else:
+		velocity.x = lerp(velocity.x, move_dir.x * speed, delta * air_control)
+		velocity.z = lerp(velocity.z, move_dir.z * speed, delta * air_control)
+	#Fov change and to make sure camera doesn't go where it shouldn't
+	var target_fov = fov + fov_mult * clamp(velocity.length(), 0.5, run_speed * 2)
+	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
+	
+	move_and_slide()

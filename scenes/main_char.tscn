@@ -1,0 +1,80 @@
+[gd_scene load_steps=16 format=3 uid="uid://dc1uo7vdux2y0"]
+
+[ext_resource type="Script" uid="uid://dcugxp74jc1rr" path="res://scenes/main_char.gd" id="1_a6rub"]
+[ext_resource type="PackedScene" uid="uid://cmo5ybtmcoeoo" path="res://assets/3d models/test char/y_bot.blend" id="2_a6rub"]
+[ext_resource type="AnimationLibrary" uid="uid://cdsr0xxqld48p" path="res://assets/Animations/Test character/jog.blend" id="3_a0gy4"]
+[ext_resource type="AnimationLibrary" uid="uid://bkt20c2m35ppb" path="res://assets/Animations/Test character/run.blend" id="4_paqys"]
+[ext_resource type="AnimationLibrary" uid="uid://eos2p81p2vyp" path="res://assets/Animations/Test character/y_bot_idle.blend" id="5_7yebw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_paqys"]
+animation = &"jog/Armature|mixamo_com|Layer0"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7yebw"]
+animation = &"run/Armature|mixamo_com|Layer0"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a0gy4"]
+animation = &"y_bot_idle/Armature|mixamo_com|Layer0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ybqel"]
+advance_mode = 2
+advance_expression = "velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_steuv"]
+advance_mode = 2
+advance_expression = "running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_844ho"]
+advance_mode = 2
+advance_expression = "!velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a0gy4"]
+advance_mode = 2
+advance_expression = "!running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_paqys"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_7yebw"]
+states/End/position = Vector2(1093, 100)
+states/Start/position = Vector2(293, 205)
+states/jog_Armature|mixamo_com|Layer0/node = SubResource("AnimationNodeAnimation_paqys")
+states/jog_Armature|mixamo_com|Layer0/position = Vector2(705, 34)
+states/run_Armature|mixamo_com|Layer0/node = SubResource("AnimationNodeAnimation_7yebw")
+states/run_Armature|mixamo_com|Layer0/position = Vector2(705, 205)
+states/y_bot_idle_Armature|mixamo_com|Layer0/node = SubResource("AnimationNodeAnimation_a0gy4")
+states/y_bot_idle_Armature|mixamo_com|Layer0/position = Vector2(293, 34)
+transitions = ["y_bot_idle_Armature|mixamo_com|Layer0", "jog_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_ybqel"), "jog_Armature|mixamo_com|Layer0", "run_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_steuv"), "jog_Armature|mixamo_com|Layer0", "y_bot_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_844ho"), "run_Armature|mixamo_com|Layer0", "jog_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_a0gy4"), "Start", "y_bot_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_paqys")]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("_spring_arm", "camera", "anim_player")]
+script = ExtResource("1_a6rub")
+_spring_arm = NodePath("SpringArm3D")
+camera = NodePath("SpringArm3D/Camera3D")
+anim_player = NodePath("y_bot/main_animation_player")
+
+[node name="y_bot" parent="." instance=ExtResource("2_a6rub")]
+
+[node name="AnimationTree" type="AnimationTree" parent="y_bot"]
+tree_root = SubResource("AnimationNodeStateMachine_7yebw")
+advance_expression_base_node = NodePath("../..")
+anim_player = NodePath("../main_animation_player")
+
+[node name="main_animation_player" type="AnimationPlayer" parent="y_bot"]
+libraries = {
+&"jog": ExtResource("3_a0gy4"),
+&"run": ExtResource("4_paqys"),
+&"y_bot_idle": ExtResource("5_7yebw")
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+physics_interpolation_mode = 1
+transform = Transform3D(0.698817, 0, 0, 0, 1, 0, 0, 0, 0.77974045, 0, 0.90270257, 0)
+shape = SubResource("CapsuleShape3D_m2xt3")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6601018, -0.10789245)
+spring_length = -2.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+transform = Transform3D(-1, 0, -8.742278e-08, -2.3136208e-08, 0.9643453, 0.26464736, 8.430574e-08, 0.26464736, -0.9643453, 0, 0, 0)
