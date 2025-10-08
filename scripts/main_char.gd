@@ -1,10 +1,10 @@
 extends CharacterBody3D
 
-@export var _spring_arm : SpringArm3D
+#@export var _spring_arm : SpringArm3D
 @export var camera : Camera3D
 @export var anim_player : AnimationPlayer
 @export var skeleton : Skeleton3D
-#var head_bone := skeleton.find_bone("mixamorig_Head")
+@onready var  head_bone := skeleton.find_bone("mixamorig_Head")
 
 @export var walk_speed := 8.0
 @export var run_speed := 16.0
@@ -17,17 +17,8 @@ var running : bool = false
 @export var fov := 90
 const fov_mult := 1.5
 
-
- 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	
-func _unhandled_input(event: InputEvent) -> void:
-	#camera input
-	if event is InputEventMouseMotion: 
-		_spring_arm.rotate_x(event.relative.y * sens)
-		rotate_y(-event.relative.x * sens)
-		_spring_arm.rotation.x = clamp(_spring_arm.rotation.x, deg_to_rad(-40), deg_to_rad(60))
 
 func _physics_process(delta: float) -> void:
 	#gravity
@@ -71,3 +62,10 @@ func _physics_process(delta: float) -> void:
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
 	move_and_slide()
+
+func _unhandled_input(event: InputEvent) -> void:
+	#camera input
+	if event is InputEventMouseMotion: 
+		rotate_y(-event.relative.x * sens) 
+		camera.rotate_x(event.relative.y * sens) 
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
