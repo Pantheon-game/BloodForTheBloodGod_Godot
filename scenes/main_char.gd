@@ -3,6 +3,8 @@ extends CharacterBody3D
 @export var _spring_arm : SpringArm3D
 @export var camera : Camera3D
 @export var anim_player : AnimationPlayer
+@export var skeleton : Skeleton3D
+#var head_bone := skeleton.find_bone("mixamorig_Head")
 
 @export var walk_speed := 8.0
 @export var run_speed := 16.0
