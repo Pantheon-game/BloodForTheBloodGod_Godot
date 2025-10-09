@@ -4,17 +4,23 @@ extends CharacterBody3D
 @export var camera : Camera3D
 @export var anim_player : AnimationPlayer
 @export var skeleton : Skeleton3D
+@export var dash_timer : Timer
+@export var dash_cooldown_time : Timer
 @onready var  head_bone := skeleton.find_bone("mixamorig_Head")
 
 @export var walk_speed := 8.0
 @export var run_speed := 16.0
+@export var dash_speed := 100.0
+@export var dash_cooldown := 1.0
+var dashing := false
+var can_dash := true
 var speed = walk_speed
 var running : bool = false
 @export var air_control := 3.0
 @export var jump_pow := 10.0
 @export var gravity := 20.0
 @export var sens := 0.01
-@export var fov := 90
+@export var fov := 120
 const fov_mult := 1.5
 
 func _ready() -> void:
@@ -47,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	# Combine input with camera direction
 	var move_dir = (_dir.x * right + _dir.y * forward).normalized()
 	#Apply change fully if on ground, less if in the air
-	if is_on_floor():
+	if is_on_floor() and !dashing:
 		if move_dir:
 			velocity.x = move_dir.x * speed
 			velocity.z = move_dir.z * speed
@@ -57,8 +63,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = lerp(velocity.x, move_dir.x * speed, delta * air_control)
 		velocity.z = lerp(velocity.z, move_dir.z * speed, delta * air_control)
+		
+	if Input.is_action_just_pressed("dash") and can_dash:
+		velocity.x = move_dir.x * dash_speed
+		velocity.z = move_dir.z * dash_speed
+		velocity.y = camera.rotation.x * dash_speed
+		dashing = true
+		dash_timer.start(0.1)
+		dash_cooldown_time.start(dash_cooldown)
+		can_dash = false
 	#Fov change and to make sure camera doesn't go where it shouldn't
-	var target_fov = fov + fov_mult * clamp(velocity.length(), 0.5, run_speed * 2)
+	var target_fov = fov + fov_mult * clamp(velocity.length(), 0.5, run_speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
 	move_and_slide()
@@ -69,3 +84,12 @@ func _input(event: InputEvent) -> void:
 		rotation.y = (rotation.y - event.relative.x * sens) 
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-40), deg_to_rad(90))
+
+
+func _on_dash_timer_timeout() -> void:
+	velocity = Vector3(0.0, 0.0, 0.0)
+	dashing = false
+
+
+func _on_dash_cooldown() -> void:
+	can_dash = true
