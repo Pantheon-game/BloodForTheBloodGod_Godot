@@ -68,4 +68,4 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion: 
 		rotation.y = (rotation.y - event.relative.x * sens) 
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
-		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-40), deg_to_rad(90))
