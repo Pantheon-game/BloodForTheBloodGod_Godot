@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-#@export var _spring_arm : SpringArm3D
+@export var _spring_arm : SpringArm3D
 @export var camera : Camera3D
 @export var anim_player : AnimationPlayer
 @export var skeleton : Skeleton3D
@@ -63,9 +63,9 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	#camera input
 	if event is InputEventMouseMotion: 
-		rotate_y(-event.relative.x * sens) 
-		camera.rotate_x(event.relative.y * sens) 
-		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+		rotation.y = (rotation.y - event.relative.x * sens) 
+		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
+		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
