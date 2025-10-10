@@ -6,6 +6,7 @@ extends CharacterBody3D
 @export var skeleton : Skeleton3D
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
+@export var attack_timer : Timer
 @onready var  head_bone := skeleton.find_bone("mixamorig_Head")
 
 @export var walk_speed := 8.0
@@ -22,6 +23,9 @@ var running : bool = false
 @export var sens := 0.01
 @export var fov := 120
 const fov_mult := 1.5
+
+@export var attacking := false
+var attack_cooldown := 1.0
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -84,12 +88,20 @@ func _input(event: InputEvent) -> void:
 		rotation.y = (rotation.y - event.relative.x * sens) 
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-40), deg_to_rad(90))
-
+		
+	if Input.is_action_just_pressed("attack"):
+		attack()
 
 func _on_dash_timer_timeout() -> void:
 	velocity = Vector3(0.0, 0.0, 0.0)
 	dashing = false
 
-
 func _on_dash_cooldown() -> void:
 	can_dash = true
+
+func attack() -> void:
+	attacking = true
+	attack_timer.start(attack_cooldown)
+
+func _on_attack_timer_timeout() -> void:
+	attacking = false
