@@ -9,19 +9,17 @@ extends CharacterBody3D
 @export var attack_timer : Timer
 @onready var  head_bone := skeleton.find_bone("mixamorig_Head")
 
-@export var walk_speed := 8.0
-@export var run_speed := 16.0
+@export var speed := 12.0
 @export var dash_speed := 100.0
 @export var dash_cooldown := 1.0
 var dashing := false
 var can_dash := true
-var speed = walk_speed
 var running : bool = false
 @export var air_control := 3.0
 @export var jump_pow := 10.0
 @export var gravity := 20.0
 @export var sens := 0.01
-@export var fov := 120
+@export var fov := 90
 const fov_mult := 1.5
 
 @export var attacking := false
@@ -36,13 +34,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= gravity * delta
 	elif Input.is_action_just_pressed("jump"):
 		velocity.y = jump_pow
-	#checking if is sprinting
-	if Input.is_action_pressed("sprint"):
-		speed = run_speed
-		running = true
-	else:
-		speed = walk_speed
-		running = false
 	
 	#getting the direction to walk from camera
 	var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
@@ -77,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		dash_cooldown_time.start(dash_cooldown)
 		can_dash = false
 	#Fov change and to make sure camera doesn't go where it shouldn't
-	var target_fov = fov + fov_mult * clamp(velocity.length(), 0.5, run_speed)
+	var target_fov = fov + fov_mult * clamp(velocity.length(), 0.5, speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
 	move_and_slide()
