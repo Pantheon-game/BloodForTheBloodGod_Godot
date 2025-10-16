@@ -7,7 +7,8 @@ extends CharacterBody3D
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
 @export var attack_timer : Timer
-@onready var  head_bone := skeleton.find_bone("mixamorig_Head")
+@export var ray : RayCast3D
+@export var weapon_hand : Node3D
 
 @export var speed := 12.0
 @export var dash_speed := 100.0
@@ -17,16 +18,21 @@ var can_dash := true
 var running : bool = false
 @export var air_control := 3.0
 @export var jump_pow := 10.0
-@export var gravity := 20.0
+const gravity := 20.0
 @export var sens := 0.01
 @export var fov := 90
 const fov_mult := 1.5
 
+var weapons : 	Array[Node3D]
+const sword_scene = preload("res://scenes/Weapons/Sword/sword_scene.tscn")
 @export var attacking := false
 var attack_cooldown := 1.0
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	var sword = sword_scene.instantiate()
+	weapons.push_back(sword)
+	weapon_hand.add_child(sword)
 
 func _physics_process(delta: float) -> void:
 	#gravity
@@ -55,11 +61,11 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = 0.0
 			velocity.z = 0.0
-	else:
+	else: #Mid air movement, less control
 		velocity.x = lerp(velocity.x, move_dir.x * speed, delta * air_control)
 		velocity.z = lerp(velocity.z, move_dir.z * speed, delta * air_control)
 		
-	if Input.is_action_just_pressed("dash") and can_dash:
+	if Input.is_action_just_pressed("dash") and can_dash: #dashing
 		velocity.x = move_dir.x * dash_speed
 		velocity.z = move_dir.z * dash_speed
 		velocity.y = camera.rotation.x * dash_speed
@@ -71,7 +77,7 @@ func _physics_process(delta: float) -> void:
 	var target_fov = fov + fov_mult * clamp(velocity.length(), 0.5, speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
-	move_and_slide()
+	move_and_slide() #Quite literally makes you move
 
 func _input(event: InputEvent) -> void:
 	#camera input
