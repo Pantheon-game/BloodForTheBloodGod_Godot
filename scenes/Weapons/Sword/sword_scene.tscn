@@ -8,8 +8,17 @@ size = Vector3(1, 1.1456299, 1)
 [node name="sword" instance=ExtResource("1_x6ucb")]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
 
+[node name="Sketchfab_model" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Fantasy_gradient_sword_fbx" parent="Sketchfab_model" index="0"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+
 [node name="Sword" parent="Sketchfab_model/Fantasy_gradient_sword_fbx/RootNode" index="0"]
-transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Sword_Sword_0" parent="Sketchfab_model/Fantasy_gradient_sword_fbx/RootNode/Sword" index="0"]
+transform = Transform3D(29.999998, 0, 0, 0, 29.999998, 0, 0, 0, 29.999996, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/Fantasy_gradient_sword_fbx/RootNode/Sword/Sword_Sword_0" index="0"]
 transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 1, 0, -2.2428057, 5.803448e-16)

@@ -20,19 +20,17 @@ var running : bool = false
 @export var jump_pow := 10.0
 const gravity := 20.0
 @export var sens := 0.01
-@export var fov := 90
+const cam_clamp_down := -40
+const cam_clamp_up := 90
+@export var fov := 75
 const fov_mult := 1.5
 
 var weapons : 	Array[Node3D]
-const sword_scene = preload("res://scenes/Weapons/Sword/sword_scene.tscn")
 @export var attacking := false
-var attack_cooldown := 1.0
+var attack_cooldown := 0.8
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	var sword = sword_scene.instantiate()
-	weapons.push_back(sword)
-	weapon_hand.add_child(sword)
 
 func _physics_process(delta: float) -> void:
 	#gravity
@@ -74,7 +72,7 @@ func _physics_process(delta: float) -> void:
 		dash_cooldown_time.start(dash_cooldown)
 		can_dash = false
 	#Fov change and to make sure camera doesn't go where it shouldn't
-	var target_fov = fov + fov_mult * clamp(velocity.length(), 0.5, speed)
+	var target_fov = fov + clamp(velocity.length(), 0.5, speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
 	move_and_slide() #Quite literally makes you move
@@ -84,9 +82,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion: 
 		rotation.y = (rotation.y - event.relative.x * sens) 
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
-		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-40), deg_to_rad(90))
+		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 		
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_just_pressed("attack") and !attacking:
 		attack()
 
 func _on_dash_timer_timeout() -> void:
