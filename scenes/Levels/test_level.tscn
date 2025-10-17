@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://cy5u07j4pdqld"]
+[gd_scene load_steps=6 format=3 uid="uid://cy5u07j4pdqld"]
 
 [ext_resource type="PackedScene" uid="uid://dc1uo7vdux2y0" path="res://scenes/Char/main_char.tscn" id="1_2venv"]
+[ext_resource type="PackedScene" uid="uid://cn5r76ycvqseg" path="res://scenes/Weapons/Sword/dummy.tscn" id="2_sj2c2"]
 
 [sub_resource type="Environment" id="Environment_2venv"]
 background_mode = 1
@@ -33,3 +34,6 @@ material = SubResource("StandardMaterial3D_2venv")
 transform = Transform3D(2.2783084, 0, -2.7939677e-09, 0, 3.694963, 0, 0, 0, 2.9545777, 1.1309148, 2.3656936, 7.0622516)
 use_collision = true
 material = SubResource("StandardMaterial3D_paw1w")
+
+[node name="dummy" parent="." instance=ExtResource("2_sj2c2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011549048, 2.5178833, -3.7597141)

@@ -2,8 +2,6 @@ extends CharacterBody3D
 
 #@export var _spring_arm : SpringArm3D
 @export var camera : Camera3D
-@export var anim_player : AnimationPlayer
-@export var skeleton : Skeleton3D
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
 @export var attack_timer : Timer
@@ -25,8 +23,17 @@ const cam_clamp_up := 90
 @export var fov := 75
 const fov_mult := 1.5
 
-var weapons : 	Array[Node3D]
-@export var attacking := false
+var weapons : 	Dictionary = {
+	"sword": {
+		"damage": 5.0
+		}
+	}
+var current_weapon : String = "sword"
+signal atk
+@export var attacking := false:
+	set(value):
+		attacking = value
+		emit_signal("atk")
 var attack_cooldown := 0.8
 
 func _ready() -> void:

@@ -1,9 +1,10 @@
-[gd_scene load_steps=30 format=4 uid="uid://dc1uo7vdux2y0"]
+[gd_scene load_steps=34 format=4 uid="uid://dc1uo7vdux2y0"]
 
 [ext_resource type="Script" uid="uid://dcugxp74jc1rr" path="res://scripts/main_char.gd" id="1_a6rub"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/Sword/sword_scene.tscn" id="2_f18me"]
 [ext_resource type="AnimationLibrary" uid="uid://l0xpb0svcgc7" path="res://assets/Animations/Test character/Sword/sword_atk.blend" id="2_rvqa8"]
 [ext_resource type="AnimationLibrary" uid="uid://d06f2o8aht63o" path="res://assets/Animations/Test character/Sword/sword_idle.blend" id="3_p1xlc"]
+[ext_resource type="AnimationLibrary" uid="uid://eos2p81p2vyp" path="res://assets/Animations/Test character/y_bot_idle.blend" id="4_p1xlc"]
 [ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="5_a0gy4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
@@ -462,6 +463,17 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p1xlc"]
+animation = &"sword_idle/Armature|mixamo_com|Layer0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vktsx"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bc7xl"]
+states/sword_idle_Armature|mixamo_com|Layer0/node = SubResource("AnimationNodeAnimation_p1xlc")
+states/sword_idle_Armature|mixamo_com|Layer0/position = Vector2(589, 105)
+transitions = ["Start", "sword_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_vktsx")]
+
 [sub_resource type="Animation" id="Animation_4kd1m"]
 resource_name = "Armature|mixamo_com|Layer0"
 length = 0.06666667
@@ -716,7 +728,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(1.3159051e-05, 27.61446, 1.1594342e-05)
-bones/4/rotation = Quaternion(-2.963443e-07, 2.3799505e-09, 2.3797293e-09, 1)
+bones/4/rotation = Quaternion(-2.3649639e-07, -0.03601124, -1.0880967e-07, 0.9993514)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -885,7 +897,7 @@ libraries = {
 }
 
 [node name="y_bot_left" type="Node3D" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D"]
-transform = Transform3D(-1.0000007, -4.656613e-10, -1.2665987e-07, 0, 1.0000007, 7.450581e-09, 8.195639e-08, 0, -1.0000007, 0.01850183, -1.668834, 0.059704013)
+transform = Transform3D(-1.0000007, -2.8570503e-14, -8.742285e-08, 3.284833e-14, 1.0000007, 0, 8.742285e-08, 0, -1.0000007, 0.00014612677, -1.6646317, 0.07529314)
 
 [node name="Armature" type="Node3D" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/y_bot_left"]
 transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
@@ -909,15 +921,15 @@ bones/2/name = "mixamorig_LeftArm"
 bones/2/parent = 1
 bones/2/rest = Transform3D(0.9795348, -0.20123039, -0.004229081, 0.20127486, 0.97931844, 0.020581316, 3.0267984e-08, -0.021011323, 0.99977916, 1.1324883e-06, 12.922287, 2.0295054e-05)
 bones/2/enabled = true
-bones/2/position = Vector3(1.1324883e-06, 12.922287, 2.0295054e-05)
-bones/2/rotation = Quaternion(-0.010471312, -0.0010649258, 0.101149395, 0.9948156)
+bones/2/position = Vector3(-4.4888952e-07, 12.922287, 3.6733618e-06)
+bones/2/rotation = Quaternion(0.54078, 0.054985404, 0.08490576, 0.8350597)
 bones/2/scale = Vector3(1, 0.9999999, 0.99999994)
 bones/3/name = "mixamorig_LeftForeArm"
 bones/3/parent = 2
 bones/3/rest = Transform3D(1, 2.3363587e-08, 1.6313482e-08, -2.3363565e-08, 1, -1.239292e-06, -1.631351e-08, 1.239292e-06, 1, 1.34300535e-05, 27.404676, 1.2772775e-05)
 bones/3/enabled = true
-bones/3/position = Vector3(-2.483539e-07, 27.404676, -1.3376471e-05)
-bones/3/rotation = Quaternion(6.19646e-07, 8.156748e-09, -1.1681788e-08, 1)
+bones/3/position = Vector3(-9.936975e-07, 27.40468, -1.3513059e-05)
+bones/3/rotation = Quaternion(0.04364356, 0.1397944, 0.25695163, 0.9552637)
 bones/3/scale = Vector3(1, 1, 1)
 bones/4/name = "mixamorig_LeftHand"
 bones/4/parent = 3
@@ -937,14 +949,14 @@ bones/6/name = "mixamorig_LeftHandThumb2"
 bones/6/parent = 5
 bones/6/rest = Transform3D(0.99999994, -1.799311e-06, 6.0151467e-07, 1.7993196e-06, 1, -1.461331e-05, -6.0148824e-07, 1.4613309e-05, 1.0000001, -1.013279e-06, 4.7449903, 1.4345079e-05)
 bones/6/enabled = true
-bones/6/position = Vector3(-3.5760627e-07, 4.7449756, -3.5389885e-06)
+bones/6/position = Vector3(4.231958e-06, 4.7449737, 2.972447e-06)
 bones/6/rotation = Quaternion(7.306654e-06, 3.0075074e-07, 8.996577e-07, 1)
 bones/6/scale = Vector3(0.99999994, 1, 1.0000001)
 bones/7/name = "mixamorig_LeftHandThumb3"
 bones/7/parent = 6
 bones/7/rest = Transform3D(1, 3.6880368e-07, -8.251648e-08, -3.688038e-07, 1, -1.6090464e-06, 8.251588e-08, 1.6090464e-06, 1, 5.364418e-07, 4.3821282, -2.8536244e-05)
 bones/7/enabled = true
-bones/7/position = Vector3(3.5762855e-06, 4.3821335, 6.4740125e-06)
+bones/7/position = Vector3(-4.947182e-06, 4.3821306, 2.867444e-06)
 bones/7/rotation = Quaternion(8.045232e-07, -4.125809e-08, -1.8440187e-07, 1)
 bones/7/scale = Vector3(1, 1, 1)
 bones/8/name = "mixamorig_LeftHandThumb4"
@@ -972,7 +984,7 @@ bones/11/name = "mixamorig_LeftHandIndex3"
 bones/11/parent = 10
 bones/11/rest = Transform3D(1, 1.13466125e-08, -1.1346725e-08, -1.1346614e-08, 1, -1.2630339e-07, 1.1346724e-08, 1.2630339e-07, 1, 2.9172952e-08, 3.4151616, 1.0155222e-05)
 bones/11/enabled = true
-bones/11/position = Vector3(-8.0477065e-08, 3.4151664, -1.0260533e-05)
+bones/11/position = Vector3(5.991918e-07, 3.4151616, -5.8582737e-07)
 bones/11/rotation = Quaternion(6.3151695e-08, -5.6733622e-09, -5.6733067e-09, 1)
 bones/11/scale = Vector3(1, 1, 1)
 bones/12/name = "mixamorig_LeftHandIndex4"
@@ -986,7 +998,7 @@ bones/13/name = "mixamorig_LeftHandMiddle1"
 bones/13/parent = 4
 bones/13/rest = Transform3D(1, -1.6607086e-09, 1.2086976e-07, 1.6605738e-09, 1, 1.11591e-06, -1.2086976e-07, -1.11591e-06, 1, -1.25753495e-05, 12.775538, -7.4689365e-06)
 bones/13/enabled = true
-bones/13/position = Vector3(-1.25753495e-05, 12.775538, -7.4689365e-06)
+bones/13/position = Vector3(-2.6054568e-05, 12.775519, -1.5677033e-06)
 bones/13/rotation = Quaternion(-5.57955e-07, 6.043488e-08, 8.303206e-10, 1)
 bones/13/scale = Vector3(1, 1, 1)
 bones/14/name = "mixamorig_LeftHandMiddle2"
@@ -1021,7 +1033,7 @@ bones/18/name = "mixamorig_LeftHandRing2"
 bones/18/parent = 17
 bones/18/rest = Transform3D(1.0000001, 1.6187128e-05, 2.4700805e-08, -1.618713e-05, 1, 3.29224e-06, -2.4647516e-08, -3.2922405e-06, 1, 6.354303e-07, 3.6011763, -1.4723053e-05)
 bones/18/enabled = true
-bones/18/position = Vector3(3.6059757e-07, 3.6011817, 2.2282893e-06)
+bones/18/position = Vector3(3.846393e-06, 3.6011906, 3.7271493e-06)
 bones/18/rotation = Quaternion(-1.6461202e-06, 1.2337079e-08, -8.093564e-06, 1)
 bones/18/scale = Vector3(1.0000001, 1, 1)
 bones/19/name = "mixamorig_LeftHandRing3"
@@ -1043,21 +1055,21 @@ bones/21/parent = 4
 bones/21/rest = Transform3D(0.9999999, -0.0002818379, 3.4582794e-07, 0.00028183789, 1, -2.7087772e-06, -3.4506448e-07, 2.7088747e-06, 1, 4.7258377, 10.908201, 0.226131)
 bones/21/enabled = true
 bones/21/position = Vector3(4.7258377, 10.908201, 0.226131)
-bones/21/rotation = Quaternion(-1.3828152e-06, 2.554555e-07, -1.9991363e-07, 1)
+bones/21/rotation = Quaternion(-1.4023431e-06, 2.433063e-07, -1.7457874e-07, 1)
 bones/21/scale = Vector3(0.9999999, 1, 1)
 bones/22/name = "mixamorig_LeftHandPinky2"
 bones/22/parent = 21
 bones/22/rest = Transform3D(0.9999997, 0.00073660206, -7.57697e-07, -0.00073660206, 0.9999997, 9.247073e-06, 7.6450823e-07, -9.246512e-06, 1, 1.0844014e-06, 4.1366606, 1.4271438e-05)
 bones/22/enabled = true
-bones/22/position = Vector3(6.4871256e-07, 4.136656, -6.182843e-06)
-bones/22/rotation = Quaternion(1.6043268e-06, -3.535458e-07, 2.3256202e-08, 1)
+bones/22/position = Vector3(-1.4484892e-06, 4.1366553, 1.6589547e-06)
+bones/22/rotation = Quaternion(1.6014437e-06, -3.3271226e-07, 9.315371e-09, 1)
 bones/22/scale = Vector3(0.99999994, 0.99999994, 1)
 bones/23/name = "mixamorig_LeftHandPinky3"
 bones/23/parent = 22
 bones/23/rest = Transform3D(0.9999998, -0.00046083092, 1.1212771e-06, 0.00046083095, 0.99999976, -1.058822e-05, -1.1163977e-06, 1.0588736e-05, 0.9999999, -6.1220635e-07, 2.5948195, 1.85936e-05)
 bones/23/enabled = true
-bones/23/position = Vector3(9.62907e-07, 2.5948274, -3.6794416e-05)
-bones/23/rotation = Quaternion(1.7438533e-06, 5.590284e-07, 8.4498816e-07, 1)
+bones/23/position = Vector3(-6.1220635e-07, 2.5948195, 1.85936e-05)
+bones/23/rotation = Quaternion(1.7476306e-06, 5.5236643e-07, 8.38789e-07, 1)
 bones/23/scale = Vector3(0.99999994, 0.9999999, 0.9999999)
 bones/24/name = "mixamorig_LeftHandPinky4"
 bones/24/parent = 23
@@ -1071,7 +1083,7 @@ bones/25/parent = 0
 bones/25/rest = Transform3D(-0.2012277, -0.9793192, 0.021016685, -0.009769381, -0.019448046, -0.99976313, 0.9794959, -0.20138536, -0.0056538554, -6.105696, 9.106346, 0.7570734)
 bones/25/enabled = true
 bones/25/position = Vector3(-6.105696, 9.106346, 0.7570734)
-bones/25/rotation = Quaternion(0.45380348, -0.5448756, 0.5511123, 0.43982747)
+bones/25/rotation = Quaternion(0.45380348, -0.5448756, 0.5511123, 0.43982753)
 bones/25/scale = Vector3(1.0000001, 1.0000002, 1)
 
 [node name="Alpha_Joints" type="MeshInstance3D" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/y_bot_left/Armature/Skeleton3D"]
@@ -1088,7 +1100,16 @@ metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/y_bot_left"]
+[node name="left_hand" type="AnimationPlayer" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/y_bot_left"]
+libraries = {
+&"sword_idle": ExtResource("3_p1xlc"),
+&"y_bot_idle": ExtResource("4_p1xlc")
+}
+
+[node name="left_hand_tree" type="AnimationTree" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/y_bot_left"]
+tree_root = SubResource("AnimationNodeStateMachine_bc7xl")
+advance_expression_base_node = NodePath("../../../../../../../..")
+anim_player = NodePath("../left_hand")
 
 [node name="Main_body" type="AnimationPlayer" parent="y_bot"]
 root_node = NodePath("../..")
@@ -1108,7 +1129,7 @@ one_shot = true
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(0.009931182, -0.00046704395, -0.0010740882, -0.0010623585, 0.00026919082, -0.009939772, 0.0004931432, 0.009985465, 0.0002177221, -0.38388917, 1.4355234, 0.44985807)
+transform = Transform3D(0.009828115, -0.0004670417, -0.0017861067, -0.0017750261, 0.00026918933, -0.009837528, 0.00050753244, 0.009985465, 0.00018166195, -0.38388917, 1.4355234, 0.44985807)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -1118,7 +1139,7 @@ external_skeleton = NodePath("../y_bot/Armature/Skeleton3D/Head/SpringArm3D/Came
 transform = Transform3D(0.99999976, -2.9802322e-08, 5.9604645e-08, -3.7252903e-08, 0.9999996, 9.126961e-08, 8.940697e-08, 1.44355e-08, 0.9999997, 1.2052288, 9.766525, 2.0996857)
 
 [node name="sword" parent="Weapon_hand/Weapons" instance=ExtResource("2_f18me")]
-transform = Transform3D(-23.478422, -64.59742, 6.077908, 64.633194, -23.851618, -3.8283544, 5.6850634, 4.390592, 68.62512, -0.64030457, 0.43016434, 1.179184)
+transform = Transform3D(-10.208005, -28.085823, 2.6425679, 28.101372, -10.370267, -1.6644993, 2.4717655, 1.9089521, 29.836996, -5.555612, -1.3847389, 1.5132704)
 
 [connection signal="timeout" from="dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="dash_timer/dash_cooldown" to="." method="_on_dash_cooldown"]

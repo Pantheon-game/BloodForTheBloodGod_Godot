@@ -29,6 +29,7 @@ project/assembly_name="Blood for the blood god"
 [global_group]
 
 pickup=""
+damagable=""
 
 [input]
 
