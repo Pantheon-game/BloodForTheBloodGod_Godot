@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://xt4ejd4vflgd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8a2n"]
+bg_color = Color(1, 0, 0, 1)
+
+[node name="Health bar" type="ProgressBar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1688.0
+offset_bottom = -1332.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_s8a2n")
+value = 100.0
+show_percentage = false
+
+[node name="health num" type="Label" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = -2.0
+offset_right = 382.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 80
+text = "100"

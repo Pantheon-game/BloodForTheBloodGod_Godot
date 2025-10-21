@@ -14,7 +14,7 @@ albedo_color = Color(0.63500285, 0.30113667, 0, 1)
 albedo_color = Color(1, 0, 0, 1)
 
 [node name="test_level" type="Node3D"]
-transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, 0, 0, 0)
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, 0, 0, -0.19575179)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_2venv")

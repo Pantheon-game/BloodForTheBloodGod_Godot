@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=4 uid="uid://dc1uo7vdux2y0"]
+[gd_scene load_steps=35 format=4 uid="uid://dc1uo7vdux2y0"]
 
 [ext_resource type="Script" uid="uid://dcugxp74jc1rr" path="res://scripts/main_char.gd" id="1_a6rub"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/Sword/sword_scene.tscn" id="2_f18me"]
@@ -6,6 +6,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://d06f2o8aht63o" path="res://assets/Animations/Test character/Sword/sword_idle.blend" id="3_p1xlc"]
 [ext_resource type="AnimationLibrary" uid="uid://eos2p81p2vyp" path="res://assets/Animations/Test character/y_bot_idle.blend" id="4_p1xlc"]
 [ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="5_a0gy4"]
+[ext_resource type="PackedScene" uid="uid://xt4ejd4vflgd" path="res://scenes/UI/health_bar.tscn" id="7_f18me"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
 
@@ -728,7 +729,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(1.3159051e-05, 27.61446, 1.1594342e-05)
-bones/4/rotation = Quaternion(-2.3649639e-07, -0.03601124, -1.0880967e-07, 0.9993514)
+bones/4/rotation = Quaternion(-2.3592962e-07, -0.07552853, -9.744254e-08, 0.9971437)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -790,7 +791,7 @@ bones/13/name = "mixamorig_RightHandMiddle1"
 bones/13/parent = 4
 bones/13/rest = Transform3D(1, 7.999595e-07, 3.4434983e-08, -7.999594e-07, 0.99999994, -2.505527e-06, -3.4436987e-08, 2.5055267e-06, 1, 1.694815e-05, 12.775523, 1.8554587e-05)
 bones/13/enabled = true
-bones/13/position = Vector3(1.7459382e-05, 12.775524, -6.6199445e-06)
+bones/13/position = Vector3(2.375279e-05, 12.775521, 2.6127602e-05)
 bones/13/rotation = Quaternion(0.5178969, -0.024354903, -0.05605905, 0.8532567)
 bones/13/scale = Vector3(1, 0.99999994, 1)
 bones/14/name = "mixamorig_RightHandMiddle2"
@@ -853,7 +854,7 @@ bones/22/name = "mixamorig_RightHandPinky2"
 bones/22/parent = 21
 bones/22/rest = Transform3D(1, -2.0842106e-05, 1.4174547e-07, 2.0842108e-05, 0.99999994, 3.2023146e-07, -1.4175215e-07, -3.2022848e-07, 1, -9.56386e-07, 4.136645, -5.2842083e-06)
 bones/22/enabled = true
-bones/22/position = Vector3(-9.3627284e-07, 4.1366496, -1.7506554e-05)
+bones/22/position = Vector3(-8.1053935e-07, 4.136647, -2.4955034e-07)
 bones/22/rotation = Quaternion(0.5178964, -0.024355453, -0.056058805, 0.853257)
 bones/22/scale = Vector3(1, 0.99999994, 1)
 bones/23/name = "mixamorig_RightHandPinky3"
@@ -1129,7 +1130,7 @@ one_shot = true
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(0.009828115, -0.0004670417, -0.0017861067, -0.0017750261, 0.00026918933, -0.009837528, 0.00050753244, 0.009985465, 0.00018166195, -0.38388917, 1.4355234, 0.44985807)
+transform = Transform3D(0.00965609, -0.0004670418, -0.002557724, -0.002547422, 0.00026918922, -0.00966635, 0.0005203089, 0.009985465, 0.00014095711, -0.38388917, 1.4355234, 0.44985807)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -1140,6 +1141,17 @@ transform = Transform3D(0.99999976, -2.9802322e-08, 5.9604645e-08, -3.7252903e-0
 
 [node name="sword" parent="Weapon_hand/Weapons" instance=ExtResource("2_f18me")]
 transform = Transform3D(-10.208005, -28.085823, 2.6425679, 28.101372, -10.370267, -1.6644993, 2.4717655, 1.9089521, 29.836996, -5.555612, -1.3847389, 1.5132704)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 2244.0
+offset_bottom = 1411.0
+
+[node name="ProgressBar" parent="Control" instance=ExtResource("7_f18me")]
+layout_mode = 1
+offset_right = -1461.0
+offset_bottom = -1301.0
 
 [connection signal="timeout" from="dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="dash_timer/dash_cooldown" to="." method="_on_dash_cooldown"]
