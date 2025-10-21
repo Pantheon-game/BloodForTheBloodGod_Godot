@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 #@export var _spring_arm : SpringArm3D
+@export var health_comp : Node3D
 @export var camera : Camera3D
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
@@ -23,11 +24,11 @@ const cam_clamp_up := 90
 @export var fov := 75
 const fov_mult := 1.5
 
-var weapons : 	Dictionary = {
-	"sword": {
-		"damage": 5.0
-		}
-	}
+#var weapons : 	Dictionary = {
+	#"sword": {
+		#"damage": 5.0
+		#}
+	#}
 var current_weapon : String = "sword"
 signal atk
 @export var attacking := false:

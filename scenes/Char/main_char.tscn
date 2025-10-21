@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=4 uid="uid://dc1uo7vdux2y0"]
+[gd_scene load_steps=36 format=4 uid="uid://dc1uo7vdux2y0"]
 
 [ext_resource type="Script" uid="uid://dcugxp74jc1rr" path="res://scripts/main_char.gd" id="1_a6rub"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/Sword/sword_scene.tscn" id="2_f18me"]
@@ -6,7 +6,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://d06f2o8aht63o" path="res://assets/Animations/Test character/Sword/sword_idle.blend" id="3_p1xlc"]
 [ext_resource type="AnimationLibrary" uid="uid://eos2p81p2vyp" path="res://assets/Animations/Test character/y_bot_idle.blend" id="4_p1xlc"]
 [ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="5_a0gy4"]
-[ext_resource type="PackedScene" uid="uid://xt4ejd4vflgd" path="res://scenes/UI/health_bar.tscn" id="7_f18me"]
+[ext_resource type="Script" uid="uid://da83y8ck8d8om" path="res://scenes/Char/health_bar.gd" id="7_f18me"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
 
@@ -519,8 +519,12 @@ _data = {
 &"Armature|mixamo_com|Layer0": SubResource("Animation_4kd1m")
 }
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("camera", "dash_timer", "dash_cooldown_time", "attack_timer", "ray", "weapon_hand")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
+bg_color = Color(1, 0, 0, 1)
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("health_comp", "camera", "dash_timer", "dash_cooldown_time", "attack_timer", "ray", "weapon_hand")]
 script = ExtResource("1_a6rub")
+health_comp = NodePath("health_comp")
 camera = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D")
 dash_timer = NodePath("dash_timer")
 dash_cooldown_time = NodePath("dash_timer/dash_cooldown")
@@ -729,7 +733,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(1.3159051e-05, 27.61446, 1.1594342e-05)
-bones/4/rotation = Quaternion(-2.3592962e-07, -0.07552853, -9.744254e-08, 0.9971437)
+bones/4/rotation = Quaternion(-2.366953e-07, -2.9976769e-05, -1.179831e-07, 1)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -1130,7 +1134,7 @@ one_shot = true
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(0.00965609, -0.0004670418, -0.002557724, -0.002547422, 0.00026918922, -0.00966635, 0.0005203089, 0.009985465, 0.00014095711, -0.38388917, 1.4355234, 0.44985807)
+transform = Transform3D(0.009931117, -0.00046704168, -0.0010746836, -0.0010629545, 0.00026918942, -0.009939708, 0.0004931539, 0.009985465, 0.00021769134, -0.38388917, 1.4355234, 0.44985807)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -1142,16 +1146,23 @@ transform = Transform3D(0.99999976, -2.9802322e-08, 5.9604645e-08, -3.7252903e-0
 [node name="sword" parent="Weapon_hand/Weapons" instance=ExtResource("2_f18me")]
 transform = Transform3D(-10.208005, -28.085823, 2.6425679, 28.101372, -10.370267, -1.6644993, 2.4717655, 1.9089521, 29.836996, -5.555612, -1.3847389, 1.5132704)
 
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 2244.0
-offset_bottom = 1411.0
+[node name="health_bar" type="ProgressBar" parent="." node_paths=PackedStringArray("label")]
+offset_right = 1040.0
+offset_bottom = 152.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_p1xlc")
+value = 100.0
+show_percentage = false
+script = ExtResource("7_f18me")
+label = NodePath("Label")
 
-[node name="ProgressBar" parent="Control" instance=ExtResource("7_f18me")]
-layout_mode = 1
-offset_right = -1461.0
-offset_bottom = -1301.0
+[node name="Label" type="Label" parent="health_bar"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 23.0
+offset_right = 383.0
+offset_bottom = 116.0
+theme_override_font_sizes/font_size = 69
+text = "100"
 
 [connection signal="timeout" from="dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="dash_timer/dash_cooldown" to="." method="_on_dash_cooldown"]

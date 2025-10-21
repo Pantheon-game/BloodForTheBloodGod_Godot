@@ -9,7 +9,6 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("damagable") and body != parent	and  parent.attacking and !hit_list.has(body):
-		print("hit and damagable")
 		hit_list.push_back(body)
 		var health_comp = body.find_child("health_comp", true, false)
 		if health_comp:
