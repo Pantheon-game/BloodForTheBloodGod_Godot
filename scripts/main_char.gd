@@ -9,6 +9,7 @@ extends CharacterBody3D
 @export var attack_timer : Timer
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
+@export var weapon_hand_anim : AnimationPlayer
 
 @export var speed := 12.0
 @export var dash_speed := 100.0
@@ -25,19 +26,27 @@ const cam_clamp_up := 90
 @export var fov := 75
 const fov_mult := 1.5
 
-#var weapons : 	Dictionary = {
-	#"sword": {
-		#"damage": 5.0
-		#}
-	#}
+var weapons : 	Dictionary = {
+	"sword": {
+		"animation": weapon_hand_anim.get_animation("sword_atk")
+		}
+	}
 var current_weapon : String = "sword"
 signal atk
 @export var attacking := false:
 	set(value):
 		attacking = value
 		emit_signal("atk")
-var attack_cooldown := 0.8
+var can_queue := false
+var atk_queued := false
+var attack_queue_start := 0.5
 const attack_queue := 0.3
+var attack_cooldown := 0.8:
+	set(value):
+		attack_cooldown = value
+		weapons[current_weapon]["animation"].length = attack_cooldown
+		attack_queue_start = attack_cooldown - attack_queue
+
 var combo_count := 0
 var max_combo := 1
 
@@ -96,8 +105,12 @@ func _input(event: InputEvent) -> void:
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 		
-	if Input.is_action_just_pressed("attack") and !attacking:
-		attack()
+	if Input.is_action_just_pressed("attack"):
+		if !attacking:
+			attack()
+		elif can_queue:
+			can_queue = false
+			atk_queued = true
 
 func _on_dash_timer_timeout() -> void:
 	velocity = Vector3(0.0, 0.0, 0.0)
@@ -113,9 +126,16 @@ func attack() -> void:
 		combo_count = 0
 	attacking = true
 	attack_timer.start(attack_cooldown)
+	attack_queue_timer.start(attack_queue_start)
 
 func _on_attack_timer_timeout() -> void:
-	attacking = false
+	if atk_queued:
+		attacking = false
+		attack()
+		atk_queued = false
+	else:
+		attacking = false
+	can_queue = false
 
 func _on_attack_queue_timeout() -> void:
-	pass # Replace with function body.
+	can_queue = true
