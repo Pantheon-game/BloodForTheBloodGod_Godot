@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cy5u07j4pdqld"]
 
 [ext_resource type="PackedScene" uid="uid://dc1uo7vdux2y0" path="res://scenes/Char/main_char.tscn" id="1_2venv"]
-[ext_resource type="PackedScene" uid="uid://cn5r76ycvqseg" path="res://scenes/Weapons/Sword/dummy.tscn" id="2_sj2c2"]
+[ext_resource type="PackedScene" uid="uid://cn5r76ycvqseg" path="res://scenes/dummy.tscn" id="2_sj2c2"]
 
 [sub_resource type="Environment" id="Environment_2venv"]
 background_mode = 1

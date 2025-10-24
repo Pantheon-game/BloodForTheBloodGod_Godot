@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
 @export var weapon_hand_anim : AnimationPlayer
+@export var weapon_hand_anim_tree : AnimationTree
 
 @export var speed := 12.0
 @export var dash_speed := 100.0
@@ -26,32 +27,45 @@ const cam_clamp_up := 90
 @export var fov := 75
 const fov_mult := 1.5
 
-var weapons : 	Dictionary = {
-	"sword": {
-		"animation": weapon_hand_anim.get_animation("sword_atk")
+@onready var weapons : 	Dictionary = {
+	"sword" = {
+		"base_animation": [
+			weapon_hand_anim.get_animation("sword_atk/Armature|mixamo_com|Layer0"), 
+			weapon_hand_anim.get_animation("sword_atk_2/Armature|mixamo_com|Layer0")
+			],
+		"animation": ["sword atk", "sword atk 2"],
+		"max_combo": 1,
 		}
 	}
-var current_weapon : String = "sword"
+var current_weapon : String:
+	set(value):
+		current_weapon = value
+		for i in weapons[value]["max_combo"] + 1:
+			weapon_hand_anim_tree.set("parameters/" + weapons[current_weapon]["animation"][i] + "/TimeScale/scale",
+			weapons[current_weapon]["base_animation"][i].length / attack_cooldown)
 signal atk
-@export var attacking := false:
+var attacking := false:
 	set(value):
 		attacking = value
 		emit_signal("atk")
 var can_queue := false
 var atk_queued := false
 var attack_queue_start := 0.5
-const attack_queue := 0.3
-var attack_cooldown := 0.8:
+var attack_queue := 0.2
+var attack_cooldown := 0.7:
 	set(value):
 		attack_cooldown = value
-		weapons[current_weapon]["animation"].length = attack_cooldown
 		attack_queue_start = attack_cooldown - attack_queue
-
+		if attack_queue_start <= 0:
+			attack_queue = attack_cooldown / 2
+			attack_queue_start = attack_cooldown / 2
 var combo_count := 0
-var max_combo := 1
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	floor_snap_length = 0.0
+	current_weapon = "sword"
+	combo_count = -1
 
 func _physics_process(delta: float) -> void:
 	#gravity
@@ -120,7 +134,7 @@ func _on_dash_cooldown() -> void:
 	can_dash = true
 
 func attack() -> void:
-	if combo_count < max_combo:
+	if combo_count < weapons[current_weapon]["max_combo"]:
 		combo_count += 1
 	else:
 		combo_count = 0
@@ -129,13 +143,13 @@ func attack() -> void:
 	attack_queue_timer.start(attack_queue_start)
 
 func _on_attack_timer_timeout() -> void:
+	can_queue = false
+	weapon_hand_anim_tree.set("parameters/TimeScale/scale", 1)
 	if atk_queued:
-		attacking = false
 		attack()
 		atk_queued = false
 	else:
 		attacking = false
-	can_queue = false
 
 func _on_attack_queue_timeout() -> void:
 	can_queue = true

@@ -63,6 +63,7 @@ skeleton = NodePath("")
 
 [node name="weapon_damage" parent="." instance=ExtResource("2_x0wr6")]
 transform = Transform3D(0.9999998, -3.5527137e-14, 0, 3.5527137e-14, 0.9999998, 0, 0, 0, 0.99999976, 0, 0, 0)
+damage = 25.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="weapon_damage"]
 transform = Transform3D(1, 1.7053026e-13, 0, -3.5527137e-14, 5, 0, 0, 0, 1.0000001, -7.1054274e-14, -2.2428057, 5.803449e-16)

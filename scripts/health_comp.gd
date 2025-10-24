@@ -14,6 +14,7 @@ var health : float:
 		emit_signal("health_change")
 		if (value <= 0):
 			dead = true
+			get_parent().queue_free()
 
 func _ready() -> void:
 	health = max_health

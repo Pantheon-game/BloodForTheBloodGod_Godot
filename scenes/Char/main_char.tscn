@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=4 uid="uid://dc1uo7vdux2y0"]
+[gd_scene load_steps=46 format=4 uid="uid://dc1uo7vdux2y0"]
 
 [ext_resource type="Script" uid="uid://dcugxp74jc1rr" path="res://scripts/main_char.gd" id="1_a6rub"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/Sword/sword_scene.tscn" id="2_f18me"]
@@ -7,7 +7,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://d06f2o8aht63o" path="res://assets/Animations/Test character/Sword/sword_idle.blend" id="3_p1xlc"]
 [ext_resource type="AnimationLibrary" uid="uid://eos2p81p2vyp" path="res://assets/Animations/Test character/y_bot_idle.blend" id="4_p1xlc"]
 [ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="5_a0gy4"]
-[ext_resource type="Script" uid="uid://da83y8ck8d8om" path="res://scenes/Char/health_bar.gd" id="7_f18me"]
+[ext_resource type="Script" uid="uid://da83y8ck8d8om" path="res://scripts/health_bar.gd" id="7_f18me"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
 
@@ -287,30 +287,76 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rvqa8"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bc7xl"]
+animation = &"sword_atk_2/Armature|mixamo_com|Layer0"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1jj5t"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_bc7xl"]
+nodes/output/position = Vector2(960, 120)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_bc7xl")
+nodes/Animation/position = Vector2(260, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1jj5t")
+nodes/TimeScale/position = Vector2(700, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vktsx"]
 animation = &"sword_atk/Armature|mixamo_com|Layer0"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f18me"]
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_bc7xl"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kifvg"]
+graph_offset = Vector2(50, 29)
+nodes/output/position = Vector2(1020, 60)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_vktsx")
+nodes/Animation/position = Vector2(340, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_bc7xl")
+nodes/TimeScale/position = Vector2(780, 40)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kifvg"]
 animation = &"sword_idle/Armature|mixamo_com|Layer0"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kifvg"]
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vktsx"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vktsx"]
+nodes/output/position = Vector2(1300, 100)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_kifvg")
+nodes/Animation/position = Vector2(440, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_vktsx")
+nodes/TimeScale/position = Vector2(940, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bc7xl"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p1xlc"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1jj5t"]
 advance_mode = 2
 advance_expression = "attacking"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f18me"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fjuci"]
 advance_mode = 2
 advance_expression = "!attacking"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kifvg"]
+advance_mode = 2
+advance_expression = "!attacking or combo_count < 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8d65m"]
+advance_mode = 2
+advance_expression = "attacking and combo_count >= 1"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vktsx"]
 states/End/position = Vector2(1721, 100)
-states/sword_atk_Armature|mixamo_com|Layer0/node = SubResource("AnimationNodeAnimation_rvqa8")
-states/sword_atk_Armature|mixamo_com|Layer0/position = Vector2(979, 76)
-states/sword_idle_Armature|mixamo_com|Layer0/node = SubResource("AnimationNodeAnimation_f18me")
-states/sword_idle_Armature|mixamo_com|Layer0/position = Vector2(496, 90)
-transitions = ["Start", "sword_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_kifvg"), "sword_idle_Armature|mixamo_com|Layer0", "sword_atk_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_p1xlc"), "sword_atk_Armature|mixamo_com|Layer0", "sword_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_f18me")]
+states/Start/position = Vector2(197, 100)
+"states/sword atk/node" = SubResource("AnimationNodeBlendTree_kifvg")
+"states/sword atk/position" = Vector2(697, 100)
+"states/sword atk 2/node" = SubResource("AnimationNodeBlendTree_bc7xl")
+"states/sword atk 2/position" = Vector2(697, 15)
+"states/sword idle/node" = SubResource("AnimationNodeBlendTree_vktsx")
+"states/sword idle/position" = Vector2(425, 100)
+transitions = ["Start", "sword idle", SubResource("AnimationNodeStateMachineTransition_bc7xl"), "sword idle", "sword atk", SubResource("AnimationNodeStateMachineTransition_1jj5t"), "sword atk", "sword idle", SubResource("AnimationNodeStateMachineTransition_fjuci"), "sword atk 2", "sword atk", SubResource("AnimationNodeStateMachineTransition_kifvg"), "sword atk", "sword atk 2", SubResource("AnimationNodeStateMachineTransition_8d65m")]
+graph_offset = Vector2(0, -71.66667)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_je5tb"]
 resource_name = "Alpha_Joints_MAT.001"
@@ -523,7 +569,7 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("health_comp", "camera", "dash_timer", "dash_cooldown_time", "attack_queue_timer", "attack_timer", "ray", "weapon_hand", "weapon_hand_anim")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("health_comp", "camera", "dash_timer", "dash_cooldown_time", "attack_queue_timer", "attack_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree")]
 script = ExtResource("1_a6rub")
 health_comp = NodePath("health_comp")
 camera = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D")
@@ -534,10 +580,11 @@ attack_timer = NodePath("timers/dash_timer/attack_timer")
 ray = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/RayCast3D")
 weapon_hand = NodePath("Weapon_hand/Weapons")
 weapon_hand_anim = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/y_bot_right/right_hand")
+weapon_hand_anim_tree = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/y_bot_right/right_hand_tree")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 physics_interpolation_mode = 1
-transform = Transform3D(0.698817, 0, 0, 0, 1, 0, 0, 0, 0.77974045, 0, 0.90270257, 0)
+transform = Transform3D(0.50983, 0, 0, 0, 0.9117309, 0, 0, 0, 0.47936097, 0, 0.90270257, 0)
 shape = SubResource("CapsuleShape3D_m2xt3")
 
 [node name="y_bot" type="Node3D" parent="."]
@@ -736,7 +783,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(1.3159051e-05, 27.61446, 1.1594342e-05)
-bones/4/rotation = Quaternion(-2.3701662e-07, -0.0015873143, -1.1802788e-07, 0.99999875)
+bones/4/rotation = Quaternion(-2.3674369e-07, -0.006180194, -1.1479182e-07, 0.9999809)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -897,6 +944,9 @@ metadata/extras = {
 tree_root = SubResource("AnimationNodeStateMachine_vktsx")
 advance_expression_base_node = NodePath("../../../../../../../..")
 anim_player = NodePath("../right_hand")
+"parameters/sword atk/TimeScale/scale" = 1.0
+"parameters/sword atk 2/TimeScale/scale" = 1.0
+"parameters/sword idle/TimeScale/scale" = 1.0
 
 [node name="right_hand" type="AnimationPlayer" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/y_bot_right"]
 libraries = {
@@ -1131,7 +1181,7 @@ libraries = {
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(0.009927722, -0.00046704168, -0.0011056104, -0.0010939083, 0.0002691894, -0.0099363495, 0.0004938295, 0.009985465, 0.0002161543, -0.38388917, 1.4355234, 0.44985807)
+transform = Transform3D(0.009917147, -0.0004670417, -0.001196757, -0.0011851346, 0.0002691894, -0.009925882, 0.00049579423, 0.009985465, 0.00021160897, -0.38388917, 1.4355234, 0.44985807)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
