@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var camera : Camera3D
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
+@export var attack_queue_timer : Timer
 @export var attack_timer : Timer
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
@@ -36,6 +37,9 @@ signal atk
 		attacking = value
 		emit_signal("atk")
 var attack_cooldown := 0.8
+const attack_queue := 0.3
+var combo_count := 0
+var max_combo := 1
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -103,8 +107,15 @@ func _on_dash_cooldown() -> void:
 	can_dash = true
 
 func attack() -> void:
+	if combo_count < max_combo:
+		combo_count += 1
+	else:
+		combo_count = 0
 	attacking = true
 	attack_timer.start(attack_cooldown)
 
 func _on_attack_timer_timeout() -> void:
 	attacking = false
+
+func _on_attack_queue_timeout() -> void:
+	pass # Replace with function body.
