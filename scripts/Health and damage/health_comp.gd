@@ -10,7 +10,6 @@ signal health_change
 var health : float:
 	set(value):
 		health = value
-		print("Health changed, current: " + str(value))
 		emit_signal("health_change")
 		if (value <= 0):
 			dead = true

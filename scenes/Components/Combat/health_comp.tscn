@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ckg7psrm6ao71"]
 
-[ext_resource type="Script" uid="uid://dw3odjn64qj00" path="res://scripts/health_comp.gd" id="1_djwxy"]
+[ext_resource type="Script" uid="uid://dw3odjn64qj00" path="res://scripts/Health and damage/health_comp.gd" id="1_djwxy"]
 
 [node name="health_comp" type="Node3D"]
 script = ExtResource("1_djwxy")

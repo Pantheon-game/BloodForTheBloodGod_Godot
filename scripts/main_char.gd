@@ -7,24 +7,26 @@ extends CharacterBody3D
 @export var dash_cooldown_time : Timer
 @export var attack_queue_timer : Timer
 @export var attack_timer : Timer
+@export var can_combo_timer : Timer
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
 @export var weapon_hand_anim : AnimationPlayer
 @export var weapon_hand_anim_tree : AnimationTree
 
-@export var speed := 12.0
-@export var dash_speed := 100.0
-@export var dash_cooldown := 1.0
+#Movement
+var speed := 12.0
+var dash_speed := 100.0
+var dash_cooldown := 1.0
 var dashing := false
 var can_dash := true
 var running : bool = false
-@export var air_control := 3.0
-@export var jump_pow := 10.0
+var air_control := 3.0
+var jump_pow := 10.0
 const gravity := 20.0
-@export var sens := 0.01
+var sens := 0.01
 const cam_clamp_down := -50
 const cam_clamp_up := 90
-@export var fov := 75
+var fov := 75
 const fov_mult := 1.5
 
 @onready var weapons : 	Dictionary = {
@@ -50,9 +52,9 @@ var attacking := false:
 		emit_signal("atk")
 var can_queue := false
 var atk_queued := false
-var attack_queue_start := 0.5
-var attack_queue := 0.2
-var attack_cooldown := 0.7:
+var attack_queue_start := 0.5 #just to make "attack_queue" be at the end of an animation
+var attack_queue := 0.2 #time before animation end, when you can queue next attack
+var attack_cooldown := 0.69: #also the length of the attack animation
 	set(value):
 		attack_cooldown = value
 		attack_queue_start = attack_cooldown - attack_queue
@@ -60,6 +62,7 @@ var attack_cooldown := 0.7:
 			attack_queue = attack_cooldown / 2
 			attack_queue_start = attack_cooldown / 2
 var combo_count := 0
+const combo_end := 0.420
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -134,6 +137,7 @@ func _on_dash_cooldown() -> void:
 	can_dash = true
 
 func attack() -> void:
+	can_combo_timer.stop()
 	if combo_count < weapons[current_weapon]["max_combo"]:
 		combo_count += 1
 	else:
@@ -149,7 +153,11 @@ func _on_attack_timer_timeout() -> void:
 		attack()
 		atk_queued = false
 	else:
+		can_combo_timer.start(combo_end)
 		attacking = false
 
 func _on_attack_queue_timeout() -> void:
 	can_queue = true
+
+func _on_combo_end_timeout() -> void:
+	combo_count = -1

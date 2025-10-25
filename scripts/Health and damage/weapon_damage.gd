@@ -1,7 +1,8 @@
 extends Area3D
 
 @export var damage = 5.0
-@onready var parent = get_parent().get_owner()
+@export var weapon : Node3D
+@onready var parent = weapon.parent
 var hit_list : Array[Node3D]
 
 func _ready() -> void:
