@@ -13,9 +13,8 @@ var health : float:
 		emit_signal("health_change")
 		if (value <= 0):
 			dead = true
-			get_parent().queue_free()
+			get_parent().queue_free() #deletes the parent
 
 func _ready() -> void:
 	health = max_health
-	get_parent().add_to_group("damagable")
-	add_to_group("damagable")
+	get_parent().add_to_group("damagable") #makes the enemy / player damagable

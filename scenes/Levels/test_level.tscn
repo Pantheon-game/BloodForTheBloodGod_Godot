@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cy5u07j4pdqld"]
+[gd_scene load_steps=7 format=3 uid="uid://cy5u07j4pdqld"]
 
 [ext_resource type="PackedScene" uid="uid://dc1uo7vdux2y0" path="res://scenes/Char/main_char.tscn" id="1_2venv"]
 [ext_resource type="PackedScene" uid="uid://cn5r76ycvqseg" path="res://scenes/dummy.tscn" id="2_sj2c2"]
@@ -7,11 +7,15 @@
 background_mode = 1
 background_color = Color(3.85046e-06, 0.6939098, 0.9060325, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2venv"]
-albedo_color = Color(0.63500285, 0.30113667, 0, 1)
+[sub_resource type="NavigationMesh" id="NavigationMesh_sj2c2"]
+vertices = PackedVector3Array(-22.62108, 1, 7.009903, -0.6210804, 1, 7.009903, -0.6210804, 1, 5.259903, 1.1289196, 1, 5.009903, 1.1289196, 1, -24.990097, -22.62108, 1, -24.990097, 2.6289196, 1, 5.009903, 2.8789196, 1, 6.759903, 22.62892, 1, 6.509903, 22.62892, 1, -24.990097, 0.3789196, 4.5, 6.009903, 0.3789196, 4.5, 8.259903, 1.8789196, 4.5, 8.259903, 1.8789196, 4.5, 6.009903, 0.6289196, 1, 6.259903, 0.6289196, 1, 8.009903, 1.6289196, 1, 8.009903, 1.6289196, 1, 6.259903, 2.8789196, 1, 9.009903, 1.1289196, 1, 9.259903, 1.1289196, 1, 25.009903, 22.62892, 1, 25.009903, -0.6210804, 1, 9.009903, -22.62108, 1, 25.009903)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 5), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 9), PackedInt32Array(9, 6, 4), PackedInt32Array(6, 3, 4), PackedInt32Array(13, 12, 10), PackedInt32Array(10, 12, 11), PackedInt32Array(17, 16, 14), PackedInt32Array(14, 16, 15), PackedInt32Array(19, 18, 20), PackedInt32Array(20, 18, 21), PackedInt32Array(21, 18, 8), PackedInt32Array(18, 7, 8), PackedInt32Array(19, 20, 22), PackedInt32Array(22, 20, 23), PackedInt32Array(22, 23, 0), PackedInt32Array(0, 1, 22)]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paw1w"]
 albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2venv"]
+albedo_color = Color(0.63500285, 0.30113667, 0, 1)
 
 [node name="test_level" type="Node3D"]
 transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, 0, 0, -0.19575179)
@@ -25,15 +29,20 @@ transform = Transform3D(0.99998355, 0.0020477974, 0.0053613614, -0.0020477972, -
 [node name="Player" parent="." instance=ExtResource("1_2venv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2886218, 0)
 
-[node name="floor" type="CSGBox3D" parent="."]
-transform = Transform3D(46.242172, 0, -1.4901161e-08, 0, 1, 0, -2.9802322e-08, 0, 50.980186, 0, 0, 0)
-use_collision = true
-material = SubResource("StandardMaterial3D_2venv")
+[node name="dummy" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011549048, 2.5178833, -13.266994)
+player = NodePath("../Player")
 
-[node name="wall" type="CSGBox3D" parent="."]
-transform = Transform3D(2.2783084, 0, -2.7939677e-09, 0, 3.694963, 0, 0, 0, 2.9545777, 1.1309148, 2.3656936, 7.0622516)
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+transform = Transform3D(1.0000001, 0, 2.3283064e-10, 0, 1, 0, 4.656613e-10, 0, 0.9999999, 0, 0, 0)
+navigation_mesh = SubResource("NavigationMesh_sj2c2")
+
+[node name="wall" type="CSGBox3D" parent="NavigationRegion3D"]
+transform = Transform3D(2.2783084, 0, -3.7252903e-09, 0, 3.694963, 0, 0, 0, 2.954578, 1.1309147, 2.3656936, 7.0622516)
 use_collision = true
 material = SubResource("StandardMaterial3D_paw1w")
 
-[node name="dummy" parent="." instance=ExtResource("2_sj2c2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011549048, 2.5178833, -3.7597141)
+[node name="floor" type="CSGBox3D" parent="NavigationRegion3D"]
+transform = Transform3D(46.242165, 0, 1.4901161e-08, 0, 1, 0, -4.4703484e-08, 0, 50.980194, 0, 0, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_2venv")

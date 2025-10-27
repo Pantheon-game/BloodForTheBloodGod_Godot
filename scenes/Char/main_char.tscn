@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://da83y8ck8d8om" path="res://scripts/Health and damage/health_bar.gd" id="7_f18me"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
+radius = 0.20263672
+height = 1.8564453
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hxr1a"]
 resource_name = "Alpha_Joints_MAT"
@@ -569,23 +571,23 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("health_comp", "camera", "dash_timer", "dash_cooldown_time", "attack_queue_timer", "attack_timer", "can_combo_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_queue_timer", "attack_timer", "can_combo_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "health_comp", "camera")]
 script = ExtResource("1_a6rub")
-health_comp = NodePath("health_comp")
-camera = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
-attack_queue_timer = NodePath("timers/dash_timer/attack_timer/attack_queue")
+attack_queue_timer = NodePath("")
 attack_timer = NodePath("timers/dash_timer/attack_timer")
 can_combo_timer = NodePath("timers/combo end")
 ray = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/RayCast3D")
 weapon_hand = NodePath("Weapon_hand/Weapons")
 weapon_hand_anim = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/weapon_hand/right_hand")
 weapon_hand_anim_tree = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/weapon_hand/right_hand_tree")
+health_comp = NodePath("health_comp")
+camera = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 physics_interpolation_mode = 1
-transform = Transform3D(0.50983, 0, 0, 0, 0.9117309, 0, 0, 0, 0.47936097, 0, 0.90270257, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9227221, 0)
 shape = SubResource("CapsuleShape3D_m2xt3")
 
 [node name="y_bot" type="Node3D" parent="."]
@@ -784,7 +786,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(1.3159051e-05, 27.61446, 1.1594342e-05)
-bones/4/rotation = Quaternion(-2.354725e-07, -0.10691482, -8.9203e-08, 0.9942682)
+bones/4/rotation = Quaternion(-2.3530181e-07, -0.10725569, -8.887138e-08, 0.9942316)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -1182,7 +1184,7 @@ libraries = {
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(0.009475783, -0.0004670418, -0.003160942, -0.0031513066, 0.00026918916, -0.009486672, 0.0005281553, 0.009985465, 0.000107899505, -0.38388917, 1.4355234, 0.44985807)
+transform = Transform3D(0.009473614, -0.0004670418, -0.0031674383, -0.0031578105, 0.00026918916, -0.009484509, 0.00052822917, 0.009985465, 0.00010753735, -0.38388917, 1.4355234, 0.44985807)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -1192,7 +1194,7 @@ external_skeleton = NodePath("../y_bot/Armature/Skeleton3D/Head/SpringArm3D/Came
 transform = Transform3D(0.99999976, -2.9802322e-08, 5.9604645e-08, -3.7252903e-08, 0.9999996, 9.126961e-08, 8.940697e-08, 1.44355e-08, 0.9999997, 1.2052288, 9.766525, 2.0996857)
 
 [node name="sword" parent="Weapon_hand/Weapons" node_paths=PackedStringArray("parent") instance=ExtResource("2_f18me")]
-transform = Transform3D(-10.208005, -28.085823, 2.6425679, 28.101372, -10.370267, -1.6644993, 2.4717655, 1.9089521, 29.836996, -5.555612, -1.3847389, 1.5132704)
+transform = Transform3D(-10.208005, -28.085823, 2.6425676, 28.101372, -10.370267, -1.664499, 2.4717653, 1.9089521, 29.836996, -5.555612, -1.3847389, 1.5132704)
 parent = NodePath("../../..")
 
 [node name="timers" type="Node" parent="."]
@@ -1203,8 +1205,6 @@ one_shot = true
 [node name="dash_cooldown" type="Timer" parent="timers/dash_timer"]
 
 [node name="attack_timer" type="Timer" parent="timers/dash_timer"]
-
-[node name="attack_queue" type="Timer" parent="timers/dash_timer/attack_timer"]
 
 [node name="combo end" type="Timer" parent="timers"]
 
@@ -1229,5 +1229,4 @@ text = "100"
 [connection signal="timeout" from="timers/dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="timers/dash_timer/dash_cooldown" to="." method="_on_dash_cooldown"]
 [connection signal="timeout" from="timers/dash_timer/attack_timer" to="." method="_on_attack_timer_timeout"]
-[connection signal="timeout" from="timers/dash_timer/attack_timer/attack_queue" to="." method="_on_attack_queue_timeout"]
 [connection signal="timeout" from="timers/combo end" to="." method="_on_combo_end_timeout"]
