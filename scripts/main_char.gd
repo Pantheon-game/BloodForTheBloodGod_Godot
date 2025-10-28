@@ -3,7 +3,6 @@ extends CharacterBody3D
 #Timers
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
-@export var attack_queue_timer : Timer
 @export var attack_timer : Timer
 @export var can_combo_timer : Timer
 #Other

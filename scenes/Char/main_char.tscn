@@ -571,11 +571,10 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_queue_timer", "attack_timer", "can_combo_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "health_comp", "camera")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "can_combo_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "health_comp", "camera")]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
-attack_queue_timer = NodePath("")
 attack_timer = NodePath("timers/dash_timer/attack_timer")
 can_combo_timer = NodePath("timers/combo end")
 ray = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/RayCast3D")
@@ -786,7 +785,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(1.3159051e-05, 27.61446, 1.1594342e-05)
-bones/4/rotation = Quaternion(-2.3530181e-07, -0.10725569, -8.887138e-08, 0.9942316)
+bones/4/rotation = Quaternion(-2.3492834e-07, -0.09269127, -8.920681e-08, 0.995695)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -1184,7 +1183,7 @@ libraries = {
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(0.009473614, -0.0004670418, -0.0031674383, -0.0031578105, 0.00026918916, -0.009484509, 0.00052822917, 0.009985465, 0.00010753735, -0.38388917, 1.4355234, 0.44985807)
+transform = Transform3D(0.009562271, -0.0004670419, -0.0028887733, -0.002878831, 0.0002691892, -0.009572878, 0.000524855, 0.009985465, 0.00012295338, -0.38388917, 1.4355234, 0.44985807)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true

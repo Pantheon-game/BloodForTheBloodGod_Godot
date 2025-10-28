@@ -43,7 +43,6 @@ func _attack() -> void:
 func _on_atk_end_timeout() -> void:
 	attack = false
 	attacking = false
-	print("AAAAAA")
 
 
 func _on_attack_timeout() -> void:
