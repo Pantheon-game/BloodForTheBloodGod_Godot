@@ -29,11 +29,9 @@ func _process(_delta: float) -> void:
 		#Looking
 		look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z))
 		
-		#check if close enough to attack
-	
 	move_and_slide()
 	
-	if global_position.distance_to(player.global_position) < 1.5 and !attack:
+	if global_position.distance_to(player.global_position) < 1.5 and !attack:#check if close enough to attack
 			_attack()
 	
 func _attack() -> void:

@@ -50,15 +50,9 @@ var attacking := false:
 	set(value):
 		attacking = value
 		emit_signal("atk")
-var attack_queue_start := 0.6 #just to make "attack_queue" be at the end of an animation
-var attack_queue := 0.1 #time before animation end, when you can queue next attack
 var attack_cooldown := 0.69: #also the length of the attack animation
 	set(value):
 		attack_cooldown = value
-		attack_queue_start = attack_cooldown - attack_queue
-		if attack_queue_start <= 0:
-			attack_queue = attack_cooldown / 2
-			attack_queue_start = attack_cooldown / 2
 var combo_count := 0
 const combo_end := 0.420
 

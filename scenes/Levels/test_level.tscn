@@ -46,3 +46,15 @@ material = SubResource("StandardMaterial3D_paw1w")
 transform = Transform3D(46.242165, 0, 1.4901161e-08, 0, 1, 0, -4.4703484e-08, 0, 50.980194, 0, 0, 0)
 use_collision = true
 material = SubResource("StandardMaterial3D_2venv")
+
+[node name="dummy2" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0044790977, 5.0357666, -17.556421)
+player = NodePath("../dummy3")
+
+[node name="dummy3" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.503122, 7.55365, -17.113007)
+player = NodePath("../Player")
+
+[node name="dummy4" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07679435, 10.071533, -13.029246)
+player = NodePath("../Player")
