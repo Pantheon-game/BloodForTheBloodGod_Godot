@@ -571,7 +571,7 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "can_combo_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "health_comp", "camera")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "can_combo_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "health_comp", "camera") groups=["player"]]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -785,7 +785,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(1.3159051e-05, 27.61446, 1.1594342e-05)
-bones/4/rotation = Quaternion(-2.3491965e-07, -0.10291889, -8.686875e-08, 0.99468976)
+bones/4/rotation = Quaternion(-2.3652647e-07, -0.00013896164, -1.1773165e-07, 1)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -1183,7 +1183,7 @@ libraries = {
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(0.00950088, -0.0004670419, -0.0030846915, -0.0030749692, 0.00026918916, -0.009511689, 0.0005272712, 0.009985465, 0.00011214032, -0.38388917, 1.4355234, 0.44985807)
+transform = Transform3D(0.009930883, -0.00046704168, -0.0010768482, -0.001065121, 0.0002691894, -0.009939477, 0.00049320125, 0.009985465, 0.00021758382, -0.38388917, 1.4355234, 0.44985807)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
