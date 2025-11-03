@@ -29,14 +29,21 @@ const cam_clamp_up := 90
 var fov := 75
 const fov_mult := 1.5
 
-@onready var weapons : 	Dictionary = {
+@onready var weapons : 	Dictionary = { #comments only on the first part
 	"sword" = {
+		"node": $Weapon_hand/Weapons/sword,
 		"base_animation": [ #just for getting the length of the animation
 			weapon_hand_anim.get_animation("sword_atk/Armature|mixamo_com|Layer0"), 
 			weapon_hand_anim.get_animation("sword_atk_2/Armature|mixamo_com|Layer0")
 			],
 		"animation": ["sword atk", "sword atk 2"],
-		"max_combo": 1,
+		"max_combo": 1, #-1 of the actual count
+		},
+	"spear" = {
+			"node": $Weapon_hand/Weapons/spear,
+			"base_animation": [],
+			"animation": [],
+			"max_combo": 1,
 		}
 	}
 var current_weapon : String:
