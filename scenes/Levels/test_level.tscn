@@ -49,7 +49,7 @@ material = SubResource("StandardMaterial3D_2venv")
 
 [node name="dummy2" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_sj2c2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0044790977, 5.0357666, -17.556421)
-player = NodePath("../dummy3")
+player = NodePath("../Player")
 
 [node name="dummy3" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_sj2c2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.503122, 7.55365, -17.113007)

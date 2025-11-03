@@ -55,7 +55,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_idsbq")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gobx1"]
-size = Vector3(1, 5.6452065, 1)
+size = Vector3(1.5722656, 5.6452065, 0.23345947)
 
 [node name="Sword" type="MeshInstance3D"]
 transform = Transform3D(-30, 4.529874e-06, 0, -4.529874e-06, -30, 0, 0, 0, 30, 0, 0, 0)
@@ -69,5 +69,5 @@ damage = 25.0
 weapon = NodePath("..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="weapon_damage"]
-transform = Transform3D(0.99999857, -0.0014268999, 0.0002055664, 0.0014267904, 0.99999857, 0.00052990403, -0.00020632245, -0.00052961975, 0.9999999, 0.0009750337, -2.0657213, 0.00036181742)
+transform = Transform3D(0.99999857, -0.0014268999, 0.0002055664, 0.0014267904, 0.99999857, 0.00052988844, -0.00020632245, -0.00052961975, 0.9999999, 0.012695494, -2.0656998, 0.008751695)
 shape = SubResource("BoxShape3D_gobx1")

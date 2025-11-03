@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://djmvuufi3l4rb"]
+
+[ext_resource type="Texture2D" uid="uid://c1m3hfcpmwjcx" path="res://assets/3d models/Weapons/Spear/the_spear_of_morrigan_1.png" id="1_05fhv"]
+[ext_resource type="ArrayMesh" uid="uid://c5guvcbideaip" path="res://assets/3d models/Weapons/Spear/spear.obj" id="1_saycd"]
+[ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="3_pebib"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pebib"]
+albedo_texture = ExtResource("1_05fhv")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s6t6b"]
+radius = 0.12158203
+height = 2.6669922
+
+[node name="spear" type="MeshInstance3D"]
+material_override = SubResource("StandardMaterial3D_pebib")
+mesh = ExtResource("1_saycd")
+
+[node name="Area3D" parent="." node_paths=PackedStringArray("weapon") instance=ExtResource("3_pebib")]
+weapon = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.345806, 0.93830615, 0, -0.93830615, 0.345806, 0, 0, 0, 1, -1.2438865, -0.4515761, 0)
+shape = SubResource("CapsuleShape3D_s6t6b")

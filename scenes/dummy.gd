@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 		
 	move_and_slide()
 	
-	if global_position.distance_to(player.global_position) < 1.5 and !attack:#check if close enough to attack
+	if global_position.distance_to(player.global_position) < 1.5 and !attack: #check if close enough to attack
 			_attack()
 	
 func _attack() -> void:
@@ -41,7 +41,6 @@ func _attack() -> void:
 func _on_atk_end_timeout() -> void:
 	attack = false
 	attacking = false
-
 
 func _on_attack_timeout() -> void:
 	attacking = true
