@@ -3,6 +3,7 @@ extends CharacterBody3D
 @export var player : CharacterBody3D
 @export var nav_agent : NavigationAgent3D
 @export var anim_play : AnimationPlayer
+@export var weapon : MeshInstance3D
 #Timers
 @export var attack_timer : Timer
 @export var attack_end_timer : Timer
@@ -17,6 +18,9 @@ var attacking := false:
 		attacking = value
 		emit_signal("atk")
 var attack := false
+
+func _ready() -> void:
+	weapon.col_box.disabled = false;
 
 func _process(_delta: float) -> void:
 	#Moving

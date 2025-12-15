@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var dash_cooldown_time : Timer
 @export var attack_timer : Timer
 @export var can_combo_timer : Timer
+@export var switch_timer : Timer
 #Other
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
@@ -29,6 +30,8 @@ const cam_clamp_up := 90
 var fov := 75
 const fov_mult := 1.5
 
+#Weapon variables
+var can_switch = true;
 @onready var weapons : 	Dictionary = { #comments only on the first part
 	"sword" = {
 		"node": $Weapon_hand/Weapons/sword,
@@ -37,21 +40,47 @@ const fov_mult := 1.5
 			weapon_hand_anim.get_animation("sword_atk_2/Armature|mixamo_com|Layer0")
 			],
 		"animation": ["sword atk", "sword atk 2"],
-		"max_combo": 1, #-1 of the actual count
+		"max_combo": 1, #-1 of the actual count (starts from 0)
+		"switch_time": 0.5,
 		},
 	"spear" = {
-			"node": $Weapon_hand/Weapons/spear,
-			"base_animation": [],
-			"animation": [],
-			"max_combo": 1,
+		"node": $Weapon_hand/Weapons/spear,
+		"base_animation": [
+			weapon_hand_anim.get_animation("spear_attack_0/Armature|mixamo_com|Layer0_001"),
+		],
+		"animation": ["spear atk"],
+		"max_combo": 0,
+		"switch_time": 0.5,
 		}
 	}
-var current_weapon : String:
+const weapon_index_to_string = ["sword", "spear"]
+var _current_weapon_index: int = 0
+var current_weapon_index: int:
 	set(value):
-		current_weapon = value
+		_current_weapon_index = value
+		current_weapon = weapon_index_to_string[value]
+	get:
+		return _current_weapon_index
+var _current_weapon: String = ""
+var current_weapon: String:
+	set(value):
+		if weapons.has(_current_weapon):
+			weapons[_current_weapon].node.visible = false
+			weapons[_current_weapon].node.col_box.disabled = true
+
+		_current_weapon = value
+		_current_weapon_index = weapon_index_to_string.find(value)
+
+		weapons[value].node.visible = true
+		weapons[value].node.col_box.disabled = false
+
 		for i in weapons[value]["max_combo"] + 1:
-			weapon_hand_anim_tree.set("parameters/" + weapons[current_weapon]["animation"][i] + "/TimeScale/scale",
-			weapons[current_weapon]["base_animation"][i].length / attack_cooldown) #setting the atk animation speed
+			weapon_hand_anim_tree.set(
+				"parameters/" + weapons[value]["animation"][i] + "/TimeScale/scale",
+				weapons[value]["base_animation"][i].length / attack_cooldown
+			) #setting the atk animation speed
+	get:
+		return _current_weapon
 signal atk
 var attacking := false:
 	set(value):
@@ -125,6 +154,29 @@ func _input(event: InputEvent) -> void:
 		rotation.y = (rotation.y - event.relative.x * sens) 
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
+	
+	#weapon switching
+	if event is InputEventKey and event.pressed:
+		# Is this key mapped to the "equip_weapon" action?
+		if InputMap.event_is_action(event, "equip weapon"):
+			var keys = InputMap.action_get_events("equip weapon") # keys is an Array of InputEventKey assigned to the action
+			for i in range(keys.size()):
+				var mapped_event = keys[i]
+				if event.physical_keycode == mapped_event.physical_keycode: # Found which binding triggered it!
+					equip_weapon(i)
+					break
+	if Input.is_action_just_pressed("switch primary") and can_switch:
+		if current_weapon_index >= (weapon_index_to_string.size()-1):
+			current_weapon_index = 0
+		else:
+			current_weapon_index += 1
+		can_switch = false;
+		switch_timer.start(weapons[current_weapon].switch_time)
+		print(current_weapon, " : ", current_weapon_index)
+
+func equip_weapon(index) -> void:
+	current_weapon = weapon_index_to_string[index]
+
 
 func _on_dash_timer_timeout() -> void:
 	velocity = Vector3(0.0, 0.0, 0.0) #reset momentum after dash
@@ -151,3 +203,6 @@ func _on_attack_timer_timeout() -> void:
 
 func _on_combo_end_timeout() -> void:
 	combo_count = -1 #just to end combo, combo 0 is first attack
+
+func _on_can_switch_timeout() -> void:
+	can_switch = true
