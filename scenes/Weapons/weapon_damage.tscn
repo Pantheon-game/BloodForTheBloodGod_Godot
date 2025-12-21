@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4i6okrsmyp4b" path="res://scripts/Health and damage/weapon_damage.gd" id="1_d0ah3"]
 
-[node name="Area3D" type="Area3D"]
+[node name="weapon-damage" type="Area3D"]
 collision_layer = 255
 collision_mask = 255
 script = ExtResource("1_d0ah3")

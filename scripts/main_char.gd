@@ -6,11 +6,17 @@ extends CharacterBody3D
 @export var attack_timer : Timer
 @export var can_combo_timer : Timer
 @export var switch_timer : Timer
+@export var secondary_atk_timer : Timer
+@export var can_sec_atk_timer : Timer
+@export var hatchet_throw_timer : Timer
 #Other
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
 @export var weapon_hand_anim : AnimationPlayer
 @export var weapon_hand_anim_tree : AnimationTree
+@export var secondary_hand : Node3D
+@export var secondary_hand_anim : AnimationPlayer
+@export var secondary_hand_anim_tree : AnimationTree
 @export var health_comp : Node3D
 @export var camera : Camera3D
 
@@ -31,6 +37,7 @@ var fov := 75
 const fov_mult := 1.5
 
 #Weapon variables
+#Primary
 var can_switch = true;
 @onready var weapons : 	Dictionary = { #comments only on the first part
 	"sword" = {
@@ -42,6 +49,11 @@ var can_switch = true;
 		"animation": ["sword atk", "sword atk 2"],
 		"max_combo": 1, #-1 of the actual count (starts from 0)
 		"switch_time": 0.5,
+		"cooldown": 0.7,
+		"attack": func(): 
+			basic_swing(),
+		"on_cd_end": func():
+			basic_swing_end(),
 		},
 	"spear" = {
 		"node": $Weapon_hand/Weapons/spear,
@@ -51,7 +63,12 @@ var can_switch = true;
 		"animation": ["spear atk"],
 		"max_combo": 0,
 		"switch_time": 0.5,
-		}
+		"cooldown": 0.5,
+		"attack": func(): 
+			basic_swing(),
+		"on_cd_end": func():
+			basic_swing_end(),
+		},
 	}
 const weapon_index_to_string = ["sword", "spear"]
 var _current_weapon_index: int = 0
@@ -70,6 +87,7 @@ var current_weapon: String:
 
 		_current_weapon = value
 		_current_weapon_index = weapon_index_to_string.find(value)
+		attack_cooldown = weapons[value]["cooldown"]
 
 		weapons[value].node.visible = true
 		weapons[value].node.col_box.disabled = false
@@ -92,10 +110,58 @@ var attack_cooldown := 0.69: #also the length of the attack animation
 var combo_count := 0
 const combo_end := 0.420
 
+# Secondary
+var sec_attacking = false
+var can_sec_atk = true
+@onready var secondaries : Dictionary = {
+	"hatchet" = {
+		"node": $"secondary-hand/secondaries/hatchet",
+		"base_animation": secondary_hand_anim.get_animation("hatchet-throw/Armature|mixamo_com|Layer0_001"),
+		"animation": "hatchet throw",
+		"cooldown": 5,
+		"atk_time": 0.69,
+		"throw_time": 0.4485, #Here are some hatchet specific variables
+		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"),
+		"speed": 50,
+		"attack": func():
+			hatchet_throw(),
+		"on_cd_end": func():
+			hatchet_cd_back(),
+	}
+}
+var seconadary_index_to_string = ["hatchet"]
+var _current_secondary_index: int = 0
+var current_secondary_index: int:
+	set(value):
+		_current_secondary_index = value
+		current_secondary = seconadary_index_to_string[value]
+	get:
+		return _current_secondary_index
+var _current_secondary: String = ""
+var current_secondary: String:
+	set(value):
+		if (secondaries.has(current_secondary)):
+			secondaries[current_secondary].node.visible = false
+			secondaries[current_secondary].node.col_box.disabled = true
+		
+		_current_secondary = value
+		_current_secondary_index = seconadary_index_to_string.find(value)
+		
+		secondaries[current_secondary].node.visible = true
+		secondaries[current_secondary].node.col_box.disabled = false
+		
+		secondary_hand_anim_tree.set(
+			"parameters/" + secondaries[value]["animation"] + "/TimeScale/scale",
+			secondaries[value]["base_animation"].length / secondaries[value]["atk_time"]
+		) #setting the atk animation speed
+	get:
+		return _current_secondary
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
 	floor_snap_length = 0.0 #disables snapping
 	current_weapon = "sword"
+	current_secondary = "hatchet"
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
@@ -144,7 +210,9 @@ func _physics_process(delta: float) -> void:
 	
 	#attacking
 	if Input.is_action_pressed("attack") and !attacking: 
-		attack()
+		weapons[current_weapon]["attack"].call()
+	if Input.is_action_just_pressed("attack secondary") and can_sec_atk:
+		secondaries[current_secondary]["attack"].call()
 	
 	move_and_slide() #Quite literally makes you move
 
@@ -156,7 +224,7 @@ func _input(event: InputEvent) -> void:
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 	
 	#weapon switching
-	if event is InputEventKey and event.pressed:
+	if event is InputEventKey and event.pressed and can_switch and !attacking:
 		# Is this key mapped to the "equip_weapon" action?
 		if InputMap.event_is_action(event, "equip weapon"):
 			var keys = InputMap.action_get_events("equip weapon") # keys is an Array of InputEventKey assigned to the action
@@ -165,7 +233,7 @@ func _input(event: InputEvent) -> void:
 				if event.physical_keycode == mapped_event.physical_keycode: # Found which binding triggered it!
 					equip_weapon(i)
 					break
-	if Input.is_action_just_pressed("switch primary") and can_switch:
+	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
 		if current_weapon_index >= (weapon_index_to_string.size()-1):
 			current_weapon_index = 0
 		else:
@@ -177,15 +245,7 @@ func _input(event: InputEvent) -> void:
 func equip_weapon(index) -> void:
 	current_weapon = weapon_index_to_string[index]
 
-
-func _on_dash_timer_timeout() -> void:
-	velocity = Vector3(0.0, 0.0, 0.0) #reset momentum after dash
-	dashing = false 
-
-func _on_dash_cooldown() -> void:
-	can_dash = true
-
-func attack() -> void:
+func basic_swing() -> void:
 	can_combo_timer.stop() #wouldn't affect atk anim mid animation
 	#Combo management
 	if combo_count < weapons[current_weapon]["max_combo"]: 
@@ -194,15 +254,68 @@ func attack() -> void:
 		combo_count = 0
 	
 	#Sets timers to end atk
+	weapons[current_weapon]["node"].damage_node.attacking = true
 	attacking = true
 	attack_timer.start(attack_cooldown)
+
+func basic_swing_end() -> void:
+	weapons[current_weapon]["node"].damage_node.attacking = false
+
+func hatchet_throw() -> void:
+	can_sec_atk = false
+	sec_attacking = true
+	can_sec_atk_timer.start(secondaries[current_secondary]["cooldown"])
+	secondary_atk_timer.start(secondaries[current_secondary]["atk_time"])
+	hatchet_throw_timer.start(secondaries[current_secondary]["throw_time"])
+
+func hatchet_cd_back() -> void:
+	secondaries[current_secondary]["node"].visible = true
+	secondaries[current_secondary]["node"].col_box.disabled = false
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
 	attacking = false
+	weapons[current_weapon]["on_cd_end"].call()
 
 func _on_combo_end_timeout() -> void:
 	combo_count = -1 #just to end combo, combo 0 is first attack
 
 func _on_can_switch_timeout() -> void:
 	can_switch = true
+
+func _on_secondary_atk_timeout() -> void:
+	sec_attacking = false
+
+func _on_can_secondary_atk_timeout() -> void:
+	can_sec_atk = true
+	secondaries[current_secondary]["on_cd_end"].call()
+
+func _on_dash_timer_timeout() -> void:
+	velocity = Vector3(0.0, 0.0, 0.0) #reset momentum after dash
+	dashing = false 
+
+func _on_dash_cooldown() -> void:
+	can_dash = true
+
+func _on_hatchet_throw_timeout() -> void:
+	#disable the one in the hand
+	secondaries[current_secondary]["node"].visible = false
+	secondaries[current_secondary]["node"].col_box.disabled = true
+	#spawn the projectile
+	var projectile_scene: PackedScene = secondaries[current_secondary]["projectile"]
+	var projectile = projectile_scene.instantiate()
+	
+	# Add to scene
+	projectile.parent = self #required to set first
+	get_tree().current_scene.add_child(projectile)
+	
+	var dir = -camera.global_transform.basis.z.normalized() #for the direction
+	
+	#set the variables
+	projectile.look_at(projectile.global_transform.origin + dir, Vector3.UP)
+	projectile.global_transform.origin = secondary_hand.global_transform.origin
+	projectile.direction = dir
+	projectile.damage_node.attacking = true
+	projectile.col_box.disabled = false
+	projectile.speed = secondaries[current_secondary]["speed"] # magic number for now
+	projectile.thrown = true
