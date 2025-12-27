@@ -312,7 +312,6 @@ func _on_hatchet_throw_timeout() -> void:
 	projectile.look_at(projectile.global_transform.origin + dir, Vector3.UP)
 	projectile.global_transform.origin = secondary_hand.global_transform.origin
 	projectile.direction = dir
-	projectile.damage_node.attacking = true
 	projectile.col_box.disabled = false
 	projectile.speed = secondaries[current_secondary]["speed"] # magic number for now
 	projectile.thrown = true

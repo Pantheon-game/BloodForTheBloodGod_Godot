@@ -3,7 +3,6 @@ extends Area3D
 @export var damage = 5.0
 @export var weapon : Node3D
 @onready var parent = weapon.parent
-var attacking = false
 var group : String
 
 var hit_list : Array[Node3D]

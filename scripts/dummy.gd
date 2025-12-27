@@ -21,7 +21,7 @@ var attacking := false:
 var attack := false
 
 func _ready() -> void:
-	weapon.col_box.disabled = false;
+	pass
 
 func _process(_delta: float) -> void:
 	#Moving
@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 	
 func _attack() -> void:
 	attack = true
-	weapon.damage_node.attacking = true
+	weapon.col_box.disabled = false
 	attack_timer.start(0.2)
 
 func _on_atk_end_timeout() -> void:
@@ -54,4 +54,4 @@ func _on_attack_timeout() -> void:
 	damage_end_timer.start(anim_play.get_animation("attack").length * 0.6)
 
 func _on_damage_end_timeout() -> void:
-	weapon.damage_node.attacking = false
+	weapon.col_box.disabled = true
