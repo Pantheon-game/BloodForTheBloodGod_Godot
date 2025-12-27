@@ -17,7 +17,7 @@ func _ready() -> void:
 	parent.connect("atk", Callable(self, "_on_atk"))
 
 func _on_body_entered(body: Node3D) -> void:
-	if body.is_in_group("damagable") and body != parent	and attacking and !hit_list.has(body):
+	if body.is_in_group("damagable") and body != parent and !hit_list.has(body):
 		hit_list.push_back(body)
 		var health_comp = body.find_child("health_comp", true, false)
 		if health_comp and !body.is_in_group(group):

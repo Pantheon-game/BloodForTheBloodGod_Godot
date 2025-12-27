@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bf45bks4ubwpr"
-path.s3tc="res://.godot/imported/axe_artifact_1.png-bcff6d8f289ef5b2a6334ae174cf4287.s3tc.ctex"
+uid="uid://1w6qie0u87w1"
+path.s3tc="res://.godot/imported/axe_artifact_2.png-c4f37d930bcf9d07234aba90adca77f4.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "f87d4a388bd0194afaef76838e25ca4f"
+"md5": "7cf911be0ae371cea66520efdc3d5db3"
 }
 
 [deps]
 
-source_file="res://assets/3d models/Weapons/Secondaries/axe_artifact_1.png"
-dest_files=["res://.godot/imported/axe_artifact_1.png-bcff6d8f289ef5b2a6334ae174cf4287.s3tc.ctex"]
+source_file="res://assets/3d models/Weapons/Secondaries/hatchet/axe_artifact_2.png"
+dest_files=["res://.godot/imported/axe_artifact_2.png-c4f37d930bcf9d07234aba90adca77f4.s3tc.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

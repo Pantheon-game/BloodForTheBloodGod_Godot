@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://tiyw12t3erpo"
-path="res://.godot/imported/axe_artifact.glb-acfa01b101596301e476824046d9bf01.scn"
+path="res://.godot/imported/axe_artifact.glb-6e019a247505540e81f8c7412abd11b8.scn"
 
 [deps]
 
-source_file="res://assets/3d models/Weapons/Secondaries/axe_artifact.glb"
-dest_files=["res://.godot/imported/axe_artifact.glb-acfa01b101596301e476824046d9bf01.scn"]
+source_file="res://assets/3d models/Weapons/Secondaries/hatchet/axe_artifact.glb"
+dest_files=["res://.godot/imported/axe_artifact.glb-6e019a247505540e81f8c7412abd11b8.scn"]
 
 [params]
 

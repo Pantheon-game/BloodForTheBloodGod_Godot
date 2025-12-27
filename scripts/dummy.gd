@@ -7,6 +7,7 @@ extends CharacterBody3D
 #Timers
 @export var attack_timer : Timer
 @export var attack_end_timer : Timer
+@export var damage_end_timer : Timer
 
 #movement
 var walk_speed := 8.0
@@ -40,6 +41,7 @@ func _process(_delta: float) -> void:
 	
 func _attack() -> void:
 	attack = true
+	weapon.damage_node.attacking = true
 	attack_timer.start(0.2)
 
 func _on_atk_end_timeout() -> void:
@@ -49,3 +51,7 @@ func _on_atk_end_timeout() -> void:
 func _on_attack_timeout() -> void:
 	attacking = true
 	attack_end_timer.start(anim_play.get_animation("attack").length)
+	damage_end_timer.start(anim_play.get_animation("attack").length * 0.6)
+
+func _on_damage_end_timeout() -> void:
+	weapon.damage_node.attacking = false

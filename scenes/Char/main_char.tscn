@@ -1,4 +1,4 @@
-[gd_scene load_steps=75 format=4 uid="uid://dc1uo7vdux2y0"]
+[gd_scene load_steps=80 format=4 uid="uid://dc1uo7vdux2y0"]
 
 [ext_resource type="Script" uid="uid://dcugxp74jc1rr" path="res://scripts/main_char.gd" id="1_a6rub"]
 [ext_resource type="AnimationLibrary" uid="uid://deakfrba8yjka" path="res://assets/Animations/Test character/primaries/spear/spear_attack_0.blend" id="2_1jj5t"]
@@ -604,6 +604,19 @@ nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_t8apm")
 nodes/TimeScale/position = Vector2(780, 60)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8nerg"]
+animation = &"sword_idle/Armature|mixamo_com|Layer0"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8lga7"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_pp3n3"]
+nodes/output/position = Vector2(1240, 60)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_8nerg")
+nodes/Animation/position = Vector2(320, 60)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8lga7")
+nodes/TimeScale/position = Vector2(920, 40)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pp3n3"]
 animation = &"sword_idle/Armature|mixamo_com|Layer0"
 
@@ -626,15 +639,26 @@ advance_expression = "sec_attacking"
 advance_mode = 2
 advance_expression = "!sec_attacking"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3ci4j"]
+advance_mode = 2
+advance_expression = "!can_sec_atk and !sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r6ixk"]
+advance_mode = 2
+advance_expression = "can_sec_atk"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bc7xl"]
 states/End/position = Vector2(1785, 100)
 "states/hatchet throw/node" = SubResource("AnimationNodeBlendTree_8nerg")
 "states/hatchet throw/position" = Vector2(870, 35)
 states/hatchet-idle/node = SubResource("AnimationNodeBlendTree_8d65m")
 states/hatchet-idle/position = Vector2(665, 35)
+states/hatchet-on-cd/node = SubResource("AnimationNodeBlendTree_pp3n3")
+states/hatchet-on-cd/position = Vector2(723, -35)
 states/sword_idle_Armature|mixamo_com|Layer0/node = SubResource("AnimationNodeAnimation_pp3n3")
 states/sword_idle_Armature|mixamo_com|Layer0/position = Vector2(408, 100)
-transitions = ["Start", "sword_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_s34cb"), "sword_idle_Armature|mixamo_com|Layer0", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_mnabl"), "hatchet-idle", "sword_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_m1nq4"), "hatchet-idle", "hatchet throw", SubResource("AnimationNodeStateMachineTransition_gi6wv"), "hatchet throw", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_1qp34")]
+transitions = ["Start", "sword_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_s34cb"), "sword_idle_Armature|mixamo_com|Layer0", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_mnabl"), "hatchet-idle", "sword_idle_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_m1nq4"), "hatchet-idle", "hatchet throw", SubResource("AnimationNodeStateMachineTransition_gi6wv"), "hatchet throw", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_1qp34"), "hatchet-idle", "hatchet-on-cd", SubResource("AnimationNodeStateMachineTransition_3ci4j"), "hatchet-on-cd", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_r6ixk")]
+graph_offset = Vector2(0, -97.38273)
 
 [sub_resource type="Animation" id="Animation_4kd1m"]
 resource_name = "Armature|mixamo_com|Layer0"
@@ -897,14 +921,14 @@ bones/3/parent = 2
 bones/3/rest = Transform3D(1, -5.848729e-08, 3.9537188e-08, 5.8487313e-08, 0.99999994, -4.5082925e-07, -3.9537163e-08, 4.5082922e-07, 1, -8.289476e-07, 27.404663, -1.9805818e-06)
 bones/3/enabled = true
 bones/3/position = Vector3(-8.289476e-07, 27.404663, -1.9805818e-06)
-bones/3/rotation = Quaternion(-0.04315589, 0.010295085, -0.627382, 0.77744687)
+bones/3/rotation = Quaternion(-0.027841525, 0.0066418624, -0.6359099, 0.77123237)
 bones/3/scale = Vector3(1, 0.99999994, 1)
 bones/4/name = "mixamorig_RightHand"
 bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.13639952, 0.6361233, 0.15922083, 0.74255717)
+bones/4/rotation = Quaternion(-0.12200795, 0.5690055, 0.17049977, 0.7951584)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -1298,6 +1322,7 @@ advance_expression_base_node = NodePath("../../../../../../../..")
 anim_player = NodePath("../left_hand")
 "parameters/hatchet throw/TimeScale/scale" = 1.0
 parameters/hatchet-idle/TimeScale/scale = 1.0
+parameters/hatchet-on-cd/TimeScale/scale = 1.0
 
 [node name="Main_body" type="AnimationPlayer" parent="y_bot"]
 root_node = NodePath("../..")
@@ -1310,7 +1335,7 @@ libraries = {
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(-0.0070481114, -0.002520325, 0.0066311616, 0.0067635244, 0.00043227873, 0.007353094, -0.002139869, 0.009667533, 0.0013999527, -0.35734287, 1.3480545, 0.3473801)
+transform = Transform3D(-0.005856449, -0.0021521356, 0.007814763, 0.007937297, 0.0004323105, 0.006067334, -0.0016436125, 0.009756104, 0.0014550327, -0.34766123, 1.3480554, 0.3472546)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true

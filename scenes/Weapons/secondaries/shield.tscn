@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://scemnxm0kqbo"]
+
+[ext_resource type="PackedScene" uid="uid://dxeds43eq7vrd" path="res://assets/3d models/Weapons/Secondaries/Shield/dark_ages_shield.glb" id="1_j8gh3"]
+
+[node name="shield" type="Node3D"]
+
+[node name="doom shield" parent="." instance=ExtResource("1_j8gh3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.25716573, 0)

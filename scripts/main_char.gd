@@ -30,10 +30,10 @@ var running : bool = false
 var air_control := 3.0
 var jump_pow := 10.0
 const gravity := 20.0
-var sens := 0.01
+var sens := 0.005
 const cam_clamp_down := -50
 const cam_clamp_up := 90
-var fov := 75
+const fov := 75
 const fov_mult := 1.5
 
 #Weapon variables
@@ -90,7 +90,6 @@ var current_weapon: String:
 		attack_cooldown = weapons[value]["cooldown"]
 
 		weapons[value].node.visible = true
-		weapons[value].node.col_box.disabled = false
 
 		for i in weapons[value]["max_combo"] + 1:
 			weapon_hand_anim_tree.set(
@@ -148,7 +147,6 @@ var current_secondary: String:
 		_current_secondary_index = seconadary_index_to_string.find(value)
 		
 		secondaries[current_secondary].node.visible = true
-		secondaries[current_secondary].node.col_box.disabled = false
 		
 		secondary_hand_anim_tree.set(
 			"parameters/" + secondaries[value]["animation"] + "/TimeScale/scale",
@@ -254,12 +252,12 @@ func basic_swing() -> void:
 		combo_count = 0
 	
 	#Sets timers to end atk
-	weapons[current_weapon]["node"].damage_node.attacking = true
+	weapons[_current_weapon].node.col_box.disabled = false
 	attacking = true
 	attack_timer.start(attack_cooldown)
 
 func basic_swing_end() -> void:
-	weapons[current_weapon]["node"].damage_node.attacking = false
+	weapons[_current_weapon].node.col_box.disabled = true
 
 func hatchet_throw() -> void:
 	can_sec_atk = false
@@ -300,7 +298,6 @@ func _on_dash_cooldown() -> void:
 func _on_hatchet_throw_timeout() -> void:
 	#disable the one in the hand
 	secondaries[current_secondary]["node"].visible = false
-	secondaries[current_secondary]["node"].col_box.disabled = true
 	#spawn the projectile
 	var projectile_scene: PackedScene = secondaries[current_secondary]["projectile"]
 	var projectile = projectile_scene.instantiate()

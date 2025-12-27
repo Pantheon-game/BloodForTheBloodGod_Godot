@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://caq1wnnjueyl1"
-path.s3tc="res://.godot/imported/axe_artifact_0.jpg-4f45cde39cd3b6c7682e4741cbdbd29a.s3tc.ctex"
+uid="uid://d3hafod5e6sq6"
+path.s3tc="res://.godot/imported/dark_ages_shield_0.png-2a095a9ae5d380dd61df9e55ab986054.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "4f1032372be70ba789a63414142ae4de"
+"md5": "f29d79b5663cd708fc12c49871908301"
 }
 
 [deps]
 
-source_file="res://assets/3d models/Weapons/Secondaries/axe_artifact_0.jpg"
-dest_files=["res://.godot/imported/axe_artifact_0.jpg-4f45cde39cd3b6c7682e4741cbdbd29a.s3tc.ctex"]
+source_file="res://assets/3d models/Weapons/Secondaries/Shield/dark_ages_shield_0.png"
+dest_files=["res://.godot/imported/dark_ages_shield_0.png-2a095a9ae5d380dd61df9e55ab986054.s3tc.ctex"]
 
 [params]
 

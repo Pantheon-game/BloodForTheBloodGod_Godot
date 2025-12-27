@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://sjuf6qe8jdtm"]
 
-[ext_resource type="PackedScene" uid="uid://tiyw12t3erpo" path="res://assets/3d models/Weapons/Secondaries/axe_artifact.glb" id="1_cra3u"]
+[ext_resource type="PackedScene" uid="uid://tiyw12t3erpo" path="res://assets/3d models/Weapons/Secondaries/hatchet/axe_artifact.glb" id="1_cra3u"]
 [ext_resource type="Script" uid="uid://bvptrx3egttjx" path="res://scripts/Weapons/secondaries/hatchet.gd" id="1_udnkw"]
 [ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_udnkw"]
 
