@@ -5,7 +5,8 @@ extends CharacterBody3D
 @export var dash_cooldown_time : Timer
 @export var attack_timer : Timer
 @export var can_combo_timer : Timer
-@export var switch_timer : Timer
+@export var switch_to_timer : Timer
+@export var switch_from_timer : Timer
 @export var secondary_atk_timer : Timer
 @export var can_sec_atk_timer : Timer
 @export var hatchet_throw_timer : Timer
@@ -38,17 +39,25 @@ const fov_mult := 1.5
 
 #Weapon variables
 #Primary
-var can_switch = true;
+var can_switch = true
+var switching_from = false
+var switching_to = false
+var switch_index = 0
 @onready var weapons : 	Dictionary = { #comments only on the first part
 	"sword" = {
 		"node": $Weapon_hand/Weapons/sword,
 		"base_animation": [ #just for getting the length of the animation
-			weapon_hand_anim.get_animation("sword_atk/Armature|mixamo_com|Layer0"), 
-			weapon_hand_anim.get_animation("sword_atk_2/Armature|mixamo_com|Layer0")
+			weapon_hand_anim.get_animation("sword_atk/Armature"), 
+			weapon_hand_anim.get_animation("sword_atk_2/Armature")
 			],
 		"animation": ["sword atk", "sword atk 2"],
 		"max_combo": 1, #-1 of the actual count (starts from 0)
-		"switch_time": 0.5,
+		"switch_time": 0.25,
+		"switch_base_anim": [
+			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			],
+		"switch_anim": ["switch to sword", "switch from sword"],
 		"cooldown": 0.7,
 		"attack": func(): 
 			basic_swing(),
@@ -58,11 +67,17 @@ var can_switch = true;
 	"spear" = {
 		"node": $Weapon_hand/Weapons/spear,
 		"base_animation": [
-			weapon_hand_anim.get_animation("spear_attack_0/Armature|mixamo_com|Layer0_001"),
+			weapon_hand_anim.get_animation("spear_attack_0/Armature"),
+			weapon_hand_anim.get_animation("spear_attack_1/Armature"),
 		],
-		"animation": ["spear atk"],
-		"max_combo": 0,
-		"switch_time": 0.5,
+		"animation": ["spear atk", "spear atk 2"],
+		"max_combo": 1,
+		"switch_time": 0.25,
+		"switch_base_anim": [
+			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			],
+		"switch_anim": ["switch to spear", "switch from spear"],
 		"cooldown": 0.5,
 		"attack": func(): 
 			basic_swing(),
@@ -115,20 +130,20 @@ var can_sec_atk = true
 @onready var secondaries : Dictionary = {
 	"hatchet" = {
 		"node": $"secondary-hand/secondaries/hatchet",
-		"base_animation": secondary_hand_anim.get_animation("hatchet-throw/Armature|mixamo_com|Layer0_001"),
+		"base_animation": secondary_hand_anim.get_animation("hatchet-throw/Armature"),
 		"animation": "hatchet throw",
 		"cooldown": 5,
 		"atk_time": 0.69,
 		"throw_time": 0.4485, #Here are some hatchet specific variables
 		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"),
-		"speed": 50,
+		"speed": 69,
 		"attack": func():
 			hatchet_throw(),
 		"on_cd_end": func():
 			hatchet_cd_back(),
 	}
 }
-var seconadary_index_to_string = ["hatchet"]
+const seconadary_index_to_string = ["hatchet"]
 var _current_secondary_index: int = 0
 var current_secondary_index: int:
 	set(value):
@@ -228,17 +243,17 @@ func _input(event: InputEvent) -> void:
 			var keys = InputMap.action_get_events("equip weapon") # keys is an Array of InputEventKey assigned to the action
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
-				if event.physical_keycode == mapped_event.physical_keycode: # Found which binding triggered it!
-					equip_weapon(i)
+				if event.physical_keycode == mapped_event.physical_keycode and i != current_weapon_index: # Found which binding triggered it!
+					switch_from_timer.start(weapons[current_weapon].switch_time)
+					switching_from = true
+					can_switch = false
+					switch_index = i
 					break
 	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
-		if current_weapon_index >= (weapon_index_to_string.size()-1):
-			current_weapon_index = 0
-		else:
-			current_weapon_index += 1
-		can_switch = false;
-		switch_timer.start(weapons[current_weapon].switch_time)
-		print(current_weapon, " : ", current_weapon_index)
+		can_switch = false
+		switch_from_timer.start(weapons[current_weapon].switch_time)
+		switching_from = true
+		switch_index = -1
 
 func equip_weapon(index) -> void:
 	current_weapon = weapon_index_to_string[index]
@@ -278,9 +293,6 @@ func _on_attack_timer_timeout() -> void:
 func _on_combo_end_timeout() -> void:
 	combo_count = -1 #just to end combo, combo 0 is first attack
 
-func _on_can_switch_timeout() -> void:
-	can_switch = true
-
 func _on_secondary_atk_timeout() -> void:
 	sec_attacking = false
 
@@ -315,3 +327,19 @@ func _on_hatchet_throw_timeout() -> void:
 	projectile.col_box.disabled = false
 	projectile.speed = secondaries[current_secondary]["speed"] # magic number for now
 	projectile.thrown = true
+
+func _on_switch_to_timeout() -> void:
+	switching_to = false
+	can_switch = true
+
+func _on_switch_from_timeout() -> void:
+	switching_from = false
+	if switch_index >= 0:
+		equip_weapon(switch_index)
+	else:
+		if current_weapon_index >= (weapon_index_to_string.size()-1):
+			current_weapon_index = 0
+		else:
+			current_weapon_index += 1
+	switching_to = true
+	switch_to_timer.start(weapons[current_weapon].switch_time)

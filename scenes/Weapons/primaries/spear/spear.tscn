@@ -24,7 +24,7 @@ material_override = SubResource("StandardMaterial3D_pebib")
 mesh = ExtResource("1_saycd")
 
 [node name="weapon-damage" parent="spear" node_paths=PackedStringArray("weapon") instance=ExtResource("3_pebib")]
-damage = 15.0
+damage = 20.0
 weapon = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="spear/weapon-damage"]

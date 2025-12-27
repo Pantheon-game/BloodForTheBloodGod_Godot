@@ -2796,6 +2796,7 @@ shape = SubResource("CapsuleShape3D_w33u5")
 [node name="health_comp" parent="." instance=ExtResource("1_ooq1w")]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_height_offset = 0.6
 
 [node name="woman" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
