@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://mrbk2aufsjdu"
-path="res://.godot/imported/shield_going_block.blend-c383105747a97afb4f2dc219b0331bd1.scn"
+path="res://.godot/imported/shield_going_block.blend-c383105747a97afb4f2dc219b0331bd1.res"
 
 [deps]
 
 source_file="res://assets/Animations/Test character/secondaries/shield/shield_going_block.blend"
-dest_files=["res://.godot/imported/shield_going_block.blend-c383105747a97afb4f2dc219b0331bd1.scn"]
+dest_files=["res://.godot/imported/shield_going_block.blend-c383105747a97afb4f2dc219b0331bd1.res"]
 
 [params]
 

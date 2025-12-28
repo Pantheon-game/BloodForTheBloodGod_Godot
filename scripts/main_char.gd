@@ -7,6 +7,8 @@ extends CharacterBody3D
 @export var can_combo_timer : Timer
 @export var switch_to_timer : Timer
 @export var switch_from_timer : Timer
+@export var sec_switch_to_timer : Timer
+@export var sec_switch_from_timer : Timer
 @export var secondary_atk_timer : Timer
 @export var can_sec_atk_timer : Timer
 @export var hatchet_throw_timer : Timer
@@ -98,14 +100,13 @@ var current_weapon: String:
 	set(value):
 		if weapons.has(_current_weapon):
 			weapons[_current_weapon].node.visible = false
-			weapons[_current_weapon].node.col_box.disabled = true
-
+		
 		_current_weapon = value
 		_current_weapon_index = weapon_index_to_string.find(value)
 		attack_cooldown = weapons[value]["cooldown"]
-
+		
 		weapons[value].node.visible = true
-
+		
 		for i in weapons[value]["max_combo"] + 1:
 			weapon_hand_anim_tree.set(
 				"parameters/" + weapons[value]["animation"][i] + "/TimeScale/scale",
@@ -125,6 +126,10 @@ var combo_count := 0
 const combo_end := 0.420
 
 # Secondary
+var sec_can_switch = true
+var sec_switching_from = false
+var sec_switching_to = false
+var sec_switch_index = 0
 var sec_attacking = false
 var can_sec_atk = true
 @onready var secondaries : Dictionary = {
@@ -134,21 +139,44 @@ var can_sec_atk = true
 		"animation": "hatchet throw",
 		"cooldown": 5,
 		"atk_time": 0.69,
-		"throw_time": 0.4485, #Here are some hatchet specific variables
+		"switch_time": 0.25,
+		"switch_base_anim": [
+			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
+			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
+			],
+		"switch_anim": ["switch to hatchet", "switch from hatchet"],
+		"throw_time": 0.45, #Here are some hatchet specific variables
 		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"),
 		"speed": 69,
 		"attack": func():
 			hatchet_throw(),
 		"on_cd_end": func():
 			hatchet_cd_back(),
+	},
+	"shield" = {
+		"node": $"secondary-hand/secondaries/shield",
+		"base_animation": secondary_hand_anim.get_animation("shield_going_block/Armature"),
+		"animation": "shield going block",
+		"cooldown": 5,
+		"atk_time": 0.4,
+		"switch_time": 0.25,
+		"switch_base_anim": [
+			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
+			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
+			],
+		"switch_anim": ["switch to shield", "switch from shield"],
+		"attack": func():
+			pass,
+		"on_cd_end": func():
+			pass,
 	}
 }
-const seconadary_index_to_string = ["hatchet"]
+const secondary_index_to_string = ["hatchet", "shield"]
 var _current_secondary_index: int = 0
 var current_secondary_index: int:
 	set(value):
 		_current_secondary_index = value
-		current_secondary = seconadary_index_to_string[value]
+		current_secondary = secondary_index_to_string[value]
 	get:
 		return _current_secondary_index
 var _current_secondary: String = ""
@@ -156,10 +184,9 @@ var current_secondary: String:
 	set(value):
 		if (secondaries.has(current_secondary)):
 			secondaries[current_secondary].node.visible = false
-			secondaries[current_secondary].node.col_box.disabled = true
 		
 		_current_secondary = value
-		_current_secondary_index = seconadary_index_to_string.find(value)
+		_current_secondary_index = secondary_index_to_string.find(value)
 		
 		secondaries[current_secondary].node.visible = true
 		
@@ -172,7 +199,7 @@ var current_secondary: String:
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
-	floor_snap_length = 0.0 #disables snapping
+	floor_snap_length = 2.0 #reduce snapping
 	current_weapon = "sword"
 	current_secondary = "hatchet"
 	combo_count = -1 #just so that combo doesn't start at second anim
@@ -224,7 +251,7 @@ func _physics_process(delta: float) -> void:
 	#attacking
 	if Input.is_action_pressed("attack") and !attacking: 
 		weapons[current_weapon]["attack"].call()
-	if Input.is_action_just_pressed("attack secondary") and can_sec_atk:
+	if Input.is_action_pressed("attack secondary") and can_sec_atk:
 		secondaries[current_secondary]["attack"].call()
 	
 	move_and_slide() #Quite literally makes you move
@@ -254,6 +281,11 @@ func _input(event: InputEvent) -> void:
 		switch_from_timer.start(weapons[current_weapon].switch_time)
 		switching_from = true
 		switch_index = -1
+	if Input.is_action_just_pressed("switch secondary") and sec_can_switch and !sec_attacking:
+		sec_can_switch = false
+		sec_switching_from = true
+		sec_switch_index = -1
+		sec_switch_from_timer.start(secondaries[current_secondary].switch_time)
 
 func equip_weapon(index) -> void:
 	current_weapon = weapon_index_to_string[index]
@@ -343,3 +375,19 @@ func _on_switch_from_timeout() -> void:
 			current_weapon_index += 1
 	switching_to = true
 	switch_to_timer.start(weapons[current_weapon].switch_time)
+
+func _on_sec_switch_to_timeout() -> void:
+	sec_switching_to = false
+	sec_can_switch = true
+
+func _on_sec_switch_from_timeout() -> void:
+	sec_switching_from = false
+	if sec_switch_index >= 0:
+		current_secondary_index = sec_switch_index
+	else:
+		if current_secondary_index >= (secondary_index_to_string.size()-1):
+			current_secondary_index = 0
+		else:
+			current_secondary_index += 1
+	sec_switching_to = true
+	sec_switch_to_timer.start(weapons[current_weapon].switch_time)

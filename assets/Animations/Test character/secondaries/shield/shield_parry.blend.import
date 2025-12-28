@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://clyj0y0br87e3"
-path="res://.godot/imported/shield_parry.blend-e9e6a95feac85b1d2bdb008f4b0de146.scn"
+path="res://.godot/imported/shield_parry.blend-e9e6a95feac85b1d2bdb008f4b0de146.res"
 
 [deps]
 
 source_file="res://assets/Animations/Test character/secondaries/shield/shield_parry.blend"
-dest_files=["res://.godot/imported/shield_parry.blend-e9e6a95feac85b1d2bdb008f4b0de146.scn"]
+dest_files=["res://.godot/imported/shield_parry.blend-e9e6a95feac85b1d2bdb008f4b0de146.res"]
 
 [params]
 
