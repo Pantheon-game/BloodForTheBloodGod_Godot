@@ -1,4 +1,4 @@
-[gd_scene load_steps=149 format=4 uid="uid://dc1uo7vdux2y0"]
+[gd_scene load_steps=154 format=4 uid="uid://dc1uo7vdux2y0"]
 
 [ext_resource type="Script" uid="uid://dcugxp74jc1rr" path="res://scripts/main_char.gd" id="1_a6rub"]
 [ext_resource type="AnimationLibrary" uid="uid://deakfrba8yjka" path="res://assets/Animations/Test character/primaries/spear/spear_attack_0.blend" id="2_1jj5t"]
@@ -18,8 +18,10 @@
 [ext_resource type="AnimationLibrary" uid="uid://dv56fdrgknmel" path="res://assets/Animations/Test character/secondaries/Hatchet/hatchet-throw.blend" id="8_pp3n3"]
 [ext_resource type="PackedScene" uid="uid://djmvuufi3l4rb" path="res://scenes/Weapons/primaries/spear/spear.tscn" id="8_vktsx"]
 [ext_resource type="AnimationLibrary" uid="uid://bfi3if6ojlhy" path="res://assets/Animations/Test character/switching/switch_to_secondary.blend" id="9_gi6wv"]
+[ext_resource type="AnimationLibrary" uid="uid://cv2tauo8reg0h" path="res://assets/Animations/Test character/secondaries/Hatchet/hatchet-charge.blend" id="10_1qp34"]
 [ext_resource type="PackedScene" uid="uid://sjuf6qe8jdtm" path="res://scenes/Weapons/secondaries/hatchet.tscn" id="12_fjuci"]
 [ext_resource type="AnimationLibrary" uid="uid://dg8mb65doirf2" path="res://assets/Animations/Test character/secondaries/shield/shield_block.blend" id="14_m1nq4"]
+[ext_resource type="AnimationLibrary" uid="uid://bil1vq6yvvw7l" path="res://assets/Animations/Test character/secondaries/shield/shield_going_from_block.blend" id="15_3ci4j"]
 [ext_resource type="AnimationLibrary" uid="uid://mrbk2aufsjdu" path="res://assets/Animations/Test character/secondaries/shield/shield_going_block.blend" id="15_gi6wv"]
 [ext_resource type="AnimationLibrary" uid="uid://db30wimgmovl1" path="res://assets/Animations/Test character/secondaries/shield/shield_idle.blend" id="16_1qp34"]
 [ext_resource type="AnimationLibrary" uid="uid://clyj0y0br87e3" path="res://assets/Animations/Test character/secondaries/shield/shield_parry.blend" id="17_3ci4j"]
@@ -712,16 +714,25 @@ nodes/TimeScale/position = Vector2(720, 40)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t8apm"]
-animation = &"hatchet-throw/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ldr7l"]
+animation = &"hatchet-charge/Armature"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8nerg"]
 nodes/output/position = Vector2(1340, 60)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_t8apm")
 nodes/Animation/position = Vector2(380, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ldr7l")
-nodes/TimeScale/position = Vector2(960, 20)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lw2j0"]
+animation = &"hatchet-throw/Armature"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7tm2y"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xrrbe"]
+nodes/output/position = Vector2(1100, 60)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_lw2j0")
+nodes/Animation/position = Vector2(440, 40)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7tm2y")
+nodes/TimeScale/position = Vector2(820, 40)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ldr7l"]
@@ -749,15 +760,6 @@ nodes/Animation/position = Vector2(320, 60)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8lga7")
 nodes/TimeScale/position = Vector2(920, 40)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sgsnf"]
-animation = &"shield_block/Armature"
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_m1nq4"]
-nodes/output/position = Vector2(1060, 80)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_sgsnf")
-nodes/Animation/position = Vector2(640, 60)
-node_connections = [&"output", 0, &"Animation"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_21f86"]
 animation = &"shield_going_block/Armature"
@@ -792,6 +794,19 @@ nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_lw2j0")
 nodes/TimeScale/position = Vector2(840, 60)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_3phb2")
 nodes/Animation/position = Vector2(520, 60)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sgsnf"]
+animation = &"shield_going_from_block/Armature"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_j6ed2"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_21f86"]
+nodes/output/position = Vector2(1100, 120)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_sgsnf")
+nodes/Animation/position = Vector2(360, 60)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_j6ed2")
+nodes/TimeScale/position = Vector2(840, 60)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1qp34"]
@@ -856,11 +871,11 @@ advance_expression = "!sec_attacking"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3ci4j"]
 advance_mode = 2
-advance_expression = "!can_sec_atk and !sec_attacking"
+advance_expression = "!secondaries[current_secondary].can_attack and !sec_attacking"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r6ixk"]
 advance_mode = 2
-advance_expression = "can_sec_atk"
+advance_expression = "secondaries[\"hatchet\"].can_attack or sec_switching_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b2dvm"]
 advance_mode = 2
@@ -889,12 +904,6 @@ advance_expression = "current_secondary == \"shield\""
 advance_mode = 2
 advance_expression = "!sec_switching_to"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nqfql"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vogtu"]
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8vha4"]
 advance_mode = 2
 advance_expression = "sec_switching_from"
@@ -905,45 +914,57 @@ advance_expression = "!sec_switching_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qquej"]
 advance_mode = 2
-advance_expression = "false"
+advance_expression = "sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aqq1d"]
+advance_mode = 2
+advance_expression = "sec_attacking and !secondaries[current_secondary].can_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k6av1"]
+advance_mode = 2
+advance_expression = "!sec_attacking"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fuvd2"]
 advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tgbqv"]
-advance_mode = 2
+advance_expression = "!sec_attacking"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_45ubn"]
 advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nqfql"]
+advance_mode = 2
+advance_expression = "!secondaries[current_secondary].parrying and !secondaries[current_secondary].blocking"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bc7xl"]
 states/End/position = Vector2(1785, 100)
 "states/for organization/node" = SubResource("AnimationNodeBlendTree_3ci4j")
 "states/for organization/position" = Vector2(386, 100)
-"states/hatchet throw/node" = SubResource("AnimationNodeBlendTree_8nerg")
-"states/hatchet throw/position" = Vector2(1148, -14.382729)
+"states/hatchet charge/node" = SubResource("AnimationNodeBlendTree_8nerg")
+"states/hatchet charge/position" = Vector2(1148, -14.382729)
+"states/hatchet throw/node" = SubResource("AnimationNodeBlendTree_xrrbe")
+"states/hatchet throw/position" = Vector2(1345, -14.382729)
 states/hatchet-idle/node = SubResource("AnimationNodeBlendTree_8d65m")
 states/hatchet-idle/position = Vector2(943, -14.382729)
 states/hatchet-on-cd/node = SubResource("AnimationNodeBlendTree_pp3n3")
 states/hatchet-on-cd/position = Vector2(1001, -84.38273)
-"states/shield block/node" = SubResource("AnimationNodeBlendTree_m1nq4")
-"states/shield block/position" = Vector2(1294, 90.61727)
 "states/shield going block/node" = SubResource("AnimationNodeBlendTree_3phb2")
-"states/shield going block/position" = Vector2(1099, 90.61727)
+"states/shield going block/position" = Vector2(1099, 174.61728)
 "states/shield idle/node" = SubResource("AnimationNodeBlendTree_gi6wv")
-"states/shield idle/position" = Vector2(900, 90.61727)
+"states/shield idle/position" = Vector2(900, 174.61728)
 "states/shield parry/node" = SubResource("AnimationNodeBlendTree_r6ixk")
-"states/shield parry/position" = Vector2(1464, 90.61727)
+"states/shield parry/position" = Vector2(1099, 89.61728)
+"states/shield stop block/node" = SubResource("AnimationNodeBlendTree_21f86")
+"states/shield stop block/position" = Vector2(1099, 270.61728)
 "states/switch from hatchet/node" = SubResource("AnimationNodeBlendTree_aseor")
 "states/switch from hatchet/position" = Vector2(605, -15.765457)
 "states/switch from shield/node" = SubResource("AnimationNodeBlendTree_sgsnf")
-"states/switch from shield/position" = Vector2(648, 106.61727)
+"states/switch from shield/position" = Vector2(648, 190.61728)
 "states/switch to hatchet/node" = SubResource("AnimationNodeBlendTree_s34cb")
 "states/switch to hatchet/position" = Vector2(605, -63.765457)
 "states/switch to shield/node" = SubResource("AnimationNodeBlendTree_j6ed2")
-"states/switch to shield/position" = Vector2(648, 55.61727)
-transitions = ["hatchet-idle", "hatchet throw", SubResource("AnimationNodeStateMachineTransition_gi6wv"), "hatchet throw", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_1qp34"), "hatchet-idle", "hatchet-on-cd", SubResource("AnimationNodeStateMachineTransition_3ci4j"), "hatchet-on-cd", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_r6ixk"), "hatchet-idle", "switch from hatchet", SubResource("AnimationNodeStateMachineTransition_b2dvm"), "switch to hatchet", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_mkeho"), "switch from hatchet", "for organization", SubResource("AnimationNodeStateMachineTransition_hca0k"), "for organization", "switch to hatchet", SubResource("AnimationNodeStateMachineTransition_om6q4"), "Start", "for organization", SubResource("AnimationNodeStateMachineTransition_pg18r"), "for organization", "switch to shield", SubResource("AnimationNodeStateMachineTransition_5vkfw"), "switch to shield", "shield idle", SubResource("AnimationNodeStateMachineTransition_yvmq3"), "shield block", "shield parry", SubResource("AnimationNodeStateMachineTransition_nqfql"), "shield parry", "shield block", SubResource("AnimationNodeStateMachineTransition_vogtu"), "shield idle", "switch from shield", SubResource("AnimationNodeStateMachineTransition_8vha4"), "switch from shield", "for organization", SubResource("AnimationNodeStateMachineTransition_i7161"), "shield idle", "shield going block", SubResource("AnimationNodeStateMachineTransition_qquej"), "shield going block", "shield idle", SubResource("AnimationNodeStateMachineTransition_fuvd2"), "shield going block", "shield block", SubResource("AnimationNodeStateMachineTransition_tgbqv"), "shield block", "shield going block", SubResource("AnimationNodeStateMachineTransition_45ubn")]
-graph_offset = Vector2(-40, -85.38273)
+"states/switch to shield/position" = Vector2(648, 139.61728)
+transitions = ["hatchet-idle", "hatchet charge", SubResource("AnimationNodeStateMachineTransition_gi6wv"), "hatchet charge", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_1qp34"), "hatchet-idle", "hatchet-on-cd", SubResource("AnimationNodeStateMachineTransition_3ci4j"), "hatchet-on-cd", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_r6ixk"), "hatchet-idle", "switch from hatchet", SubResource("AnimationNodeStateMachineTransition_b2dvm"), "switch to hatchet", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_mkeho"), "switch from hatchet", "for organization", SubResource("AnimationNodeStateMachineTransition_hca0k"), "for organization", "switch to hatchet", SubResource("AnimationNodeStateMachineTransition_om6q4"), "Start", "for organization", SubResource("AnimationNodeStateMachineTransition_pg18r"), "for organization", "switch to shield", SubResource("AnimationNodeStateMachineTransition_5vkfw"), "switch to shield", "shield idle", SubResource("AnimationNodeStateMachineTransition_yvmq3"), "shield idle", "switch from shield", SubResource("AnimationNodeStateMachineTransition_8vha4"), "switch from shield", "for organization", SubResource("AnimationNodeStateMachineTransition_i7161"), "shield idle", "shield going block", SubResource("AnimationNodeStateMachineTransition_qquej"), "hatchet charge", "hatchet throw", SubResource("AnimationNodeStateMachineTransition_aqq1d"), "hatchet throw", "hatchet charge", SubResource("AnimationNodeStateMachineTransition_k6av1"), "shield stop block", "shield idle", SubResource("AnimationNodeStateMachineTransition_fuvd2"), "shield parry", "shield idle", SubResource("AnimationNodeStateMachineTransition_45ubn"), "shield going block", "shield stop block", SubResource("AnimationNodeStateMachineTransition_nqfql")]
+graph_offset = Vector2(145, 66.61728)
 
 [sub_resource type="Animation" id="Animation_4kd1m"]
 resource_name = "Armature|mixamo_com|Layer0"
@@ -992,7 +1013,7 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera") groups=["player"]]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera") groups=["player"]]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -1004,7 +1025,9 @@ sec_switch_to_timer = NodePath("timers/sec switch to")
 sec_switch_from_timer = NodePath("timers/sec switch to/sec switch from")
 secondary_atk_timer = NodePath("timers/secondary atk")
 can_sec_atk_timer = NodePath("timers/secondary atk/can secondary atk")
-hatchet_throw_timer = NodePath("timers/secondary atk/hatchet throw")
+hatchet_throw_timer = NodePath("timers/hatchet throw")
+shield_start_block_timer = NodePath("timers/shield start block")
+shield_stop_block_timer = NodePath("timers/shield start block/shield stop block")
 ray = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/RayCast3D")
 weapon_hand = NodePath("Weapon_hand/Weapons")
 weapon_hand_anim = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/weapon_hand/right_hand")
@@ -1216,7 +1239,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.09817103, 0.4578374, 0.18525267, 0.86396116)
+bones/4/rotation = Quaternion(-0.09875233, 0.4605483, 0.18494344, 0.862519)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -1607,10 +1630,12 @@ metadata/extras = {
 
 [node name="left_hand" type="AnimationPlayer" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/secondary hand"]
 libraries = {
+&"hatchet-charge": ExtResource("10_1qp34"),
 &"hatchet-idle": ExtResource("7_8d65m"),
 &"hatchet-throw": ExtResource("8_pp3n3"),
 &"shield_block": ExtResource("14_m1nq4"),
 &"shield_going_block": ExtResource("15_gi6wv"),
+&"shield_going_from_block": ExtResource("15_3ci4j"),
 &"shield_idle": ExtResource("16_1qp34"),
 &"shield_parry": ExtResource("17_3ci4j"),
 &"switch_from_secondary": ExtResource("6_s34cb"),
@@ -1629,6 +1654,7 @@ parameters/hatchet-idle/TimeScale/scale = 1.0
 parameters/hatchet-on-cd/TimeScale/scale = 1.0
 "parameters/shield going block/TimeScale/scale" = 1.0
 "parameters/shield parry/TimeScale/scale" = 1.0
+"parameters/shield stop block/TimeScale/scale" = 1.0
 "parameters/switch from hatchet/TimeScale/scale" = 1.0
 "parameters/switch from shield/TimeScale/scale" = 1.0
 "parameters/switch to hatchet/TimeScale/scale" = 1.0
@@ -1645,7 +1671,7 @@ libraries = {
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(-0.003655598, -0.0014757514, 0.009190156, 0.0092591625, 0.00043237046, 0.0037524763, -0.00095112756, 0.00988106, 0.0012083644, -0.33011335, 1.3480568, 0.3460886)
+transform = Transform3D(-0.0037132488, -0.001475752, 0.009167016, 0.009235411, 0.00043237038, 0.0038105582, -0.0009586985, 0.00988106, 0.0012023671, -0.33011335, 1.3480568, 0.3460886)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -1675,7 +1701,7 @@ external_skeleton = NodePath("../y_bot/Armature/Skeleton3D/Head/SpringArm3D/Came
 transform = Transform3D(-0.3530085, -99.08896, 13.463124, -2.597298, 13.4677515, 99.0549, -99.96565, -4.4703484e-06, -2.6211777, -3.5551384e-08, 7.179132, 1.7412465)
 
 [node name="hatchet" parent="secondary-hand/secondaries" node_paths=PackedStringArray("parent") instance=ExtResource("12_fjuci")]
-transform = Transform3D(1.0000001, 0, 0, 0, 0.9999999, 0, 0, 0, 1, -0.020252168, -0.0030073076, 0.022509038)
+transform = Transform3D(-1.0000001, 0, -8.742278e-08, 0, 0.9999999, 0, 8.7422784e-08, 0, -1, -0.020252168, -0.0030073076, 0.022509038)
 visible = false
 parent = NodePath("../../..")
 
@@ -1707,13 +1733,19 @@ one_shot = true
 [node name="can secondary atk" type="Timer" parent="timers/secondary atk"]
 one_shot = true
 
-[node name="hatchet throw" type="Timer" parent="timers/secondary atk"]
-one_shot = true
-
 [node name="sec switch to" type="Timer" parent="timers"]
 one_shot = true
 
 [node name="sec switch from" type="Timer" parent="timers/sec switch to"]
+one_shot = true
+
+[node name="hatchet throw" type="Timer" parent="timers"]
+one_shot = true
+
+[node name="shield start block" type="Timer" parent="timers"]
+one_shot = true
+
+[node name="shield stop block" type="Timer" parent="timers/shield start block"]
 one_shot = true
 
 [node name="health_bar" type="ProgressBar" parent="." node_paths=PackedStringArray("label")]
@@ -1742,6 +1774,8 @@ text = "100"
 [connection signal="timeout" from="timers/switch to/switch from" to="." method="_on_switch_from_timeout"]
 [connection signal="timeout" from="timers/secondary atk" to="." method="_on_secondary_atk_timeout"]
 [connection signal="timeout" from="timers/secondary atk/can secondary atk" to="." method="_on_can_secondary_atk_timeout"]
-[connection signal="timeout" from="timers/secondary atk/hatchet throw" to="." method="_on_hatchet_throw_timeout"]
 [connection signal="timeout" from="timers/sec switch to" to="." method="_on_sec_switch_to_timeout"]
 [connection signal="timeout" from="timers/sec switch to/sec switch from" to="." method="_on_sec_switch_from_timeout"]
+[connection signal="timeout" from="timers/hatchet throw" to="." method="_on_hatchet_throw_timeout"]
+[connection signal="timeout" from="timers/shield start block" to="." method="_on_shield_start_block_timeout"]
+[connection signal="timeout" from="timers/shield start block/shield stop block" to="." method="_on_shield_stop_block_timeout"]

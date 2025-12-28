@@ -12,6 +12,8 @@ extends CharacterBody3D
 @export var secondary_atk_timer : Timer
 @export var can_sec_atk_timer : Timer
 @export var hatchet_throw_timer : Timer
+@export var shield_start_block_timer : Timer
+@export var shield_stop_block_timer : Timer
 #Other
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
@@ -131,44 +133,56 @@ var sec_switching_from = false
 var sec_switching_to = false
 var sec_switch_index = 0
 var sec_attacking = false
-var can_sec_atk = true
 @onready var secondaries : Dictionary = {
 	"hatchet" = {
 		"node": $"secondary-hand/secondaries/hatchet",
-		"base_animation": secondary_hand_anim.get_animation("hatchet-throw/Armature"),
-		"animation": "hatchet throw",
+		"base_animation": [secondary_hand_anim.get_animation("hatchet-throw/Armature")],
+		"animation": ["hatchet throw"],
 		"cooldown": 5,
 		"atk_time": 0.69,
+		"can_attack": true,
 		"switch_time": 0.25,
 		"switch_base_anim": [
 			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
 			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
 			],
 		"switch_anim": ["switch to hatchet", "switch from hatchet"],
-		"throw_time": 0.45, #Here are some hatchet specific variables
-		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"),
-		"speed": 69,
+		#Here are some hatchet specific variables
+		"throw_time": 0.2, #when hatchet spawns
+		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"), #the hatchet scene
+		"speed": 50, #the speed of the hatchet
 		"attack": func():
-			hatchet_throw(),
+			hatchet_charge(),
 		"on_cd_end": func():
 			hatchet_cd_back(),
+		"on_release": func():
+			hatchet_throw(),
 	},
 	"shield" = {
 		"node": $"secondary-hand/secondaries/shield",
-		"base_animation": secondary_hand_anim.get_animation("shield_going_block/Armature"),
-		"animation": "shield going block",
+		"base_animation": [
+			secondary_hand_anim.get_animation("shield_going_block/Armature"),
+			secondary_hand_anim.get_animation("shield_going_from_block/Armature")
+			],
+		"animation": ["shield going block", "shield stop block"],
 		"cooldown": 5,
-		"atk_time": 0.4,
+		"atk_time": 0.45,
+		"can_attack": true,
 		"switch_time": 0.25,
 		"switch_base_anim": [
 			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
 			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
 			],
 		"switch_anim": ["switch to shield", "switch from shield"],
+		"blocking": false,
+		"parrying": false,
+		"stop_block": false,
 		"attack": func():
-			pass,
+			shield_block(),
 		"on_cd_end": func():
 			pass,
+		"on_release": func():
+			shield_stop_block(),
 	}
 }
 const secondary_index_to_string = ["hatchet", "shield"]
@@ -179,7 +193,7 @@ var current_secondary_index: int:
 		current_secondary = secondary_index_to_string[value]
 	get:
 		return _current_secondary_index
-var _current_secondary: String = ""
+var _current_secondary: String
 var current_secondary: String:
 	set(value):
 		if (secondaries.has(current_secondary)):
@@ -190,12 +204,14 @@ var current_secondary: String:
 		
 		secondaries[current_secondary].node.visible = true
 		
-		secondary_hand_anim_tree.set(
-			"parameters/" + secondaries[value]["animation"] + "/TimeScale/scale",
-			secondaries[value]["base_animation"].length / secondaries[value]["atk_time"]
-		) #setting the atk animation speed
+		for i in secondaries[value].base_animation.size():
+			secondary_hand_anim_tree.set(
+				"parameters/" + secondaries[value]["animation"][i] + "/TimeScale/scale",
+				secondaries[value]["base_animation"][i].length / secondaries[value]["atk_time"]
+			) #setting the atk animation speed
 	get:
 		return _current_secondary
+var last_secondary : String
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
@@ -249,10 +265,14 @@ func _physics_process(delta: float) -> void:
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
 	#attacking
+	#Primary
 	if Input.is_action_pressed("attack") and !attacking: 
 		weapons[current_weapon]["attack"].call()
-	if Input.is_action_pressed("attack secondary") and can_sec_atk:
+	#Secondary
+	if Input.is_action_pressed("attack secondary") and secondaries[current_secondary].can_attack:
 		secondaries[current_secondary]["attack"].call()
+	if Input.is_action_just_released("attack secondary") and secondaries[current_secondary].can_attack:
+		secondaries[current_secondary]["on_release"].call()
 	
 	move_and_slide() #Quite literally makes you move
 
@@ -306,16 +326,34 @@ func basic_swing() -> void:
 func basic_swing_end() -> void:
 	weapons[_current_weapon].node.col_box.disabled = true
 
-func hatchet_throw() -> void:
-	can_sec_atk = false
+func hatchet_charge() -> void:
 	sec_attacking = true
+
+func hatchet_throw() -> void:
+	secondaries[current_secondary].can_attack = false
+	last_secondary = current_secondary
 	can_sec_atk_timer.start(secondaries[current_secondary]["cooldown"])
 	secondary_atk_timer.start(secondaries[current_secondary]["atk_time"])
 	hatchet_throw_timer.start(secondaries[current_secondary]["throw_time"])
 
 func hatchet_cd_back() -> void:
-	secondaries[current_secondary]["node"].visible = true
-	secondaries[current_secondary]["node"].col_box.disabled = false
+	if (current_secondary == "hatchet"):
+		secondaries[current_secondary]["node"].visible = true
+	secondaries["hatchet"].can_attack = true
+
+func shield_block() -> void:
+	if !secondaries[current_secondary].blocking and !sec_attacking:
+		secondaries[current_secondary].parrying = true
+		shield_start_block_timer.start(secondaries[current_secondary].atk_time)
+		print("started_blocking")
+	sec_attacking = true
+
+func shield_stop_block() -> void:
+	if secondaries[current_secondary].parrying:
+		secondaries[current_secondary].stop_block = true
+	else:
+		secondaries[current_secondary].blocking = false
+		shield_stop_block_timer.start(secondaries[current_secondary].atk_time)
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -329,8 +367,7 @@ func _on_secondary_atk_timeout() -> void:
 	sec_attacking = false
 
 func _on_can_secondary_atk_timeout() -> void:
-	can_sec_atk = true
-	secondaries[current_secondary]["on_cd_end"].call()
+	secondaries[last_secondary]["on_cd_end"].call()
 
 func _on_dash_timer_timeout() -> void:
 	velocity = Vector3(0.0, 0.0, 0.0) #reset momentum after dash
@@ -391,3 +428,15 @@ func _on_sec_switch_from_timeout() -> void:
 			current_secondary_index += 1
 	sec_switching_to = true
 	sec_switch_to_timer.start(weapons[current_weapon].switch_time)
+
+func _on_shield_start_block_timeout() -> void:
+	secondaries[current_secondary].parrying = false
+	if secondaries[current_secondary].stop_block:
+		secondaries[current_secondary].blocking = false
+		secondaries[current_secondary].stop_block = false
+		shield_stop_block_timer.start(secondaries[current_secondary].atk_time)
+	else:
+		secondaries[current_secondary].blocking = true
+
+func _on_shield_stop_block_timeout() -> void:
+	sec_attacking = false

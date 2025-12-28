@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 		# Move forward
 		global_position += direction * speed * delta
 		# Spin around local X axis (looks like a thrown axe)
-		rotate_object_local(Vector3.RIGHT, spin_speed * delta)
+		rotate_object_local(Vector3.LEFT, spin_speed * delta)
 		#gravity
 		direction.y -= gravity * delta
 

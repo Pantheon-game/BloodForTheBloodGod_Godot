@@ -13,7 +13,7 @@ col_box = NodePath("hatchet-model/weapon-damage/CollisionShape3D")
 damage_node = NodePath("hatchet-model/weapon-damage")
 
 [node name="hatchet-model" parent="." instance=ExtResource("1_cra3u")]
-transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+transform = Transform3D(-0.01, 0, -8.7422775e-10, 0, 0.01, 0, 8.7422775e-10, 0, -0.01, 0, 0, 0)
 
 [node name="weapon-damage" parent="hatchet-model" node_paths=PackedStringArray("weapon") instance=ExtResource("2_udnkw")]
 transform = Transform3D(0.9999929, -0.0023725186, -0.002926399, 0.0023875702, 0.9999837, 0.0051552304, 0.0029141314, -0.005162175, 0.9999823, 0, 0, 0)
