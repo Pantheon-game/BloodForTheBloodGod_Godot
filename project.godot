@@ -32,6 +32,8 @@ pickup=""
 damagable=""
 player=""
 enemy=""
+block=""
+parry=""
 
 [input]
 

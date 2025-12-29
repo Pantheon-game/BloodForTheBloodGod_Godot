@@ -43,6 +43,7 @@ const fov_mult := 1.5
 
 #Weapon variables
 #Primary
+var can_atk = true
 var can_switch = true
 var switching_from = false
 var switching_to = false
@@ -150,7 +151,7 @@ var sec_attacking = false
 		#Here are some hatchet specific variables
 		"throw_time": 0.2, #when hatchet spawns
 		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"), #the hatchet scene
-		"speed": 50, #the speed of the hatchet
+		"speed": 69, #the speed of the hatchet
 		"attack": func():
 			hatchet_charge(),
 		"on_cd_end": func():
@@ -166,7 +167,7 @@ var sec_attacking = false
 			],
 		"animation": ["shield going block", "shield stop block"],
 		"cooldown": 5,
-		"atk_time": 0.45,
+		"atk_time": 0.3, #in this cases amount of time parry lasts and time to put shield back
 		"can_attack": true,
 		"switch_time": 0.25,
 		"switch_base_anim": [
@@ -177,6 +178,7 @@ var sec_attacking = false
 		"blocking": false,
 		"parrying": false,
 		"stop_block": false,
+		"can_atk_weapons": ["spear"], #Weapons that can attack while blocking
 		"attack": func():
 			shield_block(),
 		"on_cd_end": func():
@@ -214,6 +216,7 @@ var current_secondary: String:
 var last_secondary : String
 
 func _ready() -> void:
+	get_tree().debug_collisions_hint = true #makes hitboxes visible
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
 	floor_snap_length = 2.0 #reduce snapping
 	current_weapon = "sword"
@@ -266,7 +269,7 @@ func _physics_process(delta: float) -> void:
 	
 	#attacking
 	#Primary
-	if Input.is_action_pressed("attack") and !attacking: 
+	if Input.is_action_pressed("attack") and !attacking and can_atk: 
 		weapons[current_weapon]["attack"].call()
 	#Secondary
 	if Input.is_action_pressed("attack secondary") and secondaries[current_secondary].can_attack:
@@ -343,16 +346,24 @@ func hatchet_cd_back() -> void:
 
 func shield_block() -> void:
 	if !secondaries[current_secondary].blocking and !sec_attacking:
+		add_to_group("parry")
 		secondaries[current_secondary].parrying = true
+		secondaries[current_secondary].node.col_box.disabled = false
 		shield_start_block_timer.start(secondaries[current_secondary].atk_time)
-		print("started_blocking")
 	sec_attacking = true
+	
+	if !secondaries[current_secondary].can_atk_weapons.has(current_weapon):
+		can_atk = false
+	else:
+		can_atk = true
 
 func shield_stop_block() -> void:
 	if secondaries[current_secondary].parrying:
 		secondaries[current_secondary].stop_block = true
 	else:
+		remove_from_group("block")
 		secondaries[current_secondary].blocking = false
+		secondaries[current_secondary].node.col_box.disabled = true
 		shield_stop_block_timer.start(secondaries[current_secondary].atk_time)
 
 func _on_attack_timer_timeout() -> void:
@@ -431,12 +442,17 @@ func _on_sec_switch_from_timeout() -> void:
 
 func _on_shield_start_block_timeout() -> void:
 	secondaries[current_secondary].parrying = false
+	remove_from_group("parry")
 	if secondaries[current_secondary].stop_block:
 		secondaries[current_secondary].blocking = false
 		secondaries[current_secondary].stop_block = false
+		secondaries[current_secondary].node.col_box.disabled = true
+		remove_from_group("block")
 		shield_stop_block_timer.start(secondaries[current_secondary].atk_time)
 	else:
+		add_to_group("block")
 		secondaries[current_secondary].blocking = true
 
 func _on_shield_stop_block_timeout() -> void:
 	sec_attacking = false
+	can_atk = true

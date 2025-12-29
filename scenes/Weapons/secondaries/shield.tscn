@@ -1,8 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://scemnxm0kqbo"]
+[gd_scene load_steps=4 format=3 uid="uid://scemnxm0kqbo"]
 
+[ext_resource type="Script" uid="uid://dkedkaw0n57he" path="res://scripts/Weapons/secondaries/shield.gd" id="1_fpdro"]
 [ext_resource type="PackedScene" uid="uid://dxeds43eq7vrd" path="res://assets/3d models/Weapons/Secondaries/Shield/dark_ages_shield.glb" id="1_j8gh3"]
 
-[node name="shield" type="Node3D"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_j8gh3"]
+radius = 0.32809186
+
+[node name="shield" type="Node3D" node_paths=PackedStringArray("col_box", "damage_node")]
+script = ExtResource("1_fpdro")
+col_box = NodePath("doom shield/parry and block/CollisionShape3D")
+damage_node = NodePath("doom shield/parry and block")
 
 [node name="doom shield" parent="." instance=ExtResource("1_j8gh3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25716573, 0)
+
+[node name="parry and block" type="Area3D" parent="doom shield"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2593426, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="doom shield/parry and block"]
+shape = SubResource("SphereShape3D_j8gh3")
+disabled = true
+debug_color = Color(0, 0.6, 0.69803923, 0.8156863)

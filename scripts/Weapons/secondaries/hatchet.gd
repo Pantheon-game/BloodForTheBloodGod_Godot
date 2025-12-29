@@ -6,7 +6,7 @@ extends Node3D
 
 @export var thrown = false
 @export var spin_speed := 20.0 # radians per second
-var gravity = 1
+var gravity = 0.69
 var speed := 40.0
 
 var direction: Vector3 = Vector3.ZERO
