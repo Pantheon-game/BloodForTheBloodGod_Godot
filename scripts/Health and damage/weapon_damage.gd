@@ -7,8 +7,8 @@ extends Area3D
 @export var blockable = true
 @onready var parent = weapon.parent
 var group : String
-
 var hit_list : Array[Node3D]
+signal parried
 
 func _ready() -> void:
 	if parent.get_groups().has("player"):
@@ -22,6 +22,7 @@ func _on_body_entered(body: Node3D) -> void:
 	#Parry
 	if body.is_in_group("parry") and body != parent and !hit_list.has(body) and parryable:
 		hit_list.push_back(body)
+		emit_signal("parried")
 	#Block
 	elif body.is_in_group("block") and body != parent and !hit_list.has(body) and blockable:
 		hit_list.push_back(body)

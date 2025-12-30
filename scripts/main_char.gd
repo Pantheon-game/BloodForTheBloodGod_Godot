@@ -14,6 +14,7 @@ extends CharacterBody3D
 @export var hatchet_throw_timer : Timer
 @export var shield_start_block_timer : Timer
 @export var shield_stop_block_timer : Timer
+@export var parry_timer : Timer
 #Other
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
@@ -24,6 +25,10 @@ extends CharacterBody3D
 @export var secondary_hand_anim_tree : AnimationTree
 @export var health_comp : Node3D
 @export var camera : Camera3D
+
+#animation tree state machines (if need to travel manually
+#var primary_state_machine = weapon_hand_anim_tree.get("parameters/playback")
+#var secondary_state_machine = secondary_hand_anim_tree.get("parameters/playback")
 
 #Movement
 var speed := 12.0
@@ -129,6 +134,7 @@ var combo_count := 0
 const combo_end := 0.420
 
 # Secondary
+var parried = false
 var sec_can_switch = true
 var sec_switching_from = false
 var sec_switching_to = false
@@ -152,6 +158,8 @@ var sec_attacking = false
 		"throw_time": 0.2, #when hatchet spawns
 		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"), #the hatchet scene
 		"speed": 69, #the speed of the hatchet
+		"on_equip": func():
+			pass,
 		"attack": func():
 			hatchet_charge(),
 		"on_cd_end": func():
@@ -179,6 +187,8 @@ var sec_attacking = false
 		"parrying": false,
 		"stop_block": false,
 		"can_atk_weapons": ["spear"], #Weapons that can attack while blocking
+		"on_equip": func():
+			shield_parry_anim_speed(),
 		"attack": func():
 			shield_block(),
 		"on_cd_end": func():
@@ -211,12 +221,14 @@ var current_secondary: String:
 				"parameters/" + secondaries[value]["animation"][i] + "/TimeScale/scale",
 				secondaries[value]["base_animation"][i].length / secondaries[value]["atk_time"]
 			) #setting the atk animation speed
+		secondaries[value].on_equip.call()
 	get:
 		return _current_secondary
 var last_secondary : String
 
 func _ready() -> void:
 	get_tree().debug_collisions_hint = true #makes hitboxes visible
+	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
 	floor_snap_length = 2.0 #reduce snapping
 	current_weapon = "sword"
@@ -310,6 +322,9 @@ func _input(event: InputEvent) -> void:
 		sec_switch_index = -1
 		sec_switch_from_timer.start(secondaries[current_secondary].switch_time)
 
+func connect_parry(weapon: Node3D) -> void:
+	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
+
 func equip_weapon(index) -> void:
 	current_weapon = weapon_index_to_string[index]
 
@@ -348,7 +363,6 @@ func shield_block() -> void:
 	if !secondaries[current_secondary].blocking and !sec_attacking:
 		add_to_group("parry")
 		secondaries[current_secondary].parrying = true
-		secondaries[current_secondary].node.col_box.disabled = false
 		shield_start_block_timer.start(secondaries[current_secondary].atk_time)
 	sec_attacking = true
 	
@@ -363,8 +377,21 @@ func shield_stop_block() -> void:
 	else:
 		remove_from_group("block")
 		secondaries[current_secondary].blocking = false
-		secondaries[current_secondary].node.col_box.disabled = true
 		shield_stop_block_timer.start(secondaries[current_secondary].atk_time)
+
+func shield_parry_anim_speed() -> void:
+	secondary_hand_anim_tree.set(
+		"parameters/shield parry/TimeScale/scale",
+		secondary_hand_anim.get_animation("shield_parry/Armature").length / 0.1
+	)
+
+func _on_enemy_spawned(enemy) -> void:
+	connect_parry(enemy.weapon)
+
+func _on_parried() -> void:
+	parried = true
+	Engine.time_scale = 0.1
+	parry_timer.start(0.1)
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -446,7 +473,6 @@ func _on_shield_start_block_timeout() -> void:
 	if secondaries[current_secondary].stop_block:
 		secondaries[current_secondary].blocking = false
 		secondaries[current_secondary].stop_block = false
-		secondaries[current_secondary].node.col_box.disabled = true
 		remove_from_group("block")
 		shield_stop_block_timer.start(secondaries[current_secondary].atk_time)
 	else:
@@ -456,3 +482,7 @@ func _on_shield_start_block_timeout() -> void:
 func _on_shield_stop_block_timeout() -> void:
 	sec_attacking = false
 	can_atk = true
+
+func _on_parry_timer_timeout() -> void:
+	Engine.time_scale = 1
+	parried = false
