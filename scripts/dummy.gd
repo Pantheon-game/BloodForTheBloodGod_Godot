@@ -3,11 +3,13 @@ extends CharacterBody3D
 @export var player : CharacterBody3D
 @export var nav_agent : NavigationAgent3D
 @export var anim_play : AnimationPlayer
+@export var anim_tree : AnimationTree
 @export var weapon : Node3D
 #Timers
 @export var attack_timer : Timer
 @export var attack_end_timer : Timer
 @export var damage_end_timer : Timer
+@export var parry_over_timer : Timer
 
 #movement
 var walk_speed := 8.0
@@ -19,9 +21,16 @@ var attacking := false:
 		attacking = value
 		emit_signal("atk")
 var attack := false
+var parried = false
+var parry_time = 1
+var parry_base_anim = null
+var parry_anim = "parried"
 
 func _ready() -> void:
+	parry_base_anim = anim_play.get_animation("woman-parried/ArmatureAction")
 	global_script.emit_signal("enemy_spawned", self)
+	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
+	anim_tree.set("parameters/" + parry_anim + "/TimeScale/scale", parry_base_anim.length / parry_time)
 
 func _process(_delta: float) -> void:
 	#Moving
@@ -44,6 +53,13 @@ func _attack() -> void:
 	weapon.col_box.disabled = false
 	attack_timer.start(0.2)
 
+func _on_parried() -> void:
+	weapon.col_box.disabled = true
+	parried = true
+	attack_end_timer.stop()
+	damage_end_timer.stop()
+	parry_over_timer.start(parry_time)
+
 func _on_atk_end_timeout() -> void:
 	attack = false
 	attacking = false
@@ -55,3 +71,8 @@ func _on_attack_timeout() -> void:
 
 func _on_damage_end_timeout() -> void:
 	weapon.col_box.disabled = true
+
+func _on_parry_over_timeout() -> void:
+	parried = false
+	attack = false
+	attacking = false

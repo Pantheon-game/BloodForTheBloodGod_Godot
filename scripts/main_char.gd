@@ -4,6 +4,7 @@ extends CharacterBody3D
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
 @export var attack_timer : Timer
+@export var damage_timer : Timer #when primary hitbox actuly becomes enabled
 @export var can_combo_timer : Timer
 @export var switch_to_timer : Timer
 @export var switch_from_timer : Timer
@@ -25,10 +26,6 @@ extends CharacterBody3D
 @export var secondary_hand_anim_tree : AnimationTree
 @export var health_comp : Node3D
 @export var camera : Camera3D
-
-#animation tree state machines (if need to travel manually
-#var primary_state_machine = weapon_hand_anim_tree.get("parameters/playback")
-#var secondary_state_machine = secondary_hand_anim_tree.get("parameters/playback")
 
 #Movement
 var speed := 12.0
@@ -69,6 +66,7 @@ var switch_index = 0
 			],
 		"switch_anim": ["switch to sword", "switch from sword"],
 		"cooldown": 0.7,
+		"damage_start": 0.2,
 		"attack": func(): 
 			basic_swing(),
 		"on_cd_end": func():
@@ -89,13 +87,35 @@ var switch_index = 0
 			],
 		"switch_anim": ["switch to spear", "switch from spear"],
 		"cooldown": 0.5,
+		"damage_start": 0.15,
 		"attack": func(): 
 			basic_swing(),
 		"on_cd_end": func():
 			basic_swing_end(),
 		},
+	"axe" = {
+		"node": $Weapon_hand/Weapons/axe,
+		"base_animation": [ #just for getting the length of the animation
+			weapon_hand_anim.get_animation("sword_atk/Armature"), 
+			weapon_hand_anim.get_animation("sword_atk_2/Armature")
+			],
+		"animation": ["axe atk", "axe atk 2"],
+		"max_combo": 1, #-1 of the actual count (starts from 0)
+		"switch_time": 0.25,
+		"switch_base_anim": [
+			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			],
+		"switch_anim": ["switch to axe", "switch from axe"],
+		"cooldown": 0.8,
+		"damage_start": 0.25,
+		"attack": func(): 
+			basic_swing(),
+		"on_cd_end": func():
+			basic_swing_end(),
+		}
 	}
-const weapon_index_to_string = ["sword", "spear"]
+const weapon_index_to_string = ["sword", "spear", "axe"]
 var _current_weapon_index: int = 0
 var current_weapon_index: int:
 	set(value):
@@ -337,7 +357,7 @@ func basic_swing() -> void:
 		combo_count = 0
 	
 	#Sets timers to end atk
-	weapons[_current_weapon].node.col_box.disabled = false
+	damage_timer.start(weapons[current_weapon]["damage_start"])
 	attacking = true
 	attack_timer.start(attack_cooldown)
 
@@ -486,3 +506,6 @@ func _on_shield_stop_block_timeout() -> void:
 func _on_parry_timer_timeout() -> void:
 	Engine.time_scale = 1
 	parried = false
+
+func _on_damage_timer_timeout() -> void:
+	weapons[_current_weapon].node.col_box.disabled = false

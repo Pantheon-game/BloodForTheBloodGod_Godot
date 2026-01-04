@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpakhmk7bg2ld"]
+
+[ext_resource type="Script" uid="uid://cf0d36wgom8lh" path="res://scripts/Weapons/primaries/axe.gd" id="1_gsdwv"]
+[ext_resource type="PackedScene" uid="uid://opudk6fwbc3c" path="res://assets/3d models/Weapons/Primaries/axe/woodsmans_axe.glb" id="1_odfv6"]
+[ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_iupxe"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gsdwv"]
+radius = 0.25
+height = 1.182373
+
+[node name="axe" type="Node3D" node_paths=PackedStringArray("col_box", "damage_node")]
+script = ExtResource("1_gsdwv")
+col_box = NodePath("axe model/weapon-damage/CollisionShape3D")
+damage_node = NodePath("axe model/weapon-damage")
+
+[node name="axe model" parent="." instance=ExtResource("1_odfv6")]
+transform = Transform3D(-0.0065065273, -6.011391e-08, -0.79997355, 0.79997355, -3.4967954e-08, -0.0065065273, -3.4477882e-08, -0.8, 6.0396324e-08, 0.15116775, -0.0019243046, 7.950284e-09)
+
+[node name="weapon-damage" parent="axe model" node_paths=PackedStringArray("weapon") instance=ExtResource("2_iupxe")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+damage = 34.0
+weapon = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="axe model/weapon-damage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0033748746, 0.032714844, 0)
+shape = SubResource("CapsuleShape3D_gsdwv")
+disabled = true
