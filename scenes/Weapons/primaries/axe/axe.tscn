@@ -14,7 +14,7 @@ col_box = NodePath("axe model/weapon-damage/CollisionShape3D")
 damage_node = NodePath("axe model/weapon-damage")
 
 [node name="axe model" parent="." instance=ExtResource("1_odfv6")]
-transform = Transform3D(-0.0065065273, -6.011391e-08, -0.79997355, 0.79997355, -3.4967954e-08, -0.0065065273, -3.4477882e-08, -0.8, 6.0396324e-08, 0.15116775, -0.0019243046, 7.950284e-09)
+transform = Transform3D(-0.008133159, -7.514239e-08, -0.9999669, 0.9999669, -4.3709942e-08, -0.008133159, -4.309735e-08, -1, 7.549541e-08, 0.25797454, -0.0010555994, -1.1340262e-10)
 
 [node name="weapon-damage" parent="axe model" node_paths=PackedStringArray("weapon") instance=ExtResource("2_iupxe")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
