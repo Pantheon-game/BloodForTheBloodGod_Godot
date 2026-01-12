@@ -113,7 +113,7 @@ var switch_index = 0
 			basic_swing(),
 		"on_cd_end": func():
 			basic_swing_end(),
-		}
+		},
 	}
 var weapon : Dictionary
 const weapon_index_to_string = ["sword", "spear", "axe"]
@@ -127,15 +127,19 @@ var current_weapon_index: int:
 var _current_weapon: String = ""
 var current_weapon: String:
 	set(value):
-		if weapons.has(_current_weapon):
-			weapons[_current_weapon].node.visible = false
+		if weapon:
+			weapon.node.visible = false
 		
 		_current_weapon = value
 		_current_weapon_index = weapon_index_to_string.find(value)
-		attack_cooldown = weapons[value]["cooldown"]
-		weapon = weapons[value]
+		if two_handing:
+			attack_cooldown = two_handed_weapons[value]["cooldown"]
+			weapon = two_handed_weapons[value]
+		else:
+			attack_cooldown = weapons[value]["cooldown"]
+			weapon = weapons[value]
 		
-		weapons[value].node.visible = true
+		weapon.node.visible = true
 		
 		for i in weapons[value]["max_combo"] + 1:
 			weapon_hand_anim_tree.set(
@@ -155,8 +159,100 @@ var attack_cooldown := 0.69: #also the length of the attack animation
 var combo_count := 0
 const combo_end := 0.420
 
+#Primary two handed variables
+var two_handing = false:
+	set(value):
+		two_handing = value
+		sec_can_atk = !value
+		
+		if value:
+			weapon.node.visible = false
+			
+			weapon = two_handed_weapons[current_weapon]
+			attack_cooldown = weapon["cooldown"]
+			
+			weapon.node.visible = true
+			
+			for i in weapon["max_combo"] + 1:
+				weapon_hand_anim_tree.set(
+					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
+					weapon["base_animation"][i].length / attack_cooldown
+				) #setting the atk animation speed
+		else:
+			weapon.node.visible = false
+			
+			weapon = weapons[current_weapon]
+			attack_cooldown = weapon["cooldown"]
+			weapon.node.visible = true
+@onready var two_handed_weapons : Dictionary = {
+	"sword" = {
+		"node": $"Weapon_hand/Weapons/two handed sword",
+		"base_animation": [ #just for getting the length of the animation
+			weapon_hand_anim.get_animation("sword_atk/Armature"), 
+			weapon_hand_anim.get_animation("sword_atk_2/Armature")
+			],
+		"animation": ["sword atk", "sword atk 2"],
+		"max_combo": 1, #-1 of the actual count (starts from 0)
+		"switch_time": 0.25,
+		"switch_base_anim": [
+			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			],
+		"switch_anim": ["switch to sword", "switch from sword"],
+		"cooldown": 0.7,
+		"damage_start": 0.2,
+		"attack": func(): 
+			basic_swing(),
+		"on_cd_end": func():
+			basic_swing_end(),
+	},
+	"spear" = {
+		"node": $"Weapon_hand/Weapons/two handed spear",
+		"base_animation": [
+			weapon_hand_anim.get_animation("spear_attack_0/Armature"),
+			weapon_hand_anim.get_animation("spear_attack_1/Armature"),
+		],
+		"animation": ["spear atk", "spear atk 2"],
+		"max_combo": 1,
+		"switch_time": 0.25,
+		"switch_base_anim": [
+			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			],
+		"switch_anim": ["switch to spear", "switch from spear"],
+		"cooldown": 0.5,
+		"damage_start": 0.15,
+		"attack": func(): 
+			basic_swing(),
+		"on_cd_end": func():
+			basic_swing_end(),
+	},
+	"axe" = {
+		"node": $"Weapon_hand/Weapons/two handed axe",
+		"base_animation": [ #just for getting the length of the animation
+			weapon_hand_anim.get_animation("sword_atk/Armature"), 
+			weapon_hand_anim.get_animation("sword_atk_2/Armature")
+			],
+		"animation": ["axe atk", "axe atk 2"],
+		"max_combo": 1, #-1 of the actual count (starts from 0)
+		"switch_time": 0.25,
+		"switch_base_anim": [
+			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			],
+		"switch_anim": ["switch to axe", "switch from axe"],
+		"cooldown": 0.8,
+		"damage_start": 0.25,
+		"attack": func(): 
+			basic_swing(),
+		"on_cd_end": func():
+			basic_swing_end(),
+	},
+}
+
 # Secondary
 var parried = false
+var sec_can_atk = true
 var sec_can_switch = true
 var sec_switching_from = false
 var sec_switching_to = false
@@ -308,9 +404,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
 		weapon["attack"].call()
 	#Secondary
-	if Input.is_action_pressed("attack secondary") and secondaries[current_secondary].can_attack:
+	if Input.is_action_pressed("attack secondary") and secondaries[current_secondary].can_attack and sec_can_atk:
 		secondary["attack"].call()
-	if Input.is_action_just_released("attack secondary") and secondaries[current_secondary].can_attack:
+	if Input.is_action_just_released("attack secondary") and secondaries[current_secondary].can_attack and sec_can_atk:
 		secondary["on_release"].call()
 	
 	move_and_slide() #Quite literally makes you move
@@ -321,6 +417,10 @@ func _input(event: InputEvent) -> void:
 		rotation.y = (rotation.y - event.relative.x * sens) 
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
+	
+	#two hand
+	if Input.is_action_just_pressed("two hand"):
+		two_handing = !two_handing
 	
 	#weapon switching
 	if event is InputEventKey and event.pressed and can_switch and !attacking:
