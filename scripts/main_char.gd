@@ -242,10 +242,10 @@ var current_secondary: String:
 		
 		for i in secondaries[value].base_animation.size():
 			secondary_hand_anim_tree.set(
-				"parameters/" + secondaries[value]["animation"][i] + "/TimeScale/scale",
-				secondaries[value]["base_animation"][i].length / secondaries[value]["atk_time"]
+				"parameters/" + secondary["animation"][i] + "/TimeScale/scale",
+				secondary["base_animation"][i].length / secondary["atk_time"]
 			) #setting the atk animation speed
-		secondaries[value].on_equip.call()
+		secondary.on_equip.call()
 	get:
 		return _current_secondary
 var last_secondary : String
