@@ -115,6 +115,7 @@ var switch_index = 0
 			basic_swing_end(),
 		}
 	}
+var weapon : Dictionary
 const weapon_index_to_string = ["sword", "spear", "axe"]
 var _current_weapon_index: int = 0
 var current_weapon_index: int:
@@ -132,13 +133,14 @@ var current_weapon: String:
 		_current_weapon = value
 		_current_weapon_index = weapon_index_to_string.find(value)
 		attack_cooldown = weapons[value]["cooldown"]
+		weapon = weapons[value]
 		
 		weapons[value].node.visible = true
 		
 		for i in weapons[value]["max_combo"] + 1:
 			weapon_hand_anim_tree.set(
-				"parameters/" + weapons[value]["animation"][i] + "/TimeScale/scale",
-				weapons[value]["base_animation"][i].length / attack_cooldown
+				"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
+				weapon["base_animation"][i].length / attack_cooldown
 			) #setting the atk animation speed
 	get:
 		return _current_weapon
@@ -217,6 +219,7 @@ var sec_attacking = false
 			shield_stop_block(),
 	}
 }
+var secondary : Dictionary
 const secondary_index_to_string = ["hatchet", "shield"]
 var _current_secondary_index: int = 0
 var current_secondary_index: int:
@@ -229,12 +232,13 @@ var _current_secondary: String
 var current_secondary: String:
 	set(value):
 		if (secondaries.has(current_secondary)):
-			secondaries[current_secondary].node.visible = false
+			secondary.node.visible = false
 		
 		_current_secondary = value
 		_current_secondary_index = secondary_index_to_string.find(value)
+		secondary = secondaries[value]
 		
-		secondaries[current_secondary].node.visible = true
+		secondary.node.visible = true
 		
 		for i in secondaries[value].base_animation.size():
 			secondary_hand_anim_tree.set(
@@ -302,12 +306,12 @@ func _physics_process(delta: float) -> void:
 	#attacking
 	#Primary
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
-		weapons[current_weapon]["attack"].call()
+		weapon["attack"].call()
 	#Secondary
 	if Input.is_action_pressed("attack secondary") and secondaries[current_secondary].can_attack:
-		secondaries[current_secondary]["attack"].call()
+		secondary["attack"].call()
 	if Input.is_action_just_released("attack secondary") and secondaries[current_secondary].can_attack:
-		secondaries[current_secondary]["on_release"].call()
+		secondary["on_release"].call()
 	
 	move_and_slide() #Quite literally makes you move
 
@@ -326,24 +330,24 @@ func _input(event: InputEvent) -> void:
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_weapon_index: # Found which binding triggered it!
-					switch_from_timer.start(weapons[current_weapon].switch_time)
+					switch_from_timer.start(weapon.switch_time)
 					switching_from = true
 					can_switch = false
 					switch_index = i
 					break
 	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
 		can_switch = false
-		switch_from_timer.start(weapons[current_weapon].switch_time)
+		switch_from_timer.start(weapon.switch_time)
 		switching_from = true
 		switch_index = -1
 	if Input.is_action_just_pressed("switch secondary") and sec_can_switch and !sec_attacking:
 		sec_can_switch = false
 		sec_switching_from = true
 		sec_switch_index = -1
-		sec_switch_from_timer.start(secondaries[current_secondary].switch_time)
+		sec_switch_from_timer.start(secondary.switch_time)
 
-func connect_parry(weapon: Node3D) -> void:
-	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
+func connect_parry(_weapon: Node3D) -> void:
+	_weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
 
 func equip_weapon(index) -> void:
 	current_weapon = weapon_index_to_string[index]
@@ -351,13 +355,13 @@ func equip_weapon(index) -> void:
 func basic_swing() -> void:
 	can_combo_timer.stop() #wouldn't affect atk anim mid animation
 	#Combo management
-	if combo_count < weapons[current_weapon]["max_combo"]: 
+	if combo_count < weapon["max_combo"]: 
 		combo_count += 1
 	else:
 		combo_count = 0
 	
 	#Sets timers to end atk
-	damage_timer.start(weapons[current_weapon]["damage_start"])
+	damage_timer.start(weapon["damage_start"])
 	attacking = true
 	attack_timer.start(attack_cooldown)
 
@@ -370,34 +374,34 @@ func hatchet_charge() -> void:
 func hatchet_throw() -> void:
 	secondaries[current_secondary].can_attack = false
 	last_secondary = current_secondary
-	can_sec_atk_timer.start(secondaries[current_secondary]["cooldown"])
-	secondary_atk_timer.start(secondaries[current_secondary]["atk_time"])
-	hatchet_throw_timer.start(secondaries[current_secondary]["throw_time"])
+	can_sec_atk_timer.start(secondary["cooldown"])
+	secondary_atk_timer.start(secondary["atk_time"])
+	hatchet_throw_timer.start(secondary["throw_time"])
 
 func hatchet_cd_back() -> void:
 	if (current_secondary == "hatchet"):
-		secondaries[current_secondary]["node"].visible = true
+		secondary["node"].visible = true
 	secondaries["hatchet"].can_attack = true
 
 func shield_block() -> void:
-	if !secondaries[current_secondary].blocking and !sec_attacking:
+	if !secondary.blocking and !sec_attacking:
 		add_to_group("parry")
-		secondaries[current_secondary].parrying = true
-		shield_start_block_timer.start(secondaries[current_secondary].atk_time)
+		secondary.parrying = true
+		shield_start_block_timer.start(secondary.atk_time)
 	sec_attacking = true
 	
-	if !secondaries[current_secondary].can_atk_weapons.has(current_weapon):
+	if !secondary.can_atk_weapons.has(current_weapon):
 		can_atk = false
 	else:
 		can_atk = true
 
 func shield_stop_block() -> void:
-	if secondaries[current_secondary].parrying:
-		secondaries[current_secondary].stop_block = true
+	if secondary.parrying:
+		secondary.stop_block = true
 	else:
 		remove_from_group("block")
-		secondaries[current_secondary].blocking = false
-		shield_stop_block_timer.start(secondaries[current_secondary].atk_time)
+		secondary.blocking = false
+		shield_stop_block_timer.start(secondary.atk_time)
 
 func shield_parry_anim_speed() -> void:
 	secondary_hand_anim_tree.set(
@@ -416,7 +420,7 @@ func _on_parried() -> void:
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
 	attacking = false
-	weapons[current_weapon]["on_cd_end"].call()
+	weapon["on_cd_end"].call()
 
 func _on_combo_end_timeout() -> void:
 	combo_count = -1 #just to end combo, combo 0 is first attack
@@ -436,9 +440,9 @@ func _on_dash_cooldown() -> void:
 
 func _on_hatchet_throw_timeout() -> void:
 	#disable the one in the hand
-	secondaries[current_secondary]["node"].visible = false
+	secondary["node"].visible = false
 	#spawn the projectile
-	var projectile_scene: PackedScene = secondaries[current_secondary]["projectile"]
+	var projectile_scene: PackedScene = secondary["projectile"]
 	var projectile = projectile_scene.instantiate()
 	
 	# Add to scene
@@ -452,7 +456,7 @@ func _on_hatchet_throw_timeout() -> void:
 	projectile.global_transform.origin = secondary_hand.global_transform.origin
 	projectile.direction = dir
 	projectile.col_box.disabled = false
-	projectile.speed = secondaries[current_secondary]["speed"] # magic number for now
+	projectile.speed = secondary["speed"] # magic number for now
 	projectile.thrown = true
 
 func _on_switch_to_timeout() -> void:
@@ -469,7 +473,7 @@ func _on_switch_from_timeout() -> void:
 		else:
 			current_weapon_index += 1
 	switching_to = true
-	switch_to_timer.start(weapons[current_weapon].switch_time)
+	switch_to_timer.start(weapon.switch_time)
 
 func _on_sec_switch_to_timeout() -> void:
 	sec_switching_to = false
@@ -485,19 +489,19 @@ func _on_sec_switch_from_timeout() -> void:
 		else:
 			current_secondary_index += 1
 	sec_switching_to = true
-	sec_switch_to_timer.start(weapons[current_weapon].switch_time)
+	sec_switch_to_timer.start(weapon.switch_time)
 
 func _on_shield_start_block_timeout() -> void:
-	secondaries[current_secondary].parrying = false
+	secondary.parrying = false
 	remove_from_group("parry")
-	if secondaries[current_secondary].stop_block:
-		secondaries[current_secondary].blocking = false
-		secondaries[current_secondary].stop_block = false
+	if secondary.stop_block:
+		secondary.blocking = false
+		secondary.stop_block = false
 		remove_from_group("block")
-		shield_stop_block_timer.start(secondaries[current_secondary].atk_time)
+		shield_stop_block_timer.start(secondary.atk_time)
 	else:
 		add_to_group("block")
-		secondaries[current_secondary].blocking = true
+		secondary.blocking = true
 
 func _on_shield_stop_block_timeout() -> void:
 	sec_attacking = false

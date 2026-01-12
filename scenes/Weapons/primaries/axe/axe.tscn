@@ -6,7 +6,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gsdwv"]
 radius = 0.25
-height = 1.182373
+height = 1.2404175
 
 [node name="axe" type="Node3D" node_paths=PackedStringArray("col_box", "damage_node")]
 script = ExtResource("1_gsdwv")
@@ -22,6 +22,6 @@ damage = 34.0
 weapon = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="axe model/weapon-damage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0033748746, 0.032714844, 0)
+transform = Transform3D(1, 1.3698156e-15, 0, 1.3698068e-15, 1, 0, 0, 2.060574e-13, 1, 0.0033748744, 0.03262323, -3.5527137e-15)
 shape = SubResource("CapsuleShape3D_gsdwv")
 disabled = true
