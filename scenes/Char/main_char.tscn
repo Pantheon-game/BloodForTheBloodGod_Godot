@@ -1129,7 +1129,7 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera") groups=["player"]]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "two_hand_to_timer", "two_hand_from_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera") groups=["player"]]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -1146,6 +1146,8 @@ hatchet_throw_timer = NodePath("timers/hatchet throw")
 shield_start_block_timer = NodePath("timers/shield start block")
 shield_stop_block_timer = NodePath("timers/shield start block/shield stop block")
 parry_timer = NodePath("timers/parry timer")
+two_hand_to_timer = NodePath("timers/two hand to")
+two_hand_from_timer = NodePath("timers/two hand to/two hand from")
 ray = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/RayCast3D")
 weapon_hand = NodePath("Weapon_hand/Weapons")
 weapon_hand_anim = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/weapon_hand/right_hand")
@@ -1357,7 +1359,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.09357815, 0.43641764, 0.18761458, 0.87497634)
+bones/4/rotation = Quaternion(-0.1165999, 0.54378384, 0.17424285, 0.81261504)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -1794,7 +1796,7 @@ libraries = {
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(-0.0031985615, -0.0014757517, 0.009359038, 0.00943273, 0.00043236985, 0.0032919236, -0.00089046307, 0.00988106, 0.0012537398, -0.33011335, 1.3480568, 0.3460886)
+transform = Transform3D(-0.0054488187, -0.0014757519, 0.008254257, 0.00830211, 0.00043237067, 0.00555771, -0.00117707, 0.00988106, 0.0009895937, -0.33011335, 1.3480568, 0.3460886)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -1818,7 +1820,7 @@ visible = false
 parent = NodePath("../../..")
 
 [node name="two handed sword" parent="Weapon_hand/Weapons" node_paths=PackedStringArray("parent") instance=ExtResource("25_pbxlp")]
-transform = Transform3D(-0.07681964, -0.49333724, 0, 0.3579047, -0.105888516, 0, 0, 0, 0.3, -0.07646762, -0.016412795, -1.7462299e-09)
+transform = Transform3D(-0.06356497, -0.4969075, 0, 0.36049482, -0.08761821, 0, 0, 0, 0.3, -0.07646762, -0.016412795, -1.7462299e-09)
 visible = false
 parent = NodePath("../../..")
 
@@ -1895,6 +1897,12 @@ one_shot = true
 [node name="damage timer" type="Timer" parent="timers"]
 one_shot = true
 
+[node name="two hand to" type="Timer" parent="timers"]
+one_shot = true
+
+[node name="two hand from" type="Timer" parent="timers/two hand to"]
+one_shot = true
+
 [node name="health_bar" type="ProgressBar" parent="." node_paths=PackedStringArray("label")]
 offset_right = 1040.0
 offset_bottom = 152.0
@@ -1928,3 +1936,5 @@ text = "100"
 [connection signal="timeout" from="timers/parry timer" to="." method="_on_parry_timer_timeout"]
 [connection signal="timeout" from="timers/attack timer" to="." method="_on_attack_timer_timeout"]
 [connection signal="timeout" from="timers/damage timer" to="." method="_on_damage_timer_timeout"]
+[connection signal="timeout" from="timers/two hand to" to="." method="_on_two_hand_to_timeout"]
+[connection signal="timeout" from="timers/two hand to/two hand from" to="." method="_on_two_hand_from_timeout"]

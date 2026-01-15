@@ -16,6 +16,8 @@ extends CharacterBody3D
 @export var shield_start_block_timer : Timer
 @export var shield_stop_block_timer : Timer
 @export var parry_timer : Timer
+@export var two_hand_to_timer : Timer
+@export var two_hand_from_timer : Timer
 #Other
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
@@ -249,6 +251,8 @@ var two_handing = false:
 			basic_swing_end(),
 	},
 }
+var two_hand_to = false
+var two_hand_from = false
 
 # Secondary
 var parried = false
@@ -613,3 +617,9 @@ func _on_parry_timer_timeout() -> void:
 
 func _on_damage_timer_timeout() -> void:
 	weapons[_current_weapon].node.col_box.disabled = false
+
+func _on_two_hand_to_timeout() -> void:
+	pass # Replace with function body.
+
+func _on_two_hand_from_timeout() -> void:
+	pass # Replace with function body.
