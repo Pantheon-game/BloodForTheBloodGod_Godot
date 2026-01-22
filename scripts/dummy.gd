@@ -45,12 +45,11 @@ func _process(_delta: float) -> void:
 		
 	move_and_slide()
 	
-	if global_position.distance_to(player.global_position) < 1.5 and !attack: #check if close enough to attack
+	if global_position.distance_to(player.global_position) <= 1.5 and !attack: #check if close enough to attack
 			_attack()
 	
 func _attack() -> void:
 	attack = true
-	weapon.col_box.disabled = false
 	attack_timer.start(0.2)
 
 func _on_parried() -> void:
@@ -66,6 +65,7 @@ func _on_atk_end_timeout() -> void:
 
 func _on_attack_timeout() -> void:
 	attacking = true
+	weapon.col_box.disabled = false
 	attack_end_timer.start(anim_play.get_animation("attack").length)
 	damage_end_timer.start(anim_play.get_animation("attack").length * 0.6)
 
