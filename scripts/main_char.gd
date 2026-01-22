@@ -42,7 +42,7 @@ const gravity := 20.0
 var sens := 0.005
 const cam_clamp_down := -50
 const cam_clamp_up := 90
-const fov := 75
+const fov := 90
 const fov_mult := 1.5
 
 #Weapon variables
@@ -148,6 +148,10 @@ var current_weapon: String:
 				"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
 				weapon["base_animation"][i].length / attack_cooldown
 			) #setting the atk animation speed
+			secondary_hand_anim_tree.set(
+				"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
+				weapon["base_animation"][i].length / attack_cooldown
+			) #setting the atk animation speed
 	get:
 		return _current_weapon
 signal atk
@@ -180,6 +184,10 @@ var two_handing = false:
 					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
 					weapon["base_animation"][i].length / attack_cooldown
 				) #setting the atk animation speed
+				secondary_hand_anim_tree.set(
+					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
+					weapon["base_animation"][i].length / attack_cooldown
+				) #setting the atk animation speed
 		else:
 			weapon.node.visible = false
 			
@@ -190,10 +198,10 @@ var two_handing = false:
 	"sword" = {
 		"node": $"Weapon_hand/Weapons/two handed sword",
 		"base_animation": [ #just for getting the length of the animation
-			weapon_hand_anim.get_animation("sword_atk/Armature"), 
-			weapon_hand_anim.get_animation("sword_atk_2/Armature")
+			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
+			weapon_hand_anim.get_animation("two_hand_idle/swing 2")
 			],
-		"animation": ["sword atk", "sword atk 2"],
+		"animation": ["two hand sword atk", "two hand sword atk 2"],
 		"max_combo": 1, #-1 of the actual count (starts from 0)
 		"switch_time": 0.25,
 		"switch_base_anim": [
@@ -201,7 +209,7 @@ var two_handing = false:
 			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
 			],
 		"switch_anim": ["switch to sword", "switch from sword"],
-		"cooldown": 0.7,
+		"cooldown": 1.0,
 		"damage_start": 0.2,
 		"attack": func(): 
 			basic_swing(),
@@ -255,6 +263,11 @@ var two_hand_to = false
 var two_hand_from = false
 
 # Secondary
+var sec_disabled = false:
+	set(value):
+		sec_disabled = value
+		secondary.node.visible = not value
+var parry_slow_value = 0.1 #how much is the time slowed
 var parried = false
 var sec_can_atk = true
 var sec_can_switch = true
@@ -423,8 +436,13 @@ func _input(event: InputEvent) -> void:
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 	
 	#two hand
-	if Input.is_action_just_pressed("two hand"):
-		two_handing = !two_handing
+	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
+		two_hand_from = true
+		can_switch = false
+		can_atk = false
+		sec_can_atk = false
+		sec_can_switch = false
+		two_hand_from_timer.start(weapon.switch_time)
 	
 	#weapon switching
 	if event is InputEventKey and event.pressed and can_switch and !attacking:
@@ -510,7 +528,7 @@ func shield_stop_block() -> void:
 func shield_parry_anim_speed() -> void:
 	secondary_hand_anim_tree.set(
 		"parameters/shield parry/TimeScale/scale",
-		secondary_hand_anim.get_animation("shield_parry/Armature").length / 0.1
+		secondary_hand_anim.get_animation("shield_parry/Armature").length / parry_slow_value
 	)
 
 func _on_enemy_spawned(enemy) -> void:
@@ -518,8 +536,8 @@ func _on_enemy_spawned(enemy) -> void:
 
 func _on_parried() -> void:
 	parried = true
-	Engine.time_scale = 0.1
-	parry_timer.start(0.1)
+	Engine.time_scale = parry_slow_value
+	parry_timer.start(parry_slow_value)
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -619,7 +637,15 @@ func _on_damage_timer_timeout() -> void:
 	weapons[_current_weapon].node.col_box.disabled = false
 
 func _on_two_hand_to_timeout() -> void:
-	pass # Replace with function body.
+	two_hand_to = false
+	can_atk = true
+	can_switch = true
+	sec_can_atk = not two_handing
+	sec_can_switch = not two_handing
 
 func _on_two_hand_from_timeout() -> void:
-	pass # Replace with function body.
+	two_handing = not two_handing
+	sec_disabled = not sec_disabled
+	two_hand_to = true
+	two_hand_from = false
+	two_hand_to_timer.start(weapon.switch_time)
