@@ -10,11 +10,14 @@ extends CharacterBody3D
 @export var attack_end_timer : Timer
 @export var damage_end_timer : Timer
 @export var parry_over_timer : Timer
+@export var damage_start_timer : Timer
 
 #movement
 var walk_speed := 8.0
 
 #attacking
+var atk_anim_start = 0.2
+var damage_start = 0.4
 signal atk
 var attacking := false:
 	set(value):
@@ -50,7 +53,8 @@ func _process(_delta: float) -> void:
 	
 func _attack() -> void:
 	attack = true
-	attack_timer.start(0.2)
+	attack_timer.start(atk_anim_start)
+	damage_start_timer.start(damage_start)
 
 func _on_parried() -> void:
 	weapon.col_box.disabled = true
@@ -65,7 +69,6 @@ func _on_atk_end_timeout() -> void:
 
 func _on_attack_timeout() -> void:
 	attacking = true
-	weapon.col_box.disabled = false
 	attack_end_timer.start(anim_play.get_animation("attack").length)
 	damage_end_timer.start(anim_play.get_animation("attack").length * 0.6)
 
@@ -76,3 +79,6 @@ func _on_parry_over_timeout() -> void:
 	parried = false
 	attack = false
 	attacking = false
+
+func _on_damage_start_timeout() -> void:
+	weapon.col_box.disabled = false

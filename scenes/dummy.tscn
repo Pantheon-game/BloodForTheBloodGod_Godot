@@ -2805,7 +2805,7 @@ states/woman_stand_Armature|mixamo_com|Layer0/position = Vector2(897, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_w4gkx"), "idle", "walking", SubResource("AnimationNodeStateMachineTransition_fva3d"), "walking", "idle", SubResource("AnimationNodeStateMachineTransition_v72lb"), "walking", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_ynn4s"), "woman_stand_Armature|mixamo_com|Layer0", "walking", SubResource("AnimationNodeStateMachineTransition_51r4y"), "woman_stand_Armature|mixamo_com|Layer0", "attack", SubResource("AnimationNodeStateMachineTransition_p3fdn"), "attack", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_vk0ha"), "attack", "parried", SubResource("AnimationNodeStateMachineTransition_otm3d"), "parried", "idle", SubResource("AnimationNodeStateMachineTransition_xdkte")]
 graph_offset = Vector2(56, 7)
 
-[node name="dummy" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer") groups=["enemy"]]
+[node name="dummy" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer") groups=["enemy"]]
 script = ExtResource("1_k5f3b")
 nav_agent = NodePath("NavigationAgent3D")
 anim_play = NodePath("woman/AnimationPlayer")
@@ -2815,6 +2815,7 @@ attack_timer = NodePath("Timers/attack")
 attack_end_timer = NodePath("Timers/attack/atk_end")
 damage_end_timer = NodePath("Timers/attack/damage_end")
 parry_over_timer = NodePath("Timers/parry_over")
+damage_start_timer = NodePath("Timers/attack/damage_start")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8765197, 0)
@@ -3247,10 +3248,14 @@ one_shot = true
 [node name="damage_end" type="Timer" parent="Timers/attack"]
 one_shot = true
 
+[node name="damage_start" type="Timer" parent="Timers/attack"]
+one_shot = true
+
 [node name="parry_over" type="Timer" parent="Timers"]
 one_shot = true
 
 [connection signal="timeout" from="Timers/attack" to="." method="_on_attack_timeout"]
 [connection signal="timeout" from="Timers/attack/atk_end" to="." method="_on_atk_end_timeout"]
 [connection signal="timeout" from="Timers/attack/damage_end" to="." method="_on_damage_end_timeout"]
+[connection signal="timeout" from="Timers/attack/damage_start" to="." method="_on_damage_start_timeout"]
 [connection signal="timeout" from="Timers/parry_over" to="." method="_on_parry_over_timeout"]
