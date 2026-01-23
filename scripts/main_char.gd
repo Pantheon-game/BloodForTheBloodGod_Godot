@@ -222,7 +222,7 @@ var two_handing = false:
 			weapon_hand_anim.get_animation("spear_attack_0/Armature"),
 			weapon_hand_anim.get_animation("spear_attack_1/Armature"),
 		],
-		"animation": ["spear atk", "spear atk 2"],
+		"animation": ["two hand spear atk", "two hand spear atk 2"],
 		"max_combo": 1,
 		"switch_time": 0.25,
 		"switch_base_anim": [
@@ -243,7 +243,7 @@ var two_handing = false:
 			weapon_hand_anim.get_animation("sword_atk/Armature"), 
 			weapon_hand_anim.get_animation("sword_atk_2/Armature")
 			],
-		"animation": ["axe atk", "axe atk 2"],
+		"animation": ["two hand axe atk", "two hand axe atk 2"],
 		"max_combo": 1, #-1 of the actual count (starts from 0)
 		"switch_time": 0.25,
 		"switch_base_anim": [
@@ -266,7 +266,8 @@ var two_hand_from = false
 var sec_disabled = false:
 	set(value):
 		sec_disabled = value
-		secondary.node.visible = not value
+		if (secondaries["hatchet"]["visible"]):
+			secondary.node.visible = not value
 var parry_slow_value = 0.1 #how much is the time slowed
 var parried = false
 var sec_can_atk = true
@@ -283,6 +284,7 @@ var sec_attacking = false
 		"cooldown": 5,
 		"atk_time": 0.69,
 		"can_attack": true,
+		"visible": true,
 		"switch_time": 0.25,
 		"switch_base_anim": [
 			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
@@ -312,6 +314,7 @@ var sec_attacking = false
 		"cooldown": 5,
 		"atk_time": 0.3, #in this cases amount of time parry lasts and time to put shield back
 		"can_attack": true,
+		"visible": true,
 		"switch_time": 0.25,
 		"switch_base_anim": [
 			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
@@ -488,7 +491,7 @@ func basic_swing() -> void:
 	attack_timer.start(attack_cooldown)
 
 func basic_swing_end() -> void:
-	weapons[_current_weapon].node.col_box.disabled = true
+	weapon.node.col_box.disabled = true
 
 func hatchet_charge() -> void:
 	sec_attacking = true
@@ -501,8 +504,9 @@ func hatchet_throw() -> void:
 	hatchet_throw_timer.start(secondary["throw_time"])
 
 func hatchet_cd_back() -> void:
-	if (current_secondary == "hatchet"):
+	if (current_secondary == "hatchet") and !sec_disabled:
 		secondary["node"].visible = true
+	secondaries["hatchet"]["visible"] = true
 	secondaries["hatchet"].can_attack = true
 
 func shield_block() -> void:
@@ -563,6 +567,7 @@ func _on_dash_cooldown() -> void:
 func _on_hatchet_throw_timeout() -> void:
 	#disable the one in the hand
 	secondary["node"].visible = false
+	secondaries["hatchet"]["visible"] = false
 	#spawn the projectile
 	var projectile_scene: PackedScene = secondary["projectile"]
 	var projectile = projectile_scene.instantiate()
@@ -634,7 +639,7 @@ func _on_parry_timer_timeout() -> void:
 	parried = false
 
 func _on_damage_timer_timeout() -> void:
-	weapons[_current_weapon].node.col_box.disabled = false
+	weapon.node.col_box.disabled = false
 
 func _on_two_hand_to_timeout() -> void:
 	two_hand_to = false
