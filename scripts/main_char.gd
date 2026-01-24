@@ -330,6 +330,7 @@ var two_hand_from = false
 var sec_disabled = false:
 	set(value):
 		sec_disabled = value
+		secondary.node.visible = not value
 		if (secondaries["hatchet"]["visible"]):
 			secondary.node.visible = not value
 var parry_slow_value = 0.1 #how much is the time slowed

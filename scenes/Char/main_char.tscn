@@ -1797,15 +1797,15 @@ advance_expression = "current_secondary == \"shield\" and !two_hand_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p8s0t"]
 advance_mode = 2
-advance_expression = "current_weapon == \"sword\" and !two_hand_to"
+advance_expression = "current_weapon == \"sword\" and two_hand_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_myc2o"]
 advance_mode = 2
-advance_expression = "current_weapon == \"spear\" and !two_hand_to"
+advance_expression = "current_weapon == \"spear\" and two_hand_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s2fe0"]
 advance_mode = 2
-advance_expression = "current_weapon == \"axe\" and !two_hand_to"
+advance_expression = "current_weapon == \"axe\" and two_hand_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ply5y"]
 advance_mode = 2
@@ -1992,7 +1992,7 @@ states/hatchet-on-cd/position = Vector2(776, -23.382729)
 "states/two hand sword atk 2/node" = SubResource("AnimationNodeBlendTree_45ubn")
 "states/two hand sword atk 2/position" = Vector2(1917, 34.61728)
 transitions = ["hatchet-idle", "hatchet charge", SubResource("AnimationNodeStateMachineTransition_gi6wv"), "hatchet charge", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_1qp34"), "hatchet-idle", "hatchet-on-cd", SubResource("AnimationNodeStateMachineTransition_3ci4j"), "hatchet-on-cd", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_r6ixk"), "hatchet-idle", "switch from hatchet", SubResource("AnimationNodeStateMachineTransition_b2dvm"), "switch to hatchet", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_mkeho"), "switch from hatchet", "for organization", SubResource("AnimationNodeStateMachineTransition_hca0k"), "for organization", "switch to hatchet", SubResource("AnimationNodeStateMachineTransition_om6q4"), "Start", "for organization", SubResource("AnimationNodeStateMachineTransition_pg18r"), "for organization", "switch to shield", SubResource("AnimationNodeStateMachineTransition_5vkfw"), "switch to shield", "shield idle", SubResource("AnimationNodeStateMachineTransition_yvmq3"), "shield idle", "switch from shield", SubResource("AnimationNodeStateMachineTransition_8vha4"), "switch from shield", "for organization", SubResource("AnimationNodeStateMachineTransition_i7161"), "shield idle", "shield going block", SubResource("AnimationNodeStateMachineTransition_qquej"), "hatchet charge", "hatchet throw", SubResource("AnimationNodeStateMachineTransition_aqq1d"), "hatchet throw", "hatchet charge", SubResource("AnimationNodeStateMachineTransition_k6av1"), "shield stop block", "shield idle", SubResource("AnimationNodeStateMachineTransition_fuvd2"), "shield going block", "shield stop block", SubResource("AnimationNodeStateMachineTransition_nqfql"), "shield going block", "shield parry", SubResource("AnimationNodeStateMachineTransition_vogtu"), "shield parry", "shield stop block", SubResource("AnimationNodeStateMachineTransition_tgbqv"), "hatchet-idle", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_1moe8"), "hatchet-on-cd", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_ricxn"), "shield idle", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_743xu"), "switch to and from two hand", "shield idle", SubResource("AnimationNodeStateMachineTransition_p3gj5"), "switch to and from two hand", "from sword", SubResource("AnimationNodeStateMachineTransition_p8s0t"), "switch to and from two hand", "from spear", SubResource("AnimationNodeStateMachineTransition_myc2o"), "switch to and from two hand", "from axe", SubResource("AnimationNodeStateMachineTransition_s2fe0"), "sword idle", "two hand sword atk", SubResource("AnimationNodeStateMachineTransition_ply5y"), "two hand sword atk", "two hand sword atk 2", SubResource("AnimationNodeStateMachineTransition_qj78q"), "to sword", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_5o54j"), "two hand sword atk", "sword idle", SubResource("AnimationNodeStateMachineTransition_yepyx"), "two hand sword atk 2", "two hand sword atk", SubResource("AnimationNodeStateMachineTransition_cfaf8"), "from sword", "to two hand sword", SubResource("AnimationNodeStateMachineTransition_iros1"), "to two hand sword", "sword idle", SubResource("AnimationNodeStateMachineTransition_dfgaj"), "sword idle", "from two hand sword", SubResource("AnimationNodeStateMachineTransition_y8q5n"), "from two hand sword", "to sword", SubResource("AnimationNodeStateMachineTransition_h3qu6"), "from spear", "to two hand spear", SubResource("AnimationNodeStateMachineTransition_sav8o"), "to two hand spear", "spear idle", SubResource("AnimationNodeStateMachineTransition_vn8bi"), "spear idle", "two hand spear atk", SubResource("AnimationNodeStateMachineTransition_qqh2n"), "two hand spear atk", "two hand spear atk 2", SubResource("AnimationNodeStateMachineTransition_mo64j"), "two hand spear atk 2", "two hand spear atk", SubResource("AnimationNodeStateMachineTransition_evhbu"), "two hand spear atk", "spear idle", SubResource("AnimationNodeStateMachineTransition_l4k4s"), "spear idle", "from two hand spear", SubResource("AnimationNodeStateMachineTransition_6qbcc"), "from two hand spear", "to spear", SubResource("AnimationNodeStateMachineTransition_j45nc"), "to spear", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_vnew3"), "from axe", "to two hand axe", SubResource("AnimationNodeStateMachineTransition_q8wo0"), "to two hand axe", "axe idle", SubResource("AnimationNodeStateMachineTransition_bq22n"), "axe idle", "two hand axe atk", SubResource("AnimationNodeStateMachineTransition_f4pyj"), "two hand axe atk", "two hand axe atk 2", SubResource("AnimationNodeStateMachineTransition_yxt0c"), "two hand axe atk 2", "two hand axe atk", SubResource("AnimationNodeStateMachineTransition_87avo"), "two hand axe atk", "axe idle", SubResource("AnimationNodeStateMachineTransition_4n3pm"), "axe idle", "from two hand axe", SubResource("AnimationNodeStateMachineTransition_t055p"), "from two hand axe", "to axe", SubResource("AnimationNodeStateMachineTransition_qwh27"), "to axe", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_vglj6"), "switch to and from two hand", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_wuj3n")]
-graph_offset = Vector2(527, -33.38272)
+graph_offset = Vector2(298, 9.617279)
 
 [sub_resource type="Animation" id="Animation_4kd1m"]
 resource_name = "Armature|mixamo_com|Layer0"
@@ -2271,7 +2271,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.11568468, 0.5395155, 0.17485188, 0.8154551)
+bones/4/rotation = Quaternion(-0.11923667, 0.556081, 0.17244922, 0.8042499)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -2509,20 +2509,20 @@ bones/2/parent = 1
 bones/2/rest = Transform3D(0.9795348, -0.20123039, -0.004229081, 0.20127486, 0.97931844, 0.020581316, 3.0267984e-08, -0.021011323, 0.99977916, 1.1324883e-06, 12.922287, 2.0295054e-05)
 bones/2/enabled = true
 bones/2/position = Vector3(1.1324883e-06, 12.922287, 2.0295054e-05)
-bones/2/rotation = Quaternion(0.42577422, 0.8626971, 0.076269515, 0.26201704)
+bones/2/rotation = Quaternion(0.45035776, -0.30397382, 0.2685771, 0.79538924)
 bones/2/scale = Vector3(1, 0.9999999, 0.99999994)
 bones/3/name = "mixamorig_LeftForeArm"
 bones/3/parent = 2
 bones/3/rest = Transform3D(1, 2.3363587e-08, 1.6313482e-08, -2.3363565e-08, 1, -1.239292e-06, -1.631351e-08, 1.239292e-06, 1, 1.34300535e-05, 27.404676, 1.2772775e-05)
 bones/3/enabled = true
-bones/3/position = Vector3(5.7599354e-06, 27.404678, 7.5166645e-06)
-bones/3/rotation = Quaternion(-0.26573426, -0.51316094, 0.74395806, 0.335526)
+bones/3/position = Vector3(-7.120416e-06, 27.404678, 1.7946186e-06)
+bones/3/rotation = Quaternion(0.14009146, 0.095050335, 0.62437093, 0.7625621)
 bones/3/scale = Vector3(1, 1, 1)
 bones/4/name = "mixamorig_LeftHand"
 bones/4/parent = 3
 bones/4/rest = Transform3D(1, 1.2873281e-07, -1.2872147e-07, -1.2873298e-07, 1, -1.4133439e-06, 1.287213e-07, 1.4133439e-06, 1, -8.8850356e-08, 27.614454, 1.4414713e-06)
 bones/4/enabled = true
-bones/4/position = Vector3(1.4565236e-05, 27.61446, 4.7643834e-07)
+bones/4/position = Vector3(1.2181049e-05, 27.614443, -6.6761436e-06)
 bones/4/rotation = Quaternion(7.066719e-07, -6.436069e-08, -6.4366446e-08, 1)
 bones/4/scale = Vector3(1, 1, 1)
 bones/5/name = "mixamorig_LeftHandThumb1"
@@ -2530,21 +2530,21 @@ bones/5/parent = 4
 bones/5/rest = Transform3D(0.8944282, -0.44721156, -6.631017e-07, 0.38729692, 0.77459896, -0.49999756, 0.22360522, 0.44721168, 0.8660268, -3.0029721, 3.7888222, 2.16716)
 bones/5/enabled = true
 bones/5/position = Vector3(-3.0029721, 3.7888222, 2.16716)
-bones/5/rotation = Quaternion(0.25828457, 0.01660773, -0.061982617, 0.9639354)
+bones/5/rotation = Quaternion(0.25189406, -0.059464153, 0.22192323, 0.94008696)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/name = "mixamorig_LeftHandThumb2"
 bones/6/parent = 5
 bones/6/rest = Transform3D(0.99999994, -1.799311e-06, 6.0151467e-07, 1.7993196e-06, 1, -1.461331e-05, -6.0148824e-07, 1.4613309e-05, 1.0000001, -1.013279e-06, 4.7449903, 1.4345079e-05)
 bones/6/enabled = true
-bones/6/position = Vector3(-2.8908225e-05, 4.7449784, 7.99492e-06)
-bones/6/rotation = Quaternion(3.8283528e-07, 3.8062365e-07, -0.29173136, 0.9565003)
+bones/6/position = Vector3(1.0907699e-05, 4.744971, 2.9690873e-05)
+bones/6/rotation = Quaternion(2.3942493e-07, 4.6736955e-07, -0.4248445, 0.90526634)
 bones/6/scale = Vector3(0.99999994, 1, 1.0000001)
 bones/7/name = "mixamorig_LeftHandThumb3"
 bones/7/parent = 6
 bones/7/rest = Transform3D(1, 3.6880368e-07, -8.251648e-08, -3.688038e-07, 1, -1.6090464e-06, 8.251588e-08, 1.6090464e-06, 1, 5.364418e-07, 4.3821282, -2.8536244e-05)
 bones/7/enabled = true
-bones/7/position = Vector3(1.8358236e-05, 4.382129, 4.696667e-07)
-bones/7/rotation = Quaternion(6.847093e-07, 1.7641271e-07, -0.29173157, 0.95650023)
+bones/7/position = Vector3(1.430512e-05, 4.382133, 1.7158975e-05)
+bones/7/rotation = Quaternion(6.8145516e-07, 3.3840269e-07, -0.42484456, 0.90526634)
 bones/7/scale = Vector3(1, 1, 1)
 bones/8/name = "mixamorig_LeftHandThumb4"
 bones/8/parent = 7
@@ -2558,21 +2558,21 @@ bones/9/parent = 4
 bones/9/rest = Transform3D(1, -9.37265e-06, 6.575185e-08, 9.37265e-06, 1, -1.2979334e-06, -6.5739684e-08, 1.2979341e-06, 1, -2.822039, 12.26663, 0.23182122)
 bones/9/enabled = true
 bones/9/position = Vector3(-2.822039, 12.26663, 0.23182122)
-bones/9/rotation = Quaternion(0.62401044, -5.1047373e-08, -3.0844575e-07, 0.781416)
+bones/9/rotation = Quaternion(0.611359, -2.348427e-08, -1.9523699e-07, 0.7913534)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/name = "mixamorig_LeftHandIndex2"
 bones/10/parent = 9
 bones/10/rest = Transform3D(1, 1.2435029e-05, 9.0823555e-08, -1.2435029e-05, 1, 3.1073798e-06, -9.0784916e-08, -3.1073807e-06, 1, -2.5016561e-08, 3.8919618, 5.045026e-06)
 bones/10/enabled = true
-bones/10/position = Vector3(2.2137103e-06, 3.8919659, -9.014143e-07)
-bones/10/rotation = Quaternion(0.62400925, -9.5971885e-08, -1.7620515e-07, 0.781417)
+bones/10/position = Vector3(1.1273638e-05, 3.8919675, 9.171765e-06)
+bones/10/rotation = Quaternion(0.61135787, -4.8631474e-08, -4.7512902e-08, 0.79135424)
 bones/10/scale = Vector3(1, 1, 1)
 bones/11/name = "mixamorig_LeftHandIndex3"
 bones/11/parent = 10
 bones/11/rest = Transform3D(1, 1.13466125e-08, -1.1346725e-08, -1.1346614e-08, 1, -1.2630339e-07, 1.1346724e-08, 1.2630339e-07, 1, 2.9172952e-08, 3.4151616, 1.0155222e-05)
 bones/11/enabled = true
-bones/11/position = Vector3(1.4427469e-05, 3.4151697, 1.8240953e-06)
-bones/11/rotation = Quaternion(0.6240107, 1.06443224e-07, 3.2478603e-08, 0.7814158)
+bones/11/position = Vector3(2.9172952e-08, 3.4151616, 1.0155222e-05)
+bones/11/rotation = Quaternion(0.61135906, 1.14436766e-07, 9.077503e-08, 0.79135334)
 bones/11/scale = Vector3(1, 1, 1)
 bones/12/name = "mixamorig_LeftHandIndex4"
 bones/12/parent = 11
@@ -2585,22 +2585,22 @@ bones/13/name = "mixamorig_LeftHandMiddle1"
 bones/13/parent = 4
 bones/13/rest = Transform3D(1, -1.6607086e-09, 1.2086976e-07, 1.6605738e-09, 1, 1.11591e-06, -1.2086976e-07, -1.11591e-06, 1, -1.25753495e-05, 12.775538, -7.4689365e-06)
 bones/13/enabled = true
-bones/13/position = Vector3(5.416686e-06, 12.775534, -1.2818841e-06)
-bones/13/rotation = Quaternion(0.62400943, 3.0309454e-07, 1.8625755e-07, 0.78141683)
+bones/13/position = Vector3(-1.25753495e-05, 12.775538, -7.4689365e-06)
+bones/13/rotation = Quaternion(0.61135787, 2.9253417e-07, 2.6734264e-07, 0.79135424)
 bones/13/scale = Vector3(1, 1, 1)
 bones/14/name = "mixamorig_LeftHandMiddle2"
 bones/14/parent = 13
 bones/14/rest = Transform3D(1, -5.880885e-09, 5.8803002e-09, 5.8808878e-09, 1, -4.5844354e-07, -5.8802976e-09, 4.5844354e-07, 1, 1.52746e-07, 3.6139631, -1.6910574e-06)
 bones/14/enabled = true
 bones/14/position = Vector3(1.52746e-07, 3.6139631, -1.6910574e-06)
-bones/14/rotation = Quaternion(0.62401086, -1.0492095e-07, -1.2304142e-07, 0.7814157)
+bones/14/rotation = Quaternion(0.6113593, -8.119894e-08, -1.0774295e-07, 0.7913531)
 bones/14/scale = Vector3(1, 1, 1)
 bones/15/name = "mixamorig_LeftHandMiddle3"
 bones/15/parent = 14
 bones/15/rest = Transform3D(1, 8.255207e-09, -8.254352e-09, -8.255216e-09, 1, -1.1370612e-06, 8.254343e-09, 1.1370612e-06, 1, 2.8706985e-05, 3.4597683, 2.7857755e-06)
 bones/15/enabled = true
-bones/15/position = Vector3(8.313673e-06, 3.4597564, 8.020069e-06)
-bones/15/rotation = Quaternion(0.6240112, 1.3006913e-07, -1.520136e-07, 0.7814154)
+bones/15/position = Vector3(2.8706985e-05, 3.4597683, 2.7857755e-06)
+bones/15/rotation = Quaternion(0.61135954, 6.953044e-08, -8.547803e-08, 0.791353)
 bones/15/scale = Vector3(1, 1, 1)
 bones/16/name = "mixamorig_LeftHandMiddle4"
 bones/16/parent = 15
@@ -2613,22 +2613,22 @@ bones/17/name = "mixamorig_LeftHandRing1"
 bones/17/parent = 4
 bones/17/rest = Transform3D(1, -9.136382e-06, 1.9700137e-07, 9.136383e-06, 0.9999999, 1.4309188e-06, -1.9701444e-07, -1.4309168e-06, 1, 2.2166378, 12.147022, -0.009996504)
 bones/17/enabled = true
-bones/17/position = Vector3(2.2166657, 12.14702, -0.010002548)
-bones/17/rotation = Quaternion(0.6240094, 4.279824e-07, 1.7089592e-07, 0.7814169)
+bones/17/position = Vector3(2.2166276, 12.1470175, -0.010014469)
+bones/17/rotation = Quaternion(0.61135775, 4.2462142e-07, 3.0666865e-07, 0.79135436)
 bones/17/scale = Vector3(1, 0.9999999, 1)
 bones/18/name = "mixamorig_LeftHandRing2"
 bones/18/parent = 17
 bones/18/rest = Transform3D(1.0000001, 1.6187128e-05, 2.4700805e-08, -1.618713e-05, 1, 3.29224e-06, -2.4647516e-08, -3.2922405e-06, 1, 6.354303e-07, 3.6011763, -1.4723053e-05)
 bones/18/enabled = true
-bones/18/position = Vector3(-1.2843062e-05, 3.601181, -2.0496227e-06)
-bones/18/rotation = Quaternion(0.6240112, -7.5918024e-08, -1.1593153e-07, 0.7814154)
+bones/18/position = Vector3(6.354303e-07, 3.6011763, -1.4723053e-05)
+bones/18/rotation = Quaternion(0.61135983, -7.899772e-08, -1.0202951e-08, 0.79135275)
 bones/18/scale = Vector3(1.0000001, 1, 1)
 bones/19/name = "mixamorig_LeftHandRing3"
 bones/19/parent = 18
 bones/19/rest = Transform3D(1.0000001, -4.0651895e-07, 4.0648067e-07, 4.0651923e-07, 1, -5.564892e-07, -4.064805e-07, 5.564894e-07, 1, 5.822985e-07, 3.3073282, 5.5641326e-06)
 bones/19/enabled = true
-bones/19/position = Vector3(5.822985e-07, 3.3073282, 5.5641326e-06)
-bones/19/rotation = Quaternion(0.6240108, 2.7134928e-07, -1.4438626e-07, 0.7814157)
+bones/19/position = Vector3(9.322036e-07, 3.307324, -9.061372e-06)
+bones/19/rotation = Quaternion(0.6113594, 3.039294e-07, -5.2845188e-08, 0.7913531)
 bones/19/scale = Vector3(1.0000001, 1, 1)
 bones/20/name = "mixamorig_LeftHandRing4"
 bones/20/parent = 19
@@ -2641,22 +2641,22 @@ bones/21/name = "mixamorig_LeftHandPinky1"
 bones/21/parent = 4
 bones/21/rest = Transform3D(0.9999999, -0.0002818379, 3.4582794e-07, 0.00028183789, 1, -2.7087772e-06, -3.4506448e-07, 2.7088747e-06, 1, 4.7258377, 10.908201, 0.226131)
 bones/21/enabled = true
-bones/21/position = Vector3(4.7258377, 10.908201, 0.226131)
-bones/21/rotation = Quaternion(0.6240095, 1.0024485e-07, -3.7217714e-07, 0.7814168)
+bones/21/position = Vector3(4.725846, 10.908204, 0.22612086)
+bones/21/rotation = Quaternion(0.61135805, 1.2871747e-07, -3.0442584e-07, 0.7913542)
 bones/21/scale = Vector3(0.9999999, 1, 1)
 bones/22/name = "mixamorig_LeftHandPinky2"
 bones/22/parent = 21
 bones/22/rest = Transform3D(0.9999997, 0.00073660206, -7.57697e-07, -0.00073660206, 0.9999997, 9.247073e-06, 7.6450823e-07, -9.246512e-06, 1, 1.0844014e-06, 4.1366606, 1.4271438e-05)
 bones/22/enabled = true
-bones/22/position = Vector3(4.036016e-06, 4.1366563, -5.227703e-07)
-bones/22/rotation = Quaternion(0.6240118, -2.424579e-07, 1.800621e-07, 0.7814149)
+bones/22/position = Vector3(4.6693992e-07, 4.1366663, -1.5957467e-06)
+bones/22/rotation = Quaternion(0.6113603, -2.6173666e-07, 2.1441383e-07, 0.7913525)
 bones/22/scale = Vector3(0.99999994, 0.99999994, 1)
 bones/23/name = "mixamorig_LeftHandPinky3"
 bones/23/parent = 22
 bones/23/rest = Transform3D(0.9999998, -0.00046083092, 1.1212771e-06, 0.00046083095, 0.99999976, -1.058822e-05, -1.1163977e-06, 1.0588736e-05, 0.9999999, -6.1220635e-07, 2.5948195, 1.85936e-05)
 bones/23/enabled = true
-bones/23/position = Vector3(-2.194123e-06, 2.5948257, -6.1076025e-07)
-bones/23/rotation = Quaternion(0.624012, 1.0033151e-06, 2.759361e-07, 0.78141487)
+bones/23/position = Vector3(-1.2378065e-06, 2.59482, 4.1575495e-06)
+bones/23/rotation = Quaternion(0.6113605, 9.796366e-07, 2.9611107e-07, 0.7913523)
 bones/23/scale = Vector3(0.99999994, 0.9999999, 0.9999999)
 bones/24/name = "mixamorig_LeftHandPinky4"
 bones/24/parent = 23
@@ -2753,7 +2753,7 @@ libraries = {
 [node name="health_comp" parent="." instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(-0.00536196, -0.001475752, 0.008310942, 0.008359935, 0.00043236956, 0.005470344, -0.0011666266, 0.009881059, 0.0010018833, -0.33011335, 1.3480568, 0.3460886)
+transform = Transform3D(-0.0056973672, -0.0014757519, 0.0080847, 0.0081292195, 0.00043236944, 0.0058076647, -0.0012066246, 0.00988106, 0.00095333304, -0.33011335, 1.3480568, 0.3460886)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -2792,7 +2792,7 @@ visible = false
 parent = NodePath("../../..")
 
 [node name="secondary-hand" type="BoneAttachment3D" parent="."]
-transform = Transform3D(-0.0018112906, -0.0014640259, -0.009725022, -0.0055888076, -0.007983446, 0.0022427617, -0.008092257, 0.005841352, 0.0006278151, 0.2745801, 1.1114309, -0.120101854)
+transform = Transform3D(0.0053360057, -0.0016981527, -0.008285135, -0.0071179788, 0.0043888246, -0.005483856, 0.004567441, 0.008823527, 0.0011331384, 0.29678652, 1.3980944, 0.34660134)
 bone_name = "mixamorig_LeftHand"
 bone_idx = 4
 use_external_skeleton = true
