@@ -434,6 +434,7 @@ var last_secondary : String
 func _ready() -> void:
 	get_tree().debug_collisions_hint = true #makes hitboxes visible
 	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
+	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
 	floor_snap_length = 2.0 #reduce snapping
 	current_weapon = "sword"
@@ -607,6 +608,9 @@ func _on_parried() -> void:
 	parried = true
 	Engine.time_scale = parry_slow_value
 	parry_timer.start(parry_slow_value)
+
+#func _on_paused() -> void:
+	#pass
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)

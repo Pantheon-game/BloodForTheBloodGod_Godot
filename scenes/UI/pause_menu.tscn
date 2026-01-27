@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://wrtj18w5mu1f"]
+
+[ext_resource type="Script" uid="uid://d0nlws2v3a54y" path="res://scenes/UI/pause_menu.gd" id="1_qo2fb"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_txrub"]
+size = Vector2(2560, 1440)
+
+[node name="Pause-Menu" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qo2fb")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 2560.0
+offset_bottom = 1439.0
+texture = SubResource("PlaceholderTexture2D_txrub")
