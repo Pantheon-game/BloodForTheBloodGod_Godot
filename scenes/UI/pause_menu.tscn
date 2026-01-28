@@ -1,11 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://wrtj18w5mu1f"]
+[gd_scene format=3 uid="uid://wrtj18w5mu1f"]
 
 [ext_resource type="Script" uid="uid://d0nlws2v3a54y" path="res://scenes/UI/pause_menu.gd" id="1_qo2fb"]
+[ext_resource type="Texture2D" uid="uid://bhfayd8nne2nv" path="res://icon.svg" id="2_bl585"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_txrub"]
-size = Vector2(2560, 1440)
-
-[node name="Pause-Menu" type="Control"]
+[node name="Pause-Menu" type="Control" unique_id=898858647]
 process_mode = 3
 visible = false
 layout_mode = 3
@@ -16,8 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qo2fb")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 0
-offset_right = 2560.0
-offset_bottom = 1439.0
-texture = SubResource("PlaceholderTexture2D_txrub")
+[node name="Icon" type="Sprite2D" parent="." unique_id=2132042732]
+position = Vector2(1266, 714)
+scale = Vector2(20.921875, 11.671876)
+texture = ExtResource("2_bl585")
