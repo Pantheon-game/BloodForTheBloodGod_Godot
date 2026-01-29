@@ -273,8 +273,8 @@ var two_handing = false:
 	"spear" = {
 		"node": $"Weapon_hand/Weapons/two handed spear",
 		"base_animation": [
-			weapon_hand_anim.get_animation("spear_attack_0/Armature"),
-			weapon_hand_anim.get_animation("spear_attack_1/Armature"),
+			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
+			weapon_hand_anim.get_animation("two_hand_idle/swing 2"),
 		],
 		"animation": ["two hand spear atk", "two hand spear atk 2"],
 		"max_combo": 1,
@@ -289,7 +289,7 @@ var two_handing = false:
 			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
 			],
 		"switch_from_anim": ["from spear", "from two hand spear"],
-		"cooldown": 0.7,
+		"cooldown": 0.9,
 		"damage_start": 0.25,
 		"attack": func(): 
 			basic_swing(),
@@ -299,8 +299,8 @@ var two_handing = false:
 	"axe" = {
 		"node": $"Weapon_hand/Weapons/two handed axe",
 		"base_animation": [ #just for getting the length of the animation
-			weapon_hand_anim.get_animation("sword_atk/Armature"), 
-			weapon_hand_anim.get_animation("sword_atk_2/Armature")
+			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
+			weapon_hand_anim.get_animation("two_hand_idle/swing 2")
 			],
 		"animation": ["two hand axe atk", "two hand axe atk 2"],
 		"max_combo": 1, #-1 of the actual count (starts from 0)
@@ -315,7 +315,7 @@ var two_handing = false:
 			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
 			],
 		"switch_from_anim": ["from axe", "from two hand axe"],
-		"cooldown": 0.8,
+		"cooldown": 1.1,
 		"damage_start": 0.3,
 		"attack": func(): 
 			basic_swing(),
