@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://sjuf6qe8jdtm"]
+[gd_scene format=3 uid="uid://sjuf6qe8jdtm"]
 
 [ext_resource type="PackedScene" uid="uid://tiyw12t3erpo" path="res://assets/3d models/Weapons/Secondaries/hatchet/axe_artifact.glb" id="1_cra3u"]
 [ext_resource type="Script" uid="uid://bvptrx3egttjx" path="res://scripts/Weapons/secondaries/hatchet.gd" id="1_udnkw"]
@@ -7,20 +7,20 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_udnkw"]
 size = Vector3(6.132324, 65.93515, 27.371338)
 
-[node name="hatchet" type="Node3D" node_paths=PackedStringArray("col_box", "damage_node")]
+[node name="hatchet" type="Node3D" unique_id=1141184959 node_paths=PackedStringArray("col_box", "damage_node")]
 script = ExtResource("1_udnkw")
 col_box = NodePath("hatchet-model/weapon-damage/CollisionShape3D")
 damage_node = NodePath("hatchet-model/weapon-damage")
 
-[node name="hatchet-model" parent="." instance=ExtResource("1_cra3u")]
+[node name="hatchet-model" parent="." unique_id=299211242 instance=ExtResource("1_cra3u")]
 transform = Transform3D(-0.01, 0, -8.7422775e-10, 0, 0.01, 0, 8.7422775e-10, 0, -0.01, 0, 0, 0)
 
-[node name="weapon-damage" parent="hatchet-model" node_paths=PackedStringArray("weapon") instance=ExtResource("2_udnkw")]
+[node name="weapon-damage" parent="hatchet-model" unique_id=1216676868 node_paths=PackedStringArray("weapon") instance=ExtResource("2_udnkw")]
 transform = Transform3D(0.9999929, -0.0023725186, -0.002926399, 0.0023875702, 0.9999837, 0.0051552304, 0.0029141314, -0.005162175, 0.9999823, 0, 0, 0)
 damage = 100.0
 weapon = NodePath("../..")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="hatchet-model/weapon-damage"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hatchet-model/weapon-damage" unique_id=1755757471]
 transform = Transform3D(1.0000072, -5.225047e-09, -1.648441e-07, 1.7888851e-08, 1.0000162, 3.236346e-07, 1.4994293e-07, -2.658926e-07, 1.0000176, -0.76636297, 14.43086, 7.5171084)
 shape = SubResource("BoxShape3D_udnkw")
 disabled = true

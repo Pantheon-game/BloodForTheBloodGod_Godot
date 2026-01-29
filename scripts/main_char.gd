@@ -634,26 +634,43 @@ func _on_dash_cooldown() -> void:
 	can_dash = true
 
 func _on_hatchet_throw_timeout() -> void:
-	#disable the one in the hand
+	# Disable the one in the hand
 	secondary["node"].visible = false
 	secondaries["hatchet"]["visible"] = false
-	#spawn the projectile
+	
 	var projectile_scene: PackedScene = secondary["projectile"]
-	var projectile = projectile_scene.instantiate()
+	var dir = -camera.global_transform.basis.z.normalized() # Shared direction
 	
-	# Add to scene
-	projectile.parent = self #required to set first
-	get_tree().current_scene.add_child(projectile)
+	# --- 1. VISUAL PROJECTILE (From Hand, No Collision) ---
+	var proj_visual = projectile_scene.instantiate()
+	proj_visual.parent = self
+	get_tree().current_scene.add_child(proj_visual)
 	
-	var dir = -camera.global_transform.basis.z.normalized() #for the direction
+	proj_visual.global_transform.origin = secondary_hand.global_transform.origin
+	proj_visual.look_at(proj_visual.global_transform.origin + dir, Vector3.UP)
+	proj_visual.direction = dir
+	proj_visual.speed = secondary["speed"]
+	proj_visual.thrown = true
 	
-	#set the variables
-	projectile.look_at(projectile.global_transform.origin + dir, Vector3.UP)
-	projectile.global_transform.origin = secondary_hand.global_transform.origin
-	projectile.direction = dir
-	projectile.col_box.disabled = false
-	projectile.speed = secondary["speed"] # magic number for now
-	projectile.thrown = true
+	# Specifics for Visual only:
+	proj_visual.visible = true
+	proj_visual.col_box.disabled = true # No physics for the visual representation
+	
+	# --- 2. PHYSICAL PROJECTILE (From Camera, Invisible, Has Collision) ---
+	var proj_physical = projectile_scene.instantiate()
+	proj_physical.parent = self
+	get_tree().current_scene.add_child(proj_physical)
+	
+	proj_physical.global_transform.origin = camera.global_transform.origin
+	proj_physical.look_at(proj_physical.global_transform.origin + dir, Vector3.UP)
+	proj_physical.direction = dir
+	proj_physical.speed = secondary["speed"]
+	proj_physical.thrown = true
+	proj_physical.visual_node = proj_visual
+	
+	# Specifics for Physical only:
+	proj_physical.visible = false # Invisible hitbox
+	proj_physical.col_box.disabled = false # Active physics
 
 func _on_switch_to_timeout() -> void:
 	switching_to = false

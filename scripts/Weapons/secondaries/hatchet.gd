@@ -3,6 +3,7 @@ extends Node3D
 @export var parent : Node3D
 @export var col_box : CollisionShape3D
 @export var damage_node : Area3D
+@export var visual_node : Node3D
 
 @export var thrown = false
 @export var spin_speed := 20.0 # radians per second
@@ -22,3 +23,5 @@ func _physics_process(delta: float) -> void:
 
 func on_atk() -> void:
 	queue_free()
+	if visual_node:
+		visual_node.queue_free()
