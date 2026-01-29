@@ -243,6 +243,36 @@ var two_handing = false:
 			weapon = weapons[current_weapon]
 			attack_cooldown = weapon["cooldown"]
 			weapon.node.visible = true
+			
+			for i in weapon["max_combo"] + 1:
+				weapon_hand_anim_tree.set(
+					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
+					weapon["base_animation"][i].length / attack_cooldown
+				) #setting the atk animation speed
+				secondary_hand_anim_tree.set(
+					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
+					weapon["base_animation"][i].length / attack_cooldown
+				) #setting the atk animation speed
+			
+			for i in weapon["switch_to_base_anim"].size():
+				weapon_hand_anim_tree.set(
+					"parameters/" + weapon["switch_to_anim"][i] + "/TimeScale/scale",
+					weapon["switch_to_base_anim"][i].length / weapon.switch_time
+				) #setting the atk animation speed
+				secondary_hand_anim_tree.set(
+					"parameters/" + weapon["switch_to_anim"][i] + "/TimeScale/scale",
+					weapon["switch_to_base_anim"][i].length / weapon.switch_time
+				) #setting the atk animation speed
+				
+			for i in weapon["switch_from_base_anim"].size():
+				weapon_hand_anim_tree.set(
+					"parameters/" + weapon["switch_from_anim"][i] + "/TimeScale/scale",
+					weapon["switch_from_base_anim"][i].length / weapon.switch_time
+				) #setting the atk animation speed
+				secondary_hand_anim_tree.set(
+					"parameters/" + weapon["switch_from_anim"][i] + "/TimeScale/scale",
+					weapon["switch_from_base_anim"][i].length / weapon.switch_time
+				) #setting the atk animation speed
 @onready var two_handed_weapons : Dictionary = {
 	"sword" = {
 		"node": $"Weapon_hand/Weapons/two handed sword",
