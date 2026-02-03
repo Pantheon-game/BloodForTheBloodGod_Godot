@@ -23,4 +23,5 @@ func _on_quit_to_desktop_pressed() -> void:
 	get_tree().quit()
 
 func _on_quit_to_main_menu_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().paused = false
+	get_tree().change_scene_to_file(global_script.main_menu)

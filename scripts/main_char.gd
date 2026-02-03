@@ -462,7 +462,7 @@ var current_secondary: String:
 var last_secondary : String
 
 func _ready() -> void:
-	get_tree().debug_collisions_hint = true #makes hitboxes visible
+	#get_tree().debug_collisions_hint = true #makes hitboxes visible
 	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
 	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera

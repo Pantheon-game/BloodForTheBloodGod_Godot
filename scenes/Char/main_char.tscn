@@ -2369,6 +2369,7 @@ spring_length = -2.0
 
 [node name="RayCast3D" type="RayCast3D" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D" unique_id=1321769935]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+enabled = false
 collide_with_areas = true
 debug_shape_thickness = 5
 
@@ -2412,7 +2413,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.10250105, 0.47803113, 0.18289247, 0.8529538)
+bones/4/rotation = Quaternion(-0.11838579, 0.55211276, 0.17303444, 0.8069793)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -2894,7 +2895,7 @@ libraries/sword_idle = ExtResource("3_p1xlc")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.004083741, -0.0014757521, 0.009008077, 0.009072451, 0.00043236965, 0.004183757, -0.0010069006, 0.009881059, 0.0011622995, -0.33011335, 1.3480568, 0.3460886)
+transform = Transform3D(-0.005617445, -0.0014757517, 0.008140435, 0.008186038, 0.00043237023, 0.0057272986, -0.0011971749, 0.00988106, 0.0009651735, -0.33011335, 1.3480568, 0.3460886)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true

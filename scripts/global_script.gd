@@ -4,6 +4,8 @@ signal enemy_spawned(enemy)
 signal paused(value)
 signal tabbed(value)
 
+var main_menu = "res://scenes/UI/main_menu.tscn"
+
 func _input(_event: InputEvent) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if Input.is_action_just_pressed("Pause"):
@@ -14,6 +16,7 @@ func _input(_event: InputEvent) -> void:
 		pause()
 
 func pause() -> void:
-	get_tree().paused = not get_tree().paused
-	var mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_CAPTURED
-	Input.set_mouse_mode(mouse_mode) # move mouse = move camera
+	if (get_tree().current_scene.scene_file_path != main_menu):
+		get_tree().paused = not get_tree().paused
+		var mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_CAPTURED
+		Input.set_mouse_mode(mouse_mode) # move mouse = move camera
