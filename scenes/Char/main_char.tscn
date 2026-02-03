@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://cixhkhn27o24f" path="res://scenes/Weapons/primaries/Sword/two_handed_sword.tscn" id="25_pbxlp"]
 [ext_resource type="PackedScene" uid="uid://kbvduyw6ksi6" path="res://scenes/Weapons/primaries/spear/two_handed_spear.tscn" id="26_sgsnf"]
 [ext_resource type="PackedScene" uid="uid://dgpgo4ko883sb" path="res://scenes/Weapons/primaries/axe/two_handed_axe.tscn" id="27_j6ed2"]
+[ext_resource type="PackedScene" uid="uid://dsm40l7kxine5" path="res://scenes/UI/tab.tscn" id="32_3phb2"]
 [ext_resource type="PackedScene" uid="uid://wrtj18w5mu1f" path="res://scenes/UI/pause_menu.tscn" id="32_b2dvm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
@@ -2411,7 +2412,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.09755695, 0.4549735, 0.1855768, 0.86547273)
+bones/4/rotation = Quaternion(-0.10250105, 0.47803113, 0.18289247, 0.8529538)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -2893,7 +2894,7 @@ libraries/sword_idle = ExtResource("3_p1xlc")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0035946448, -0.0014757517, 0.009214169, 0.0092838155, 0.00043236985, 0.0036910635, -0.0009431022, 0.00988106, 0.0012146382, -0.33011335, 1.3480568, 0.3460886)
+transform = Transform3D(-0.004083741, -0.0014757521, 0.009008077, 0.009072451, 0.00043236965, 0.004183757, -0.0010069006, 0.009881059, 0.0011622995, -0.33011335, 1.3480568, 0.3460886)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -3017,6 +3018,9 @@ offset_right = 692.0
 offset_bottom = 95.0
 theme_override_font_sizes/font_size = 69
 text = "100"
+
+[node name="Tab" parent="." unique_id=1288181401 instance=ExtResource("32_3phb2")]
+visible = false
 
 [node name="Pause-Menu" parent="." unique_id=798584953 instance=ExtResource("32_b2dvm")]
 visible = false

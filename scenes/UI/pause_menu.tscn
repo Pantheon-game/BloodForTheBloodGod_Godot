@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://wrtj18w5mu1f"]
 
 [ext_resource type="Script" uid="uid://d0nlws2v3a54y" path="res://scenes/UI/pause_menu.gd" id="1_qo2fb"]
-[ext_resource type="Texture2D" uid="uid://bhfayd8nne2nv" path="res://icon.svg" id="2_bl585"]
 
-[node name="Pause-Menu" type="Control" unique_id=898858647]
-process_mode = 3
+[node name="Pause Screen" type="CanvasLayer" unique_id=347991870]
+process_mode = 2
+
+[node name="Pause-Menu" type="Control" parent="." unique_id=898858647 node_paths=PackedStringArray("canvas")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,27 +13,34 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qo2fb")
+canvas = NodePath("..")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=2132042732]
-position = Vector2(1266, 714)
-scale = Vector2(20.921875, 11.671876)
-texture = ExtResource("2_bl585")
-
-[node name="Paused" type="Label" parent="." unique_id=921841453]
-layout_mode = 0
-offset_left = 358.0
-offset_top = 211.0
-offset_right = 792.0
-offset_bottom = 318.0
-theme_override_font_sizes/font_size = 64
-text = "Paused"
-
-[node name="Container" type="Container" parent="." unique_id=1343062551]
+[node name="ColorRect" type="ColorRect" parent="Pause-Menu" unique_id=598198672]
 layout_mode = 0
 offset_right = 2560.0
 offset_bottom = 1440.0
+color = Color(0, 0, 0, 0.7019608)
 
-[node name="Button" type="Button" parent="Container" unique_id=762416072]
+[node name="Main pause screen" type="Control" parent="Pause-Menu" unique_id=1850956402]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause-Menu/Main pause screen" unique_id=788139854]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 320.0
+offset_right = 1035.0
+offset_bottom = 815.0
+mouse_filter = 0
+theme_override_constants/separation = 30
+
+[node name="Paused" type="Label" parent="Pause-Menu/Main pause screen/VBoxContainer" unique_id=921841453]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+
+[node name="Continue" type="Button" parent="Pause-Menu/Main pause screen/VBoxContainer" unique_id=762416072]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -40,34 +48,40 @@ theme_override_font_sizes/font_size = 48
 text = "Continue"
 alignment = 0
 
-[node name="Button2" type="Button" parent="Container" unique_id=42371228]
+[node name="Options" type="Button" parent="Pause-Menu/Main pause screen/VBoxContainer" unique_id=1472916253]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 48
-text = "Continue"
+text = "Options"
 alignment = 0
 
-[node name="Button3" type="Button" parent="Container" unique_id=265881693]
+[node name="reset from last check" type="Button" parent="Pause-Menu/Main pause screen/VBoxContainer" unique_id=108584192]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 48
-text = "Continue"
+text = "Restart from last checkpoint"
 alignment = 0
 
-[node name="Button4" type="Button" parent="Container" unique_id=2015709666]
+[node name="quit to desktop" type="Button" parent="Pause-Menu/Main pause screen/VBoxContainer" unique_id=237750255]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 48
-text = "Continue"
+text = "Quit to desktop"
 alignment = 0
 
-[node name="Button5" type="Button" parent="Container" unique_id=561131626]
+[node name="quit to main menu" type="Button" parent="Pause-Menu/Main pause screen/VBoxContainer" unique_id=646227825]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 48
-text = "Continue"
+text = "Quit to main menu"
 alignment = 0
+
+[connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/Continue" to="Pause-Menu" method="_on_continue_pressed"]
+[connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/Options" to="Pause-Menu" method="_on_options_pressed"]
+[connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/reset from last check" to="Pause-Menu" method="_on_reset_from_last_check_pressed"]
+[connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/quit to desktop" to="Pause-Menu" method="_on_quit_to_desktop_pressed"]
+[connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/quit to main menu" to="Pause-Menu" method="_on_quit_to_main_menu_pressed"]

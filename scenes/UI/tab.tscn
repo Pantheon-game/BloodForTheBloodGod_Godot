@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dsm40l7kxine5"]
+
+[ext_resource type="Script" uid="uid://bw3st8ybdd7y3" path="res://scenes/UI/tab.gd" id="1_qinx6"]
+
+[node name="Tab" type="CanvasLayer" unique_id=1288181401]
+process_mode = 2
+script = ExtResource("1_qinx6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=86741331]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.80784315)
+
+[node name="Top bar" type="Control" parent="." unique_id=540608555]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Top bar" unique_id=914104156]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 107.0
+grow_horizontal = 2
+
+[node name="Map" type="Button" parent="Top bar/HBoxContainer" unique_id=904778528]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 72
+text = "Map"
+
+[node name="Skill tree" type="Button" parent="Top bar/HBoxContainer" unique_id=1873129996]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 72
+text = "Skill Tree"
+
+[node name="Skill tree" type="Control" parent="." unique_id=616043713]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
