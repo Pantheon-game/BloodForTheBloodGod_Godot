@@ -5,7 +5,6 @@
 
 [node name="Pause-Menu" type="Control" unique_id=898858647]
 process_mode = 3
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,3 +17,57 @@ script = ExtResource("1_qo2fb")
 position = Vector2(1266, 714)
 scale = Vector2(20.921875, 11.671876)
 texture = ExtResource("2_bl585")
+
+[node name="Paused" type="Label" parent="." unique_id=921841453]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 211.0
+offset_right = 792.0
+offset_bottom = 318.0
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+
+[node name="Container" type="Container" parent="." unique_id=1343062551]
+layout_mode = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+
+[node name="Button" type="Button" parent="Container" unique_id=762416072]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Continue"
+alignment = 0
+
+[node name="Button2" type="Button" parent="Container" unique_id=42371228]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Continue"
+alignment = 0
+
+[node name="Button3" type="Button" parent="Container" unique_id=265881693]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Continue"
+alignment = 0
+
+[node name="Button4" type="Button" parent="Container" unique_id=2015709666]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Continue"
+alignment = 0
+
+[node name="Button5" type="Button" parent="Container" unique_id=561131626]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Continue"
+alignment = 0

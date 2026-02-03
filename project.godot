@@ -28,6 +28,8 @@ global_script="*res://scripts/global_script.gd"
 window/size/viewport_width=2560
 window/size/viewport_height=1440
 window/size/mode=4
+window/stretch/mode="canvas_items"
+window/stretch/aspect="ignore"
 window/vsync/vsync_mode=0
 
 [dotnet]
