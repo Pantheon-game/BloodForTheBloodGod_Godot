@@ -42,7 +42,7 @@ const gravity := 20.0
 var sens := 0.005
 const cam_clamp_down := -50
 const cam_clamp_up := 90
-const fov := 90
+var fov := 90
 const fov_mult := 1.5
 
 #Weapon variables

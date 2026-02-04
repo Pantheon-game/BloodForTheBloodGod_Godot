@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dsm40l7kxine5"]
 
-[ext_resource type="Script" uid="uid://bw3st8ybdd7y3" path="res://scenes/UI/tab.gd" id="1_qinx6"]
+[ext_resource type="Script" uid="uid://bw3st8ybdd7y3" path="res://scripts/UI/tab.gd" id="1_qinx6"]
 
 [node name="Tab" type="CanvasLayer" unique_id=1288181401]
 process_mode = 2

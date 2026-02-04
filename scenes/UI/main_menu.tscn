@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw0dqvnwsvxbu"]
 
 [ext_resource type="Texture2D" uid="uid://ke2c2wxgvl5" path="res://titanfall-wallpaper.png" id="1_qwnig"]
-[ext_resource type="Script" uid="uid://0phbsqjf24vi" path="res://scenes/UI/main_menu.gd" id="1_yonvy"]
+[ext_resource type="Script" uid="uid://0phbsqjf24vi" path="res://scripts/UI/main_menu.gd" id="1_yonvy"]
 
 [node name="Main Menu" type="CanvasLayer" unique_id=1618535706]
 process_mode = 3
@@ -35,7 +35,7 @@ theme_override_constants/separation = 30
 [node name="Title" type="Label" parent="Main pause screen/VBoxContainer" unique_id=408344432]
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
-text = "Blood for the blood gods"
+text = "Blood for the blood god"
 
 [node name="Continue" type="Button" parent="Main pause screen/VBoxContainer" unique_id=1867105473]
 layout_mode = 2

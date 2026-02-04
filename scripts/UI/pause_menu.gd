@@ -1,6 +1,7 @@
 extends Control
  
 @export var canvas : CanvasLayer
+@export var options_menu : Control
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -14,7 +15,9 @@ func _on_continue_pressed() -> void:
 	global_script.pause()
 
 func _on_options_pressed() -> void:
-	pass # Replace with function body.
+	for i in options_menu.elements:
+		i.visible = false
+	options_menu.visible = true
 
 func _on_reset_from_last_check_pressed() -> void:
 	pass # Replace with function body.
