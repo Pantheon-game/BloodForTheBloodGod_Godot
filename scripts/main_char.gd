@@ -363,7 +363,8 @@ var sec_disabled = false:
 		secondary.node.visible = not value
 		if (secondaries["hatchet"]["visible"]):
 			secondary.node.visible = not value
-var parry_slow_value = 0.1 #how much is the time slowed
+var parry_slow_value = 0.0001 #how much is the time slowed
+var parry_slow_duration_divider = 3
 var parried = false
 var sec_can_atk = true
 var sec_can_switch = true
@@ -462,7 +463,7 @@ var current_secondary: String:
 var last_secondary : String
 
 func _ready() -> void:
-	#get_tree().debug_collisions_hint = true #makes hitboxes visible
+	get_tree().debug_collisions_hint = true #makes hitboxes visible
 	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
 	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
@@ -626,10 +627,11 @@ func shield_stop_block() -> void:
 		shield_stop_block_timer.start(secondary.atk_time)
 
 func shield_parry_anim_speed() -> void:
-	secondary_hand_anim_tree.set(
-		"parameters/shield parry/TimeScale/scale",
-		secondary_hand_anim.get_animation("shield_parry/Armature").length / parry_slow_value
-	)
+	pass
+	#secondary_hand_anim_tree.set(
+		#"parameters/shield parry/TimeScale/scale",
+		#secondary_hand_anim.get_animation("shield_parry/Armature").length / parry_slow_value
+	#)
 
 func _on_enemy_spawned(enemy) -> void:
 	connect_parry(enemy.weapon)
@@ -637,7 +639,7 @@ func _on_enemy_spawned(enemy) -> void:
 func _on_parried() -> void:
 	parried = true
 	Engine.time_scale = parry_slow_value
-	parry_timer.start(parry_slow_value)
+	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
 
 #func _on_paused() -> void:
 	#pass

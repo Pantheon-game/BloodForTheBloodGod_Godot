@@ -3,14 +3,19 @@
 [ext_resource type="Texture2D" uid="uid://ke2c2wxgvl5" path="res://titanfall-wallpaper.png" id="1_qwnig"]
 [ext_resource type="Script" uid="uid://0phbsqjf24vi" path="res://scripts/UI/main_menu.gd" id="1_yonvy"]
 [ext_resource type="Texture2D" uid="uid://bhfayd8nne2nv" path="res://icon.svg" id="3_5jstl"]
+[ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_e2p27"]
+[ext_resource type="Theme" uid="uid://cvsjcv3nfejaf" path="res://Themes/UI-default-small.tres" id="4_ngj32"]
+[ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="6_ngj32"]
 
-[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("main_pause_menu", "loading_screen")]
+[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("main_pause_menu", "loading_screen", "options_menu")]
 process_mode = 3
 script = ExtResource("1_yonvy")
 main_pause_menu = NodePath("Main pause screen")
 loading_screen = NodePath("Loading screen")
+options_menu = NodePath("Options")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1863500190]
+z_index = -2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,6 +24,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_qwnig")
 expand_mode = 1
+stretch_mode = 6
 
 [node name="Main pause screen" type="Control" parent="." unique_id=799880547]
 layout_mode = 3
@@ -27,24 +33,25 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Main pause screen" unique_id=1492110419]
-layout_mode = 0
-offset_left = 369.0
-offset_top = 320.0
-offset_right = 1035.0
-offset_bottom = 815.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 10.0
+anchor_top = 10.0
+anchor_right = 10.0
+anchor_bottom = 10.0
 mouse_filter = 0
 theme_override_constants/separation = 30
 
 [node name="Title" type="Label" parent="Main pause screen/VBoxContainer" unique_id=408344432]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
+theme = ExtResource("3_e2p27")
 text = "Blood for the blood god"
 
 [node name="Continue" type="Button" parent="Main pause screen/VBoxContainer" unique_id=1867105473]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("4_ngj32")
 text = "Continue"
 alignment = 0
 
@@ -52,7 +59,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("4_ngj32")
 text = "Choose Save"
 alignment = 0
 
@@ -60,7 +67,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("4_ngj32")
 text = "New Save"
 alignment = 0
 
@@ -68,7 +75,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("4_ngj32")
 text = "Options
 "
 alignment = 0
@@ -77,7 +84,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("4_ngj32")
 text = "Quit"
 alignment = 0
 
@@ -99,25 +106,51 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.69411767)
 
-[node name="Label" type="Label" parent="Loading screen" unique_id=1207549379]
+[node name="CenterContainer" type="CenterContainer" parent="Loading screen" unique_id=366016950]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.6
-anchor_right = 0.5
-anchor_bottom = 0.6
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Loading screen/CenterContainer" unique_id=801323191]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="Loading screen/CenterContainer/VBoxContainer" unique_id=351154542]
+layout_mode = 2
+texture = ExtResource("3_5jstl")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Loading screen/CenterContainer/VBoxContainer" unique_id=1207549379]
+layout_mode = 2
 theme_override_font_sizes/font_size = 84
 text = "Loading"
 
-[node name="Icon" type="Sprite2D" parent="Loading screen" unique_id=1436420957]
-position = Vector2(1260, 720)
-texture = ExtResource("3_5jstl")
+[node name="Options" parent="." unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons") instance=ExtResource("6_ngj32")]
+visible = false
+elements = {
+"Display": NodePath("Display")
+}
+graphics_buttons = {
+"Lighting": NodePath("Display/VBoxContainer/Lighting"),
+"Preset": NodePath("Display/VBoxContainer/Preset"),
+"Reflections": NodePath("Display/VBoxContainer/Reflections"),
+"Shadows": NodePath("Display/VBoxContainer/Shadows"),
+"Textures": NodePath("Display/VBoxContainer/Textures")
+}
+
+[node name="ColorRect" type="ColorRect" parent="Options" unique_id=1081426863]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6431373)
 
 [connection signal="pressed" from="Main pause screen/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/Choose save" to="." method="_on_choose_save_pressed"]

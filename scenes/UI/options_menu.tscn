@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://bn4jm8v1e4lqv"]
+
+[ext_resource type="Script" uid="uid://bj366vyi6dyqp" path="res://scenes/UI/options.gd" id="1_3t8k5"]
+[ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="2_qgort"]
+
+[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3t8k5")
+elements = {
+"Display": NodePath("Display")
+}
+graphics_buttons = {
+"Lighting": NodePath("Display/VBoxContainer/Lighting"),
+"Preset": NodePath("Display/VBoxContainer/Preset"),
+"Reflections": NodePath("Display/VBoxContainer/Reflections"),
+"Shadows": NodePath("Display/VBoxContainer/Shadows"),
+"Textures": NodePath("Display/VBoxContainer/Textures")
+}
+
+[node name="Top Bar" type="HBoxContainer" parent="." unique_id=110204665]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 120.0
+grow_horizontal = 2
+theme_override_constants/separation = 52
+
+[node name="Graphics" type="Button" parent="Top Bar" unique_id=1483760172]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Display"
+
+[node name="Controls" type="Button" parent="Top Bar" unique_id=1404959051]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Controls"
+
+[node name="Audio" type="Button" parent="Top Bar" unique_id=2019966492]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Audio"
+
+[node name="Display" type="Control" parent="." unique_id=782539]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Graphics" type="VBoxContainer" parent="Display" unique_id=1866361021]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 250.0
+offset_top = 150.0
+offset_right = 557.0
+offset_bottom = 253.0
+
+[node name="graphics" type="Label" parent="Display/Graphics" unique_id=370893822]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Graphics"
+
+[node name="MarginContainer" type="MarginContainer" parent="Display/Graphics" unique_id=2095512771]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+
+[node name="graphics options" type="VBoxContainer" parent="Display/Graphics/MarginContainer" unique_id=902035431]
+layout_mode = 2
+
+[node name="Preset" type="Label" parent="Display/Graphics/MarginContainer/graphics options" unique_id=2025373266]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Preset"
+
+[node name="lighting" type="Label" parent="Display/Graphics/MarginContainer/graphics options" unique_id=1658807064]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Lighting"
+
+[node name="shadows" type="Label" parent="Display/Graphics/MarginContainer/graphics options" unique_id=1886104653]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Shadows"
+
+[node name="textures" type="Label" parent="Display/Graphics/MarginContainer/graphics options" unique_id=716714160]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Textures"
+
+[node name="reflections" type="Label" parent="Display/Graphics/MarginContainer/graphics options" unique_id=2146242256]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Reflections"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Display" unique_id=1780016750]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2300.0
+offset_top = 150.0
+offset_right = -2300.0
+offset_bottom = 320.0
+alignment = 2
+
+[node name="graphics" type="Label" parent="Display/VBoxContainer" unique_id=1514865541]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+
+[node name="Preset" type="OptionButton" parent="Display/VBoxContainer" unique_id=731395992]
+layout_mode = 2
+theme = ExtResource("2_qgort")
+item_count = 3
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Mid"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+
+[node name="Lighting" type="OptionButton" parent="Display/VBoxContainer" unique_id=1521771557]
+layout_mode = 2
+theme = ExtResource("2_qgort")
+item_count = 3
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Mid"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+
+[node name="Shadows" type="OptionButton" parent="Display/VBoxContainer" unique_id=1410559385]
+layout_mode = 2
+theme = ExtResource("2_qgort")
+item_count = 3
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Mid"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+
+[node name="Textures" type="OptionButton" parent="Display/VBoxContainer" unique_id=1339456579]
+layout_mode = 2
+theme = ExtResource("2_qgort")
+item_count = 3
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Mid"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+
+[node name="Reflections" type="OptionButton" parent="Display/VBoxContainer" unique_id=419501110]
+layout_mode = 2
+theme = ExtResource("2_qgort")
+item_count = 3
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Mid"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2

@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://wrtj18w5mu1f"]
 
 [ext_resource type="Script" uid="uid://d0nlws2v3a54y" path="res://scripts/UI/pause_menu.gd" id="1_qo2fb"]
-[ext_resource type="Script" uid="uid://bj366vyi6dyqp" path="res://scenes/UI/options.gd" id="2_bl585"]
+[ext_resource type="Theme" uid="uid://cvsjcv3nfejaf" path="res://Themes/UI-default-small.tres" id="3_feath"]
+[ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_mko1u"]
+[ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="4_feath"]
 
 [node name="Pause Screen" type="CanvasLayer" unique_id=347991870]
 process_mode = 2
 
-[node name="Pause-Menu" type="Control" parent="." unique_id=898858647 node_paths=PackedStringArray("canvas", "options_menu")]
+[node name="Pause-Menu" type="Control" parent="." unique_id=898858647 node_paths=PackedStringArray("canvas", "options_menu", "main_pause_menu")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,11 +18,15 @@ grow_vertical = 2
 script = ExtResource("1_qo2fb")
 canvas = NodePath("..")
 options_menu = NodePath("Options")
+main_pause_menu = NodePath("Main pause screen")
 
 [node name="ColorRect" type="ColorRect" parent="Pause-Menu" unique_id=598198672]
-layout_mode = 0
-offset_right = 2560.0
-offset_bottom = 1440.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0.7019608)
 
 [node name="Main pause screen" type="Control" parent="Pause-Menu" unique_id=1850956402]
@@ -29,24 +35,25 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Pause-Menu/Main pause screen" unique_id=788139854]
-layout_mode = 0
-offset_left = 369.0
-offset_top = 320.0
-offset_right = 1035.0
-offset_bottom = 815.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 10.0
+anchor_top = 10.0
+anchor_right = 10.0
+anchor_bottom = 10.0
 mouse_filter = 0
 theme_override_constants/separation = 30
 
 [node name="Paused" type="Label" parent="Pause-Menu/Main pause screen/VBoxContainer" unique_id=921841453]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
+theme = ExtResource("3_mko1u")
 text = "Paused"
 
 [node name="Continue" type="Button" parent="Pause-Menu/Main pause screen/VBoxContainer" unique_id=762416072]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("3_feath")
 text = "Continue"
 alignment = 0
 
@@ -54,7 +61,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("3_feath")
 text = "Options"
 alignment = 0
 
@@ -62,7 +69,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("3_feath")
 text = "Restart from last checkpoint"
 alignment = 0
 
@@ -70,7 +77,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("3_feath")
 text = "Quit to desktop"
 alignment = 0
 
@@ -78,124 +85,23 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 48
+theme = ExtResource("3_feath")
 text = "Quit to main menu"
 alignment = 0
 
-[node name="Options" type="Control" parent="Pause-Menu" unique_id=1244862160 node_paths=PackedStringArray("elements")]
+[node name="Options" parent="Pause-Menu" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons") instance=ExtResource("4_feath")]
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("2_bl585")
 elements = {
 "Display": NodePath("Display")
 }
-
-[node name="Top Bar" type="HBoxContainer" parent="Pause-Menu/Options" unique_id=40381906]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-offset_left = 120.0
-grow_horizontal = 2
-theme_override_constants/separation = 52
-
-[node name="Graphics" type="Button" parent="Pause-Menu/Options/Top Bar" unique_id=1873388030]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Display"
-
-[node name="Controls" type="Button" parent="Pause-Menu/Options/Top Bar" unique_id=2020444516]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Controls"
-
-[node name="Audio" type="Button" parent="Pause-Menu/Options/Top Bar" unique_id=1524785959]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Audio"
-
-[node name="Display" type="Control" parent="Pause-Menu/Options" unique_id=603577803]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Graphics" type="VBoxContainer" parent="Pause-Menu/Options/Display" unique_id=800452651]
-layout_mode = 1
-anchors_preset = -1
-offset_left = 250.0
-offset_top = 150.0
-offset_right = 557.0
-offset_bottom = 253.0
-
-[node name="graphics" type="Label" parent="Pause-Menu/Options/Display/Graphics" unique_id=113776713]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Graphics"
-
-[node name="MarginContainer" type="MarginContainer" parent="Pause-Menu/Options/Display/Graphics" unique_id=1625378182]
-layout_mode = 2
-theme_override_constants/margin_left = 100
-
-[node name="graphics options" type="VBoxContainer" parent="Pause-Menu/Options/Display/Graphics/MarginContainer" unique_id=1455657940]
-layout_mode = 2
-
-[node name="Preset" type="Label" parent="Pause-Menu/Options/Display/Graphics/MarginContainer/graphics options" unique_id=1879758625]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Preset"
-
-[node name="lighting" type="Label" parent="Pause-Menu/Options/Display/Graphics/MarginContainer/graphics options" unique_id=1222883829]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Lighting"
-
-[node name="shadows" type="Label" parent="Pause-Menu/Options/Display/Graphics/MarginContainer/graphics options" unique_id=581437648]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Shadows"
-
-[node name="textures" type="Label" parent="Pause-Menu/Options/Display/Graphics/MarginContainer/graphics options" unique_id=1135129628]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Textures"
-
-[node name="reflections" type="Label" parent="Pause-Menu/Options/Display/Graphics/MarginContainer/graphics options" unique_id=1314283847]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Reflections"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Pause-Menu/Options/Display" unique_id=1029700874]
-layout_direction = 3
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -2300.0
-offset_top = 150.0
-offset_right = -2300.0
-offset_bottom = 320.0
-alignment = 2
-
-[node name="graphics" type="Label" parent="Pause-Menu/Options/Display/VBoxContainer" unique_id=150802712]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-
-[node name="OptionButton" type="OptionButton" parent="Pause-Menu/Options/Display/VBoxContainer" unique_id=923674976]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-item_count = 3
-popup/item_0/text = "Low"
-popup/item_0/id = 0
-popup/item_0/disabled = true
-popup/item_1/text = "Mid"
-popup/item_1/id = 1
-popup/item_2/text = "High"
-popup/item_2/id = 2
+graphics_buttons = {
+"Lighting": NodePath("Display/VBoxContainer/Lighting"),
+"Preset": NodePath("Display/VBoxContainer/Preset"),
+"Reflections": NodePath("Display/VBoxContainer/Reflections"),
+"Shadows": NodePath("Display/VBoxContainer/Shadows"),
+"Textures": NodePath("Display/VBoxContainer/Textures")
+}
 
 [connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/Continue" to="Pause-Menu" method="_on_continue_pressed"]
 [connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/Options" to="Pause-Menu" method="_on_options_pressed"]
