@@ -25,7 +25,7 @@ func launch_game() -> void:
 	var new_scene = ResourceLoader.load_threaded_get(scene_path)
 	get_tree().change_scene_to_packed(new_scene)
 
-func _on_pause(value) -> void:
+func _on_pause(_value) -> void:
 	if !in_main_menu:
 		options_menu.visible = false
 		main_pause_menu.visible = true

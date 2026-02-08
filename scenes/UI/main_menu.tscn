@@ -28,17 +28,19 @@ stretch_mode = 6
 
 [node name="Main pause screen" type="Control" parent="." unique_id=799880547]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Main pause screen" unique_id=1492110419]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 10.0
-anchor_top = 10.0
-anchor_right = 10.0
-anchor_bottom = 10.0
+anchor_left = 0.14
+anchor_top = 0.2
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 0
 theme_override_constants/separation = 30
 
@@ -136,14 +138,17 @@ elements = {
 "Display": NodePath("Display")
 }
 graphics_buttons = {
-"Aspect Ratio": NodePath("Display/drop down buttons/Aspect Ratio"),
-"Display": NodePath("Display/drop down buttons/Display"),
-"Lighting": NodePath("Display/drop down buttons/Lighting"),
-"Preset": NodePath("Display/drop down buttons/Preset"),
-"Reflections": NodePath("Display/drop down buttons/Reflections"),
-"Resolution": NodePath("Display/drop down buttons/Reso"),
-"Shadows": NodePath("Display/drop down buttons/Shadows"),
-"Textures": NodePath("Display/drop down buttons/Textures")
+"Aspect Ratio": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Aspect Ratio"),
+"Display": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Display"),
+"Lighting": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Lighting"),
+"Preset": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Preset2"),
+"Reflections": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Reflections"),
+"Refresh Rate": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Refresh rate"),
+"Resolution": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Reso"),
+"Shadows": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Shadows"),
+"Textures": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Textures"),
+"VSync": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/VSYNC"),
+"Window Mode": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Window mode")
 }
 
 [node name="ColorRect" type="ColorRect" parent="Options" unique_id=1081426863]
