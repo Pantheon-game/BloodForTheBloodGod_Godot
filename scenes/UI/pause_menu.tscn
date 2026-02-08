@@ -17,7 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qo2fb")
 canvas = NodePath("..")
-options_menu = NodePath("Options")
+options_menu = NodePath("../Options")
 main_pause_menu = NodePath("Main pause screen")
 
 [node name="ColorRect" type="ColorRect" parent="Pause-Menu" unique_id=598198672]
@@ -89,18 +89,22 @@ theme = ExtResource("3_feath")
 text = "Quit to main menu"
 alignment = 0
 
-[node name="Options" parent="Pause-Menu" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons") instance=ExtResource("4_feath")]
+[node name="Options" parent="." unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons") instance=ExtResource("4_feath")]
 visible = false
-layout_mode = 1
 elements = {
+"Audio": NodePath("Audio"),
+"Controls": NodePath("Controls"),
 "Display": NodePath("Display")
 }
 graphics_buttons = {
-"Lighting": NodePath("Display/VBoxContainer/Lighting"),
-"Preset": NodePath("Display/VBoxContainer/Preset"),
-"Reflections": NodePath("Display/VBoxContainer/Reflections"),
-"Shadows": NodePath("Display/VBoxContainer/Shadows"),
-"Textures": NodePath("Display/VBoxContainer/Textures")
+"Aspect Ratio": NodePath("Display/drop down buttons/Aspect Ratio"),
+"Display": NodePath("Display/drop down buttons/Display"),
+"Lighting": NodePath("Display/drop down buttons/Lighting"),
+"Preset": NodePath("Display/drop down buttons/Preset"),
+"Reflections": NodePath("Display/drop down buttons/Reflections"),
+"Resolution": NodePath("Display/drop down buttons/Reso"),
+"Shadows": NodePath("Display/drop down buttons/Shadows"),
+"Textures": NodePath("Display/drop down buttons/Textures")
 }
 
 [connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/Continue" to="Pause-Menu" method="_on_continue_pressed"]

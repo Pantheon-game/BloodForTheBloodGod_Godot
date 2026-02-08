@@ -26,7 +26,6 @@ func launch_game() -> void:
 	get_tree().change_scene_to_packed(new_scene)
 
 func _on_pause(value) -> void:
-	print("Triggered pause")
 	if !in_main_menu:
 		options_menu.visible = false
 		main_pause_menu.visible = true

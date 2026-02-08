@@ -12,14 +12,19 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3t8k5")
 elements = {
+"Audio": NodePath("Audio"),
+"Controls": NodePath("Controls"),
 "Display": NodePath("Display")
 }
 graphics_buttons = {
-"Lighting": NodePath("Display/VBoxContainer/Lighting"),
-"Preset": NodePath("Display/VBoxContainer/Preset"),
-"Reflections": NodePath("Display/VBoxContainer/Reflections"),
-"Shadows": NodePath("Display/VBoxContainer/Shadows"),
-"Textures": NodePath("Display/VBoxContainer/Textures")
+"Aspect Ratio": NodePath("Display/drop down buttons/Aspect Ratio"),
+"Display": NodePath("Display/drop down buttons/Display"),
+"Lighting": NodePath("Display/drop down buttons/Lighting"),
+"Preset": NodePath("Display/drop down buttons/Preset"),
+"Reflections": NodePath("Display/drop down buttons/Reflections"),
+"Resolution": NodePath("Display/drop down buttons/Reso"),
+"Shadows": NodePath("Display/drop down buttons/Shadows"),
+"Textures": NodePath("Display/drop down buttons/Textures")
 }
 
 [node name="Top Bar" type="HBoxContainer" parent="." unique_id=110204665]
@@ -58,6 +63,21 @@ offset_top = 150.0
 offset_right = 557.0
 offset_bottom = 253.0
 
+[node name="Display" type="Label" parent="Display/Graphics" unique_id=296725546]
+layout_mode = 2
+theme = ExtResource("2_qgort")
+text = "Display"
+
+[node name="Reso" type="Label" parent="Display/Graphics" unique_id=1374582283]
+layout_mode = 2
+theme = ExtResource("2_qgort")
+text = "Resolution"
+
+[node name="Aspect ratio" type="Label" parent="Display/Graphics" unique_id=1698866850]
+layout_mode = 2
+theme = ExtResource("2_qgort")
+text = "Aspect Ratio"
+
 [node name="graphics" type="Label" parent="Display/Graphics" unique_id=370893822]
 layout_mode = 2
 theme_override_font_sizes/font_size = 72
@@ -95,7 +115,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 72
 text = "Reflections"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Display" unique_id=1780016750]
+[node name="drop down buttons" type="VBoxContainer" parent="Display" unique_id=1780016750]
 layout_direction = 3
 layout_mode = 1
 anchors_preset = -1
@@ -108,12 +128,37 @@ offset_right = -2300.0
 offset_bottom = 320.0
 alignment = 2
 
-[node name="graphics" type="Label" parent="Display/VBoxContainer" unique_id=1514865541]
+[node name="Display" type="OptionButton" parent="Display/drop down buttons" unique_id=1727079631]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("2_qgort")
+item_count = 1
+popup/item_0/text = "Default"
+popup/item_0/id = 0
+
+[node name="Reso" type="OptionButton" parent="Display/drop down buttons" unique_id=1175426091]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("2_qgort")
+item_count = 1
+popup/item_0/text = "Default"
+popup/item_0/id = 0
+
+[node name="Aspect Ratio" type="OptionButton" parent="Display/drop down buttons" unique_id=2015108491]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("2_qgort")
+item_count = 1
+popup/item_0/text = "Default"
+popup/item_0/id = 0
+
+[node name="graphics" type="Label" parent="Display/drop down buttons" unique_id=1514865541]
 layout_mode = 2
 theme_override_font_sizes/font_size = 72
 
-[node name="Preset" type="OptionButton" parent="Display/VBoxContainer" unique_id=731395992]
+[node name="Preset" type="OptionButton" parent="Display/drop down buttons" unique_id=731395992]
 layout_mode = 2
+size_flags_horizontal = 0
 theme = ExtResource("2_qgort")
 item_count = 3
 popup/item_0/text = "Low"
@@ -123,8 +168,9 @@ popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
 
-[node name="Lighting" type="OptionButton" parent="Display/VBoxContainer" unique_id=1521771557]
+[node name="Lighting" type="OptionButton" parent="Display/drop down buttons" unique_id=1521771557]
 layout_mode = 2
+size_flags_horizontal = 0
 theme = ExtResource("2_qgort")
 item_count = 3
 popup/item_0/text = "Low"
@@ -134,8 +180,9 @@ popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
 
-[node name="Shadows" type="OptionButton" parent="Display/VBoxContainer" unique_id=1410559385]
+[node name="Shadows" type="OptionButton" parent="Display/drop down buttons" unique_id=1410559385]
 layout_mode = 2
+size_flags_horizontal = 0
 theme = ExtResource("2_qgort")
 item_count = 3
 popup/item_0/text = "Low"
@@ -145,8 +192,9 @@ popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
 
-[node name="Textures" type="OptionButton" parent="Display/VBoxContainer" unique_id=1339456579]
+[node name="Textures" type="OptionButton" parent="Display/drop down buttons" unique_id=1339456579]
 layout_mode = 2
+size_flags_horizontal = 0
 theme = ExtResource("2_qgort")
 item_count = 3
 popup/item_0/text = "Low"
@@ -156,8 +204,9 @@ popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
 
-[node name="Reflections" type="OptionButton" parent="Display/VBoxContainer" unique_id=419501110]
+[node name="Reflections" type="OptionButton" parent="Display/drop down buttons" unique_id=419501110]
 layout_mode = 2
+size_flags_horizontal = 0
 theme = ExtResource("2_qgort")
 item_count = 3
 popup/item_0/text = "Low"
@@ -166,3 +215,17 @@ popup/item_1/text = "Mid"
 popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
+
+[node name="Audio" type="Control" parent="." unique_id=1183123855]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Controls" type="Control" parent="." unique_id=499281608]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="Top Bar/Graphics" to="." method="_on_graphics_pressed"]
+[connection signal="pressed" from="Top Bar/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="Top Bar/Audio" to="." method="_on_audio_pressed"]
