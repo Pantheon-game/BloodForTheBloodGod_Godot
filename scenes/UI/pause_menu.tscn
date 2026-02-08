@@ -104,13 +104,15 @@ elements = {
 graphics_buttons = {
 "Aspect Ratio": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Aspect Ratio"),
 "Display": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Display"),
-"Lighting": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Lighting"),
-"Preset": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Preset2"),
-"Reflections": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Reflections"),
+"Lighting": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Lighting"),
+"Preset": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Preset2"),
+"Reflections": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Reflections"),
 "Refresh Rate": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Refresh rate"),
 "Resolution": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Reso"),
-"Shadows": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Shadows"),
-"Textures": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Textures"),
+"Shadows": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Shadows"),
+"Textures": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Textures"),
+"Upscaling": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Upscaling"),
+"Upscaling Quality": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Upscaling quality"),
 "VSync": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/VSYNC"),
 "Window Mode": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Window mode")
 }

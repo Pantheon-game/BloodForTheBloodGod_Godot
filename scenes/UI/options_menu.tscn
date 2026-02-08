@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bj366vyi6dyqp" path="res://scenes/UI/options.gd" id="1_3t8k5"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="2_qgort"]
 
-[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons")]
+[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons", "sharpness_slider", "sharpness_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,16 +19,20 @@ elements = {
 graphics_buttons = {
 "Aspect Ratio": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Aspect Ratio"),
 "Display": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Display"),
-"Lighting": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Lighting"),
-"Preset": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Preset2"),
-"Reflections": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Reflections"),
+"Lighting": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Lighting"),
+"Preset": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Preset2"),
+"Reflections": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Reflections"),
 "Refresh Rate": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Refresh rate"),
 "Resolution": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Reso"),
-"Shadows": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Shadows"),
-"Textures": NodePath("Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options/Textures"),
+"Shadows": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Shadows"),
+"Textures": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Textures"),
+"Upscaling": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Upscaling"),
+"Upscaling Quality": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Upscaling quality"),
 "VSync": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/VSYNC"),
 "Window Mode": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Window mode")
 }
+sharpness_slider = NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Sharpness/sharpness-slide")
+sharpness_label = NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Sharpness/Upscaling sharpness")
 
 [node name="Top Bar" type="HBoxContainer" parent="." unique_id=110204665]
 layout_mode = 1
@@ -171,6 +175,74 @@ popup/item_0/id = 0
 popup/item_1/text = "Off"
 popup/item_1/id = 1
 
+[node name="upscaling" type="Label" parent="Display/ScrollContainer/VBoxContainer/GridContainer" unique_id=1475007059]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "Upscaling (FSR)"
+
+[node name="Upscaling" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/GridContainer" unique_id=1079968050]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("2_qgort")
+item_count = 1
+popup/item_0/text = "Enabled"
+popup/item_0/id = 0
+
+[node name="Quality" type="MarginContainer" parent="Display/ScrollContainer/VBoxContainer/GridContainer" unique_id=836719698]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+
+[node name="upscaling quality" type="Label" parent="Display/ScrollContainer/VBoxContainer/GridContainer/Quality" unique_id=4655632]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "Quality"
+
+[node name="Upscaling quality" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/GridContainer" unique_id=314367177]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("2_qgort")
+item_count = 2
+popup/item_0/text = "On"
+popup/item_0/id = 0
+popup/item_1/text = "Off"
+popup/item_1/id = 1
+
+[node name="sharpness" type="MarginContainer" parent="Display/ScrollContainer/VBoxContainer/GridContainer" unique_id=1836464069]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+
+[node name="Upscaling sharpness" type="Label" parent="Display/ScrollContainer/VBoxContainer/GridContainer/sharpness" unique_id=2053408397]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "Sharpness"
+
+[node name="Sharpness" type="HBoxContainer" parent="Display/ScrollContainer/VBoxContainer/GridContainer" unique_id=1501691857]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="sharpness-slide" type="HSlider" parent="Display/ScrollContainer/VBoxContainer/GridContainer/Sharpness" unique_id=539369165]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+theme = ExtResource("2_qgort")
+max_value = 2.0
+step = 0.1
+
+[node name="Upscaling sharpness" type="Label" parent="Display/ScrollContainer/VBoxContainer/GridContainer/Sharpness" unique_id=623557978]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "2"
+horizontal_alignment = 2
+
 [node name="graphics" type="Label" parent="Display/ScrollContainer/VBoxContainer/GridContainer" unique_id=370893822]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -184,22 +256,22 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 72
 
-[node name="MarginContainer" type="MarginContainer" parent="Display/ScrollContainer/VBoxContainer" unique_id=2095512771]
+[node name="Graphics options" type="MarginContainer" parent="Display/ScrollContainer/VBoxContainer" unique_id=2095512771]
 layout_mode = 2
 theme_override_constants/margin_left = 100
 
-[node name="graphics options" type="GridContainer" parent="Display/ScrollContainer/VBoxContainer/MarginContainer" unique_id=1815223040]
+[node name="graphics options" type="GridContainer" parent="Display/ScrollContainer/VBoxContainer/Graphics options" unique_id=1815223040]
 layout_mode = 2
 columns = 2
 
-[node name="Preset" type="Label" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=2025373266]
+[node name="Preset" type="Label" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=2025373266]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 72
 text = "Preset"
 
-[node name="Preset2" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=731395992]
+[node name="Preset2" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=731395992]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
@@ -211,14 +283,14 @@ popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
 
-[node name="lighting" type="Label" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=1658807064]
+[node name="lighting" type="Label" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=1658807064]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 72
 text = "Lighting"
 
-[node name="Lighting" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=1521771557]
+[node name="Lighting" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=1521771557]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
@@ -230,14 +302,14 @@ popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
 
-[node name="shadows" type="Label" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=1886104653]
+[node name="shadows" type="Label" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=1886104653]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 72
 text = "Shadows"
 
-[node name="Shadows" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=1410559385]
+[node name="Shadows" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=1410559385]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
@@ -249,14 +321,14 @@ popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
 
-[node name="textures" type="Label" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=716714160]
+[node name="textures" type="Label" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=716714160]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 72
 text = "Textures"
 
-[node name="Textures" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=1339456579]
+[node name="Textures" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=1339456579]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
@@ -268,14 +340,14 @@ popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
 
-[node name="reflections" type="Label" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=2146242256]
+[node name="reflections" type="Label" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=2146242256]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 72
 text = "Reflections"
 
-[node name="Reflections" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/MarginContainer/graphics options" unique_id=419501110]
+[node name="Reflections" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=419501110]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")

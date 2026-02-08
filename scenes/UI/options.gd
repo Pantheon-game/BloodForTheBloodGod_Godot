@@ -2,6 +2,8 @@ extends Control
 
 @export var elements : Dictionary[String, Control]
 @export var graphics_buttons : Dictionary[String, OptionButton]
+@export var sharpness_slider : HSlider
+@export var sharpness_label : Label
 
 var current_tab = "Display":
 	set(value):
@@ -51,6 +53,14 @@ const REFRESH_RATE_OPTIONS : Array[int] = [30, 60, 75, 120, 144, 165, 240]
 # Window mode options
 const WINDOW_MODE_NAMES : Array[String] = ["Windowed", "Fullscreen", "Borderless Windowed"]
 
+# FSR 2.2 quality presets
+const FSR_QUALITY_PRESETS : Dictionary = {
+	"Quality": 0.77,
+	"Balanced": 0.67,
+	"Performance": 0.59,
+	"Ultra Performance": 0.5,
+}
+
 # Display tab settings — returns the text displayed on the button
 @onready var display_selected : String:
 	get:
@@ -90,6 +100,8 @@ const WINDOW_MODE_NAMES : Array[String] = ["Windowed", "Fullscreen", "Borderless
 	"Window Mode": func(): _apply_window_mode(),
 	"VSync": func(): _apply_vsync(),
 	"Refresh Rate": func(): _apply_refresh_rate(),
+	"Upscaling": func(): _apply_upscaling(),
+	"Upscaling Quality": func(): _apply_upscaling_quality(),
 }
 
 func _ready() -> void:
@@ -97,7 +109,7 @@ func _ready() -> void:
 	current_display = DisplayServer.get_primary_screen()
 	DisplayServer.window_set_current_screen(current_display)
 
-	# Populate all dropdowns first (so items exist before we try to select them)
+	# Populate all dropdowns first
 	_populate_displays()
 	_build_resolutions_by_aspect()
 	_populate_aspect_ratios()
@@ -105,17 +117,19 @@ func _ready() -> void:
 	_populate_window_modes()
 	_populate_vsync_options()
 	_populate_refresh_rates()
+	_populate_upscaling_options()
+	_populate_upscaling_quality()
+	_setup_sharpness_slider()
 
-	# Try to load saved settings — if no file exists, keep defaults
+	# Try to load saved settings
 	var loaded := _load_settings()
 
 	if not loaded:
-		# Apply defaults: VSync off
 		vsync_enabled = false
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 
 	for i in graphics_buttons:
-		if i not in ["Display", "Resolution", "Aspect Ratio", "Window Mode", "VSync", "Refresh Rate"]:
+		if i not in ["Display", "Resolution", "Aspect Ratio", "Window Mode", "VSync", "Refresh Rate", "Upscaling", "Upscaling Quality"]:
 			if not loaded:
 				graphics_buttons[i].select(graphics_buttons[i].item_count - 1)
 		graphics_buttons[i].item_selected.connect(_on_graphics_change.bind(i))
@@ -132,6 +146,7 @@ func _get_current_settings() -> Dictionary:
 	for key in graphics_buttons:
 		settings[key] = graphics_buttons[key].selected
 	settings["current_display"] = current_display
+	settings["sharpness"] = sharpness_slider.value
 	return settings
 
 func _save_settings() -> void:
@@ -169,7 +184,7 @@ func _load_settings() -> bool:
 		print("Settings file has invalid format.")
 		return false
 
-	# Apply saved display first (so resolutions rebuild for the right monitor)
+	# Apply saved display first
 	if settings.has("current_display"):
 		var saved_display : int = int(settings["current_display"])
 		if saved_display < DisplayServer.get_screen_count():
@@ -191,7 +206,7 @@ func _load_settings() -> bool:
 
 	# Apply all other saved selections
 	for key in settings:
-		if key == "current_display" or key == "Aspect Ratio":
+		if key == "current_display" or key == "Aspect Ratio" or key == "sharpness":
 			continue
 		if not graphics_buttons.has(key):
 			continue
@@ -200,10 +215,15 @@ func _load_settings() -> bool:
 		if saved_index >= 0 and saved_index < btn.item_count:
 			btn.select(saved_index)
 
-	# Now apply all the settings so they actually take effect
+	# Apply saved sharpness
+	if settings.has("sharpness"):
+		sharpness_slider.value = float(settings["sharpness"])
+
+	# Apply all settings
 	_apply_vsync()
 	_apply_refresh_rate()
-	_apply_window_mode() # This also calls _apply_resolution() for windowed mode
+	_apply_upscaling()
+	_apply_window_mode()
 
 	print("Settings loaded from: ", SETTINGS_PATH)
 	return true
@@ -280,8 +300,8 @@ func _set_defaults_from_display() -> void:
 			res_btn.select(i)
 			break
 
-# ────────────────────────────────────────────���─
-#  WINDOW MODE (OptionButton: Windowed / Fullscreen / Borderless)
+# ──────────────────────────────────────────────
+#  WINDOW MODE
 # ──────────────────────────────────────────────
 
 func _populate_window_modes() -> void:
@@ -300,11 +320,11 @@ func _apply_window_mode() -> void:
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			_apply_resolution()
-			_set_resolution_controls_enabled(true)
+			_set_resolution_controls_enabled(true, true)
 		"Fullscreen":
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-			_set_resolution_controls_enabled(false)
+			_set_resolution_controls_enabled(false, false)
 		"Borderless Windowed":
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
@@ -312,16 +332,18 @@ func _apply_window_mode() -> void:
 			var screen_pos := DisplayServer.screen_get_position(current_display)
 			DisplayServer.window_set_size(screen_size)
 			DisplayServer.window_set_position(screen_pos)
-			_set_resolution_controls_enabled(false)
+			_set_resolution_controls_enabled(false, false)
 
+	# Re-apply upscaling so it works in any window mode
+	_apply_upscaling()
 	print("Window mode: ", selected_text)
 
-func _set_resolution_controls_enabled(enabled: bool) -> void:
-	graphics_buttons["Resolution"].disabled = !enabled
-	graphics_buttons["Aspect Ratio"].disabled = !enabled
+func _set_resolution_controls_enabled(resolution_enabled: bool, aspect_ratio_enabled: bool) -> void:
+	graphics_buttons["Resolution"].disabled = !resolution_enabled
+	graphics_buttons["Aspect Ratio"].disabled = !aspect_ratio_enabled
 
 # ──────────────────────────────────────────────
-#  VSYNC (OptionButton: On / Off / Adaptive / Mailbox)
+#  VSYNC
 # ──────────────────────────────────────────────
 
 func _populate_vsync_options() -> void:
@@ -354,7 +376,7 @@ func _apply_vsync() -> void:
 	print("VSync: ", selected_text)
 
 # ──────────────────────────────────────────────
-#  REFRESH RATE LIMITER (OptionButton)
+#  REFRESH RATE LIMITER
 # ──────────────────────────────────────────────
 
 func _populate_refresh_rates() -> void:
@@ -395,6 +417,78 @@ func _apply_refresh_rate() -> void:
 		print("Refresh rate capped to: %d FPS" % fps)
 
 # ──────────────────────────────────────────────
+#  UPSCALING (FSR 2.2)
+# ──────────────────────────────────────────────
+
+func _populate_upscaling_options() -> void:
+	var btn := graphics_buttons["Upscaling"]
+	btn.clear()
+	btn.add_item("Off")
+	btn.add_item("FSR 2.2")
+	btn.select(0) # Default off
+
+func _populate_upscaling_quality() -> void:
+	var btn := graphics_buttons["Upscaling Quality"]
+	btn.clear()
+	for preset_name in FSR_QUALITY_PRESETS:
+		btn.add_item(preset_name)
+	btn.select(0) # Default to Quality
+	# Disabled by default since upscaling starts off
+	btn.disabled = true
+
+func _setup_sharpness_slider() -> void:
+	sharpness_slider.min_value = 0.0
+	sharpness_slider.max_value = 2.0
+	sharpness_slider.step = 0.1
+	sharpness_slider.value = 0.0
+	sharpness_slider.editable = false # Disabled by default since upscaling starts off
+	sharpness_label.text = "0.0"
+	sharpness_slider.value_changed.connect(_on_sharpness_changed)
+
+func _apply_upscaling() -> void:
+	var btn := graphics_buttons["Upscaling"]
+	var selected_text := btn.get_item_text(btn.selected)
+	var viewport := get_viewport()
+
+	if selected_text == "FSR 2.2":
+		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+		_apply_upscaling_quality()
+		viewport.fsr_sharpness = sharpness_slider.value
+		_set_upscaling_controls_enabled(true)
+		print("Upscaling: FSR 2.2 enabled")
+	else:
+		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+		viewport.scaling_3d_scale = 1.0
+		viewport.fsr_sharpness = 0.0
+		_set_upscaling_controls_enabled(false)
+		print("Upscaling: Off (native rendering)")
+
+func _apply_upscaling_quality() -> void:
+	var btn := graphics_buttons["Upscaling Quality"]
+	var selected_text := btn.get_item_text(btn.selected)
+	var viewport := get_viewport()
+
+	# Only apply if upscaling is actually on
+	var upscaling_btn := graphics_buttons["Upscaling"]
+	if upscaling_btn.get_item_text(upscaling_btn.selected) != "FSR 2.2":
+		return
+
+	if FSR_QUALITY_PRESETS.has(selected_text):
+		viewport.scaling_3d_scale = FSR_QUALITY_PRESETS[selected_text]
+		print("Upscaling quality: %s (%.0f%%)" % [selected_text, FSR_QUALITY_PRESETS[selected_text] * 100])
+
+func _on_sharpness_changed(value: float) -> void:
+	sharpness_label.text = "%.1f" % value
+	var upscaling_btn := graphics_buttons["Upscaling"]
+	if upscaling_btn.get_item_text(upscaling_btn.selected) == "FSR 2.2":
+		get_viewport().fsr_sharpness = value
+		print("Sharpness: %.1f" % value)
+
+func _set_upscaling_controls_enabled(enabled: bool) -> void:
+	graphics_buttons["Upscaling Quality"].disabled = !enabled
+	sharpness_slider.editable = enabled
+
+# ──────────────────────────────────────────────
 #  APPLYING DISPLAY SETTINGS
 # ──────────────────────────────────────────────
 
@@ -421,12 +515,18 @@ func _apply_resolution() -> void:
 		return
 	var w := int(parts[0])
 	var h := int(parts[1])
-	DisplayServer.window_set_size(Vector2i(w, h))
-	var screen_pos := DisplayServer.screen_get_position(current_display)
-	var screen_size := DisplayServer.screen_get_size(current_display)
-	var win_pos := screen_pos + (screen_size - Vector2i(w, h)) / 2
-	DisplayServer.window_set_position(win_pos)
 
+	var window_mode := graphics_buttons["Window Mode"]
+	var mode_text := window_mode.get_item_text(window_mode.selected)
+
+	if mode_text == "Windowed":
+		DisplayServer.window_set_size(Vector2i(w, h))
+		var screen_pos := DisplayServer.screen_get_position(current_display)
+		var screen_size := DisplayServer.screen_get_size(current_display)
+		var win_pos := screen_pos + (screen_size - Vector2i(w, h)) / 2
+		DisplayServer.window_set_position(win_pos)
+
+	# Sync aspect ratio dropdown
 	var new_ratio := _snap_to_aspect_ratio(w, h)
 	var ar_btn := graphics_buttons["Aspect Ratio"]
 	if ar_btn.get_item_text(ar_btn.selected) != new_ratio:
