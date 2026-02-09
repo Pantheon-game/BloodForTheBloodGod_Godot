@@ -141,7 +141,7 @@ graphics_buttons = {
 "Aspect Ratio": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Aspect Ratio"),
 "Display": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Display"),
 "Lighting": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Lighting"),
-"Preset": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Preset2"),
+"Preset": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Preset"),
 "Reflections": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Reflections"),
 "Refresh Rate": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Refresh rate"),
 "Resolution": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Reso"),

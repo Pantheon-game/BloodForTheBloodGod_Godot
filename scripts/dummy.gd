@@ -57,7 +57,7 @@ func _attack() -> void:
 	damage_start_timer.start(damage_start)
 
 func _on_parried() -> void:
-	weapon.col_box.disabled = true
+	weapon.col_box.set_deferred("disabled", true)
 	parried = true
 	attack_end_timer.stop()
 	damage_end_timer.stop()

@@ -20,7 +20,7 @@ graphics_buttons = {
 "Aspect Ratio": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Aspect Ratio"),
 "Display": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Display"),
 "Lighting": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Lighting"),
-"Preset": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Preset2"),
+"Preset": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Preset"),
 "Reflections": NodePath("Display/ScrollContainer/VBoxContainer/Graphics options/graphics options/Reflections"),
 "Refresh Rate": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Refresh rate"),
 "Resolution": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Reso"),
@@ -64,6 +64,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Display" unique_id=702910821]
 layout_mode = 1
@@ -94,6 +95,7 @@ text = "Window mode"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 1
 popup/item_0/text = "Default"
 popup/item_0/id = 0
@@ -109,6 +111,7 @@ text = "Display"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 1
 popup/item_0/text = "Default"
 popup/item_0/id = 0
@@ -124,6 +127,7 @@ text = "Resolution"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 1
 popup/item_0/text = "Default"
 popup/item_0/id = 0
@@ -139,6 +143,7 @@ text = "Refresh rate"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 1
 popup/item_0/text = "Default"
 popup/item_0/id = 0
@@ -154,6 +159,7 @@ text = "Aspect Ratio"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 1
 popup/item_0/text = "Default"
 popup/item_0/id = 0
@@ -169,6 +175,7 @@ text = "VSync"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 2
 popup/item_0/text = "On"
 popup/item_0/id = 0
@@ -186,6 +193,7 @@ text = "Upscaling (FSR)"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 1
 popup/item_0/text = "Enabled"
 popup/item_0/id = 0
@@ -205,6 +213,7 @@ text = "Quality"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 2
 popup/item_0/text = "On"
 popup/item_0/id = 0
@@ -264,24 +273,27 @@ theme_override_constants/margin_left = 100
 layout_mode = 2
 columns = 2
 
-[node name="Preset" type="Label" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=2025373266]
+[node name="preset" type="Label" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=2025373266]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 72
 text = "Preset"
 
-[node name="Preset2" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=731395992]
+[node name="Preset" type="OptionButton" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=731395992]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
-item_count = 3
+alignment = 2
+item_count = 4
 popup/item_0/text = "Low"
 popup/item_0/id = 0
 popup/item_1/text = "Mid"
 popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
+popup/item_3/text = "Custom"
+popup/item_3/id = 3
 
 [node name="lighting" type="Label" parent="Display/ScrollContainer/VBoxContainer/Graphics options/graphics options" unique_id=1658807064]
 layout_mode = 2
@@ -294,6 +306,7 @@ text = "Lighting"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 3
 popup/item_0/text = "Low"
 popup/item_0/id = 0
@@ -313,6 +326,7 @@ text = "Shadows"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 3
 popup/item_0/text = "Low"
 popup/item_0/id = 0
@@ -332,6 +346,7 @@ text = "Textures"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 3
 popup/item_0/text = "Low"
 popup/item_0/id = 0
@@ -351,6 +366,7 @@ text = "Reflections"
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_qgort")
+alignment = 2
 item_count = 3
 popup/item_0/text = "Low"
 popup/item_0/id = 0

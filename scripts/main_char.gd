@@ -28,6 +28,7 @@ extends CharacterBody3D
 @export var secondary_hand_anim_tree : AnimationTree
 @export var health_comp : Node3D
 @export var camera : Camera3D
+@export var parry_display : ColorRect
 
 #Movement
 var speed := 12.0
@@ -363,8 +364,8 @@ var sec_disabled = false:
 		secondary.node.visible = not value
 		if (secondaries["hatchet"]["visible"]):
 			secondary.node.visible = not value
-var parry_slow_value = 0.0001 #how much is the time slowed
-var parry_slow_duration_divider = 3
+var parry_slow_value = 0.05 #how much is the time slowed
+var parry_slow_duration_divider = 4
 var parried = false
 var sec_can_atk = true
 var sec_can_switch = true
@@ -637,12 +638,11 @@ func _on_enemy_spawned(enemy) -> void:
 	connect_parry(enemy.weapon)
 
 func _on_parried() -> void:
+	print("Parried that shit")
 	parried = true
+	parry_display.visible = true
 	Engine.time_scale = parry_slow_value
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
-
-#func _on_paused() -> void:
-	#pass
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -755,6 +755,8 @@ func _on_shield_stop_block_timeout() -> void:
 func _on_parry_timer_timeout() -> void:
 	Engine.time_scale = 1
 	parried = false
+	parry_display.visible = false
+	print("Stopped parrying")
 
 func _on_damage_timer_timeout() -> void:
 	weapon.node.col_box.disabled = false

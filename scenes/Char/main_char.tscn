@@ -2181,7 +2181,7 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "two_hand_to_timer", "two_hand_from_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "two_hand_to_timer", "two_hand_from_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera", "parry_display") groups=["player"]]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -2209,6 +2209,7 @@ secondary_hand_anim = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camer
 secondary_hand_anim_tree = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/secondary hand/left_hand_tree")
 health_comp = NodePath("health_comp")
 camera = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D")
+parry_display = NodePath("CanvasLayer/Parry display")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556238490]
 physics_interpolation_mode = 1
@@ -2413,7 +2414,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.09415205, 0.439094, 0.18732724, 0.87363636)
+bones/4/rotation = Quaternion(-0.103974625, 0.4849035, 0.18205874, 0.84906566)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -2895,7 +2896,7 @@ libraries/sword_idle = ExtResource("3_p1xlc")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0032557994, -0.0014757521, 0.0093392795, 0.0094124, 0.00043237009, 0.0033496115, -0.0008981223, 0.00988106, 0.0012482654, -0.33011335, 1.3480568, 0.3460886)
+transform = Transform3D(-0.0042286906, -0.0014757517, 0.008940949, 0.009003697, 0.00043236985, 0.0043297336, -0.0010255412, 0.00988106, 0.0011458858, -0.33011335, 1.3480568, 0.3460886)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -3026,18 +3027,30 @@ visible = false
 [node name="Pause-Menu" parent="." unique_id=798584953 instance=ExtResource("32_b2dvm")]
 visible = false
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=915898165]
+[node name="Dot Container" type="CenterContainer" parent="." unique_id=915898165]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="CenterContainer" unique_id=1942190194]
+[node name="ColorRect" type="ColorRect" parent="Dot Container" unique_id=1942190194]
 z_index = 15
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1552652051]
+
+[node name="Parry display" type="ColorRect" parent="CanvasLayer" unique_id=1818712821]
+visible = false
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9999997, 0.9701565, 0.6823446, 0.7921569)
 
 [connection signal="timeout" from="timers/dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="timers/dash_timer/dash_cooldown" to="." method="_on_dash_cooldown"]

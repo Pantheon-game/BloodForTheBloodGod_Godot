@@ -32,6 +32,8 @@ const STANDARD_ASPECT_RATIOS : Dictionary = {
 # Common resolutions to offer (sorted descending)
 const COMMON_RESOLUTIONS : Array[Vector2i] = [
 	Vector2i(3840, 2160),
+	Vector2i(2880, 1800),
+	Vector2i(2560, 1600),
 	Vector2i(2560, 1440),
 	Vector2i(2560, 1080),
 	Vector2i(1920, 1200),
@@ -87,13 +89,15 @@ const FSR_QUALITY_PRESETS : Dictionary = {
 	get:
 		return graphics_buttons["Textures"].get_item_text(graphics_buttons["Textures"].selected)
 
+const GRAPHICS_PRESET_KEYS : Array[String] = ["Lighting", "Shadows", "Textures", "Reflections"]
+
 # Functions for changing settings
 @onready var graphics_funcs = {
-	"Preset": func(): print(preset),
-	"Lighting": func(): print(lighting),
-	"Reflections": func(): print(reflection),
-	"Shadows": func(): print(shadows),
-	"Textures": func(): print(textures),
+	"Preset": func(): _apply_preset(),
+	"Lighting": func(): _check_custom_preset(),
+	"Reflections": func(): _check_custom_preset(),
+	"Shadows": func(): _check_custom_preset(),
+	"Textures": func(): _check_custom_preset(),
 	"Display": func(): _apply_display(),
 	"Resolution": func(): _apply_resolution(),
 	"Aspect Ratio": func(): _apply_aspect_ratio(),
@@ -487,6 +491,7 @@ func _on_sharpness_changed(value: float) -> void:
 func _set_upscaling_controls_enabled(enabled: bool) -> void:
 	graphics_buttons["Upscaling Quality"].disabled = !enabled
 	sharpness_slider.editable = enabled
+	sharpness_label.modulate.a = 1.0 if enabled else 0.5
 
 # ──────────────────────────────────────────────
 #  APPLYING DISPLAY SETTINGS
@@ -541,6 +546,52 @@ func _apply_aspect_ratio() -> void:
 	_populate_resolutions_for_aspect(ratio_str)
 	_apply_resolution()
 	print("Aspect ratio set to: ", ratio_str)
+
+# ──────────────────────────────────────────────
+#  Graphics settings
+# ──────────────────────────────────────────────
+
+func _apply_preset() -> void:
+	var preset_btn := graphics_buttons["Preset"]
+	var selected_text := preset_btn.get_item_text(preset_btn.selected)
+
+	if selected_text == "Custom":
+		# Custom means the player controls each setting individually
+		print("Preset: Custom")
+		return
+
+	# Find the matching index in each sub-setting that has the same name
+	for key in GRAPHICS_PRESET_KEYS:
+		var btn := graphics_buttons[key]
+		for i in btn.item_count:
+			if btn.get_item_text(i) == selected_text:
+				btn.select(i)
+				break
+
+	print("Preset: %s (applied to all graphics settings)" % selected_text)
+
+func _check_custom_preset() -> void:
+	# If the player manually changes any individual setting,
+	# check if all settings still match the current preset.
+	# If not, switch the preset dropdown to "Custom".
+	var preset_btn := graphics_buttons["Preset"]
+	var current_preset := preset_btn.get_item_text(preset_btn.selected)
+
+	if current_preset == "Custom":
+		return
+
+	# Check if all sub-settings still match the preset name
+	for key in GRAPHICS_PRESET_KEYS:
+		var btn := graphics_buttons[key]
+		var selected_text := btn.get_item_text(btn.selected)
+		if selected_text != current_preset:
+			# Mismatch — switch to Custom
+			for i in preset_btn.item_count:
+				if preset_btn.get_item_text(i) == "Custom":
+					preset_btn.select(i)
+					print("Preset: Custom (manual override)")
+					return
+			break
 
 # ──────────────────────────────────────────────
 #  HELPERS
