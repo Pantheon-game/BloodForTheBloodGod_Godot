@@ -5,17 +5,52 @@ extends Control
 @export var sharpness_slider : HSlider
 @export var sharpness_label : Label
 
+# ──────────────────────────────────────────────
+#  CONFIGURATION
+# ──────────────────────────────────────────────
+
+const THEME_PATH := "res://Themes/UI-default.tres"
+
+# Define the Input Actions you want to appear in the menu.
+# String Value = Single input.
+# Array Value = Multiple inputs for the same action (mapped by index).
+const INPUT_ACTIONS : Dictionary = {
+	"up_forward": "Move Forward",
+	"down_back": "Move Backward",
+	"left": "Move Left",
+	"right": "Move Right",
+	"jump": "Jump",
+	"dash": "Dash",
+	"attack": "Primary attack",
+	"attack secondary": "Secondary attack",
+	"switch primary": "Switch primary",
+	"switch secondary": "Switch secondary",
+	"equip weapon": ["Equip Sword", "Equip Spear", "Equip Axe"],
+	"two hand": "Two hand primary",
+}
+
+# ──────────────────────────────────────────────
+#  VARIABLES
+# ──────────────────────────────────────────────
+
 var current_tab = "Display":
 	set(value):
-		elements[current_tab].visible = false
+		if elements.has(current_tab):
+			elements[current_tab].visible = false
 		current_tab = value
-		elements[current_tab].visible = true
+		if elements.has(current_tab):
+			elements[current_tab].visible = true
 
 # Stored data for resolution/aspect ratio logic
 var resolutions_by_aspect : Dictionary = {}
 var all_resolutions : Array[Vector2i] = []
 var current_display : int = 0
 var vsync_enabled : bool = false
+
+# Remapping variables
+var action_being_remapped : String = ""
+var index_being_remapped : int = -1 # Which specific event index are we changing?
+var button_being_remapped : Button = null
 
 const SETTINGS_PATH := "user://settings.json"
 
@@ -124,6 +159,9 @@ func _ready() -> void:
 	_populate_upscaling_options()
 	_populate_upscaling_quality()
 	_setup_sharpness_slider()
+	
+	# Setup controls tab (Must happen before loading settings)
+	_setup_controls_tab()
 
 	# Try to load saved settings
 	var loaded := _load_settings()
@@ -141,16 +179,164 @@ func _ready() -> void:
 	# Save settings when the options menu becomes invisible
 	visibility_changed.connect(_on_visibility_changed)
 
+func _input(event: InputEvent) -> void:
+	# Handle key remapping
+	if action_being_remapped != "" and button_being_remapped != null:
+		if event is InputEventKey or (event is InputEventMouseButton and event.pressed):
+			
+			# Check for ESCAPE to cancel
+			if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.keycode == KEY_ESCAPE):
+				get_viewport().set_input_as_handled()
+				_cancel_remapping()
+				return
+
+			if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+				pass
+			
+			get_viewport().set_input_as_handled()
+			_finish_remapping(event)
+
+# ──────────────────────────────────────────────
+#  CONTROLS TAB LOGIC
+# ──────────────────────────────────────────────
+
+func _setup_controls_tab() -> void:
+	var tab_root = elements["Controls"]
+	
+	for child in tab_root.get_children():
+		child.queue_free()
+	
+	var custom_theme = load(THEME_PATH)
+	
+	var scroll = ScrollContainer.new()
+	scroll.name = "ControlsScroll"
+	scroll.theme = custom_theme
+	scroll.anchor_left = 0.08
+	scroll.anchor_top = 0.1
+	scroll.anchor_right = 0.92
+	scroll.anchor_bottom = 1.0
+	tab_root.add_child(scroll)
+	
+	var grid = GridContainer.new()
+	grid.name = "ControlsGrid"
+	grid.theme = custom_theme
+	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 20)
+	grid.add_theme_constant_override("v_separation", 10)
+	scroll.add_child(grid)
+
+	# Populate Grid
+	for action_name in INPUT_ACTIONS:
+		var raw_value = INPUT_ACTIONS[action_name]
+		
+		# If value is an Array, we create multiple rows (one for each index)
+		if raw_value is Array:
+			for i in range(raw_value.size()):
+				var readable_name = raw_value[i]
+				_create_control_row(grid, custom_theme, action_name, readable_name, i)
+		# If value is a String, we create one row (index 0)
+		elif raw_value is String:
+			_create_control_row(grid, custom_theme, action_name, raw_value, 0)
+
+func _create_control_row(parent: Control, theme: Theme, action_name: String, readable_name: String, event_index: int) -> void:
+	# --- Column 1: Label ---
+	var lbl = Label.new()
+	lbl.text = readable_name
+	lbl.theme = theme
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(lbl)
+	
+	# --- Column 2: Button ---
+	var btn = Button.new()
+	# Name needs index to be unique now
+	btn.name = "Btn_" + action_name + "_" + str(event_index)
+	btn.theme = theme
+	btn.text = _get_input_text(action_name, event_index)
+	btn.size_flags_horizontal = Control.SIZE_SHRINK_END 
+	btn.custom_minimum_size = Vector2(200, 0) 
+	btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	
+	# Bind both the action name and the specific index
+	btn.pressed.connect(_on_remap_button_pressed.bind(action_name, event_index, btn))
+	parent.add_child(btn)
+
+func _get_clean_event_text(event: InputEvent) -> String:
+	var txt = event.as_text()
+	txt = txt.replace(" (Physical)", "")
+	txt = txt.replace(" - Physical", "")
+	txt = txt.replace("Physical", "")
+	txt = txt.trim_suffix(" -")
+	txt = txt.trim_suffix("-")
+	return txt.strip_edges()
+
+func _get_input_text(action_name: String, index: int) -> String:
+	var events = InputMap.action_get_events(action_name)
+	if events.size() > index:
+		return _get_clean_event_text(events[index])
+	return "Unbound"
+
+func _on_remap_button_pressed(action_name: String, index: int, btn: Button) -> void:
+	if action_being_remapped != "":
+		_cancel_remapping()
+		
+	action_being_remapped = action_name
+	index_being_remapped = index
+	button_being_remapped = btn
+	btn.text = "Press any key..."
+	btn.release_focus()
+
+func _finish_remapping(event: InputEvent) -> void:
+	# Get all existing events for this action
+	var events = InputMap.action_get_events(action_being_remapped)
+	
+	# If the array isn't big enough for this index, pad it (shouldn't happen with valid defaults)
+	while events.size() <= index_being_remapped:
+		# Just add a placeholder or the new event if it was empty
+		events.append(event) # This might be logically weird if jumping indices, but usually fine
+		
+	# Update the specific index
+	events[index_being_remapped] = event
+	
+	# Clear and Rebuild the InputMap for this action
+	InputMap.action_erase_events(action_being_remapped)
+	for e in events:
+		InputMap.action_add_event(action_being_remapped, e)
+		
+	button_being_remapped.text = _get_clean_event_text(event)
+	
+	action_being_remapped = ""
+	index_being_remapped = -1
+	button_being_remapped = null
+
+func _cancel_remapping() -> void:
+	if button_being_remapped:
+		button_being_remapped.text = _get_input_text(action_being_remapped, index_being_remapped)
+	action_being_remapped = ""
+	index_being_remapped = -1
+	button_being_remapped = null
+
 # ──────────────────────────────────────────────
 #  SAVE / LOAD SETTINGS
 # ──────────────────────────────────────────────
 
 func _get_current_settings() -> Dictionary:
 	var settings := {}
+	
 	for key in graphics_buttons:
 		settings[key] = graphics_buttons[key].selected
 	settings["current_display"] = current_display
 	settings["sharpness"] = sharpness_slider.value
+	
+	# Controls (Save ALL events for every action)
+	var controls_data = {}
+	for action in INPUT_ACTIONS:
+		var events = InputMap.action_get_events(action)
+		controls_data[action] = events
+	
+	settings["controls"] = var_to_str(controls_data)
 	return settings
 
 func _save_settings() -> void:
@@ -200,7 +386,7 @@ func _load_settings() -> bool:
 			_set_defaults_from_display()
 			_populate_refresh_rates()
 
-	# Apply saved aspect ratio first so resolutions populate correctly
+	# Apply saved aspect ratio
 	if settings.has("Aspect Ratio"):
 		var ar_index : int = int(settings["Aspect Ratio"])
 		var ar_btn := graphics_buttons["Aspect Ratio"]
@@ -208,9 +394,9 @@ func _load_settings() -> bool:
 			ar_btn.select(ar_index)
 			_populate_resolutions_for_aspect(ar_btn.get_item_text(ar_index))
 
-	# Apply all other saved selections
+	# Apply all other graphics selections
 	for key in settings:
-		if key == "current_display" or key == "Aspect Ratio" or key == "sharpness":
+		if key in ["current_display", "Aspect Ratio", "sharpness", "controls"]:
 			continue
 		if not graphics_buttons.has(key):
 			continue
@@ -223,7 +409,19 @@ func _load_settings() -> bool:
 	if settings.has("sharpness"):
 		sharpness_slider.value = float(settings["sharpness"])
 
-	# Apply all settings
+	# Apply Controls
+	if settings.has("controls"):
+		var controls_data = str_to_var(settings["controls"])
+		if controls_data is Dictionary:
+			for action in controls_data:
+				if InputMap.has_action(action):
+					var saved_events = controls_data[action]
+					if saved_events is Array:
+						InputMap.action_erase_events(action)
+						for e in saved_events:
+							InputMap.action_add_event(action, e)
+			_refresh_controls_ui()
+
 	_apply_vsync()
 	_apply_refresh_rate()
 	_apply_upscaling()
@@ -232,8 +430,34 @@ func _load_settings() -> bool:
 	print("Settings loaded from: ", SETTINGS_PATH)
 	return true
 
+func _refresh_controls_ui() -> void:
+	var tab = elements["Controls"]
+	var scroll = tab.get_node_or_null("ControlsScroll")
+	if not scroll: return
+	var grid = scroll.get_node_or_null("ControlsGrid")
+	if not grid: return
+		
+	for child in grid.get_children():
+		if child is Button:
+			# Name format is "Btn_actionname_index"
+			var parts = child.name.split("_")
+			# Since action names might contain underscores (e.g. move_forward), 
+			# we can't just take parts[1]. We need to reconstruct.
+			
+			# "Btn" is index 0. The last part is the index.
+			# Everything in between is the action name.
+			if parts.size() >= 3:
+				var index = int(parts[parts.size()-1])
+				var action_name_parts = parts.slice(1, parts.size()-1)
+				var action_name = "_".join(action_name_parts)
+				
+				if INPUT_ACTIONS.has(action_name):
+					child.text = _get_input_text(action_name, index)
+
 func _on_visibility_changed() -> void:
 	if not visible:
+		if action_being_remapped != "":
+			_cancel_remapping()
 		_save_settings()
 
 # ──────────────────────────────────────────────
@@ -549,7 +773,7 @@ func _apply_aspect_ratio() -> void:
 
 # ──────────────────────────────────────────────
 #  Graphics settings
-# ──────────────────────────────────────────────
+# ───────────────────────────────��──────────────
 
 func _apply_preset() -> void:
 	var preset_btn := graphics_buttons["Preset"]
