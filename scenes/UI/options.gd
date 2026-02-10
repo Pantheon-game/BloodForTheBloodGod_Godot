@@ -5,15 +5,18 @@ extends Control
 @export var sharpness_slider : HSlider
 @export var sharpness_label : Label
 
+# New Audio Exports
+@export var audio_sliders : Dictionary[String, HSlider]
+@export var audio_labels : Dictionary[String, Label]
+
 # ──────────────────────────────────────────────
 #  CONFIGURATION
 # ──────────────────────────────────────────────
 
 const THEME_PATH := "res://Themes/UI-default.tres"
+const AUDIO_BUSES : Array[String] = ["Master", "Music", "Sound", "Voicelines"]
 
 # Define the Input Actions you want to appear in the menu.
-# String Value = Single input.
-# Array Value = Multiple inputs for the same action (mapped by index).
 const INPUT_ACTIONS : Dictionary = {
 	"up_forward": "Move Forward",
 	"down_back": "Move Backward",
@@ -49,7 +52,7 @@ var vsync_enabled : bool = false
 
 # Remapping variables
 var action_being_remapped : String = ""
-var index_being_remapped : int = -1 # Which specific event index are we changing?
+var index_being_remapped : int = -1
 var button_being_remapped : Button = null
 
 const SETTINGS_PATH := "user://settings.json"
@@ -163,6 +166,9 @@ func _ready() -> void:
 	# Setup controls tab (Must happen before loading settings)
 	_setup_controls_tab()
 
+	# Setup audio sliders
+	_setup_audio()
+
 	# Try to load saved settings
 	var loaded := _load_settings()
 
@@ -195,6 +201,53 @@ func _input(event: InputEvent) -> void:
 			
 			get_viewport().set_input_as_handled()
 			_finish_remapping(event)
+
+# ──────────────────────────────────────────────
+#  AUDIO LOGIC
+# ──────────────────────────────────────────────
+
+func _setup_audio() -> void:
+	for bus_name in AUDIO_BUSES:
+		if audio_sliders.has(bus_name):
+			var slider = audio_sliders[bus_name]
+			
+			# Configure slider
+			slider.min_value = 0
+			slider.max_value = 100
+			slider.step = 1
+			
+			# Set initial position based on current AudioServer state
+			var bus_idx = AudioServer.get_bus_index(bus_name)
+			if bus_idx != -1:
+				var db = AudioServer.get_bus_volume_db(bus_idx)
+				var linear = db_to_linear(db) * 100
+				# If muted, linear is effectively 0
+				if AudioServer.is_bus_mute(bus_idx):
+					linear = 0.0
+				
+				slider.value = linear
+				_update_audio_label(bus_name, linear)
+			
+			# Connect signal
+			if not slider.value_changed.is_connected(_on_audio_slider_changed):
+				slider.value_changed.connect(_on_audio_slider_changed.bind(bus_name))
+
+func _on_audio_slider_changed(value: float, bus_name: String) -> void:
+	_update_audio_label(bus_name, value)
+	
+	var bus_idx = AudioServer.get_bus_index(bus_name)
+	if bus_idx != -1:
+		if value <= 0:
+			AudioServer.set_bus_mute(bus_idx, true)
+		else:
+			AudioServer.set_bus_mute(bus_idx, false)
+			# Convert 0-100 linear range to Decibels
+			var db = linear_to_db(value / 100.0)
+			AudioServer.set_bus_volume_db(bus_idx, db)
+
+func _update_audio_label(bus_name: String, value: float) -> void:
+	if audio_labels.has(bus_name):
+		audio_labels[bus_name].text = str(int(value))
 
 # ──────────────────────────────────────────────
 #  CONTROLS TAB LOGIC
@@ -231,12 +284,10 @@ func _setup_controls_tab() -> void:
 	for action_name in INPUT_ACTIONS:
 		var raw_value = INPUT_ACTIONS[action_name]
 		
-		# If value is an Array, we create multiple rows (one for each index)
 		if raw_value is Array:
 			for i in range(raw_value.size()):
 				var readable_name = raw_value[i]
 				_create_control_row(grid, custom_theme, action_name, readable_name, i)
-		# If value is a String, we create one row (index 0)
 		elif raw_value is String:
 			_create_control_row(grid, custom_theme, action_name, raw_value, 0)
 
@@ -251,15 +302,12 @@ func _create_control_row(parent: Control, theme: Theme, action_name: String, rea
 	
 	# --- Column 2: Button ---
 	var btn = Button.new()
-	# Name needs index to be unique now
 	btn.name = "Btn_" + action_name + "_" + str(event_index)
 	btn.theme = theme
 	btn.text = _get_input_text(action_name, event_index)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_END 
 	btn.custom_minimum_size = Vector2(200, 0) 
 	btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	
-	# Bind both the action name and the specific index
 	btn.pressed.connect(_on_remap_button_pressed.bind(action_name, event_index, btn))
 	parent.add_child(btn)
 
@@ -289,18 +337,12 @@ func _on_remap_button_pressed(action_name: String, index: int, btn: Button) -> v
 	btn.release_focus()
 
 func _finish_remapping(event: InputEvent) -> void:
-	# Get all existing events for this action
 	var events = InputMap.action_get_events(action_being_remapped)
-	
-	# If the array isn't big enough for this index, pad it (shouldn't happen with valid defaults)
 	while events.size() <= index_being_remapped:
-		# Just add a placeholder or the new event if it was empty
-		events.append(event) # This might be logically weird if jumping indices, but usually fine
+		events.append(event)
 		
-	# Update the specific index
 	events[index_being_remapped] = event
 	
-	# Clear and Rebuild the InputMap for this action
 	InputMap.action_erase_events(action_being_remapped)
 	for e in events:
 		InputMap.action_add_event(action_being_remapped, e)
@@ -325,18 +367,26 @@ func _cancel_remapping() -> void:
 func _get_current_settings() -> Dictionary:
 	var settings := {}
 	
+	# Graphics
 	for key in graphics_buttons:
 		settings[key] = graphics_buttons[key].selected
 	settings["current_display"] = current_display
 	settings["sharpness"] = sharpness_slider.value
 	
-	# Controls (Save ALL events for every action)
+	# Audio
+	var audio_data = {}
+	for bus in AUDIO_BUSES:
+		if audio_sliders.has(bus):
+			audio_data[bus] = audio_sliders[bus].value
+	settings["audio"] = audio_data
+	
+	# Controls
 	var controls_data = {}
 	for action in INPUT_ACTIONS:
 		var events = InputMap.action_get_events(action)
 		controls_data[action] = events
-	
 	settings["controls"] = var_to_str(controls_data)
+	
 	return settings
 
 func _save_settings() -> void:
@@ -396,7 +446,7 @@ func _load_settings() -> bool:
 
 	# Apply all other graphics selections
 	for key in settings:
-		if key in ["current_display", "Aspect Ratio", "sharpness", "controls"]:
+		if key in ["current_display", "Aspect Ratio", "sharpness", "controls", "audio"]:
 			continue
 		if not graphics_buttons.has(key):
 			continue
@@ -408,6 +458,15 @@ func _load_settings() -> bool:
 	# Apply saved sharpness
 	if settings.has("sharpness"):
 		sharpness_slider.value = float(settings["sharpness"])
+
+	# Apply Audio
+	if settings.has("audio"):
+		var audio_data = settings["audio"]
+		if audio_data is Dictionary:
+			for bus in audio_data:
+				if audio_sliders.has(bus):
+					# This will trigger the value_changed signal and update audio server
+					audio_sliders[bus].value = float(audio_data[bus])
 
 	# Apply Controls
 	if settings.has("controls"):
@@ -441,11 +500,6 @@ func _refresh_controls_ui() -> void:
 		if child is Button:
 			# Name format is "Btn_actionname_index"
 			var parts = child.name.split("_")
-			# Since action names might contain underscores (e.g. move_forward), 
-			# we can't just take parts[1]. We need to reconstruct.
-			
-			# "Btn" is index 0. The last part is the index.
-			# Everything in between is the action name.
 			if parts.size() >= 3:
 				var index = int(parts[parts.size()-1])
 				var action_name_parts = parts.slice(1, parts.size()-1)
@@ -773,7 +827,7 @@ func _apply_aspect_ratio() -> void:
 
 # ──────────────────────────────────────────────
 #  Graphics settings
-# ───────────────────────────────��──────────────
+# ──────────────────────────────────────────────
 
 func _apply_preset() -> void:
 	var preset_btn := graphics_buttons["Preset"]

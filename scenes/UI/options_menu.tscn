@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bj366vyi6dyqp" path="res://scenes/UI/options.gd" id="1_3t8k5"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="2_qgort"]
 
-[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons", "sharpness_slider", "sharpness_label")]
+[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons", "sharpness_slider", "sharpness_label", "audio_sliders", "audio_labels")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,6 +33,18 @@ graphics_buttons = {
 }
 sharpness_slider = NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Sharpness/sharpness-slide")
 sharpness_label = NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Sharpness/Upscaling sharpness")
+audio_sliders = {
+"Master": NodePath("Audio/ScrollContainer/GridContainer/Master/master-slider"),
+"Music": NodePath("Audio/ScrollContainer/GridContainer/Music/music-slider"),
+"Sound": NodePath("Audio/ScrollContainer/GridContainer/Sound Effects/sound-slider"),
+"Voicelines": NodePath("Audio/ScrollContainer/GridContainer/Voicelines/voicelines-slider")
+}
+audio_labels = {
+"Master": NodePath("Audio/ScrollContainer/GridContainer/Master/master-value"),
+"Music": NodePath("Audio/ScrollContainer/GridContainer/Music/music-value"),
+"Sound": NodePath("Audio/ScrollContainer/GridContainer/Sound Effects/sound-value"),
+"Voicelines": NodePath("Audio/ScrollContainer/GridContainer/Voicelines/voicelines-value")
+}
 
 [node name="Top Bar" type="HBoxContainer" parent="." unique_id=110204665]
 layout_mode = 1
@@ -58,6 +70,7 @@ theme_override_font_sizes/font_size = 72
 text = "Audio"
 
 [node name="Display" type="Control" parent="." unique_id=782539]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -383,6 +396,129 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Audio" unique_id=1787773661]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.1
+anchor_right = 0.92
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="Audio/ScrollContainer" unique_id=1071612194]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+
+[node name="master" type="Label" parent="Audio/ScrollContainer/GridContainer" unique_id=1481999874]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "Master"
+
+[node name="Master" type="HBoxContainer" parent="Audio/ScrollContainer/GridContainer" unique_id=909344365]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="master-slider" type="HSlider" parent="Audio/ScrollContainer/GridContainer/Master" unique_id=1586822984]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+theme = ExtResource("2_qgort")
+
+[node name="master-value" type="Label" parent="Audio/ScrollContainer/GridContainer/Master" unique_id=1699095146]
+custom_minimum_size = Vector2(169, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "2"
+horizontal_alignment = 2
+
+[node name="music" type="Label" parent="Audio/ScrollContainer/GridContainer" unique_id=2100120008]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "Music"
+
+[node name="Music" type="HBoxContainer" parent="Audio/ScrollContainer/GridContainer" unique_id=1748533397]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="music-slider" type="HSlider" parent="Audio/ScrollContainer/GridContainer/Music" unique_id=995190336]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+theme = ExtResource("2_qgort")
+
+[node name="music-value" type="Label" parent="Audio/ScrollContainer/GridContainer/Music" unique_id=1413876926]
+custom_minimum_size = Vector2(169, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "2"
+horizontal_alignment = 2
+
+[node name="sound effects" type="Label" parent="Audio/ScrollContainer/GridContainer" unique_id=1681603626]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "Sound effects"
+
+[node name="Sound Effects" type="HBoxContainer" parent="Audio/ScrollContainer/GridContainer" unique_id=788267715]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="sound-slider" type="HSlider" parent="Audio/ScrollContainer/GridContainer/Sound Effects" unique_id=1774372214]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+theme = ExtResource("2_qgort")
+
+[node name="sound-value" type="Label" parent="Audio/ScrollContainer/GridContainer/Sound Effects" unique_id=530845166]
+custom_minimum_size = Vector2(169, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "2"
+horizontal_alignment = 2
+
+[node name="voicelines" type="Label" parent="Audio/ScrollContainer/GridContainer" unique_id=1411864006]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "Voicelines"
+
+[node name="Voicelines" type="HBoxContainer" parent="Audio/ScrollContainer/GridContainer" unique_id=2082652963]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="voicelines-slider" type="HSlider" parent="Audio/ScrollContainer/GridContainer/Voicelines" unique_id=1010445833]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+theme = ExtResource("2_qgort")
+
+[node name="voicelines-value" type="Label" parent="Audio/ScrollContainer/GridContainer/Voicelines" unique_id=1395445044]
+custom_minimum_size = Vector2(169, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_qgort")
+text = "2"
+horizontal_alignment = 2
 
 [node name="Controls" type="Control" parent="." unique_id=499281608]
 layout_mode = 1
