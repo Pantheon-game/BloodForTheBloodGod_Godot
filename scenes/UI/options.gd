@@ -5,7 +5,7 @@ extends Control
 @export var sharpness_slider : HSlider
 @export var sharpness_label : Label
 
-# New Audio Exports
+# Audio Exports
 @export var audio_sliders : Dictionary[String, HSlider]
 @export var audio_labels : Dictionary[String, Label]
 
@@ -36,13 +36,18 @@ const INPUT_ACTIONS : Dictionary = {
 #  VARIABLES
 # ──────────────────────────────────────────────
 
+# FIXED: Brute-force visibility update to prevent ghosting/desyncs
 var current_tab = "Display":
 	set(value):
-		if elements.has(current_tab):
-			elements[current_tab].visible = false
 		current_tab = value
-		if elements.has(current_tab):
-			elements[current_tab].visible = true
+		# Wait until ready to avoid errors during initialization
+		if not is_node_ready(): 
+			return
+		
+		# Loop through ALL tabs to ensure only the selected one is visible
+		for key in elements:
+			if elements[key]:
+				elements[key].visible = (key == current_tab)
 
 # Stored data for resolution/aspect ratio logic
 var resolutions_by_aspect : Dictionary = {}
@@ -54,6 +59,9 @@ var vsync_enabled : bool = false
 var action_being_remapped : String = ""
 var index_being_remapped : int = -1
 var button_being_remapped : Button = null
+
+# Confirmation Popup Reference
+var reset_confirmation_overlay : Control = null
 
 const SETTINGS_PATH := "user://settings.json"
 
@@ -150,8 +158,8 @@ func _ready() -> void:
 	# Move window to the primary display on startup
 	current_display = DisplayServer.get_primary_screen()
 	DisplayServer.window_set_current_screen(current_display)
-
-	# Populate all dropdowns first
+	
+	# Setup UI parts
 	_populate_displays()
 	_build_resolutions_by_aspect()
 	_populate_aspect_ratios()
@@ -163,11 +171,12 @@ func _ready() -> void:
 	_populate_upscaling_quality()
 	_setup_sharpness_slider()
 	
-	# Setup controls tab (Must happen before loading settings)
 	_setup_controls_tab()
-
-	# Setup audio sliders
 	_setup_audio()
+	_create_reset_confirmation_ui() 
+
+	# Force update the visible tab to ensure clean state
+	self.current_tab = current_tab
 
 	# Try to load saved settings
 	var loaded := _load_settings()
@@ -186,11 +195,22 @@ func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed)
 
 func _input(event: InputEvent) -> void:
-	# Handle key remapping
+	# 1. Handle Confirmation Popup Input Priority
+	if reset_confirmation_overlay and reset_confirmation_overlay.visible:
+		if event.is_action_pressed("ui_accept"): 
+			get_viewport().set_input_as_handled()
+			_on_reset_confirm_pressed()
+			return
+		elif event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.keycode == KEY_ESCAPE):
+			get_viewport().set_input_as_handled()
+			_on_reset_cancel_pressed()
+			return
+		return
+
+	# 2. Handle Key Remapping
 	if action_being_remapped != "" and button_being_remapped != null:
 		if event is InputEventKey or (event is InputEventMouseButton and event.pressed):
 			
-			# Check for ESCAPE to cancel
 			if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.keycode == KEY_ESCAPE):
 				get_viewport().set_input_as_handled()
 				_cancel_remapping()
@@ -210,38 +230,31 @@ func _setup_audio() -> void:
 	for bus_name in AUDIO_BUSES:
 		if audio_sliders.has(bus_name):
 			var slider = audio_sliders[bus_name]
-			
-			# Configure slider
 			slider.min_value = 0
 			slider.max_value = 100
 			slider.step = 1
 			
-			# Set initial position based on current AudioServer state
 			var bus_idx = AudioServer.get_bus_index(bus_name)
 			if bus_idx != -1:
 				var db = AudioServer.get_bus_volume_db(bus_idx)
 				var linear = db_to_linear(db) * 100
-				# If muted, linear is effectively 0
 				if AudioServer.is_bus_mute(bus_idx):
 					linear = 0.0
 				
 				slider.value = linear
 				_update_audio_label(bus_name, linear)
 			
-			# Connect signal
 			if not slider.value_changed.is_connected(_on_audio_slider_changed):
 				slider.value_changed.connect(_on_audio_slider_changed.bind(bus_name))
 
 func _on_audio_slider_changed(value: float, bus_name: String) -> void:
 	_update_audio_label(bus_name, value)
-	
 	var bus_idx = AudioServer.get_bus_index(bus_name)
 	if bus_idx != -1:
 		if value <= 0:
 			AudioServer.set_bus_mute(bus_idx, true)
 		else:
 			AudioServer.set_bus_mute(bus_idx, false)
-			# Convert 0-100 linear range to Decibels
 			var db = linear_to_db(value / 100.0)
 			AudioServer.set_bus_volume_db(bus_idx, db)
 
@@ -280,19 +293,29 @@ func _setup_controls_tab() -> void:
 	grid.add_theme_constant_override("v_separation", 10)
 	scroll.add_child(grid)
 
-	# Populate Grid
 	for action_name in INPUT_ACTIONS:
 		var raw_value = INPUT_ACTIONS[action_name]
-		
 		if raw_value is Array:
 			for i in range(raw_value.size()):
 				var readable_name = raw_value[i]
 				_create_control_row(grid, custom_theme, action_name, readable_name, i)
 		elif raw_value is String:
 			_create_control_row(grid, custom_theme, action_name, raw_value, 0)
+	
+	var spacer = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(spacer)
+	
+	var reset_btn = Button.new()
+	reset_btn.name = "Btn_ResetControls"
+	reset_btn.theme = custom_theme
+	reset_btn.text = "Reset to Default"
+	reset_btn.size_flags_horizontal = Control.SIZE_SHRINK_END 
+	reset_btn.custom_minimum_size = Vector2(200, 0) 
+	reset_btn.pressed.connect(_on_reset_controls_pressed)
+	grid.add_child(reset_btn)
 
 func _create_control_row(parent: Control, theme: Theme, action_name: String, readable_name: String, event_index: int) -> void:
-	# --- Column 1: Label ---
 	var lbl = Label.new()
 	lbl.text = readable_name
 	lbl.theme = theme
@@ -300,7 +323,6 @@ func _create_control_row(parent: Control, theme: Theme, action_name: String, rea
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(lbl)
 	
-	# --- Column 2: Button ---
 	var btn = Button.new()
 	btn.name = "Btn_" + action_name + "_" + str(event_index)
 	btn.theme = theme
@@ -329,7 +351,6 @@ func _get_input_text(action_name: String, index: int) -> String:
 func _on_remap_button_pressed(action_name: String, index: int, btn: Button) -> void:
 	if action_being_remapped != "":
 		_cancel_remapping()
-		
 	action_being_remapped = action_name
 	index_being_remapped = index
 	button_being_remapped = btn
@@ -340,7 +361,6 @@ func _finish_remapping(event: InputEvent) -> void:
 	var events = InputMap.action_get_events(action_being_remapped)
 	while events.size() <= index_being_remapped:
 		events.append(event)
-		
 	events[index_being_remapped] = event
 	
 	InputMap.action_erase_events(action_being_remapped)
@@ -348,7 +368,6 @@ func _finish_remapping(event: InputEvent) -> void:
 		InputMap.action_add_event(action_being_remapped, e)
 		
 	button_being_remapped.text = _get_clean_event_text(event)
-	
 	action_being_remapped = ""
 	index_being_remapped = -1
 	button_being_remapped = null
@@ -359,6 +378,76 @@ func _cancel_remapping() -> void:
 	action_being_remapped = ""
 	index_being_remapped = -1
 	button_being_remapped = null
+
+# ──────────────────────────────────────────────
+#  RESET CONFIRMATION POPUP
+# ──────────────────────────────────────────────
+
+func _create_reset_confirmation_ui() -> void:
+	var custom_theme = load(THEME_PATH)
+	
+	reset_confirmation_overlay = ColorRect.new()
+	reset_confirmation_overlay.name = "ResetOverlay"
+	reset_confirmation_overlay.color = Color(0, 0, 0, 0.6)
+	reset_confirmation_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	reset_confirmation_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	reset_confirmation_overlay.visible = false
+	reset_confirmation_overlay.z_index = 10 
+	add_child(reset_confirmation_overlay)
+	
+	var center_cont = CenterContainer.new()
+	center_cont.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center_cont.mouse_filter = Control.MOUSE_FILTER_IGNORE 
+	reset_confirmation_overlay.add_child(center_cont)
+	
+	var panel = PanelContainer.new()
+	panel.theme = custom_theme
+	center_cont.add_child(panel)
+	
+	var vbox = VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 20)
+	vbox.custom_minimum_size = Vector2(300, 100)
+	panel.add_child(vbox)
+	
+	var lbl = Label.new()
+	lbl.text = "Reset all controls to default?\n(Press Enter to Confirm, Esc to Cancel)"
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.theme = custom_theme
+	vbox.add_child(lbl)
+	
+	var hbox = HBoxContainer.new()
+	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	hbox.add_theme_constant_override("separation", 100)
+	vbox.add_child(hbox)
+	
+	var btn_yes = Button.new()
+	btn_yes.text = "Yes"
+	btn_yes.custom_minimum_size = Vector2(80, 0)
+	btn_yes.theme = custom_theme
+	btn_yes.pressed.connect(_on_reset_confirm_pressed)
+	hbox.add_child(btn_yes)
+	
+	var btn_no = Button.new()
+	btn_no.text = "No"
+	btn_no.custom_minimum_size = Vector2(80, 0)
+	btn_no.theme = custom_theme
+	btn_no.pressed.connect(_on_reset_cancel_pressed)
+	hbox.add_child(btn_no)
+
+func _on_reset_controls_pressed() -> void:
+	if reset_confirmation_overlay:
+		reset_confirmation_overlay.visible = true
+
+func _on_reset_confirm_pressed() -> void:
+	InputMap.load_from_project_settings()
+	_refresh_controls_ui()
+	_save_settings()
+	if reset_confirmation_overlay:
+		reset_confirmation_overlay.visible = false
+
+func _on_reset_cancel_pressed() -> void:
+	if reset_confirmation_overlay:
+		reset_confirmation_overlay.visible = false
 
 # ──────────────────────────────────────────────
 #  SAVE / LOAD SETTINGS
@@ -498,7 +587,8 @@ func _refresh_controls_ui() -> void:
 		
 	for child in grid.get_children():
 		if child is Button:
-			# Name format is "Btn_actionname_index"
+			if child.name == "Btn_ResetControls":
+				continue
 			var parts = child.name.split("_")
 			if parts.size() >= 3:
 				var index = int(parts[parts.size()-1])
@@ -509,10 +599,20 @@ func _refresh_controls_ui() -> void:
 					child.text = _get_input_text(action_name, index)
 
 func _on_visibility_changed() -> void:
-	if not visible:
+	if visible:
+		# RE-TRIGGER THE SETTER TO SHOW DISPLAY TAB AND HIDE OTHERS
+		self.current_tab = "Display"
+	else:
 		if action_being_remapped != "":
 			_cancel_remapping()
+		if reset_confirmation_overlay and reset_confirmation_overlay.visible:
+			reset_confirmation_overlay.visible = false
 		_save_settings()
+		
+		# HIDE ALL TABS TO CLEAN SLATE
+		for key in elements:
+			if elements[key]:
+				elements[key].visible = false
 
 # ──────────────────────────────────────────────
 #  DISPLAY DETECTION
@@ -657,7 +757,7 @@ func _apply_vsync() -> void:
 
 	print("VSync: ", selected_text)
 
-# ──────────────────────────────────────────────
+# ─────────────────────────────────────────���────
 #  REFRESH RATE LIMITER
 # ──────────────────────────────────────────────
 
