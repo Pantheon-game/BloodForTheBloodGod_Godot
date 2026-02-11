@@ -56,6 +56,7 @@ var switch_index = 0
 @onready var weapons : 	Dictionary = { #comments only on the first part
 	"sword" = {
 		"node": $Weapon_hand/Weapons/sword,
+		"sound_node": $sounds/swing,
 		"base_animation": [ #just for getting the length of the animation
 			weapon_hand_anim.get_animation("sword_atk/Armature"), 
 			weapon_hand_anim.get_animation("sword_atk_2/Armature")
@@ -80,6 +81,7 @@ var switch_index = 0
 		},
 	"spear" = {
 		"node": $Weapon_hand/Weapons/spear,
+		"sound_node": $sounds/swing,
 		"base_animation": [
 			weapon_hand_anim.get_animation("spear_attack_0/Armature"),
 			weapon_hand_anim.get_animation("spear_attack_1/Armature"),
@@ -104,6 +106,7 @@ var switch_index = 0
 		},
 	"axe" = {
 		"node": $Weapon_hand/Weapons/axe,
+		"sound_node": $sounds/swing,
 		"base_animation": [ #just for getting the length of the animation
 			weapon_hand_anim.get_animation("sword_atk/Armature"), 
 			weapon_hand_anim.get_animation("sword_atk_2/Armature")
@@ -277,6 +280,7 @@ var two_handing = false:
 @onready var two_handed_weapons : Dictionary = {
 	"sword" = {
 		"node": $"Weapon_hand/Weapons/two handed sword",
+		"sound_node": $sounds/swing,
 		"base_animation": [ #just for getting the length of the animation
 			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
 			weapon_hand_anim.get_animation("two_hand_idle/swing 2")
@@ -303,6 +307,7 @@ var two_handing = false:
 	},
 	"spear" = {
 		"node": $"Weapon_hand/Weapons/two handed spear",
+		"sound_node": $sounds/swing,
 		"base_animation": [
 			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
 			weapon_hand_anim.get_animation("two_hand_idle/swing 2"),
@@ -329,6 +334,7 @@ var two_handing = false:
 	},
 	"axe" = {
 		"node": $"Weapon_hand/Weapons/two handed axe",
+		"sound_node": $sounds/swing,
 		"base_animation": [ #just for getting the length of the animation
 			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
 			weapon_hand_anim.get_animation("two_hand_idle/swing 2")
@@ -376,6 +382,7 @@ var sec_attacking = false
 @onready var secondaries : Dictionary = {
 	"hatchet" = {
 		"node": $"secondary-hand/secondaries/hatchet",
+		"sound_node": $sounds/parry,
 		"base_animation": [secondary_hand_anim.get_animation("hatchet-throw/Armature")],
 		"animation": ["hatchet throw"],
 		"cooldown": 5,
@@ -403,6 +410,7 @@ var sec_attacking = false
 	},
 	"shield" = {
 		"node": $"secondary-hand/secondaries/shield",
+		"sound_node": $sounds/parry,
 		"base_animation": [
 			secondary_hand_anim.get_animation("shield_going_block/Armature"),
 			secondary_hand_anim.get_animation("shield_going_from_block/Armature")
@@ -586,6 +594,7 @@ func basic_swing() -> void:
 	#Sets timers to end atk
 	damage_timer.start(weapon["damage_start"])
 	attacking = true
+	weapon.sound_node.play()
 	attack_timer.start(attack_cooldown)
 
 func basic_swing_end() -> void:
@@ -638,7 +647,7 @@ func _on_enemy_spawned(enemy) -> void:
 	connect_parry(enemy.weapon)
 
 func _on_parried() -> void:
-	print("Parried that shit")
+	secondary.sound_node.play()
 	parried = true
 	parry_display.visible = true
 	Engine.time_scale = parry_slow_value
@@ -667,8 +676,9 @@ func _on_dash_cooldown() -> void:
 
 func _on_hatchet_throw_timeout() -> void:
 	# Disable the one in the hand
-	secondary["node"].visible = false
+	secondary.node.visible = false
 	secondaries["hatchet"]["visible"] = false
+	secondary.sound_node.play()
 	
 	var projectile_scene: PackedScene = secondary["projectile"]
 	var dir = -camera.global_transform.basis.z.normalized() # Shared direction
@@ -756,8 +766,7 @@ func _on_parry_timer_timeout() -> void:
 	Engine.time_scale = 1
 	parried = false
 	parry_display.visible = false
-	print("Stopped parrying")
-
+	
 func _on_damage_timer_timeout() -> void:
 	weapon.node.col_box.disabled = false
 
