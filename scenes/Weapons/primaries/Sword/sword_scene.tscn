@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://b2btufocxde0p"]
+[gd_scene format=4 uid="uid://b2btufocxde0p"]
 
 [ext_resource type="Texture2D" uid="uid://cswvm2f46qjby" path="res://assets/3d models/Weapons/Primaries/Sword/gradient_fantasy_sword_0.jpg" id="1_0e7yb"]
 [ext_resource type="Texture2D" uid="uid://cq13qhqlfxwq5" path="res://assets/3d models/Weapons/Primaries/Sword/gradient_fantasy_sword_1.png" id="2_sm8yt"]
@@ -58,7 +58,7 @@ shadow_mesh = SubResource("ArrayMesh_idsbq")
 radius = 0.8173828
 height = 5.5390625
 
-[node name="Sword" type="MeshInstance3D" node_paths=PackedStringArray("col_box", "damage_node")]
+[node name="Sword" type="MeshInstance3D" unique_id=864533939 node_paths=PackedStringArray("col_box", "damage_node")]
 transform = Transform3D(-0.3, 4.5298744e-08, 0, -4.5298744e-08, -0.3, 0, 0, 0, 0.3, 0, 0, 0)
 mesh = SubResource("ArrayMesh_jo8df")
 skeleton = NodePath("")
@@ -66,12 +66,12 @@ script = ExtResource("4_sm8yt")
 col_box = NodePath("weapon_damage/CollisionShape3D")
 damage_node = NodePath("weapon_damage")
 
-[node name="weapon_damage" parent="." node_paths=PackedStringArray("weapon") instance=ExtResource("2_x0wr6")]
+[node name="weapon_damage" parent="." unique_id=234819523 node_paths=PackedStringArray("weapon") instance=ExtResource("2_x0wr6")]
 transform = Transform3D(0.9999998, -3.5527137e-14, 0, 3.5527137e-14, 0.9999998, 0, 0, 0, 0.99999976, 0, 0, 0)
 damage = 25.0
 weapon = NodePath("..")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="weapon_damage"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="weapon_damage" unique_id=1885012351]
 transform = Transform3D(0.99999857, -0.0014268837, 0.0002055664, 0.0014267742, 0.99999857, 0.0005298884, -0.00020632244, -0.00052961975, 0.9999999, 0.012616069, -2.0100353, 0.008722212)
 shape = SubResource("CapsuleShape3D_fxphc")
 disabled = true

@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var anim_play : AnimationPlayer
 @export var anim_tree : AnimationTree
 @export var weapon : Node3D
+@export var sounds : Dictionary[String, AudioStreamPlayer3D]
 #Timers
 @export var attack_timer : Timer
 @export var attack_end_timer : Timer
@@ -69,6 +70,7 @@ func _on_atk_end_timeout() -> void:
 
 func _on_attack_timeout() -> void:
 	attacking = true
+	sounds.swing.play()
 	attack_end_timer.start(anim_play.get_animation("attack").length)
 	damage_end_timer.start(anim_play.get_animation("attack").length * 0.6)
 

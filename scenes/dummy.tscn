@@ -1,10 +1,11 @@
-[gd_scene load_steps=34 format=4 uid="uid://cn5r76ycvqseg"]
+[gd_scene format=4 uid="uid://cn5r76ycvqseg"]
 
 [ext_resource type="Script" uid="uid://b5homskbc8b4u" path="res://scripts/dummy.gd" id="1_k5f3b"]
 [ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="1_ooq1w"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/primaries/Sword/sword_scene.tscn" id="3_6m2ry"]
 [ext_resource type="AnimationLibrary" uid="uid://dkrpf7d47dell" path="res://assets/Animations/Test character/Woman/woman-parried.blend" id="4_fva3d"]
 [ext_resource type="AnimationLibrary" uid="uid://bjul2hy6vygkr" path="res://assets/Animations/Test character/Woman/woman_stand.blend" id="4_w4gkx"]
+[ext_resource type="AudioStream" uid="uid://dxg1jim5umnc" path="res://assets/Sounds/minecraft-sword-swing.wav" id="6_v72lb"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w33u5"]
 radius = 0.35986328
@@ -2805,34 +2806,37 @@ states/woman_stand_Armature|mixamo_com|Layer0/position = Vector2(897, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_w4gkx"), "idle", "walking", SubResource("AnimationNodeStateMachineTransition_fva3d"), "walking", "idle", SubResource("AnimationNodeStateMachineTransition_v72lb"), "walking", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_ynn4s"), "woman_stand_Armature|mixamo_com|Layer0", "walking", SubResource("AnimationNodeStateMachineTransition_51r4y"), "woman_stand_Armature|mixamo_com|Layer0", "attack", SubResource("AnimationNodeStateMachineTransition_p3fdn"), "attack", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_vk0ha"), "attack", "parried", SubResource("AnimationNodeStateMachineTransition_otm3d"), "parried", "idle", SubResource("AnimationNodeStateMachineTransition_xdkte")]
 graph_offset = Vector2(56, 7)
 
-[node name="dummy" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer") groups=["enemy"]]
+[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer") groups=["enemy"]]
 script = ExtResource("1_k5f3b")
 nav_agent = NodePath("NavigationAgent3D")
 anim_play = NodePath("woman/AnimationPlayer")
 anim_tree = NodePath("woman/AnimationTree")
 weapon = NodePath("woman/Armature/Skeleton3D/BoneAttachment3D/Weapons/Sword")
+sounds = {
+"swing": NodePath("Sound/swing")
+}
 attack_timer = NodePath("Timers/attack")
 attack_end_timer = NodePath("Timers/attack/atk_end")
 damage_end_timer = NodePath("Timers/attack/damage_end")
 parry_over_timer = NodePath("Timers/parry_over")
 damage_start_timer = NodePath("Timers/attack/damage_start")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=470050889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8765197, 0)
 shape = SubResource("CapsuleShape3D_w33u5")
 
-[node name="health_comp" parent="." instance=ExtResource("1_ooq1w")]
+[node name="health_comp" parent="." unique_id=1225337236 instance=ExtResource("1_ooq1w")]
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=689358206]
 path_height_offset = 0.6
 
-[node name="woman" type="Node3D" parent="."]
+[node name="woman" type="Node3D" parent="." unique_id=555060395]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Armature" type="Node3D" parent="woman"]
+[node name="Armature" type="Node3D" parent="woman" unique_id=1127569326]
 transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="woman/Armature"]
+[node name="Skeleton3D" type="Skeleton3D" parent="woman/Armature" unique_id=327781433]
 bones/0/name = "mixamorig_Hips"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, -5.0098134e-07, 6.4714376e-09, 0, 0.012916446, 0.99991655, -5.010231e-07, -0.9999166, 0.012916445, -7.727291e-06, 1.5543158, -104.27487)
@@ -3198,61 +3202,66 @@ bones/51/position = Vector3(6.411946e-07, 13.816868, 1.3065111e-06)
 bones/51/rotation = Quaternion(0.35231996, 0.012028732, 0.014960318, 0.9356827)
 bones/51/scale = Vector3(1, 0.99999994, 1)
 
-[node name="Beta_Joints" type="MeshInstance3D" parent="woman/Armature/Skeleton3D"]
+[node name="Beta_Joints" type="MeshInstance3D" parent="woman/Armature/Skeleton3D" unique_id=1688819798]
 mesh = SubResource("ArrayMesh_k5f3b")
 skin = SubResource("Skin_6m2ry")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="Beta_Surface" type="MeshInstance3D" parent="woman/Armature/Skeleton3D"]
+[node name="Beta_Surface" type="MeshInstance3D" parent="woman/Armature/Skeleton3D" unique_id=1032133943]
 mesh = SubResource("ArrayMesh_w4gkx")
 skin = SubResource("Skin_6m2ry")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="woman/Armature/Skeleton3D"]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="woman/Armature/Skeleton3D" unique_id=1575888855]
 transform = Transform3D(0.1501404, 0.74702513, 0.6476203, -0.86445725, 0.41706175, -0.2806668, -0.47976235, -0.51770043, 0.70838886, -21.251717, 5.3841605, -95.54272)
 bone_name = "mixamorig_RightHand"
 bone_idx = 9
 
-[node name="Weapons" type="Node3D" parent="woman/Armature/Skeleton3D/BoneAttachment3D"]
+[node name="Weapons" type="Node3D" parent="woman/Armature/Skeleton3D/BoneAttachment3D" unique_id=590491084]
 transform = Transform3D(0.17263393, 0.98498607, 0, -0.98498607, 0.17263393, 0, 0, 0, 1, 0, 5.643217, -2.0911824e-14)
 
-[node name="Sword" parent="woman/Armature/Skeleton3D/BoneAttachment3D/Weapons" node_paths=PackedStringArray("parent") instance=ExtResource("3_6m2ry")]
+[node name="Sword" parent="woman/Armature/Skeleton3D/BoneAttachment3D/Weapons" unique_id=296250510 node_paths=PackedStringArray("parent") instance=ExtResource("3_6m2ry")]
 transform = Transform3D(-29.61065, 4.8176303, 0, -4.8176303, -29.61065, 0, 0, 0, 30, 1.08246745e-14, 1.6344803e-21, 2.898811)
 parent = NodePath("../../../../../..")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="woman"]
-libraries = {
-&"": SubResource("AnimationLibrary_sk6hg"),
-&"woman-parried": ExtResource("4_fva3d"),
-&"woman_stand": ExtResource("4_w4gkx")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="woman" unique_id=1926361176]
+libraries/ = SubResource("AnimationLibrary_sk6hg")
+libraries/woman-parried = ExtResource("4_fva3d")
+libraries/woman_stand = ExtResource("4_w4gkx")
 
-[node name="AnimationTree" type="AnimationTree" parent="woman"]
+[node name="AnimationTree" type="AnimationTree" parent="woman" unique_id=1724381624]
 tree_root = SubResource("AnimationNodeStateMachine_p3fdn")
 advance_expression_base_node = NodePath("../..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/parried/TimeScale/scale = 1.0
 
-[node name="Timers" type="Node" parent="."]
+[node name="Timers" type="Node" parent="." unique_id=1345357264]
 
-[node name="attack" type="Timer" parent="Timers"]
+[node name="attack" type="Timer" parent="Timers" unique_id=1909984773]
 one_shot = true
 
-[node name="atk_end" type="Timer" parent="Timers/attack"]
+[node name="atk_end" type="Timer" parent="Timers/attack" unique_id=138159252]
 one_shot = true
 
-[node name="damage_end" type="Timer" parent="Timers/attack"]
+[node name="damage_end" type="Timer" parent="Timers/attack" unique_id=857846482]
 one_shot = true
 
-[node name="damage_start" type="Timer" parent="Timers/attack"]
+[node name="damage_start" type="Timer" parent="Timers/attack" unique_id=752032895]
 one_shot = true
 
-[node name="parry_over" type="Timer" parent="Timers"]
+[node name="parry_over" type="Timer" parent="Timers" unique_id=1898392001]
 one_shot = true
+
+[node name="Sound" type="Node3D" parent="." unique_id=1791421002]
+
+[node name="swing" type="AudioStreamPlayer3D" parent="Sound" unique_id=573732938]
+stream = ExtResource("6_v72lb")
+max_distance = 10.0
+bus = &"Sound"
 
 [connection signal="timeout" from="Timers/attack" to="." method="_on_attack_timeout"]
 [connection signal="timeout" from="Timers/attack/atk_end" to="." method="_on_atk_end_timeout"]
