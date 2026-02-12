@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://wrtj18w5mu1f" path="res://scenes/UI/pause_menu.tscn" id="32_b2dvm"]
 [ext_resource type="AudioStream" uid="uid://dx5vs4yqp4vmr" path="res://assets/Sounds/parry-ultrakill.wav" id="34_lw2j0"]
 [ext_resource type="AudioStream" uid="uid://dxg1jim5umnc" path="res://assets/Sounds/minecraft-sword-swing.wav" id="35_7tm2y"]
+[ext_resource type="AudioStream" uid="uid://dwms8tv4xst0y" path="res://assets/Sounds/Doom Eternal OST - The Only Thing They Fear Is You (Mick Gordon) [Doom Eternal Theme].ogg" id="36_xrrbe"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
 radius = 0.20263672
@@ -2416,7 +2417,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.10353743, 0.48286462, 0.18230774, 0.8502269)
+bones/4/rotation = Quaternion(-0.10521588, 0.49069232, 0.18134421, 0.8457334)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -2898,7 +2899,7 @@ libraries/sword_idle = ExtResource("3_p1xlc")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.004185731, -0.0014757515, 0.00896114, 0.009024374, 0.00043236968, 0.0042864718, -0.0010200295, 0.00988106, 0.0011507944, -0.33011335, 1.3480568, 0.3460886)
+transform = Transform3D(-0.004350448, -0.0014757519, 0.008882341, 0.008943705, 0.00043236994, 0.0044523394, -0.0010411002, 0.00988106, 0.0011317675, -0.33011335, 1.3480568, 0.3460886)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -3063,6 +3064,14 @@ bus = &"Sound"
 [node name="swing" type="AudioStreamPlayer3D" parent="sounds" unique_id=1878152873]
 stream = ExtResource("35_7tm2y")
 bus = &"Sound"
+
+[node name="background music default" type="AudioStreamPlayer3D" parent="sounds" unique_id=1021772779]
+process_mode = 3
+stream = ExtResource("36_xrrbe")
+volume_db = -20.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
 
 [connection signal="timeout" from="timers/dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="timers/dash_timer/dash_cooldown" to="." method="_on_dash_cooldown"]
