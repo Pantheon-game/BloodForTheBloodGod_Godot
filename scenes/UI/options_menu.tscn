@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bn4jm8v1e4lqv"]
 
-[ext_resource type="Script" uid="uid://bj366vyi6dyqp" path="res://scenes/UI/options.gd" id="1_3t8k5"]
+[ext_resource type="Script" uid="uid://bj366vyi6dyqp" path="res://scripts/UI/options.gd" id="1_3t8k5"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="2_qgort"]
 
 [node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons", "sharpness_slider", "sharpness_label", "audio_sliders", "audio_labels")]
