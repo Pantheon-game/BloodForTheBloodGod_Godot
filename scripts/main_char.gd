@@ -16,6 +16,7 @@ extends CharacterBody3D
 @export var shield_start_block_timer : Timer
 @export var shield_stop_block_timer : Timer
 @export var parry_timer : Timer
+@export var parry_anim_timer : Timer
 @export var two_hand_to_timer : Timer
 @export var two_hand_from_timer : Timer
 #Other
@@ -373,6 +374,7 @@ var sec_disabled = false:
 var parry_slow_value = 0.05 #how much is the time slowed
 var parry_slow_duration_divider = 4
 var parried = false
+var parry_anim = false
 var sec_can_atk = true
 var sec_can_switch = true
 var sec_switching_from = false
@@ -640,7 +642,7 @@ func shield_parry_anim_speed() -> void:
 	pass
 	#secondary_hand_anim_tree.set(
 		#"parameters/shield parry/TimeScale/scale",
-		#secondary_hand_anim.get_animation("shield_parry/Armature").length / parry_slow_value
+		#secondary_hand_anim.get_animation("shield_parry/Armature").length / parry_slow_value * parry_slow_duration_divider
 	#)
 
 func _on_enemy_spawned(enemy) -> void:
@@ -649,9 +651,17 @@ func _on_enemy_spawned(enemy) -> void:
 func _on_parried() -> void:
 	secondary.sound_node.play()
 	parried = true
+	parry_anim = true
 	parry_display.visible = true
 	Engine.time_scale = parry_slow_value
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
+	parry_anim_timer.start(secondary_hand_anim.get_animation("shield_parry/Armature").length)
+
+func end_block() -> void:
+	secondary.blocking = false
+	secondary.stop_block = false
+	remove_from_group("block")
+	shield_stop_block_timer.start(secondary.atk_time)
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -749,11 +759,8 @@ func _on_sec_switch_from_timeout() -> void:
 func _on_shield_start_block_timeout() -> void:
 	secondary.parrying = false
 	remove_from_group("parry")
-	if secondary.stop_block:
-		secondary.blocking = false
-		secondary.stop_block = false
-		remove_from_group("block")
-		shield_stop_block_timer.start(secondary.atk_time)
+	if secondary.stop_block and !parry_anim:
+		end_block()
 	else:
 		add_to_group("block")
 		secondary.blocking = true
@@ -783,3 +790,8 @@ func _on_two_hand_from_timeout() -> void:
 	two_hand_to = true
 	two_hand_from = false
 	two_hand_to_timer.start(weapon.switch_time)
+
+func _on_parry_anim_timer_timeout() -> void:
+	parry_anim = false
+	if secondary.stop_block:
+		end_block()

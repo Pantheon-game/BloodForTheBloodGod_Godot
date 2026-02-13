@@ -410,7 +410,7 @@ func _create_reset_confirmation_ui() -> void:
 	panel.add_child(vbox)
 	
 	var lbl = Label.new()
-	lbl.text = "Reset all controls to default?\n(Press Enter to Confirm, Esc to Cancel)"
+	lbl.text = "Reset all controls to default?"
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.theme = custom_theme
 	vbox.add_child(lbl)

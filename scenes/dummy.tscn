@@ -3260,7 +3260,7 @@ one_shot = true
 
 [node name="swing" type="AudioStreamPlayer3D" parent="Sound" unique_id=573732938]
 stream = ExtResource("6_v72lb")
-max_distance = 10.0
+max_distance = 5.0
 bus = &"Sound"
 
 [connection signal="timeout" from="Timers/attack" to="." method="_on_attack_timeout"]
