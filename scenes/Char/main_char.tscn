@@ -1335,7 +1335,7 @@ advance_expression = "!switching_from and current_weapon != \"axe\""
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vktsx"]
 states/Axe-State/node = SubResource("AnimationNodeStateMachine_nqfql")
 states/Axe-State/position = Vector2(494, 190)
-states/End/position = Vector2(1056, 100)
+states/End/position = Vector2(1257, 100)
 states/Spear-State/node = SubResource("AnimationNodeStateMachine_mkeho")
 states/Spear-State/position = Vector2(724, 100)
 states/Start/position = Vector2(293, 100)
@@ -1344,7 +1344,7 @@ states/Sword-State/position = Vector2(494, 3.36026)
 "states/for orginazation/node" = SubResource("AnimationNodeBlendTree_ldr7l")
 "states/for orginazation/position" = Vector2(494, 100)
 transitions = ["Start", "for orginazation", SubResource("AnimationNodeStateMachineTransition_j6ed2"), "for orginazation", "Sword-State", SubResource("AnimationNodeStateMachineTransition_0jwg6"), "Sword-State", "for orginazation", SubResource("AnimationNodeStateMachineTransition_gmik8"), "for orginazation", "Spear-State", SubResource("AnimationNodeStateMachineTransition_qkkbq"), "Spear-State", "for orginazation", SubResource("AnimationNodeStateMachineTransition_4ntdd"), "for orginazation", "Axe-State", SubResource("AnimationNodeStateMachineTransition_45ubn"), "Axe-State", "for orginazation", SubResource("AnimationNodeStateMachineTransition_y4w8g")]
-graph_offset = Vector2(-249, -103)
+graph_offset = Vector2(-282, -104)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_je5tb"]
 resource_name = "Alpha_Joints_MAT.001"
@@ -1499,751 +1499,364 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_myc2o"]
-animation = &"two_hand_idle/idle"
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hembd"]
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_s2fe0"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k6av1"]
+animation = &"hatchet-charge/Armature"
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_c1wb5"]
-nodes/output/position = Vector2(980, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_myc2o")
-nodes/Animation/position = Vector2(380, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_s2fe0")
-nodes/TimeScale/position = Vector2(640, 60)
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_y4w8g"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xrrbe"]
+nodes/output/position = Vector2(1040, 240)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_k6av1")
+nodes/Animation/position = Vector2(508.29608, 189.90033)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_y4w8g")
+nodes/TimeScale/position = Vector2(820, 200)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gi6wv"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aqq1d"]
+animation = &"hatchet-idle/Armature"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nqfql"]
+nodes/output/position = Vector2(860, 220)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_aqq1d")
+nodes/Animation/position = Vector2(460, 180)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_srytb"]
 animation = &"sword_idle/Armature"
 
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1qp34"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vogtu"]
+nodes/output/position = Vector2(920, 200)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_srytb")
+nodes/Animation/position = Vector2(480, 140)
+node_connections = [&"output", 0, &"Animation"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3ci4j"]
-graph_offset = Vector2(168, 72)
-nodes/output/position = Vector2(980, 100)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_gi6wv")
-nodes/Animation/position = Vector2(380, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1qp34")
-nodes/TimeScale/position = Vector2(720, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c6b1k"]
+animation = &"hatchet-throw/Armature"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p3gj5"]
-animation = &"switch_from_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_p8s0t"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8vha4"]
-nodes/output/position = Vector2(920, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_p3gj5")
-nodes/Animation/position = Vector2(440, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_p8s0t")
-nodes/TimeScale/position = Vector2(740, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uup8f"]
-animation = &"switch_from_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_c1wb5"]
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_r3o8i"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_i7161"]
-nodes/output/position = Vector2(860, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_uup8f")
-nodes/Animation/position = Vector2(340, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_c1wb5")
-nodes/TimeScale/position = Vector2(660, 40)
+nodes/output/position = Vector2(900, 220)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_c6b1k")
+nodes/Animation/position = Vector2(500, 180)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_r3o8i")
+nodes/TimeScale/position = Vector2(740, 180)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cfaf8"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y8q5n"]
+advance_mode = 2
+advance_expression = "sec_switching_from"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h3qu6"]
+advance_mode = 2
+advance_expression = "sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sav8o"]
+advance_mode = 2
+advance_expression = "sec_attacking and !secondaries[current_secondary].can_attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vn8bi"]
+advance_mode = 2
+advance_expression = "!sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qqh2n"]
+advance_mode = 2
+advance_expression = "!sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mo64j"]
+advance_mode = 2
+advance_expression = "!secondaries[current_secondary].can_attack and !sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_evhbu"]
+advance_mode = 2
+advance_expression = "secondaries[current_secondary].can_attack"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dphp1"]
+states/Start/position = Vector2(507, 100)
+states/charge/node = SubResource("AnimationNodeBlendTree_xrrbe")
+states/charge/position = Vector2(700, 189)
+states/idle/node = SubResource("AnimationNodeBlendTree_nqfql")
+states/idle/position = Vector2(700, 100)
+"states/on cd/node" = SubResource("AnimationNodeBlendTree_vogtu")
+"states/on cd/position" = Vector2(700, 13)
+states/throw/node = SubResource("AnimationNodeBlendTree_i7161")
+states/throw/position = Vector2(700, 286)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_cfaf8"), "idle", "End", SubResource("AnimationNodeStateMachineTransition_y8q5n"), "idle", "charge", SubResource("AnimationNodeStateMachineTransition_h3qu6"), "charge", "throw", SubResource("AnimationNodeStateMachineTransition_sav8o"), "throw", "charge", SubResource("AnimationNodeStateMachineTransition_vn8bi"), "charge", "idle", SubResource("AnimationNodeStateMachineTransition_qqh2n"), "idle", "on cd", SubResource("AnimationNodeStateMachineTransition_mo64j"), "on cd", "idle", SubResource("AnimationNodeStateMachineTransition_evhbu")]
+graph_offset = Vector2(27, -70)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dfgaj"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yepyx"]
+advance_mode = 2
+advance_expression = "sec_switching_from"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_n3vnp"]
+states/Start/position = Vector2(493, 100)
+"states/regular atk/node" = SubResource("AnimationNodeStateMachine_dphp1")
+"states/regular atk/position" = Vector2(685, 100)
+transitions = ["Start", "regular atk", SubResource("AnimationNodeStateMachineTransition_dfgaj"), "regular atk", "End", SubResource("AnimationNodeStateMachineTransition_yepyx")]
+graph_offset = Vector2(-106, -61)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i7161"]
+animation = &"shield_going_block/Armature"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tgbqv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_tgbqv"]
+nodes/output/position = Vector2(900, 200)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_i7161")
+nodes/Animation/position = Vector2(440, 200)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_tgbqv")
+nodes/TimeScale/position = Vector2(720, 200)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8vha4"]
+animation = &"shield_idle/Armature"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_45ubn"]
+nodes/output/position = Vector2(960, 160)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_8vha4")
+nodes/Animation/position = Vector2(520, 140)
+node_connections = [&"output", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tgbqv"]
+animation = &"shield_parry/Armature"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_45ubn"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_aqq1d"]
+nodes/output/position = Vector2(960, 200)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_tgbqv")
+nodes/Animation/position = Vector2(440, 180)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_45ubn")
+nodes/TimeScale/position = Vector2(740, 180)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_45ubn"]
+animation = &"shield_going_from_block/Armature"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_aqq1d"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_k6av1"]
+nodes/output/position = Vector2(1020, 240)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_45ubn")
+nodes/Animation/position = Vector2(540, 220)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_aqq1d")
+nodes/TimeScale/position = Vector2(860, 220)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j45nc"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vnew3"]
+advance_mode = 2
+advance_expression = "sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q8wo0"]
+advance_mode = 2
+advance_expression = "parry_anim"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bq22n"]
+advance_mode = 2
+advance_expression = "!secondaries[current_secondary].blocking and !secondaries[current_secondary].parrying"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f4pyj"]
+advance_mode = 2
+advance_expression = "!sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yxt0c"]
+advance_mode = 2
+advance_expression = "!sec_attacking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xrrbe"]
+advance_mode = 2
+advance_expression = "sec_switching_from"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_m4kog"]
+states/End/position = Vector2(811, 100)
+states/Start/position = Vector2(429, 100)
+"states/going block/node" = SubResource("AnimationNodeBlendTree_tgbqv")
+"states/going block/position" = Vector2(625, 236)
+states/idle/node = SubResource("AnimationNodeBlendTree_45ubn")
+states/idle/position = Vector2(625, 100)
+states/parry/node = SubResource("AnimationNodeBlendTree_aqq1d")
+states/parry/position = Vector2(429, 236)
+"states/stop block/node" = SubResource("AnimationNodeBlendTree_k6av1")
+"states/stop block/position" = Vector2(811, 236)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_j45nc"), "idle", "going block", SubResource("AnimationNodeStateMachineTransition_vnew3"), "going block", "parry", SubResource("AnimationNodeStateMachineTransition_q8wo0"), "going block", "stop block", SubResource("AnimationNodeStateMachineTransition_bq22n"), "parry", "idle", SubResource("AnimationNodeStateMachineTransition_f4pyj"), "stop block", "idle", SubResource("AnimationNodeStateMachineTransition_yxt0c"), "idle", "End", SubResource("AnimationNodeStateMachineTransition_xrrbe")]
+graph_offset = Vector2(6, 56)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l4k4s"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6qbcc"]
+advance_mode = 2
+advance_expression = "sec_switching_from"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_uuccu"]
+states/Start/position = Vector2(531, 100)
+"states/regular atk/node" = SubResource("AnimationNodeStateMachine_m4kog")
+"states/regular atk/position" = Vector2(706, 100)
+transitions = ["Start", "regular atk", SubResource("AnimationNodeStateMachineTransition_l4k4s"), "regular atk", "End", SubResource("AnimationNodeStateMachineTransition_6qbcc")]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nqfql"]
 animation = &"switch_from_secondary/Armature"
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vogtu"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_tgbqv"]
-nodes/output/position = Vector2(1000, 100)
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fuvd2"]
+nodes/output/position = Vector2(1040, 240)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_nqfql")
-nodes/Animation/position = Vector2(360, 60)
+nodes/Animation/position = Vector2(400, 220)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_vogtu")
-nodes/TimeScale/position = Vector2(760, 80)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ply5y"]
-animation = &"switch_from_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qj78q"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_bb37j"]
-nodes/output/position = Vector2(980, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_ply5y")
-nodes/Animation/position = Vector2(526, 49)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_qj78q")
-nodes/TimeScale/position = Vector2(820, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_743xu"]
-animation = &"switch_from_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_wuj3n"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1moe8"]
-nodes/output/position = Vector2(1040, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_743xu")
-nodes/Animation/position = Vector2(560, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_wuj3n")
-nodes/TimeScale/position = Vector2(860, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8vha4"]
-animation = &"switch_from_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_i7161"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_k6av1"]
-nodes/output/position = Vector2(840, 140)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_8vha4")
-nodes/Animation/position = Vector2(280, 80)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_i7161")
-nodes/TimeScale/position = Vector2(640, 80)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t8apm"]
-animation = &"hatchet-charge/Armature"
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8nerg"]
-nodes/output/position = Vector2(1340, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_t8apm")
-nodes/Animation/position = Vector2(380, 40)
-node_connections = [&"output", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lw2j0"]
-animation = &"hatchet-throw/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7tm2y"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xrrbe"]
-nodes/output/position = Vector2(1100, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_lw2j0")
-nodes/Animation/position = Vector2(440, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7tm2y")
-nodes/TimeScale/position = Vector2(820, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ldr7l"]
-animation = &"hatchet-idle/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_t8apm"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8d65m"]
-nodes/output/position = Vector2(1040, 80)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_ldr7l")
-nodes/Animation/position = Vector2(220, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_t8apm")
-nodes/TimeScale/position = Vector2(780, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8nerg"]
-animation = &"sword_idle/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8lga7"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_pp3n3"]
-nodes/output/position = Vector2(1240, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_8nerg")
-nodes/Animation/position = Vector2(320, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8lga7")
-nodes/TimeScale/position = Vector2(920, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_21f86"]
-animation = &"shield_going_block/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_b2dvm"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3phb2"]
-nodes/output/position = Vector2(980, 100)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_21f86")
-nodes/Animation/position = Vector2(440, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_b2dvm")
-nodes/TimeScale/position = Vector2(780, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pbxlp"]
-animation = &"shield_idle/Armature"
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gi6wv"]
-nodes/output/position = Vector2(1140, 100)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_pbxlp")
-nodes/Animation/position = Vector2(480, 40)
-node_connections = [&"output", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3phb2"]
-animation = &"shield_parry/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_lw2j0"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_r6ixk"]
-nodes/output/position = Vector2(1060, 100)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_lw2j0")
-nodes/TimeScale/position = Vector2(840, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_3phb2")
-nodes/Animation/position = Vector2(520, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sgsnf"]
-animation = &"shield_going_from_block/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_j6ed2"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_21f86"]
-nodes/output/position = Vector2(1100, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_sgsnf")
-nodes/Animation/position = Vector2(360, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_j6ed2")
-nodes/TimeScale/position = Vector2(840, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c1wb5"]
-animation = &"two_hand_idle/idle"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_bb37j"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ricxn"]
-nodes/output/position = Vector2(980, 100)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_c1wb5")
-nodes/Animation/position = Vector2(460, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_bb37j")
-nodes/TimeScale/position = Vector2(720, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1qp34"]
-animation = &"switch_from_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_3ci4j"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_aseor"]
-nodes/output/position = Vector2(960, 80)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_1qp34")
-nodes/Animation/position = Vector2(340, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_3ci4j")
-nodes/TimeScale/position = Vector2(700, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j6ed2"]
-animation = &"switch_from_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_21f86"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_sgsnf"]
-nodes/output/position = Vector2(1080, 80)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_j6ed2")
-nodes/Animation/position = Vector2(420, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_21f86")
-nodes/TimeScale/position = Vector2(820, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aqq1d"]
-animation = &"hatchet-idle/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_k6av1"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nqfql"]
-graph_offset = Vector2(12, 60)
-nodes/output/position = Vector2(980, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_aqq1d")
-nodes/Animation/position = Vector2(520, 100)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_k6av1")
-nodes/TimeScale/position = Vector2(800, 100)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r6ixk"]
-animation = &"switch_to_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_pbxlp"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_s34cb"]
-nodes/output/position = Vector2(980, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_r6ixk")
-nodes/Animation/position = Vector2(380, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_pbxlp")
-nodes/TimeScale/position = Vector2(760, 20)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b2dvm"]
-animation = &"switch_to_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_3phb2"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_j6ed2"]
-nodes/output/position = Vector2(940, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_b2dvm")
-nodes/Animation/position = Vector2(400, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_3phb2")
-nodes/TimeScale/position = Vector2(740, 40)
+nodes/TimeScale/position = Vector2(800, 220)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fuvd2"]
-animation = &"two_hand_idle/idle"
+animation = &"switch_from_secondary/Armature"
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8vha4"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fuvd2"]
-nodes/output/position = Vector2(920, 140)
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8vha4"]
+nodes/output/position = Vector2(860, 260)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_fuvd2")
-nodes/Animation/position = Vector2(460, 60)
+nodes/Animation/position = Vector2(300, 220)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8vha4")
-nodes/TimeScale/position = Vector2(720, 80)
+nodes/TimeScale/position = Vector2(660, 220)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qj78q"]
-animation = &"switch_to_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_dfgaj"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_743xu"]
-nodes/output/position = Vector2(900, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_qj78q")
-nodes/Animation/position = Vector2(420, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_dfgaj")
-nodes/TimeScale/position = Vector2(740, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wuj3n"]
-animation = &"switch_to_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_p3gj5"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_wuj3n"]
-nodes/output/position = Vector2(980, 80)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_wuj3n")
-nodes/Animation/position = Vector2(460, 20)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_p3gj5")
-nodes/TimeScale/position = Vector2(760, 20)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tgbqv"]
-animation = &"switch_to_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_45ubn"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vogtu"]
-nodes/output/position = Vector2(920, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_tgbqv")
-nodes/Animation/position = Vector2(400, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_45ubn")
-nodes/TimeScale/position = Vector2(740, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p8s0t"]
-animation = &"switch_to_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_myc2o"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_p3gj5"]
-nodes/output/position = Vector2(920, 100)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_p8s0t")
-nodes/Animation/position = Vector2(460, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_myc2o")
-nodes/TimeScale/position = Vector2(740, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bb37j"]
-animation = &"switch_to_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1moe8"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_p8s0t"]
-nodes/output/position = Vector2(860, 100)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_bb37j")
-nodes/Animation/position = Vector2(380, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1moe8")
-nodes/TimeScale/position = Vector2(700, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i7161"]
-animation = &"switch_to_secondary/Armature"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tgbqv"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_y4w8g"]
-nodes/output/position = Vector2(940, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_i7161")
-nodes/Animation/position = Vector2(380, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_tgbqv")
-nodes/TimeScale/position = Vector2(740, 80)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iros1"]
-animation = &"two_hand_idle/swing 2"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ply5y"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_myc2o"]
-nodes/output/position = Vector2(1180, 100)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_iros1")
-nodes/Animation/position = Vector2(520, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ply5y")
-nodes/TimeScale/position = Vector2(860, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s2fe0"]
-animation = &"two_hand_idle/swing 1"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_iros1"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_s2fe0"]
-nodes/output/position = Vector2(980, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_s2fe0")
-nodes/Animation/position = Vector2(520, 80)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_iros1")
-nodes/TimeScale/position = Vector2(740, 80)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ricxn"]
-animation = &"two_hand_idle/swing 2"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_743xu"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_iros1"]
-nodes/output/position = Vector2(1160, 80)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_ricxn")
-nodes/Animation/position = Vector2(620, 20)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_743xu")
-nodes/TimeScale/position = Vector2(900, 20)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1moe8"]
-animation = &"two_hand_idle/swing 1"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ricxn"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ply5y"]
-nodes/output/position = Vector2(1040, 80)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_1moe8")
-nodes/Animation/position = Vector2(540, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ricxn")
-nodes/TimeScale/position = Vector2(800, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_45ubn"]
-animation = &"two_hand_idle/swing 2"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_aqq1d"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_45ubn"]
-nodes/output/position = Vector2(980, 100)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_45ubn")
-nodes/Animation/position = Vector2(460, 60)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_aqq1d")
-nodes/TimeScale/position = Vector2(780, 40)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k6av1"]
-animation = &"two_hand_idle/swing 1"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_y4w8g"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_aqq1d"]
-nodes/output/position = Vector2(1140, 140)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_k6av1")
-nodes/Animation/position = Vector2(520, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_y4w8g")
-nodes/TimeScale/position = Vector2(920, 60)
-node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gi6wv"]
-advance_mode = 2
-advance_expression = "sec_attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1qp34"]
-advance_mode = 2
-advance_expression = "!sec_attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3ci4j"]
-advance_mode = 2
-advance_expression = "!secondaries[current_secondary].can_attack and !sec_attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r6ixk"]
-advance_mode = 2
-advance_expression = "secondaries[\"hatchet\"].can_attack or sec_switching_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b2dvm"]
-advance_mode = 2
-advance_expression = "sec_switching_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mkeho"]
-advance_mode = 2
-advance_expression = "!sec_switching_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hca0k"]
-advance_mode = 2
-advance_expression = "!sec_switching_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_om6q4"]
-advance_mode = 2
-advance_expression = "current_secondary == \"hatchet\""
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pg18r"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5vkfw"]
-advance_mode = 2
-advance_expression = "current_secondary == \"shield\""
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yvmq3"]
-advance_mode = 2
-advance_expression = "!sec_switching_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8vha4"]
-advance_mode = 2
-advance_expression = "sec_switching_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i7161"]
 advance_mode = 2
-advance_expression = "!sec_switching_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qquej"]
-advance_mode = 2
-advance_expression = "sec_attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aqq1d"]
-advance_mode = 2
-advance_expression = "sec_attacking and !secondaries[current_secondary].can_attack"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k6av1"]
-advance_mode = 2
-advance_expression = "!sec_attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fuvd2"]
-advance_mode = 2
-advance_expression = "!sec_attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nqfql"]
-advance_mode = 2
-advance_expression = "!secondaries[current_secondary].parrying and !secondaries[current_secondary].blocking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vogtu"]
-advance_mode = 2
-advance_expression = "parry_anim"
+advance_expression = "current_secondary == \"hatchet\""
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tgbqv"]
 advance_mode = 2
-advance_expression = "!parry_anim"
+advance_expression = "!sec_switching_from"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1moe8"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aqq1d"]
 advance_mode = 2
-advance_expression = "two_hand_from
-"
+advance_expression = "current_secondary == \"shield\""
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ricxn"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k6av1"]
 advance_mode = 2
-advance_expression = "two_hand_from
-"
+advance_expression = "!sec_switching_from"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_743xu"]
-advance_mode = 2
-advance_expression = "two_hand_from
-"
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_gmik8"]
+states/hatchet/node = SubResource("AnimationNodeBlendTree_fuvd2")
+states/hatchet/position = Vector2(546, -17)
+states/shield/node = SubResource("AnimationNodeBlendTree_8vha4")
+states/shield/position = Vector2(546, 100)
+transitions = ["Start", "hatchet", SubResource("AnimationNodeStateMachineTransition_i7161"), "hatchet", "End", SubResource("AnimationNodeStateMachineTransition_tgbqv"), "Start", "shield", SubResource("AnimationNodeStateMachineTransition_aqq1d"), "shield", "End", SubResource("AnimationNodeStateMachineTransition_k6av1")]
+graph_offset = Vector2(-112, -64)
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p3gj5"]
-advance_mode = 2
-advance_expression = "current_secondary == \"shield\" and !two_hand_from"
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_y4w8g"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p8s0t"]
-advance_mode = 2
-advance_expression = "current_weapon == \"sword\" and two_hand_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_myc2o"]
-advance_mode = 2
-advance_expression = "current_weapon == \"spear\" and two_hand_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s2fe0"]
-advance_mode = 2
-advance_expression = "current_weapon == \"axe\" and two_hand_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ply5y"]
-advance_mode = 2
-advance_expression = "attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qj78q"]
-advance_mode = 2
-advance_expression = "attacking and combo_count >= 1"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5o54j"]
-advance_mode = 2
-advance_expression = "!two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yepyx"]
-advance_mode = 2
-advance_expression = "!attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cfaf8"]
-advance_mode = 2
-advance_expression = "!attacking or combo_count < 1"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iros1"]
-advance_mode = 2
-advance_expression = "two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dfgaj"]
-advance_mode = 2
-advance_expression = "!two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y8q5n"]
-advance_mode = 2
-advance_expression = "two_hand_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h3qu6"]
-advance_mode = 2
-advance_expression = "two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sav8o"]
-advance_mode = 2
-advance_expression = "two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vn8bi"]
-advance_mode = 2
-advance_expression = "!two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qqh2n"]
-advance_mode = 2
-advance_expression = "attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mo64j"]
-advance_mode = 2
-advance_expression = "attacking and combo_count >= 1"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_evhbu"]
-advance_mode = 2
-advance_expression = "!attacking or combo_count < 1"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l4k4s"]
-advance_mode = 2
-advance_expression = "!attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6qbcc"]
-advance_mode = 2
-advance_expression = "two_hand_from"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j45nc"]
-advance_mode = 2
-advance_expression = "two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vnew3"]
-advance_mode = 2
-advance_expression = "!two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q8wo0"]
-advance_mode = 2
-advance_expression = "two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bq22n"]
-advance_mode = 2
-advance_expression = "!two_hand_to"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f4pyj"]
-advance_mode = 2
-advance_expression = "attacking"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yxt0c"]
-advance_mode = 2
-advance_expression = "attacking and combo_count >= 1"
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_c1wb5"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_87avo"]
 advance_mode = 2
-advance_expression = "!attacking or combo_count < 1"
+advance_expression = "current_secondary == \"hatchet\""
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4n3pm"]
 advance_mode = 2
-advance_expression = "!attacking"
+advance_expression = "!sec_switching_to"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t055p"]
 advance_mode = 2
-advance_expression = "two_hand_from"
+advance_expression = "current_secondary == \"shield\""
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qwh27"]
 advance_mode = 2
-advance_expression = "two_hand_to"
+advance_expression = "!sec_switching_to"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vglj6"]
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_0jwg6"]
+states/hatchet/node = SubResource("AnimationNodeBlendTree_y4w8g")
+states/hatchet/position = Vector2(560, 3)
+states/shield/node = SubResource("AnimationNodeBlendTree_c1wb5")
+states/shield/position = Vector2(560, 94)
+transitions = ["Start", "hatchet", SubResource("AnimationNodeStateMachineTransition_87avo"), "hatchet", "End", SubResource("AnimationNodeStateMachineTransition_4n3pm"), "Start", "shield", SubResource("AnimationNodeStateMachineTransition_t055p"), "shield", "End", SubResource("AnimationNodeStateMachineTransition_qwh27")]
+graph_offset = Vector2(-139, -52)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iros1"]
 advance_mode = 2
-advance_expression = "!two_hand_to"
+advance_expression = "sec_switching_from"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ply5y"]
+advance_mode = 2
+advance_expression = "sec_switching_to"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qj78q"]
+advance_mode = 2
+advance_expression = "!sec_switching_to"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5o54j"]
+advance_mode = 2
+advance_expression = "sec_switching_to"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_thld0"]
+states/End/position = Vector2(793, 100)
+states/Start/position = Vector2(224, 100)
+"states/switch from/node" = SubResource("AnimationNodeStateMachine_gmik8")
+"states/switch from/position" = Vector2(505, -72)
+"states/switch to/node" = SubResource("AnimationNodeStateMachine_0jwg6")
+"states/switch to/position" = Vector2(505, 100)
+transitions = ["Start", "switch from", SubResource("AnimationNodeStateMachineTransition_iros1"), "switch from", "switch to", SubResource("AnimationNodeStateMachineTransition_ply5y"), "switch to", "End", SubResource("AnimationNodeStateMachineTransition_qj78q"), "Start", "switch to", SubResource("AnimationNodeStateMachineTransition_5o54j")]
+graph_offset = Vector2(-214, -17)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wuj3n"]
 advance_mode = 2
-advance_expression = "current_secondary == \"hatchet\" and !two_hand_from"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p3gj5"]
+advance_mode = 2
+advance_expression = "current_secondary == \"hatchet\" and !sec_switching_from and !sec_switching_to"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p8s0t"]
+advance_mode = 2
+advance_expression = "current_secondary == \"shield\" and !sec_switching_from and !sec_switching_to"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_myc2o"]
+advance_mode = 2
+advance_expression = "sec_switching_from"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s2fe0"]
+advance_mode = 2
+advance_expression = "sec_switching_from"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_iod6y"]
+states/End/position = Vector2(1172, 100)
+states/Hatchet-State/node = SubResource("AnimationNodeStateMachine_n3vnp")
+states/Hatchet-State/position = Vector2(637, -36)
+states/Shield-State/node = SubResource("AnimationNodeStateMachine_uuccu")
+states/Shield-State/position = Vector2(637, 100)
+"states/switch logic/node" = SubResource("AnimationNodeStateMachine_thld0")
+"states/switch logic/position" = Vector2(405, 100)
+transitions = ["Start", "switch logic", SubResource("AnimationNodeStateMachineTransition_wuj3n"), "switch logic", "Hatchet-State", SubResource("AnimationNodeStateMachineTransition_p3gj5"), "switch logic", "Shield-State", SubResource("AnimationNodeStateMachineTransition_p8s0t"), "Hatchet-State", "switch logic", SubResource("AnimationNodeStateMachineTransition_myc2o"), "Shield-State", "switch logic", SubResource("AnimationNodeStateMachineTransition_s2fe0")]
+graph_offset = Vector2(-135, -88)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1moe8"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ricxn"]
+advance_mode = 2
+advance_expression = "false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_743xu"]
+advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bc7xl"]
 states/End/position = Vector2(2187, 118)
-"states/axe idle/node" = SubResource("AnimationNodeBlendTree_c1wb5")
-"states/axe idle/position" = Vector2(1529, 294.61728)
-"states/for organization/node" = SubResource("AnimationNodeBlendTree_3ci4j")
-"states/for organization/position" = Vector2(386, 100)
-"states/from axe/node" = SubResource("AnimationNodeBlendTree_8vha4")
-"states/from axe/position" = Vector2(1153, 255.61728)
-"states/from spear/node" = SubResource("AnimationNodeBlendTree_i7161")
-"states/from spear/position" = Vector2(1172, 126)
-"states/from sword/node" = SubResource("AnimationNodeBlendTree_tgbqv")
-"states/from sword/position" = Vector2(1172, 7.617279)
-"states/from two hand axe/node" = SubResource("AnimationNodeBlendTree_bb37j")
-"states/from two hand axe/position" = Vector2(1331, 312.61728)
-"states/from two hand spear/node" = SubResource("AnimationNodeBlendTree_1moe8")
-"states/from two hand spear/position" = Vector2(1338, 177.61728)
-"states/from two hand sword/node" = SubResource("AnimationNodeBlendTree_k6av1")
-"states/from two hand sword/position" = Vector2(1338, 56.61728)
-"states/hatchet charge/node" = SubResource("AnimationNodeBlendTree_8nerg")
-"states/hatchet charge/position" = Vector2(1141, -84.38273)
-"states/hatchet throw/node" = SubResource("AnimationNodeBlendTree_xrrbe")
-"states/hatchet throw/position" = Vector2(1338, -84.38273)
-states/hatchet-idle/node = SubResource("AnimationNodeBlendTree_8d65m")
-states/hatchet-idle/position = Vector2(936, -84.38273)
-states/hatchet-on-cd/node = SubResource("AnimationNodeBlendTree_pp3n3")
-states/hatchet-on-cd/position = Vector2(776, -23.382729)
-"states/shield going block/node" = SubResource("AnimationNodeBlendTree_3phb2")
-"states/shield going block/position" = Vector2(1105, 411.61728)
-"states/shield idle/node" = SubResource("AnimationNodeBlendTree_gi6wv")
-"states/shield idle/position" = Vector2(906, 411.61728)
-"states/shield parry/node" = SubResource("AnimationNodeBlendTree_r6ixk")
-"states/shield parry/position" = Vector2(1345, 411.61728)
-"states/shield stop block/node" = SubResource("AnimationNodeBlendTree_21f86")
-"states/shield stop block/position" = Vector2(1105, 507.61728)
-"states/spear idle/node" = SubResource("AnimationNodeBlendTree_ricxn")
-"states/spear idle/position" = Vector2(1529, 141.61728)
-"states/switch from hatchet/node" = SubResource("AnimationNodeBlendTree_aseor")
-"states/switch from hatchet/position" = Vector2(598, -84.38273)
-"states/switch from shield/node" = SubResource("AnimationNodeBlendTree_sgsnf")
-"states/switch from shield/position" = Vector2(654, 427.61728)
-"states/switch to and from two hand/node" = SubResource("AnimationNodeBlendTree_nqfql")
-"states/switch to and from two hand/position" = Vector2(936, 164)
-"states/switch to hatchet/node" = SubResource("AnimationNodeBlendTree_s34cb")
-"states/switch to hatchet/position" = Vector2(598, -133.76546)
-"states/switch to shield/node" = SubResource("AnimationNodeBlendTree_j6ed2")
-"states/switch to shield/position" = Vector2(654, 376.61728)
-"states/sword idle/node" = SubResource("AnimationNodeBlendTree_fuvd2")
-"states/sword idle/position" = Vector2(1529, 34.61728)
-"states/to axe/node" = SubResource("AnimationNodeBlendTree_743xu")
-"states/to axe/position" = Vector2(1153, 312.61728)
-"states/to spear/node" = SubResource("AnimationNodeBlendTree_wuj3n")
-"states/to spear/position" = Vector2(1172, 177.61728)
-"states/to sword/node" = SubResource("AnimationNodeBlendTree_vogtu")
-"states/to sword/position" = Vector2(1172, 56.61728)
-"states/to two hand axe/node" = SubResource("AnimationNodeBlendTree_p3gj5")
-"states/to two hand axe/position" = Vector2(1331, 255.61728)
-"states/to two hand spear/node" = SubResource("AnimationNodeBlendTree_p8s0t")
-"states/to two hand spear/position" = Vector2(1338, 126)
-"states/to two hand sword/node" = SubResource("AnimationNodeBlendTree_y4w8g")
-"states/to two hand sword/position" = Vector2(1338, 7.617279)
-"states/two hand axe atk/node" = SubResource("AnimationNodeBlendTree_s2fe0")
-"states/two hand axe atk/position" = Vector2(1709, 294.61728)
-"states/two hand axe atk 2/node" = SubResource("AnimationNodeBlendTree_myc2o")
-"states/two hand axe atk 2/position" = Vector2(1917, 294.61728)
-"states/two hand spear atk/node" = SubResource("AnimationNodeBlendTree_ply5y")
-"states/two hand spear atk/position" = Vector2(1709, 141.61728)
-"states/two hand spear atk 2/node" = SubResource("AnimationNodeBlendTree_iros1")
-"states/two hand spear atk 2/position" = Vector2(1917, 141.61728)
-"states/two hand sword atk/node" = SubResource("AnimationNodeBlendTree_aqq1d")
-"states/two hand sword atk/position" = Vector2(1709, 34.61728)
-"states/two hand sword atk 2/node" = SubResource("AnimationNodeBlendTree_45ubn")
-"states/two hand sword atk 2/position" = Vector2(1917, 34.61728)
-transitions = ["hatchet-idle", "hatchet charge", SubResource("AnimationNodeStateMachineTransition_gi6wv"), "hatchet charge", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_1qp34"), "hatchet-idle", "hatchet-on-cd", SubResource("AnimationNodeStateMachineTransition_3ci4j"), "hatchet-on-cd", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_r6ixk"), "hatchet-idle", "switch from hatchet", SubResource("AnimationNodeStateMachineTransition_b2dvm"), "switch to hatchet", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_mkeho"), "switch from hatchet", "for organization", SubResource("AnimationNodeStateMachineTransition_hca0k"), "for organization", "switch to hatchet", SubResource("AnimationNodeStateMachineTransition_om6q4"), "Start", "for organization", SubResource("AnimationNodeStateMachineTransition_pg18r"), "for organization", "switch to shield", SubResource("AnimationNodeStateMachineTransition_5vkfw"), "switch to shield", "shield idle", SubResource("AnimationNodeStateMachineTransition_yvmq3"), "shield idle", "switch from shield", SubResource("AnimationNodeStateMachineTransition_8vha4"), "switch from shield", "for organization", SubResource("AnimationNodeStateMachineTransition_i7161"), "shield idle", "shield going block", SubResource("AnimationNodeStateMachineTransition_qquej"), "hatchet charge", "hatchet throw", SubResource("AnimationNodeStateMachineTransition_aqq1d"), "hatchet throw", "hatchet charge", SubResource("AnimationNodeStateMachineTransition_k6av1"), "shield stop block", "shield idle", SubResource("AnimationNodeStateMachineTransition_fuvd2"), "shield going block", "shield stop block", SubResource("AnimationNodeStateMachineTransition_nqfql"), "shield going block", "shield parry", SubResource("AnimationNodeStateMachineTransition_vogtu"), "shield parry", "shield stop block", SubResource("AnimationNodeStateMachineTransition_tgbqv"), "hatchet-idle", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_1moe8"), "hatchet-on-cd", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_ricxn"), "shield idle", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_743xu"), "switch to and from two hand", "shield idle", SubResource("AnimationNodeStateMachineTransition_p3gj5"), "switch to and from two hand", "from sword", SubResource("AnimationNodeStateMachineTransition_p8s0t"), "switch to and from two hand", "from spear", SubResource("AnimationNodeStateMachineTransition_myc2o"), "switch to and from two hand", "from axe", SubResource("AnimationNodeStateMachineTransition_s2fe0"), "sword idle", "two hand sword atk", SubResource("AnimationNodeStateMachineTransition_ply5y"), "two hand sword atk", "two hand sword atk 2", SubResource("AnimationNodeStateMachineTransition_qj78q"), "to sword", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_5o54j"), "two hand sword atk", "sword idle", SubResource("AnimationNodeStateMachineTransition_yepyx"), "two hand sword atk 2", "two hand sword atk", SubResource("AnimationNodeStateMachineTransition_cfaf8"), "from sword", "to two hand sword", SubResource("AnimationNodeStateMachineTransition_iros1"), "to two hand sword", "sword idle", SubResource("AnimationNodeStateMachineTransition_dfgaj"), "sword idle", "from two hand sword", SubResource("AnimationNodeStateMachineTransition_y8q5n"), "from two hand sword", "to sword", SubResource("AnimationNodeStateMachineTransition_h3qu6"), "from spear", "to two hand spear", SubResource("AnimationNodeStateMachineTransition_sav8o"), "to two hand spear", "spear idle", SubResource("AnimationNodeStateMachineTransition_vn8bi"), "spear idle", "two hand spear atk", SubResource("AnimationNodeStateMachineTransition_qqh2n"), "two hand spear atk", "two hand spear atk 2", SubResource("AnimationNodeStateMachineTransition_mo64j"), "two hand spear atk 2", "two hand spear atk", SubResource("AnimationNodeStateMachineTransition_evhbu"), "two hand spear atk", "spear idle", SubResource("AnimationNodeStateMachineTransition_l4k4s"), "spear idle", "from two hand spear", SubResource("AnimationNodeStateMachineTransition_6qbcc"), "from two hand spear", "to spear", SubResource("AnimationNodeStateMachineTransition_j45nc"), "to spear", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_vnew3"), "from axe", "to two hand axe", SubResource("AnimationNodeStateMachineTransition_q8wo0"), "to two hand axe", "axe idle", SubResource("AnimationNodeStateMachineTransition_bq22n"), "axe idle", "two hand axe atk", SubResource("AnimationNodeStateMachineTransition_f4pyj"), "two hand axe atk", "two hand axe atk 2", SubResource("AnimationNodeStateMachineTransition_yxt0c"), "two hand axe atk 2", "two hand axe atk", SubResource("AnimationNodeStateMachineTransition_87avo"), "two hand axe atk", "axe idle", SubResource("AnimationNodeStateMachineTransition_4n3pm"), "axe idle", "from two hand axe", SubResource("AnimationNodeStateMachineTransition_t055p"), "from two hand axe", "to axe", SubResource("AnimationNodeStateMachineTransition_qwh27"), "to axe", "switch to and from two hand", SubResource("AnimationNodeStateMachineTransition_vglj6"), "switch to and from two hand", "hatchet-idle", SubResource("AnimationNodeStateMachineTransition_wuj3n")]
-graph_offset = Vector2(474, 211.61728)
+states/Other-State/node = SubResource("AnimationNodeStateMachine_hembd")
+states/Other-State/position = Vector2(621, 100)
+states/Secondary-State/node = SubResource("AnimationNodeStateMachine_iod6y")
+states/Secondary-State/position = Vector2(396, 100)
+transitions = ["Start", "Secondary-State", SubResource("AnimationNodeStateMachineTransition_1moe8"), "Secondary-State", "Other-State", SubResource("AnimationNodeStateMachineTransition_ricxn"), "Other-State", "Secondary-State", SubResource("AnimationNodeStateMachineTransition_743xu")]
+graph_offset = Vector2(-318, -188.38272)
 
 [sub_resource type="Animation" id="Animation_4kd1m"]
 resource_name = "Armature|mixamo_com|Layer0"
@@ -2743,21 +2356,21 @@ bones/1/parent = 0
 bones/1/rest = Transform3D(-0.20122975, 0.97931886, -0.021008939, 0.009767951, -0.019440416, -0.9997633, -0.9794955, -0.20138733, -0.0056539476, 6.1058245, 9.106251, 0.7570601)
 bones/1/enabled = true
 bones/1/position = Vector3(6.1058245, 9.106251, 0.7570601)
-bones/1/rotation = Quaternion(-0.45386916, -0.54482085, 0.55116683, -0.43975934)
+bones/1/rotation = Quaternion(-0.45383498, -0.5448494, 0.5511389, -0.43979424)
 bones/1/scale = Vector3(1.0000001, 1.0000001, 1)
 bones/2/name = "mixamorig_LeftArm"
 bones/2/parent = 1
 bones/2/rest = Transform3D(0.9795348, -0.20123039, -0.004229081, 0.20127486, 0.97931844, 0.020581316, 3.0267984e-08, -0.021011323, 0.99977916, 1.1324883e-06, 12.922287, 2.0295054e-05)
 bones/2/enabled = true
-bones/2/position = Vector3(-4.4888952e-07, 12.922287, 3.6733618e-06)
-bones/2/rotation = Quaternion(0.54078, 0.054985404, 0.08490576, 0.8350597)
+bones/2/position = Vector3(1.1324883e-06, 12.922287, 2.0295054e-05)
+bones/2/rotation = Quaternion(-0.010452349, -0.0010627876, 0.10115072, 0.99481565)
 bones/2/scale = Vector3(1, 0.9999999, 0.99999994)
 bones/3/name = "mixamorig_LeftForeArm"
 bones/3/parent = 2
 bones/3/rest = Transform3D(1, 2.3363587e-08, 1.6313482e-08, -2.3363565e-08, 1, -1.239292e-06, -1.631351e-08, 1.239292e-06, 1, 1.34300535e-05, 27.404676, 1.2772775e-05)
 bones/3/enabled = true
-bones/3/position = Vector3(-9.936975e-07, 27.40468, -1.3513059e-05)
-bones/3/rotation = Quaternion(0.04364356, 0.1397944, 0.25695163, 0.9552637)
+bones/3/position = Vector3(1.34300535e-05, 27.404676, 1.2772775e-05)
+bones/3/rotation = Quaternion(6.19646e-07, 8.156748e-09, -1.1681788e-08, 1)
 bones/3/scale = Vector3(1, 1, 1)
 bones/4/name = "mixamorig_LeftHand"
 bones/4/parent = 3
@@ -2777,14 +2390,14 @@ bones/6/name = "mixamorig_LeftHandThumb2"
 bones/6/parent = 5
 bones/6/rest = Transform3D(0.99999994, -1.799311e-06, 6.0151467e-07, 1.7993196e-06, 1, -1.461331e-05, -6.0148824e-07, 1.4613309e-05, 1.0000001, -1.013279e-06, 4.7449903, 1.4345079e-05)
 bones/6/enabled = true
-bones/6/position = Vector3(4.231958e-06, 4.7449737, 2.972447e-06)
+bones/6/position = Vector3(-1.013279e-06, 4.7449903, 1.4345079e-05)
 bones/6/rotation = Quaternion(7.306654e-06, 3.0075074e-07, 8.996577e-07, 1)
 bones/6/scale = Vector3(0.99999994, 1, 1.0000001)
 bones/7/name = "mixamorig_LeftHandThumb3"
 bones/7/parent = 6
 bones/7/rest = Transform3D(1, 3.6880368e-07, -8.251648e-08, -3.688038e-07, 1, -1.6090464e-06, 8.251588e-08, 1.6090464e-06, 1, 5.364418e-07, 4.3821282, -2.8536244e-05)
 bones/7/enabled = true
-bones/7/position = Vector3(-4.947182e-06, 4.3821306, 2.867444e-06)
+bones/7/position = Vector3(5.364418e-07, 4.3821282, -2.8536244e-05)
 bones/7/rotation = Quaternion(8.045232e-07, -4.125809e-08, -1.8440187e-07, 1)
 bones/7/scale = Vector3(1, 1, 1)
 bones/8/name = "mixamorig_LeftHandThumb4"
@@ -2812,7 +2425,7 @@ bones/11/name = "mixamorig_LeftHandIndex3"
 bones/11/parent = 10
 bones/11/rest = Transform3D(1, 1.13466125e-08, -1.1346725e-08, -1.1346614e-08, 1, -1.2630339e-07, 1.1346724e-08, 1.2630339e-07, 1, 2.9172952e-08, 3.4151616, 1.0155222e-05)
 bones/11/enabled = true
-bones/11/position = Vector3(5.991918e-07, 3.4151616, -5.8582737e-07)
+bones/11/position = Vector3(2.9172952e-08, 3.4151616, 1.0155222e-05)
 bones/11/rotation = Quaternion(6.3151695e-08, -5.6733622e-09, -5.6733067e-09, 1)
 bones/11/scale = Vector3(1, 1, 1)
 bones/12/name = "mixamorig_LeftHandIndex4"
@@ -2826,7 +2439,7 @@ bones/13/name = "mixamorig_LeftHandMiddle1"
 bones/13/parent = 4
 bones/13/rest = Transform3D(1, -1.6607086e-09, 1.2086976e-07, 1.6605738e-09, 1, 1.11591e-06, -1.2086976e-07, -1.11591e-06, 1, -1.25753495e-05, 12.775538, -7.4689365e-06)
 bones/13/enabled = true
-bones/13/position = Vector3(-2.6054568e-05, 12.775519, -1.5677033e-06)
+bones/13/position = Vector3(-1.25753495e-05, 12.775538, -7.4689365e-06)
 bones/13/rotation = Quaternion(-5.57955e-07, 6.043488e-08, 8.303206e-10, 1)
 bones/13/scale = Vector3(1, 1, 1)
 bones/14/name = "mixamorig_LeftHandMiddle2"
@@ -2861,7 +2474,7 @@ bones/18/name = "mixamorig_LeftHandRing2"
 bones/18/parent = 17
 bones/18/rest = Transform3D(1.0000001, 1.6187128e-05, 2.4700805e-08, -1.618713e-05, 1, 3.29224e-06, -2.4647516e-08, -3.2922405e-06, 1, 6.354303e-07, 3.6011763, -1.4723053e-05)
 bones/18/enabled = true
-bones/18/position = Vector3(3.846393e-06, 3.6011906, 3.7271493e-06)
+bones/18/position = Vector3(6.354303e-07, 3.6011763, -1.4723053e-05)
 bones/18/rotation = Quaternion(-1.6461202e-06, 1.2337079e-08, -8.093564e-06, 1)
 bones/18/scale = Vector3(1.0000001, 1, 1)
 bones/19/name = "mixamorig_LeftHandRing3"
@@ -2883,21 +2496,21 @@ bones/21/parent = 4
 bones/21/rest = Transform3D(0.9999999, -0.0002818379, 3.4582794e-07, 0.00028183789, 1, -2.7087772e-06, -3.4506448e-07, 2.7088747e-06, 1, 4.7258377, 10.908201, 0.226131)
 bones/21/enabled = true
 bones/21/position = Vector3(4.7258377, 10.908201, 0.226131)
-bones/21/rotation = Quaternion(-1.4023431e-06, 2.433063e-07, -1.7457874e-07, 1)
+bones/21/rotation = Quaternion(1.3544129e-06, 1.727231e-07, 0.00014091896, 1)
 bones/21/scale = Vector3(0.9999999, 1, 1)
 bones/22/name = "mixamorig_LeftHandPinky2"
 bones/22/parent = 21
 bones/22/rest = Transform3D(0.9999997, 0.00073660206, -7.57697e-07, -0.00073660206, 0.9999997, 9.247073e-06, 7.6450823e-07, -9.246512e-06, 1, 1.0844014e-06, 4.1366606, 1.4271438e-05)
 bones/22/enabled = true
-bones/22/position = Vector3(-1.4484892e-06, 4.1366553, 1.6589547e-06)
-bones/22/rotation = Quaternion(1.6014437e-06, -3.3271226e-07, 9.315371e-09, 1)
+bones/22/position = Vector3(1.0844014e-06, 4.1366606, 1.4271438e-05)
+bones/22/rotation = Quaternion(-4.6233968e-06, -3.805514e-07, -0.00036830112, 0.99999994)
 bones/22/scale = Vector3(0.99999994, 0.99999994, 1)
 bones/23/name = "mixamorig_LeftHandPinky3"
 bones/23/parent = 22
 bones/23/rest = Transform3D(0.9999998, -0.00046083092, 1.1212771e-06, 0.00046083095, 0.99999976, -1.058822e-05, -1.1163977e-06, 1.0588736e-05, 0.9999999, -6.1220635e-07, 2.5948195, 1.85936e-05)
 bones/23/enabled = true
 bones/23/position = Vector3(-6.1220635e-07, 2.5948195, 1.85936e-05)
-bones/23/rotation = Quaternion(1.7476306e-06, 5.5236643e-07, 8.38789e-07, 1)
+bones/23/rotation = Quaternion(5.29424e-06, 5.594188e-07, 0.00023041552, 0.99999994)
 bones/23/scale = Vector3(0.99999994, 0.9999999, 0.9999999)
 bones/24/name = "mixamorig_LeftHandPinky4"
 bones/24/parent = 23
@@ -2911,7 +2524,7 @@ bones/25/parent = 0
 bones/25/rest = Transform3D(-0.2012277, -0.9793192, 0.021016685, -0.009769381, -0.019448046, -0.99976313, 0.9794959, -0.20138536, -0.0056538554, -6.105696, 9.106346, 0.7570734)
 bones/25/enabled = true
 bones/25/position = Vector3(-6.105696, 9.106346, 0.7570734)
-bones/25/rotation = Quaternion(0.45380348, -0.5448756, 0.5511123, 0.43982753)
+bones/25/rotation = Quaternion(0.4538376, -0.5448471, 0.5511401, 0.4397927)
 bones/25/scale = Vector3(1.0000001, 1.0000002, 1)
 
 [node name="Alpha_Joints" type="MeshInstance3D" parent="y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/secondary hand/Armature/Skeleton3D" unique_id=1597332720]
@@ -2947,39 +2560,13 @@ libraries/y_bot_idle = ExtResource("4_p1xlc")
 tree_root = SubResource("AnimationNodeStateMachine_bc7xl")
 advance_expression_base_node = NodePath("../../../../../../../..")
 anim_player = NodePath("../left_hand")
-"parameters/axe idle/TimeScale/scale" = 1.0
-"parameters/for organization/TimeScale/scale" = 1.0
-"parameters/from axe/TimeScale/scale" = 1.0
-"parameters/from spear/TimeScale/scale" = 1.0
-"parameters/from sword/TimeScale/scale" = 1.0
-"parameters/from two hand axe/TimeScale/scale" = 1.0
-"parameters/from two hand spear/TimeScale/scale" = 1.0
-"parameters/from two hand sword/TimeScale/scale" = 1.0
-"parameters/hatchet throw/TimeScale/scale" = 1.0
-parameters/hatchet-idle/TimeScale/scale = 1.0
-parameters/hatchet-on-cd/TimeScale/scale = 1.0
-"parameters/shield going block/TimeScale/scale" = 1.0
-"parameters/shield parry/TimeScale/scale" = 1.0
-"parameters/shield stop block/TimeScale/scale" = 1.0
-"parameters/spear idle/TimeScale/scale" = 1.0
-"parameters/switch from hatchet/TimeScale/scale" = 1.0
-"parameters/switch from shield/TimeScale/scale" = 1.0
-"parameters/switch to and from two hand/TimeScale/scale" = 1.0
-"parameters/switch to hatchet/TimeScale/scale" = 1.0
-"parameters/switch to shield/TimeScale/scale" = 1.0
-"parameters/sword idle/TimeScale/scale" = 1.0
-"parameters/to axe/TimeScale/scale" = 1.0
-"parameters/to spear/TimeScale/scale" = 1.0
-"parameters/to sword/TimeScale/scale" = 1.0
-"parameters/to two hand axe/TimeScale/scale" = 1.0
-"parameters/to two hand spear/TimeScale/scale" = 1.0
-"parameters/to two hand sword/TimeScale/scale" = 1.0
-"parameters/two hand axe atk/TimeScale/scale" = 1.0
-"parameters/two hand axe atk 2/TimeScale/scale" = 1.0
-"parameters/two hand spear atk/TimeScale/scale" = 1.0
-"parameters/two hand spear atk 2/TimeScale/scale" = 1.0
-"parameters/two hand sword atk/TimeScale/scale" = 1.0
-"parameters/two hand sword atk 2/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Hatchet-State/regular atk/charge/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Hatchet-State/regular atk/throw/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Shield-State/regular atk/going block/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Shield-State/regular atk/parry/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Shield-State/regular atk/stop block/TimeScale/scale" = 1.0
+"parameters/Secondary-State/switch logic/switch from/hatchet/TimeScale/scale" = 1.0
+"parameters/Secondary-State/switch logic/switch from/shield/TimeScale/scale" = 1.0
 
 [node name="Main_body" type="AnimationPlayer" parent="y_bot" unique_id=859893916]
 root_node = NodePath("../..")
@@ -3029,7 +2616,7 @@ visible = false
 parent = NodePath("../../..")
 
 [node name="secondary-hand" type="BoneAttachment3D" parent="." unique_id=475022658]
-transform = Transform3D(0.0042143343, 0.0019394599, -0.008858783, -0.0036792846, -0.008562848, -0.003624996, -0.008288692, 0.0047870916, -0.0028950856, 0.34779745, 0.9429731, 0.07177697)
+transform = Transform3D(-7.0478694e-09, 0.010000007, 1.7535388e-06, -2.4057178e-09, 1.7534085e-06, -0.010000006, -0.010000007, -6.610213e-09, 2.6836753e-09, 0.73759425, 1.4319081, -0.060415987)
 bone_name = "mixamorig_LeftHand"
 bone_idx = 4
 use_external_skeleton = true

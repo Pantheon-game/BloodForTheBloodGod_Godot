@@ -53,6 +53,7 @@ var can_atk = true
 var can_switch = true
 var switching_from = false
 var switching_to = false
+var state_changing = false
 var switch_index = 0
 @onready var weapons : 	Dictionary = { #comments only on the first part
 	"sword" = {
@@ -274,17 +275,19 @@ var sec_attacking = false
 		"node": $"secondary-hand/secondaries/hatchet",
 		"sound_node": $sounds/parry,
 		"base_animation": [secondary_hand_anim.get_animation("hatchet-throw/Armature")],
+		"bath": "Secondary-State/Hatchet-State/regular atk/",
 		"animation": ["hatchet throw"],
 		"cooldown": 5,
 		"atk_time": 0.69,
 		"can_attack": true,
 		"visible": true,
 		"switch_time": 0.25,
+		"switch_bath": "Secondary-State/switch logic/",
 		"switch_base_anim": [
 			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
 			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
 			],
-		"switch_anim": ["switch to hatchet", "switch from hatchet"],
+		"switch_anim": ["switch to/hatchet", "switch from/hatchet"],
 		#Here are some hatchet specific variables
 		"throw_time": 0.2, #when hatchet spawns
 		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"), #the hatchet scene
@@ -301,6 +304,7 @@ var sec_attacking = false
 	"shield" = {
 		"node": $"secondary-hand/secondaries/shield",
 		"sound_node": $sounds/parry,
+		"bath": "Secondary-State/Shield-State/regular atk/",
 		"base_animation": [
 			secondary_hand_anim.get_animation("shield_going_block/Armature"),
 			secondary_hand_anim.get_animation("shield_going_from_block/Armature")
@@ -311,11 +315,12 @@ var sec_attacking = false
 		"can_attack": true,
 		"visible": true,
 		"switch_time": 0.25,
+		"switch_bath": "Secondary-State/switch logic/",
 		"switch_base_anim": [
 			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
 			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
 			],
-		"switch_anim": ["switch to shield", "switch from shield"],
+		"switch_anim": ["switch to/shield", "switch from/shield"],
 		"blocking": false,
 		"parrying": false,
 		"stop_block": false,
@@ -351,11 +356,7 @@ var current_secondary: String:
 		
 		secondary.node.visible = true
 		
-		for i in secondaries[value].base_animation.size():
-			secondary_hand_anim_tree.set(
-				"parameters/" + secondary["animation"][i] + "/TimeScale/scale",
-				secondary["base_animation"][i].length / secondary["atk_time"]
-			) #setting the atk animation speed
+		set_secondary_anim_speed()
 		secondary.on_equip.call()
 	get:
 		return _current_secondary
@@ -363,7 +364,7 @@ var last_secondary : String
 
 func print_primary_animation_state():
 	var current_path_str = "parameters/playback"
-	var playback = weapon_hand_anim_tree.get(current_path_str)
+	var playback = secondary_hand_anim_tree.get(current_path_str)
 	var path_names = []
 
 	while playback:
@@ -379,7 +380,7 @@ func print_primary_animation_state():
 
 		# 2. Construct the path to check if this node IS another StateMachine
 		var next_path_str = "parameters/" + "/".join(path_names) + "/playback"
-		var next_playback = weapon_hand_anim_tree.get(next_path_str)
+		var next_playback = secondary_hand_anim_tree.get(next_path_str)
 
 		if next_playback:
 			# It IS a StateMachine, so we dig deeper
@@ -397,28 +398,25 @@ func set_weapon_anim_speed() -> void:
 			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
 			weapon["base_animation"][i].length / attack_cooldown
 		) #setting the atk animation speed
-		secondary_hand_anim_tree.set(
-			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
-			weapon["base_animation"][i].length / attack_cooldown
-		) #setting the secondary atk animation speed
-			
 	weapon_hand_anim_tree.set(
 		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
 		weapon.switch_to_base_anim.length / weapon.switch_time
 	) #setting the primary switch speed
-	secondary_hand_anim_tree.set(
-		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
-		weapon.switch_to_base_anim.length / weapon.switch_time
-	) #setting the secondary switch speed
 	
-	weapon_hand_anim_tree.set(
-		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
-		weapon.switch_from_base_anim.length / weapon.switch_time
-	)  #setting the primary switch speed
-	secondary_hand_anim_tree.set(
-		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
-		weapon.switch_from_base_anim.length / weapon.switch_time
-	) #setting the secondary switch speed
+	if secondary:
+		set_secondary_anim_speed()
+
+func set_secondary_anim_speed() -> void:
+	for i in range(secondary.animation.size()):
+		secondary_hand_anim_tree.set(
+			"parameters/" + secondary.bath + secondary.animation[i] + "/TimeScale/scale",
+			secondary.base_animation[i].length / secondary.atk_time
+		) #setting the secondary atk animation speed
+	for i in range(secondary.switch_anim.size()):
+		secondary_hand_anim_tree.set(
+			"parameters/" + secondary.switch_bath + secondary.switch_anim[i] + "/TimeScale/scale",
+			secondary.switch_base_anim[i].length / secondary.switch_time
+		) #setting the secondary switch speed
 
 func _ready() -> void:
 	get_tree().debug_collisions_hint = true #makes hitboxes visible
@@ -497,6 +495,7 @@ func _input(event: InputEvent) -> void:
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
 		switching_from = true
+		state_changing = true
 		can_switch = false
 		can_atk = false
 		sec_can_atk = false
@@ -737,9 +736,10 @@ func _on_two_hand_from_timeout() -> void:
 	sec_disabled = not sec_disabled
 	switching_to = true
 	switching_from = false
+	state_changing = false
 	two_hand_to_timer.start(weapon.switch_time)
 
 func _on_parry_anim_timer_timeout() -> void:
 	parry_anim = false
-	if secondary.stop_block:
-		end_block()
+	sec_attacking = false
+	can_atk = true
