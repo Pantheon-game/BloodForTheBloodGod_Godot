@@ -62,17 +62,14 @@ var switch_index = 0
 			weapon_hand_anim.get_animation("sword_atk/Armature"), 
 			weapon_hand_anim.get_animation("sword_atk_2/Armature")
 			],
-		"animation": ["sword atk", "sword atk 2"],
+		"bath": "Sword-State/atk state/regular atk/",
 		"max_combo": 1, #-1 of the actual count (starts from 0)
+		"switch_bath": "Sword-State/switch logic/",
 		"switch_time": 0.1,
-		"switch_to_base_anim": [
-			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-			],
-		"switch_to_anim": ["switch to sword"],
-		"switch_from_base_anim": [
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			],
-		"switch_from_anim": ["switch from sword"],
+		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+		"switch_to_anim": "switch to/single",
+		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+		"switch_from_anim": "switch from/single",
 		"cooldown": 0.7,
 		"damage_start": 0.2,
 		"attack": func(): 
@@ -87,17 +84,14 @@ var switch_index = 0
 			weapon_hand_anim.get_animation("spear_attack_0/Armature"),
 			weapon_hand_anim.get_animation("spear_attack_1/Armature"),
 		],
-		"animation": ["spear atk", "spear atk 2"],
+		"bath": "Spear-State/atk state/regular atk/",
 		"max_combo": 1,
-		"switch_time": 0.1,
-		"switch_to_base_anim": [
-			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-			],
-		"switch_to_anim": ["switch to spear"],
-		"switch_from_base_anim": [
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			],
-		"switch_from_anim": ["switch from spear"],
+		"switch_bath": "Spear-State/switch logic/",
+		"switch_time": 0.2,
+		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+		"switch_to_anim": "switch to/single",
+		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+		"switch_from_anim": "switch from/single",
 		"cooldown": 0.5,
 		"damage_start": 0.15,
 		"attack": func(): 
@@ -112,17 +106,14 @@ var switch_index = 0
 			weapon_hand_anim.get_animation("sword_atk/Armature"), 
 			weapon_hand_anim.get_animation("sword_atk_2/Armature")
 			],
-		"animation": ["axe atk", "axe atk 2"],
+		"bath": "Axe-State/atk state/regular atk/",
 		"max_combo": 1, #-1 of the actual count (starts from 0)
-		"switch_time": 0.25,
-		"switch_to_base_anim": [
-			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-			],
-		"switch_to_anim": ["switch to axe"],
-		"switch_from_base_anim": [
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			],
-		"switch_from_anim": ["switch from axe"],
+		"switch_bath": "Axe-State/switch logic/",
+		"switch_time": 0.15,
+		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+		"switch_to_anim": "switch to/single",
+		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+		"switch_from_anim": "switch from/single",
 		"cooldown": 0.8,
 		"damage_start": 0.25,
 		"attack": func(): 
@@ -157,35 +148,7 @@ var current_weapon: String:
 		
 		weapon.node.visible = true
 		
-		for i in weapon["max_combo"] + 1:
-			weapon_hand_anim_tree.set(
-				"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
-				weapon["base_animation"][i].length / attack_cooldown
-			) #setting the atk animation speed
-			secondary_hand_anim_tree.set(
-				"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
-				weapon["base_animation"][i].length / attack_cooldown
-			) #setting the atk animation speed
-		
-		for i in weapon["switch_to_base_anim"].size():
-			weapon_hand_anim_tree.set(
-				"parameters/" + weapon["switch_to_anim"][i] + "/TimeScale/scale",
-				weapon["switch_to_base_anim"][i].length / weapon.switch_time
-			) #setting the atk animation speed
-			secondary_hand_anim_tree.set(
-				"parameters/" + weapon["switch_to_anim"][i] + "/TimeScale/scale",
-				weapon["switch_to_base_anim"][i].length / weapon.switch_time
-			) #setting the atk animation speed
-			
-		for i in weapon["switch_from_base_anim"].size():
-			weapon_hand_anim_tree.set(
-				"parameters/" + weapon["switch_from_anim"][i] + "/TimeScale/scale",
-				weapon["switch_from_base_anim"][i].length / weapon.switch_time
-			) #setting the atk animation speed
-			secondary_hand_anim_tree.set(
-				"parameters/" + weapon["switch_from_anim"][i] + "/TimeScale/scale",
-				weapon["switch_from_base_anim"][i].length / weapon.switch_time
-			) #setting the atk animation speed
+		set_weapon_anim_speed()
 	get:
 		return _current_weapon
 signal atk
@@ -212,72 +175,14 @@ var two_handing = false:
 			attack_cooldown = weapon["cooldown"]
 			
 			weapon.node.visible = true
-			
-			for i in weapon["max_combo"] + 1:
-				weapon_hand_anim_tree.set(
-					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
-					weapon["base_animation"][i].length / attack_cooldown
-				) #setting the atk animation speed
-				secondary_hand_anim_tree.set(
-					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
-					weapon["base_animation"][i].length / attack_cooldown
-				) #setting the atk animation speed
-			
-			for i in weapon["switch_to_base_anim"].size():
-				weapon_hand_anim_tree.set(
-					"parameters/" + weapon["switch_to_anim"][i] + "/TimeScale/scale",
-					weapon["switch_to_base_anim"][i].length / weapon.switch_time
-				) #setting the atk animation speed
-				secondary_hand_anim_tree.set(
-					"parameters/" + weapon["switch_to_anim"][i] + "/TimeScale/scale",
-					weapon["switch_to_base_anim"][i].length / weapon.switch_time
-				) #setting the atk animation speed
-			
-			for i in weapon["switch_from_base_anim"].size():
-				weapon_hand_anim_tree.set(
-					"parameters/" + weapon["switch_from_anim"][i] + "/TimeScale/scale",
-					weapon["switch_from_base_anim"][i].length / weapon.switch_time
-				) #setting the atk animation speed
-				secondary_hand_anim_tree.set(
-					"parameters/" + weapon["switch_from_anim"][i] + "/TimeScale/scale",
-					weapon["switch_from_base_anim"][i].length / weapon.switch_time
-				) #setting the atk animation speed
 		else:
 			weapon.node.visible = false
 			
 			weapon = weapons[current_weapon]
 			attack_cooldown = weapon["cooldown"]
 			weapon.node.visible = true
-			
-			for i in weapon["max_combo"] + 1:
-				weapon_hand_anim_tree.set(
-					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
-					weapon["base_animation"][i].length / attack_cooldown
-				) #setting the atk animation speed
-				secondary_hand_anim_tree.set(
-					"parameters/" + weapon["animation"][i] + "/TimeScale/scale",
-					weapon["base_animation"][i].length / attack_cooldown
-				) #setting the atk animation speed
-			
-			for i in weapon["switch_to_base_anim"].size():
-				weapon_hand_anim_tree.set(
-					"parameters/" + weapon["switch_to_anim"][i] + "/TimeScale/scale",
-					weapon["switch_to_base_anim"][i].length / weapon.switch_time
-				) #setting the atk animation speed
-				secondary_hand_anim_tree.set(
-					"parameters/" + weapon["switch_to_anim"][i] + "/TimeScale/scale",
-					weapon["switch_to_base_anim"][i].length / weapon.switch_time
-				) #setting the atk animation speed
-				
-			for i in weapon["switch_from_base_anim"].size():
-				weapon_hand_anim_tree.set(
-					"parameters/" + weapon["switch_from_anim"][i] + "/TimeScale/scale",
-					weapon["switch_from_base_anim"][i].length / weapon.switch_time
-				) #setting the atk animation speed
-				secondary_hand_anim_tree.set(
-					"parameters/" + weapon["switch_from_anim"][i] + "/TimeScale/scale",
-					weapon["switch_from_base_anim"][i].length / weapon.switch_time
-				) #setting the atk animation speed
+		
+		set_weapon_anim_speed()
 @onready var two_handed_weapons : Dictionary = {
 	"sword" = {
 		"node": $"Weapon_hand/Weapons/two handed sword",
@@ -286,19 +191,14 @@ var two_handing = false:
 			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
 			weapon_hand_anim.get_animation("two_hand_idle/swing 2")
 			],
-		"animation": ["two hand sword atk", "two hand sword atk 2"],
+		"bath": "Sword-State/two hand state/regular atk/",
 		"max_combo": 1, #-1 of the actual count (starts from 0)
-		"switch_time": 0.15,
-		"switch_to_base_anim": [
-			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"), #Duplicated for scalability (replaced later)
-			],
-		"switch_to_anim": ["to sword", "to two hand sword"],
-		"switch_from_base_anim": [
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			],
-		"switch_from_anim": ["from sword", "from two hand sword"],
+		"switch_bath": "Sword-State/switch logic/",
+		"switch_time": 0.2,
+		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+		"switch_to_anim": "switch to/double",
+		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+		"switch_from_anim": "switch from/double",
 		"cooldown": 1.0,
 		"damage_start": 0.4,
 		"attack": func(): 
@@ -313,19 +213,14 @@ var two_handing = false:
 			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
 			weapon_hand_anim.get_animation("two_hand_idle/swing 2"),
 		],
-		"animation": ["two hand spear atk", "two hand spear atk 2"],
+		"bath": "Spear-State/two hand state/regular atk/",
 		"max_combo": 1,
-		"switch_time": 0.15,
-		"switch_to_base_anim": [
-			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"), #Duplicated for scalability (replaced later)
-			],
-		"switch_to_anim": ["to spear", "to two hand spear"],
-		"switch_from_base_anim": [
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			],
-		"switch_from_anim": ["from spear", "from two hand spear"],
+		"switch_bath": "Spear-State/switch logic/",
+		"switch_time": 0.3,
+		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+		"switch_to_anim": "switch to/double",
+		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+		"switch_from_anim": "switch from/double",
 		"cooldown": 0.9,
 		"damage_start": 0.25,
 		"attack": func(): 
@@ -340,19 +235,14 @@ var two_handing = false:
 			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
 			weapon_hand_anim.get_animation("two_hand_idle/swing 2")
 			],
-		"animation": ["two hand axe atk", "two hand axe atk 2"],
+		"bath": "Axe-State/two hand state/regular atk/",
 		"max_combo": 1, #-1 of the actual count (starts from 0)
-		"switch_time": 0.3,
-		"switch_to_base_anim": [
-			weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-			weapon_hand_anim.get_animation("switch_to_primary/Armature"), #Duplicated for scalability (replaced later)
-			],
-		"switch_to_anim": ["to axe", "to two hand axe"],
-		"switch_from_base_anim": [
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-			],
-		"switch_from_anim": ["from axe", "from two hand axe"],
+		"switch_bath": "Axe-State/switch logic/",
+		"switch_time": 0.1,
+		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+		"switch_to_anim": "switch to/double",
+		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+		"switch_from_anim": "switch from/double",
 		"cooldown": 1.1,
 		"damage_start": 0.3,
 		"attack": func(): 
@@ -361,8 +251,6 @@ var two_handing = false:
 			basic_swing_end(),
 	},
 }
-var two_hand_to = false
-var two_hand_from = false
 
 # Secondary
 var sec_disabled = false:
@@ -473,6 +361,65 @@ var current_secondary: String:
 		return _current_secondary
 var last_secondary : String
 
+func print_primary_animation_state():
+	var current_path_str = "parameters/playback"
+	var playback = weapon_hand_anim_tree.get(current_path_str)
+	var path_names = []
+
+	while playback:
+		# 1. Get the name of the current node playing in this machine
+		var current_node_name = playback.get_current_node()
+		
+		# If the machine is just starting/transitioning, it might return empty
+		if current_node_name == "":
+			path_names.append("[Transitioning...]")
+			break
+			
+		path_names.append(current_node_name)
+
+		# 2. Construct the path to check if this node IS another StateMachine
+		var next_path_str = "parameters/" + "/".join(path_names) + "/playback"
+		var next_playback = weapon_hand_anim_tree.get(next_path_str)
+
+		if next_playback:
+			# It IS a StateMachine, so we dig deeper
+			playback = next_playback
+		else:
+			# It is NOT a StateMachine (it's an Animation, BlendSpace, or BlendTree)
+			# We are at the end of the chain.
+			break
+
+	print("Current Animation Path: ", " -> ".join(path_names))
+
+func set_weapon_anim_speed() -> void:
+	for i in weapon["max_combo"] + 1:
+		weapon_hand_anim_tree.set(
+			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
+			weapon["base_animation"][i].length / attack_cooldown
+		) #setting the atk animation speed
+		secondary_hand_anim_tree.set(
+			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
+			weapon["base_animation"][i].length / attack_cooldown
+		) #setting the secondary atk animation speed
+			
+	weapon_hand_anim_tree.set(
+		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
+		weapon.switch_to_base_anim.length / weapon.switch_time
+	) #setting the primary switch speed
+	secondary_hand_anim_tree.set(
+		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
+		weapon.switch_to_base_anim.length / weapon.switch_time
+	) #setting the secondary switch speed
+	
+	weapon_hand_anim_tree.set(
+		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
+		weapon.switch_from_base_anim.length / weapon.switch_time
+	)  #setting the primary switch speed
+	secondary_hand_anim_tree.set(
+		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
+		weapon.switch_from_base_anim.length / weapon.switch_time
+	) #setting the secondary switch speed
+
 func _ready() -> void:
 	get_tree().debug_collisions_hint = true #makes hitboxes visible
 	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
@@ -484,6 +431,7 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
+	#print_primary_animation_state()
 	#gravity
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -548,7 +496,7 @@ func _input(event: InputEvent) -> void:
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
-		two_hand_from = true
+		switching_from = true
 		can_switch = false
 		can_atk = false
 		sec_can_atk = false
@@ -778,7 +726,7 @@ func _on_damage_timer_timeout() -> void:
 	weapon.node.col_box.disabled = false
 
 func _on_two_hand_to_timeout() -> void:
-	two_hand_to = false
+	switching_to = false
 	can_atk = true
 	can_switch = true
 	sec_can_atk = not two_handing
@@ -787,8 +735,8 @@ func _on_two_hand_to_timeout() -> void:
 func _on_two_hand_from_timeout() -> void:
 	two_handing = not two_handing
 	sec_disabled = not sec_disabled
-	two_hand_to = true
-	two_hand_from = false
+	switching_to = true
+	switching_from = false
 	two_hand_to_timer.start(weapon.switch_time)
 
 func _on_parry_anim_timer_timeout() -> void:
