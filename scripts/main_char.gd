@@ -396,11 +396,27 @@ func set_weapon_anim_speed() -> void:
 	for i in weapon["max_combo"] + 1:
 		weapon_hand_anim_tree.set(
 			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
-			weapon["base_animation"][i].length / attack_cooldown
+			weapon.base_animation[i].length / attack_cooldown
+		) #setting the atk animation speed
+		secondary_hand_anim_tree.set(
+			"parameters/Other-State/" + current_weapon + "/two hand/regular atk/atk" + str(i+1) + "/TimeScale/scale",
+			weapon.base_animation[i].length / attack_cooldown
 		) #setting the atk animation speed
 	weapon_hand_anim_tree.set(
 		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
 		weapon.switch_to_base_anim.length / weapon.switch_time
+	) #setting the primary switch speed
+	weapon_hand_anim_tree.set(
+		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
+		weapon.switch_from_base_anim.length / weapon.switch_time
+	) #setting the primary switch speed
+	secondary_hand_anim_tree.set(
+		"parameters/Other-State/switch logic/switch to/double/" + current_weapon + weapon.switch_to_anim + "/TimeScale/scale",
+		weapon.switch_to_base_anim.length / weapon.switch_time
+	) #setting the primary switch speed
+	secondary_hand_anim_tree.set(
+		"parameters/Other-State/switch logic/switch from/double/" + current_weapon + weapon.switch_from_anim + "/TimeScale/scale",
+		weapon.switch_from_base_anim.length / weapon.switch_time
 	) #setting the primary switch speed
 	
 	if secondary:
@@ -495,7 +511,7 @@ func _input(event: InputEvent) -> void:
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
 		switching_from = true
-		state_changing = true
+		sec_switching_from = true
 		can_switch = false
 		can_atk = false
 		sec_can_atk = false
@@ -726,6 +742,7 @@ func _on_damage_timer_timeout() -> void:
 
 func _on_two_hand_to_timeout() -> void:
 	switching_to = false
+	sec_switching_to = false
 	can_atk = true
 	can_switch = true
 	sec_can_atk = not two_handing
@@ -736,7 +753,8 @@ func _on_two_hand_from_timeout() -> void:
 	sec_disabled = not sec_disabled
 	switching_to = true
 	switching_from = false
-	state_changing = false
+	sec_switching_to = true
+	sec_switching_from = false
 	two_hand_to_timer.start(weapon.switch_time)
 
 func _on_parry_anim_timer_timeout() -> void:
