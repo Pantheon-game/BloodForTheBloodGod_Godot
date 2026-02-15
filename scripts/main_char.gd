@@ -55,74 +55,145 @@ var switching_from = false
 var switching_to = false
 var state_changing = false
 var switch_index = 0
-@onready var weapons : 	Dictionary = { #comments only on the first part
-	"sword" = {
-		"node": $Weapon_hand/Weapons/sword,
-		"sound_node": $sounds/swing,
-		"base_animation": [ #just for getting the length of the animation
-			weapon_hand_anim.get_animation("sword_atk/Armature"), 
-			weapon_hand_anim.get_animation("sword_atk_2/Armature")
+@onready var state_weapons = {
+	"normal" = { #comments only on the first part
+		"sword" = {
+			"node": $Weapon_hand/Weapons/sword,
+			"sound_node": $sounds/swing,
+			"base_animation": [ #just for getting the length of the animation
+				weapon_hand_anim.get_animation("sword_atk/Armature"), 
+				weapon_hand_anim.get_animation("sword_atk_2/Armature")
+				],
+			"bath": "Sword-State/atk state/regular atk/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
+			"switch_bath": "Sword-State/switch logic/",
+			"switch_time": 0.1,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/single",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/single",
+			"cooldown": 0.7,
+			"damage_start": 0.2,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			},
+		"spear" = {
+			"node": $Weapon_hand/Weapons/spear,
+			"sound_node": $sounds/swing,
+			"base_animation": [
+				weapon_hand_anim.get_animation("spear_attack_0/Armature"),
+				weapon_hand_anim.get_animation("spear_attack_1/Armature"),
 			],
-		"bath": "Sword-State/atk state/regular atk/",
-		"max_combo": 1, #-1 of the actual count (starts from 0)
-		"switch_bath": "Sword-State/switch logic/",
-		"switch_time": 0.1,
-		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-		"switch_to_anim": "switch to/single",
-		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-		"switch_from_anim": "switch from/single",
-		"cooldown": 0.7,
-		"damage_start": 0.2,
-		"attack": func(): 
-			basic_swing(),
-		"on_cd_end": func():
-			basic_swing_end(),
+			"bath": "Spear-State/atk state/regular atk/",
+			"max_combo": 1,
+			"switch_bath": "Spear-State/switch logic/",
+			"switch_time": 0.2,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/single",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/single",
+			"cooldown": 0.5,
+			"damage_start": 0.15,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			},
+		"axe" = {
+			"node": $Weapon_hand/Weapons/axe,
+			"sound_node": $sounds/swing,
+			"base_animation": [ #just for getting the length of the animation
+				weapon_hand_anim.get_animation("sword_atk/Armature"), 
+				weapon_hand_anim.get_animation("sword_atk_2/Armature")
+				],
+			"bath": "Axe-State/atk state/regular atk/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
+			"switch_bath": "Axe-State/switch logic/",
+			"switch_time": 0.15,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/single",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/single",
+			"cooldown": 0.8,
+			"damage_start": 0.25,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			},
 		},
-	"spear" = {
-		"node": $Weapon_hand/Weapons/spear,
-		"sound_node": $sounds/swing,
-		"base_animation": [
-			weapon_hand_anim.get_animation("spear_attack_0/Armature"),
-			weapon_hand_anim.get_animation("spear_attack_1/Armature"),
-		],
-		"bath": "Spear-State/atk state/regular atk/",
-		"max_combo": 1,
-		"switch_bath": "Spear-State/switch logic/",
-		"switch_time": 0.2,
-		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-		"switch_to_anim": "switch to/single",
-		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-		"switch_from_anim": "switch from/single",
-		"cooldown": 0.5,
-		"damage_start": 0.15,
-		"attack": func(): 
-			basic_swing(),
-		"on_cd_end": func():
-			basic_swing_end(),
+	"two handing" = {
+		"sword" = {
+			"node": $"Weapon_hand/Weapons/two handed sword",
+			"sound_node": $sounds/swing,
+			"base_animation": [ #just for getting the length of the animation
+				weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand_idle/swing 2")
+				],
+			"bath": "Sword-State/two hand state/regular atk/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
+			"switch_bath": "Sword-State/switch logic/",
+			"switch_time": 0.2,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/double",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/double",
+			"cooldown": 1.0,
+			"damage_start": 0.4,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
 		},
-	"axe" = {
-		"node": $Weapon_hand/Weapons/axe,
-		"sound_node": $sounds/swing,
-		"base_animation": [ #just for getting the length of the animation
-			weapon_hand_anim.get_animation("sword_atk/Armature"), 
-			weapon_hand_anim.get_animation("sword_atk_2/Armature")
+		"spear" = {
+			"node": $"Weapon_hand/Weapons/two handed spear",
+			"sound_node": $sounds/swing,
+			"base_animation": [
+				weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand_idle/swing 2"),
 			],
-		"bath": "Axe-State/atk state/regular atk/",
-		"max_combo": 1, #-1 of the actual count (starts from 0)
-		"switch_bath": "Axe-State/switch logic/",
-		"switch_time": 0.15,
-		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-		"switch_to_anim": "switch to/single",
-		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-		"switch_from_anim": "switch from/single",
-		"cooldown": 0.8,
-		"damage_start": 0.25,
-		"attack": func(): 
-			basic_swing(),
-		"on_cd_end": func():
-			basic_swing_end(),
+			"bath": "Spear-State/two hand state/regular atk/",
+			"max_combo": 1,
+			"switch_bath": "Spear-State/switch logic/",
+			"switch_time": 0.3,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/double",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/double",
+			"cooldown": 0.9,
+			"damage_start": 0.25,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+		},
+		"axe" = {
+			"node": $"Weapon_hand/Weapons/two handed axe",
+			"sound_node": $sounds/swing,
+			"base_animation": [ #just for getting the length of the animation
+				weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand_idle/swing 2")
+				],
+			"bath": "Axe-State/two hand state/regular atk/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
+			"switch_bath": "Axe-State/switch logic/",
+			"switch_time": 0.1,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/double",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/double",
+			"cooldown": 1.1,
+			"damage_start": 0.3,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
 		},
 	}
+}
+	
 var weapon : Dictionary
 const weapon_index_to_string = ["sword", "spear", "axe"]
 var _current_weapon_index: int = 0
@@ -140,12 +211,8 @@ var current_weapon: String:
 		
 		_current_weapon = value
 		_current_weapon_index = weapon_index_to_string.find(value)
-		if two_handing:
-			attack_cooldown = two_handed_weapons[value]["cooldown"]
-			weapon = two_handed_weapons[value]
-		else:
-			attack_cooldown = weapons[value]["cooldown"]
-			weapon = weapons[value]
+		weapon = state_weapons[current_state][value]
+		attack_cooldown = weapon["cooldown"]
 		
 		weapon.node.visible = true
 		
@@ -163,95 +230,23 @@ var attack_cooldown := 0.69: #also the length of the attack animation
 var combo_count := 0
 const combo_end := 0.420
 
-#Primary two handed variables
-var two_handing = false:
+#Primary states
+var current_state = "normal": #Options: normal, two handing
 	set(value):
-		two_handing = value
-		sec_can_atk = !value
-		
-		if value:
-			weapon.node.visible = false
-			
-			weapon = two_handed_weapons[current_weapon]
-			attack_cooldown = weapon["cooldown"]
-			
-			weapon.node.visible = true
+		current_state = value
+		if value != "normal":
+			sec_can_atk = false
+			sec_can_switch = false
 		else:
-			weapon.node.visible = false
-			
-			weapon = weapons[current_weapon]
-			attack_cooldown = weapon["cooldown"]
-			weapon.node.visible = true
+			sec_can_atk = true
+			sec_can_switch = true
 		
+		weapon.node.visible = false
+		weapon = state_weapons[current_state][current_weapon]
+		attack_cooldown = weapon["cooldown"]
+		weapon.node.visible = true
+	
 		set_weapon_anim_speed()
-@onready var two_handed_weapons : Dictionary = {
-	"sword" = {
-		"node": $"Weapon_hand/Weapons/two handed sword",
-		"sound_node": $sounds/swing,
-		"base_animation": [ #just for getting the length of the animation
-			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
-			weapon_hand_anim.get_animation("two_hand_idle/swing 2")
-			],
-		"bath": "Sword-State/two hand state/regular atk/",
-		"max_combo": 1, #-1 of the actual count (starts from 0)
-		"switch_bath": "Sword-State/switch logic/",
-		"switch_time": 0.2,
-		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-		"switch_to_anim": "switch to/double",
-		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-		"switch_from_anim": "switch from/double",
-		"cooldown": 1.0,
-		"damage_start": 0.4,
-		"attack": func(): 
-			basic_swing(),
-		"on_cd_end": func():
-			basic_swing_end(),
-	},
-	"spear" = {
-		"node": $"Weapon_hand/Weapons/two handed spear",
-		"sound_node": $sounds/swing,
-		"base_animation": [
-			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
-			weapon_hand_anim.get_animation("two_hand_idle/swing 2"),
-		],
-		"bath": "Spear-State/two hand state/regular atk/",
-		"max_combo": 1,
-		"switch_bath": "Spear-State/switch logic/",
-		"switch_time": 0.3,
-		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-		"switch_to_anim": "switch to/double",
-		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-		"switch_from_anim": "switch from/double",
-		"cooldown": 0.9,
-		"damage_start": 0.25,
-		"attack": func(): 
-			basic_swing(),
-		"on_cd_end": func():
-			basic_swing_end(),
-	},
-	"axe" = {
-		"node": $"Weapon_hand/Weapons/two handed axe",
-		"sound_node": $sounds/swing,
-		"base_animation": [ #just for getting the length of the animation
-			weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
-			weapon_hand_anim.get_animation("two_hand_idle/swing 2")
-			],
-		"bath": "Axe-State/two hand state/regular atk/",
-		"max_combo": 1, #-1 of the actual count (starts from 0)
-		"switch_bath": "Axe-State/switch logic/",
-		"switch_time": 0.1,
-		"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
-		"switch_to_anim": "switch to/double",
-		"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
-		"switch_from_anim": "switch from/double",
-		"cooldown": 1.1,
-		"damage_start": 0.3,
-		"attack": func(): 
-			basic_swing(),
-		"on_cd_end": func():
-			basic_swing_end(),
-	},
-}
 
 # Secondary
 var sec_disabled = false:
@@ -445,7 +440,7 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
-	#print_primary_animation_state()
+	print_primary_animation_state()
 	#gravity
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -745,11 +740,12 @@ func _on_two_hand_to_timeout() -> void:
 	sec_switching_to = false
 	can_atk = true
 	can_switch = true
-	sec_can_atk = not two_handing
-	sec_can_switch = not two_handing
 
 func _on_two_hand_from_timeout() -> void:
-	two_handing = not two_handing
+	if current_state == "two handing":
+		current_state = "normal"
+	else:
+		current_state = "two handing"
 	sec_disabled = not sec_disabled
 	switching_to = true
 	switching_from = false
