@@ -30,6 +30,7 @@ const INPUT_ACTIONS : Dictionary = {
 	"switch secondary": "Switch secondary",
 	"equip weapon": ["Equip Sword", "Equip Spear", "Equip Axe"],
 	"two hand": "Two hand primary",
+	"slam": "Slam",
 }
 
 # ──────────────────────────────────────────────
@@ -315,17 +316,17 @@ func _setup_controls_tab() -> void:
 	reset_btn.pressed.connect(_on_reset_controls_pressed)
 	grid.add_child(reset_btn)
 
-func _create_control_row(parent: Control, theme: Theme, action_name: String, readable_name: String, event_index: int) -> void:
+func _create_control_row(parent: Control, _theme: Theme, action_name: String, readable_name: String, event_index: int) -> void:
 	var lbl = Label.new()
 	lbl.text = readable_name
-	lbl.theme = theme
+	lbl.theme = _theme
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(lbl)
 	
 	var btn = Button.new()
 	btn.name = "Btn_" + action_name + "_" + str(event_index)
-	btn.theme = theme
+	btn.theme = _theme
 	btn.text = _get_input_text(action_name, event_index)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_END 
 	btn.custom_minimum_size = Vector2(200, 0) 

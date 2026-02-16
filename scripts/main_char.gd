@@ -19,6 +19,7 @@ extends CharacterBody3D
 @export var parry_anim_timer : Timer
 @export var two_hand_to_timer : Timer
 @export var two_hand_from_timer : Timer
+@export var slam_recover_timer : Timer
 #Other
 @export var ray : RayCast3D
 @export var weapon_hand : Node3D
@@ -31,7 +32,9 @@ extends CharacterBody3D
 @export var camera : Camera3D
 @export var parry_display : ColorRect
 
+
 #Movement
+var movement_enabled = true
 var speed := 12.0
 var dash_speed := 100.0
 var dash_cooldown := 1.0
@@ -41,8 +44,11 @@ var running : bool = false
 var air_control := 3.0
 var jump_pow := 10.0
 const gravity := 20.0
+
+#Camera
+var camera_can_move = true
 var sens := 0.005
-const cam_clamp_down := -50
+const cam_clamp_down := -65
 const cam_clamp_up := 90
 var fov := 90
 const fov_mult := 1.5
@@ -55,8 +61,8 @@ var switching_from = false
 var switching_to = false
 var state_changing = false
 var switch_index = 0
-@onready var state_weapons = {
-	"normal" = { #comments only on the first part
+@onready var weapons = {
+	"normal" = { #Normal state, 1 handed weapon and secondary
 		"sword" = {
 			"node": $Weapon_hand/Weapons/sword,
 			"sound_node": $sounds/swing,
@@ -124,13 +130,13 @@ var switch_index = 0
 				basic_swing_end(),
 			},
 		},
-	"two handing" = {
+	"two handing" = { #Holding primary with 2 hands, simple
 		"sword" = {
 			"node": $"Weapon_hand/Weapons/two handed sword",
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
-				weapon_hand_anim.get_animation("two_hand_idle/swing 2")
+				weapon_hand_anim.get_animation("two_hand/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand/swing 2"),
 				],
 			"bath": "Sword-State/two hand state/regular atk/",
 			"max_combo": 1, #-1 of the actual count (starts from 0)
@@ -151,8 +157,8 @@ var switch_index = 0
 			"node": $"Weapon_hand/Weapons/two handed spear",
 			"sound_node": $sounds/swing,
 			"base_animation": [
-				weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
-				weapon_hand_anim.get_animation("two_hand_idle/swing 2"),
+				weapon_hand_anim.get_animation("two_hand/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand/swing 2"),
 			],
 			"bath": "Spear-State/two hand state/regular atk/",
 			"max_combo": 1,
@@ -173,8 +179,8 @@ var switch_index = 0
 			"node": $"Weapon_hand/Weapons/two handed axe",
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				weapon_hand_anim.get_animation("two_hand_idle/swing 1"), 
-				weapon_hand_anim.get_animation("two_hand_idle/swing 2")
+				weapon_hand_anim.get_animation("two_hand/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand/swing 2"),
 				],
 			"bath": "Axe-State/two hand state/regular atk/",
 			"max_combo": 1, #-1 of the actual count (starts from 0)
@@ -211,7 +217,7 @@ var current_weapon: String:
 		
 		_current_weapon = value
 		_current_weapon_index = weapon_index_to_string.find(value)
-		weapon = state_weapons[current_state][value]
+		weapon = weapons[current_state][value]
 		attack_cooldown = weapon["cooldown"]
 		
 		weapon.node.visible = true
@@ -242,7 +248,7 @@ var current_state = "normal": #Options: normal, two handing
 			sec_can_switch = true
 		
 		weapon.node.visible = false
-		weapon = state_weapons[current_state][current_weapon]
+		weapon = weapons[current_state][current_weapon]
 		attack_cooldown = weapon["cooldown"]
 		weapon.node.visible = true
 	
@@ -357,6 +363,11 @@ var current_secondary: String:
 		return _current_secondary
 var last_secondary : String
 
+#Other attack related variables
+var slamming = false
+var slam_recovering = false
+var slam_speed = 48.0
+
 func print_primary_animation_state():
 	var current_path_str = "parameters/playback"
 	var playback = secondary_hand_anim_tree.get(current_path_str)
@@ -440,46 +451,54 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
-	print_primary_animation_state()
-	#gravity
-	if not is_on_floor():
-		velocity.y -= gravity * delta
-	elif Input.is_action_just_pressed("jump"):
-		velocity.y = jump_pow
-	
-	#getting the direction to walk from camera
-	var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
-	var forward = -camera.global_transform.basis.z
-	forward.y = 0
-	forward = forward.normalized()
-
-	var right = camera.global_transform.basis.x
-	right.y = 0
-	right = right.normalized()
-
-	# Combine input with camera direction
-	var move_dir = (_dir.x * right + _dir.y * forward).normalized()
-	#Apply change fully if on ground, less if in the air
-	if is_on_floor() and !dashing:
-		if move_dir: #moving
-			velocity.x = move_dir.x * speed
-			velocity.z = move_dir.z * speed
-		else: #standing still
-			velocity.x = 0.0
-			velocity.z = 0.0
-	else: #Mid air movement, less control
-		velocity.x = lerp(velocity.x, move_dir.x * speed, delta * air_control)
-		velocity.z = lerp(velocity.z, move_dir.z * speed, delta * air_control)
+	#print_primary_animation_state()
+	if slamming and is_on_floor(): #Touch floor = slam finishes
+		slamming = false
+		slam_recovering = true
+		slam_recover_timer.start(0.5);
+		velocity = Vector3.ZERO
+		slam_finish()
+	if movement_enabled:
+		#gravity
+		if not is_on_floor():
+			velocity.y -= gravity * delta
+		elif Input.is_action_just_pressed("jump"):
+			velocity.y = jump_pow
 		
-	if Input.is_action_just_pressed("dash") and can_dash: #dashing
-		velocity.x = move_dir.x * dash_speed
-		velocity.z = move_dir.z * dash_speed
-		velocity.y = camera.rotation.x * dash_speed
-		dashing = true
-		dash_timer.start(0.1)
-		dash_cooldown_time.start(dash_cooldown)
-		can_dash = false
-	
+		#getting the direction to walk from camera
+		var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
+		var forward = -camera.global_transform.basis.z
+		forward.y = 0
+		forward = forward.normalized()
+
+		var right = camera.global_transform.basis.x
+		right.y = 0
+		right = right.normalized()
+
+		# Combine input with camera direction
+		var move_dir = (_dir.x * right + _dir.y * forward).normalized()
+		#Apply change fully if on ground, less if in the air
+		if is_on_floor() and !dashing:
+			if move_dir: #moving
+				velocity.x = move_dir.x * speed
+				velocity.z = move_dir.z * speed
+			else: #standing still
+				velocity.x = 0.0
+				velocity.z = 0.0
+		else: #Mid air movement, less control
+			velocity.x = lerp(velocity.x, move_dir.x * speed, delta * air_control)
+			velocity.z = lerp(velocity.z, move_dir.z * speed, delta * air_control)
+			
+		
+			
+		if Input.is_action_just_pressed("dash") and can_dash: #dashing
+			velocity.x = move_dir.x * dash_speed
+			velocity.z = move_dir.z * dash_speed
+			velocity.y = camera.rotation.x * dash_speed
+			dashing = true
+			dash_timer.start(0.1)
+			dash_cooldown_time.start(dash_cooldown)
+			can_dash = false
 	#Fov change and to make sure camera doesn't go where it shouldn't
 	var target_fov = fov + clamp(velocity.length(), 0.5, speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
@@ -498,10 +517,14 @@ func _physics_process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	#camera input
-	if event is InputEventMouseMotion: 
+	if event is InputEventMouseMotion and camera_can_move: 
 		rotation.y = (rotation.y - event.relative.x * sens) 
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
+	
+	#Slam attack
+	if Input.is_action_just_pressed("slam") and can_switch and camera.rotation_degrees.x <= -35 and !slamming:
+		slam()
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
@@ -559,6 +582,30 @@ func basic_swing() -> void:
 
 func basic_swing_end() -> void:
 	weapon.node.col_box.disabled = true
+
+func slam() -> void:
+	can_atk = false
+	sec_can_atk = false
+	movement_enabled = false
+	camera_can_move = false
+	slamming = true
+	
+	var slam_dir = Vector3.DOWN #Just to set the variable, also nice if setting the dir doesn't work
+	
+	if ray.is_colliding():
+		var target_point = ray.get_collision_point()
+		slam_dir = global_position.direction_to(target_point)
+	else:
+		# If no hit, just use the direction the ray is pointing
+		# -basis.z is the forward vector of the ray node
+		slam_dir = -ray.global_transform.basis.z.normalized()
+		slam_dir.y = -0.5 # Force it slightly down
+		slam_dir = slam_dir.normalized() # Re-normalize to keep speed consistent
+	
+	velocity = slam_dir * slam_speed
+
+func slam_finish() -> void:
+	pass
 
 func hatchet_charge() -> void:
 	sec_attacking = true
@@ -757,3 +804,10 @@ func _on_parry_anim_timer_timeout() -> void:
 	parry_anim = false
 	sec_attacking = false
 	can_atk = true
+
+func _on_slam_recovery_timeout() -> void:
+	slam_recovering = false
+	movement_enabled = true
+	can_atk = true
+	camera_can_move = true
+	sec_can_atk = true
