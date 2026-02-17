@@ -2665,7 +2665,7 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera", "parry_display") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "ray", "floor_ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera", "parry_display") groups=["player"]]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -2687,6 +2687,7 @@ two_hand_to_timer = NodePath("timers/two hand to")
 two_hand_from_timer = NodePath("timers/two hand to/two hand from")
 slam_recover_timer = NodePath("timers/slam recovery")
 ray = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/RayCast3D")
+floor_ray = NodePath("FloorRay")
 weapon_hand = NodePath("Weapon_hand/Weapons")
 weapon_hand_anim = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/weapon_hand/right_hand")
 weapon_hand_anim_tree = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D/weapon_hand/right_hand_tree")
@@ -2696,6 +2697,10 @@ secondary_hand_anim_tree = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/
 health_comp = NodePath("health_comp")
 camera = NodePath("y_bot/Armature/Skeleton3D/Head/SpringArm3D/Camera3D")
 parry_display = NodePath("CanvasLayer/Parry display")
+
+[node name="FloorRay" type="RayCast3D" parent="." unique_id=1810590781]
+target_position = Vector3(0, -100, 0)
+debug_shape_thickness = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556238490]
 physics_interpolation_mode = 1
@@ -2902,7 +2907,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.103506, 0.482718, 0.18232557, 0.8503101)
+bones/4/rotation = Quaternion(-0.09357815, 0.4364176, 0.18761458, 0.87497634)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -3360,7 +3365,7 @@ libraries/sword_idle = ExtResource("3_p1xlc")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.00418264, -0.0014757519, 0.008962584, 0.009025852, 0.00043236994, 0.004283359, -0.0010196327, 0.00988106, 0.0011511461, -0.3301133, 1.3480568, 0.4252013)
+transform = Transform3D(-0.0031985608, -0.0014757517, 0.009359038, 0.00943273, 0.00043237023, 0.0032919233, -0.0008904631, 0.00988106, 0.0012537399, -0.3301133, 1.3480568, 0.4252013)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true

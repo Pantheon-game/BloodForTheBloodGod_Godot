@@ -30,7 +30,6 @@ const INPUT_ACTIONS : Dictionary = {
 	"switch secondary": "Switch secondary",
 	"equip weapon": ["Equip Sword", "Equip Spear", "Equip Axe"],
 	"two hand": "Two hand primary",
-	"slam": "Slam",
 }
 
 # ──────────────────────────────────────────────

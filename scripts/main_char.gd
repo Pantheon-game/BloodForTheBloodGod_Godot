@@ -22,6 +22,7 @@ extends CharacterBody3D
 @export var slam_recover_timer : Timer
 #Other
 @export var ray : RayCast3D
+@export var floor_ray : RayCast3D
 @export var weapon_hand : Node3D
 @export var weapon_hand_anim : AnimationPlayer
 @export var weapon_hand_anim_tree : AnimationTree
@@ -523,7 +524,8 @@ func _input(event: InputEvent) -> void:
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 	
 	#Slam attack
-	if Input.is_action_just_pressed("slam") and can_switch and camera.rotation_degrees.x <= -35 and !slamming:
+	var floor_distance = global_position.distance_to(floor_ray.get_collision_point())
+	if Input.is_action_just_pressed("attack") and can_switch and camera.rotation_degrees.x <= -35 and !slamming and floor_distance >= 2:
 		slam()
 	
 	#two hand
