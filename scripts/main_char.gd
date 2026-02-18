@@ -367,7 +367,7 @@ var last_secondary : String
 #Other attack related variables
 var slamming = false
 var slam_recovering = false
-var slam_speed = 48.0
+var slam_speed = 96.0
 
 func print_primary_animation_state():
 	var current_path_str = "parameters/playback"
@@ -591,6 +591,7 @@ func slam() -> void:
 	movement_enabled = false
 	camera_can_move = false
 	slamming = true
+	weapon.node.col_box.disabled = false
 	
 	var slam_dir = Vector3.DOWN #Just to set the variable, also nice if setting the dir doesn't work
 	
@@ -607,7 +608,7 @@ func slam() -> void:
 	velocity = slam_dir * slam_speed
 
 func slam_finish() -> void:
-	pass
+	weapon.node.col_box.disabled = true
 
 func hatchet_charge() -> void:
 	sec_attacking = true
