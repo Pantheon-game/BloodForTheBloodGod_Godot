@@ -85,6 +85,11 @@ var switch_index = 0
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"slam_node": $Slams/sword_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
 			},
 		"spear" = {
 			"node": $Weapon_hand/Weapons/spear,
@@ -606,9 +611,17 @@ func slam() -> void:
 		slam_dir = slam_dir.normalized() # Re-normalize to keep speed consistent
 	
 	velocity = slam_dir * slam_speed
+	weapon.on_slam.call()
 
 func slam_finish() -> void:
 	weapon.node.col_box.disabled = true
+	weapon.on_slam_end.call()
+
+func basic_slam() -> void:
+	weapon.slam_node.visible = true
+	
+func basic_on_slam_end() -> void:
+	weapon.slam_node.visible = false
 
 func hatchet_charge() -> void:
 	sec_attacking = true
