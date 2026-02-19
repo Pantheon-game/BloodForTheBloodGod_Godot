@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cy5u07j4pdqld"]
+[gd_scene format=3 uid="uid://cy5u07j4pdqld"]
 
 [ext_resource type="PackedScene" uid="uid://dc1uo7vdux2y0" path="res://scenes/Char/main_char.tscn" id="1_2venv"]
 [ext_resource type="PackedScene" uid="uid://cn5r76ycvqseg" path="res://scenes/dummy.tscn" id="2_sj2c2"]
@@ -15,34 +15,38 @@ polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Arr
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2venv"]
-albedo_color = Color(0.63500285, 0.30113667, 0, 1)
+albedo_color = Color(0.25734428, 0.10651765, 1.2032688e-08, 1)
 
-[node name="test_level" type="Node3D"]
+[node name="test_level" type="Node3D" unique_id=2080338359]
 transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, 0, 0, -0.19575179)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=192270410]
 environment = SubResource("Environment_2venv")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1856914039]
 transform = Transform3D(0.99998355, 0.0020477974, 0.0053613614, -0.0020477972, -0.7453713, 0.6666465, 0.0053613614, -0.6666465, -0.74535483, 0.021798594, 21.142532, -7.096384)
+light_energy = 2.0
 
-[node name="Player" parent="." instance=ExtResource("1_2venv")]
+[node name="Player" parent="." unique_id=282817453 instance=ExtResource("1_2venv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2886218, 0)
 
-[node name="dummy" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_sj2c2")]
+[node name="dummy" parent="." unique_id=511974085 node_paths=PackedStringArray("player", "sounds") instance=ExtResource("2_sj2c2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011549048, 2.5178833, -13.266994)
 player = NodePath("../Player")
+sounds = {
+"swing": NodePath("Sound/swing")
+}
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2108657819]
 transform = Transform3D(1.0000001, 0, 2.3283064e-10, 0, 1, 0, 4.656613e-10, 0, 0.9999999, 0, 0, 0)
 navigation_mesh = SubResource("NavigationMesh_sj2c2")
 
-[node name="wall" type="CSGBox3D" parent="NavigationRegion3D"]
+[node name="wall" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1024574370]
 transform = Transform3D(2.2783084, 0, -3.7252903e-09, 0, 3.694963, 0, 0, 0, 2.954578, 1.1309147, 2.3656936, 7.0622516)
 use_collision = true
 material = SubResource("StandardMaterial3D_paw1w")
 
-[node name="floor" type="CSGBox3D" parent="NavigationRegion3D"]
+[node name="floor" type="CSGBox3D" parent="NavigationRegion3D" unique_id=411854760]
 transform = Transform3D(46.242165, 0, 1.4901161e-08, 0, 1, 0, -4.4703484e-08, 0, 50.980194, 0, 0, 0)
 use_collision = true
 material = SubResource("StandardMaterial3D_2venv")

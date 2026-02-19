@@ -20,6 +20,8 @@ extends CharacterBody3D
 @export var two_hand_to_timer : Timer
 @export var two_hand_from_timer : Timer
 @export var slam_recover_timer : Timer
+#Shaders
+@export var wendigo_shader : MeshInstance3D
 #Other
 @export var ray : RayCast3D
 @export var floor_ray : RayCast3D
@@ -567,6 +569,10 @@ func _input(event: InputEvent) -> void:
 		sec_can_atk = false
 		sec_can_switch = false
 		two_hand_from_timer.start(weapon.switch_time)
+		
+	#Wendigo mode
+	if Input.is_action_just_pressed("wendigo") and can_switch and !sec_attacking and !attacking:
+		wendigo_shader.visible = not wendigo_shader.visible
 	
 	#weapon switching
 	if event is InputEventKey and event.pressed and can_switch and !attacking:
@@ -627,13 +633,12 @@ func slam() -> void:
 	
 	if ray.is_colliding():
 		var target_point = ray.get_collision_point()
-		slam_dir = global_position.direction_to(target_point)
+		#Use rays origin, otherwise you might go flying
+		slam_dir = ray.global_position.direction_to(target_point)
 	else:
-		# If no hit, just use the direction the ray is pointing
-		# -basis.z is the forward vector of the ray node
 		slam_dir = -ray.global_transform.basis.z.normalized()
-		slam_dir.y = -0.5 # Force it slightly down
-		slam_dir = slam_dir.normalized() # Re-normalize to keep speed consistent
+		slam_dir.y = -0.5
+		slam_dir = slam_dir.normalized()
 	
 	velocity = slam_dir * slam_speed
 	weapon.on_slam.call()
