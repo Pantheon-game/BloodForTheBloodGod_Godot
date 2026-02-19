@@ -1,8 +1,13 @@
 shader_type spatial;
 render_mode unshaded, depth_draw_never, cull_disabled;
 
-uniform float threshold : hint_range(0.0, 1.0) = 0.2;
-uniform vec4 highlight_color : source_color = vec4(1.0, 0.0, 0.0, 1.0);
+// The center point of the transition
+uniform float threshold : hint_range(0.0, 1.0) = 0.5;
+// How "fuzzy" or soft the transition is. Higher = softer.
+uniform float softness : hint_range(0.0, 0.5) = 0.1;
+
+uniform vec4 dark_color : source_color = vec4(0.05, 0.0, 0.0, 1.0); // Very dark red/black
+uniform vec4 light_color : source_color = vec4(1.0, 0.0, 0.0, 1.0); // Bright red
 
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 
@@ -11,16 +16,15 @@ void vertex() {
 }
 
 void fragment() {
-    // Sample the actual screen color behind the quad
     vec3 screen_color = texture(screen_texture, SCREEN_UV).rgb;
-
-    // Convert to luminance
     float luminance = dot(screen_color, vec3(0.299, 0.587, 0.114));
 
-    // High-contrast threshold
-    if (luminance > threshold) {
-        ALBEDO = highlight_color.rgb;
-    } else {
-        ALBEDO = vec3(0.0);
-    }
+    // smoothstep creates a smooth ramp between two values.
+    // We create a window around the threshold based on softness.
+    float edge0 = threshold - softness;
+    float edge1 = threshold + softness;
+    float factor = smoothstep(edge0, edge1, luminance);
+
+    // Mix between our two colors based on the smooth factor
+    ALBEDO = mix(dark_color.rgb, light_color.rgb, factor);
 }

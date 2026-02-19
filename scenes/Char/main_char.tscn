@@ -175,8 +175,10 @@ size = Vector2(2, 2)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mkeho"]
 render_priority = 0
 shader = ExtResource("32_v6uss")
-shader_parameter/threshold = 0.310000014725
-shader_parameter/highlight_color = Color(1, 0, 0, 1)
+shader_parameter/threshold = 0.30000001425
+shader_parameter/softness = 0.0
+shader_parameter/dark_color = Color(0.05, 0, 0, 1)
+shader_parameter/light_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gcgti"]
 resource_name = "Alpha_Joints_MAT.001"
@@ -2928,7 +2930,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.10176958, 0.47461987, 0.18330047, 0.8548567)
+bones/4/rotation = Quaternion(-0.11218737, 0.5232052, 0.1771161, 0.82601476)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -3386,7 +3388,7 @@ libraries/sword_idle = ExtResource("3_p1xlc")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.004011637, -0.0014757517, 0.009040417, 0.009105588, 0.00043236985, 0.004111137, -0.0009975826, 0.00988106, 0.0011703065, -0.3301133, 1.3480568, 0.4252013)
+transform = Transform3D(-0.0050274995, -0.0014757515, 0.008517431, 0.008570692, 0.00043237017, 0.00513385, -0.0011258972, 0.00988106, 0.0010474467, -0.3301133, 1.3480568, 0.4252013)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
