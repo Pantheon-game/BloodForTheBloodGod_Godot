@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dnoqs5t3vrpwv" path="res://scripts/Weapons/primaries/slam_wave.gd" id="1_0yg7p"]
 [ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_8m8yu"]
+[ext_resource type="AudioStream" uid="uid://dx5vs4yqp4vmr" path="res://assets/Sounds/parry-ultrakill.wav" id="3_8m8yu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vb0q5"]
 resource_name = "Material.001"
@@ -67,7 +68,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_mmx7m"]
 resource_name = "slam_default"
-length = 1.5
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -75,10 +76,10 @@ tracks/0/path = NodePath("Torus:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5),
+"times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0.2, 0.2, 0.2), Vector3(9, 3, 9)]
+"values": [Vector3(0.2, 1, 0.2), Vector3(9, 5, 9)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0yg7p"]
@@ -87,10 +88,11 @@ _data = {
 &"slam_default": SubResource("Animation_mmx7m")
 }
 
-[node name="slam_wave" type="Node3D" unique_id=1400566372 node_paths=PackedStringArray("col_box", "slam_timer", "damage_node")]
+[node name="slam_wave" type="Node3D" unique_id=1400566372 node_paths=PackedStringArray("col_box", "slam_timer", "sound", "damage_node")]
 script = ExtResource("1_0yg7p")
 col_box = NodePath("Torus/weapon-damage/CollisionShape3D")
 slam_timer = NodePath("slam-end")
+sound = NodePath("Slam-Sound")
 damage_node = NodePath("Torus/weapon-damage")
 
 [node name="Torus" type="MeshInstance3D" parent="." unique_id=78926345]
@@ -112,5 +114,8 @@ playback_auto_capture = false
 
 [node name="slam-end" type="Timer" parent="." unique_id=1404046254]
 one_shot = true
+
+[node name="Slam-Sound" type="AudioStreamPlayer3D" parent="." unique_id=423417836]
+stream = ExtResource("3_8m8yu")
 
 [connection signal="timeout" from="slam-end" to="." method="_on_slamend_timeout"]

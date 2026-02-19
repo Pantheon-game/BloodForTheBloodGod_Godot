@@ -112,6 +112,11 @@ var switch_index = 0
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"slam_node": $Slams/spear_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
 			},
 		"axe" = {
 			"node": $Weapon_hand/Weapons/axe,
@@ -134,6 +139,11 @@ var switch_index = 0
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"slam_node": $Slams/axe_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
 			},
 		},
 	"two handing" = { #Holding primary with 2 hands, simple
@@ -158,6 +168,11 @@ var switch_index = 0
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"slam_node": $Slams/two_hand_sword_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
 		},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/two handed spear",
@@ -180,6 +195,11 @@ var switch_index = 0
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"slam_node": $Slams/two_hand_spear_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
 		},
 		"axe" = {
 			"node": $"Weapon_hand/Weapons/two handed axe",
@@ -202,6 +222,11 @@ var switch_index = 0
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"slam_node": $Slams/two_hand_axe_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
 		},
 	}
 }
@@ -621,6 +646,7 @@ func basic_slam() -> void:
 	pass
 	
 func basic_on_slam_end() -> void:
+	emit_signal("atk")
 	weapon.slam_node.visible = true
 
 func hatchet_charge() -> void:
