@@ -618,10 +618,10 @@ func slam_finish() -> void:
 	weapon.on_slam_end.call()
 
 func basic_slam() -> void:
-	weapon.slam_node.visible = true
+	pass
 	
 func basic_on_slam_end() -> void:
-	weapon.slam_node.visible = false
+	weapon.slam_node.visible = true
 
 func hatchet_charge() -> void:
 	sec_attacking = true
