@@ -1,30 +1,41 @@
 shader_type spatial;
 render_mode unshaded, depth_draw_never, cull_disabled;
 
-// The center point of the transition
 uniform float threshold : hint_range(0.0, 1.0) = 0.5;
-// How "fuzzy" or soft the transition is. Higher = softer.
 uniform float softness : hint_range(0.0, 0.5) = 0.1;
 
-uniform vec4 dark_color : source_color = vec4(0.05, 0.0, 0.0, 1.0); // Very dark red/black
-uniform vec4 light_color : source_color = vec4(1.0, 0.0, 0.0, 1.0); // Bright red
+uniform float noise_strength : hint_range(0.0, 1.0) = 0.1;
+uniform float noise_scale : hint_range(1.0, 500.0) = 150.0;
+
+uniform vec4 dark_color : source_color = vec4(0.05, 0.0, 0.0, 1.0);
+uniform vec4 light_color : source_color = vec4(1.0, 0.0, 0.0, 1.0);
 
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+
+
+// Simple hash-based noise
+float random(vec2 uv) {
+    return fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453);
+}
 
 void vertex() {
     POSITION = vec4(VERTEX.xy, 1.0, 1.0);
 }
 
 void fragment() {
+
     vec3 screen_color = texture(screen_texture, SCREEN_UV).rgb;
     float luminance = dot(screen_color, vec3(0.299, 0.587, 0.114));
 
-    // smoothstep creates a smooth ramp between two values.
-    // We create a window around the threshold based on softness.
+    // Generate screen-space noise
+    float noise = random(SCREEN_UV * noise_scale);
+
+    // Shift luminance by centered noise
+    luminance += (noise - 0.5) * noise_strength;
+
     float edge0 = threshold - softness;
     float edge1 = threshold + softness;
     float factor = smoothstep(edge0, edge1, luminance);
 
-    // Mix between our two colors based on the smooth factor
     ALBEDO = mix(dark_color.rgb, light_color.rgb, factor);
 }

@@ -38,6 +38,7 @@
 [ext_resource type="AudioStream" uid="uid://dx5vs4yqp4vmr" path="res://assets/Sounds/parry-ultrakill.wav" id="34_lw2j0"]
 [ext_resource type="AudioStream" uid="uid://dxg1jim5umnc" path="res://assets/Sounds/minecraft-sword-swing.wav" id="35_7tm2y"]
 [ext_resource type="AudioStream" uid="uid://dwms8tv4xst0y" path="res://assets/Sounds/Doom Eternal OST - The Only Thing They Fear Is You (Mick Gordon) [Doom Eternal Theme].ogg" id="36_xrrbe"]
+[ext_resource type="Script" uid="uid://b80y3jck5ak2q" path="res://scripts/UI/wendigo_bar.gd" id="39_hca0k"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
 radius = 0.20263672
@@ -177,6 +178,8 @@ render_priority = 0
 shader = ExtResource("32_v6uss")
 shader_parameter/threshold = 0.30000001425
 shader_parameter/softness = 0.0
+shader_parameter/noise_strength = 0.250000011875
+shader_parameter/noise_scale = 62.50000292125
 shader_parameter/dark_color = Color(0.05, 0, 0, 1)
 shader_parameter/light_color = Color(1, 0, 0, 1)
 
@@ -2675,8 +2678,40 @@ _data = {
 &"Armature|mixamo_com|Layer0": SubResource("Animation_4kd1m")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1xlc"]
-bg_color = Color(0.3083333, 0.74, 0, 1)
+[sub_resource type="Gradient" id="Gradient_v6uss"]
+colors = PackedColorArray(0, 0, 0, 0.94509804, 0, 0, 0, 0.7882353)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hca0k"]
+gradient = SubResource("Gradient_v6uss")
+width = 1000
+height = 100
+
+[sub_resource type="Gradient" id="Gradient_mkeho"]
+colors = PackedColorArray(0.32430813, 0.55594635, 3.85046e-07, 1, 0.05000007, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_om6q4"]
+gradient = SubResource("Gradient_mkeho")
+width = 1000
+height = 100
+
+[sub_resource type="Gradient" id="Gradient_hca0k"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mkeho"]
+gradient = SubResource("Gradient_hca0k")
+width = 128
+height = 128
+
+[sub_resource type="Gradient" id="Gradient_om6q4"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pg18r"]
+gradient = SubResource("Gradient_om6q4")
+width = 128
+height = 128
 
 [node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "wendigo_shader", "ray", "floor_ray", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "health_comp", "camera", "parry_display") groups=["player"]]
 script = ExtResource("1_a6rub")
@@ -2930,7 +2965,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.11218737, 0.5232052, 0.1771161, 0.82601476)
+bones/4/rotation = Quaternion(-0.09893149, 0.46138388, 0.18484768, 0.8620724)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -3388,7 +3423,7 @@ libraries/sword_idle = ExtResource("3_p1xlc")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0050274995, -0.0014757515, 0.008517431, 0.008570692, 0.00043237017, 0.00513385, -0.0011258972, 0.00988106, 0.0010474467, -0.3301133, 1.3480568, 0.4252013)
+transform = Transform3D(-0.0037310058, -0.001475752, 0.009159802, 0.00922801, 0.00043237, 0.0038284492, -0.00096102647, 0.00988106, 0.0012005067, -0.3301133, 1.3480568, 0.4252013)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -3535,12 +3570,12 @@ one_shot = true
 [node name="slam recovery" type="Timer" parent="timers" unique_id=414775761]
 one_shot = true
 
-[node name="health_bar" type="ProgressBar" parent="." unique_id=1918959631 node_paths=PackedStringArray("label")]
-offset_right = 704.0
-offset_bottom = 111.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_p1xlc")
+[node name="health_bar" type="TextureProgressBar" parent="." unique_id=1120318259 node_paths=PackedStringArray("label")]
+offset_right = 1000.0
+offset_bottom = 100.0
 value = 100.0
-show_percentage = false
+texture_under = SubResource("GradientTexture2D_hca0k")
+texture_progress = SubResource("GradientTexture2D_om6q4")
 script = ExtResource("7_f18me")
 label = NodePath("Label")
 
@@ -3599,6 +3634,20 @@ volume_db = -20.0
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[node name="Wendigo bar" type="TextureProgressBar" parent="." unique_id=198453580 node_paths=PackedStringArray("parent")]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.9
+anchor_right = 0.5
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 0
+fill_mode = 5
+texture_under = SubResource("GradientTexture2D_mkeho")
+texture_progress = SubResource("GradientTexture2D_pg18r")
+script = ExtResource("39_hca0k")
+parent = NodePath("..")
 
 [connection signal="timeout" from="timers/dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="timers/dash_timer/dash_cooldown" to="." method="_on_dash_cooldown"]

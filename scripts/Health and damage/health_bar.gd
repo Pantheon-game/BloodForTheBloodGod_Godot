@@ -1,4 +1,4 @@
-extends ProgressBar
+extends TextureProgressBar
 
 @onready var health_comp = $"../health_comp"
 @export var label : Label

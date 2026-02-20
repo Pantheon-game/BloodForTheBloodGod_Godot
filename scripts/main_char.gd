@@ -396,10 +396,23 @@ var current_secondary: String:
 		return _current_secondary
 var last_secondary : String
 
-#Other attack related variables
+#Slam 
 var slamming = false
 var slam_recovering = false
 var slam_speed = 96.0
+
+#Wendigo mode
+signal wendigo_bar_change
+var wendigo_bar = 0:
+	set(value):
+		wendigo_bar = value
+		emit_signal("wendigo_bar_change")
+const wendigo_bar_mult_base = 5
+var wendigo_bar_mult = wendigo_bar_mult_base
+var last_action : Array[String] = []
+const max_actions = 5
+var repetition_count = 0
+var max_repetition_count = 1
 
 func print_primary_animation_state():
 	var current_path_str = "parameters/playback"
@@ -473,6 +486,30 @@ func set_secondary_anim_speed() -> void:
 			secondary.switch_base_anim[i].length / secondary.switch_time
 		) #setting the secondary switch speed
 
+func add_wendigo_meter(current_action) -> void:
+	var lower_bar = false
+	if last_action.has(current_action):
+		lower_bar = true
+	
+	if lower_bar and repetition_count >= max_repetition_count:
+		wendigo_bar_mult -= 1
+		wendigo_bar_mult = clamp(wendigo_bar_mult, 0, INF)
+		
+	elif lower_bar:
+		repetition_count += 1
+		print("Repetitions: " + str(repetition_count))
+	else:
+		add_wendigo_action(current_action)
+	wendigo_bar += wendigo_bar_mult
+	print("Bar: " + str(wendigo_bar) + "\n" + "Actions" + str(last_action))
+
+func add_wendigo_action(action) -> void:
+	if !last_action.has(action):
+		wendigo_bar_mult = wendigo_bar_mult_base
+		last_action.push_back(action)
+	if last_action.size() > max_actions:
+		last_action.pop_front()
+
 func _ready() -> void:
 	get_tree().debug_collisions_hint = true #makes hitboxes visible
 	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
@@ -539,11 +576,13 @@ func _physics_process(delta: float) -> void:
 	#attacking
 	#Primary
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
+		add_wendigo_meter(str(current_weapon) + " attack")
 		weapon["attack"].call()
 	#Secondary
 	if Input.is_action_pressed("attack secondary") and secondaries[current_secondary].can_attack and sec_can_atk:
 		secondary["attack"].call()
 	if Input.is_action_just_released("attack secondary") and secondaries[current_secondary].can_attack and sec_can_atk:
+		add_wendigo_meter(str(current_secondary) + " attack")
 		secondary["on_release"].call()
 	
 	move_and_slide() #Quite literally makes you move
@@ -559,9 +598,11 @@ func _input(event: InputEvent) -> void:
 	var floor_distance = global_position.distance_to(floor_ray.get_collision_point())
 	if Input.is_action_just_pressed("attack") and can_switch and camera.rotation_degrees.x <= -35 and !slamming and floor_distance >= 2:
 		slam()
+		add_wendigo_meter(str(current_weapon) + "slam")
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
+		add_wendigo_action(str(current_weapon) + "two hand")
 		switching_from = true
 		sec_switching_from = true
 		can_switch = false
@@ -582,17 +623,20 @@ func _input(event: InputEvent) -> void:
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_weapon_index: # Found which binding triggered it!
+					add_wendigo_action("switch from " + str(current_weapon))
 					switch_from_timer.start(weapon.switch_time)
 					switching_from = true
 					can_switch = false
 					switch_index = i
 					break
 	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
+		add_wendigo_action("switch from " + str(current_weapon))
 		can_switch = false
 		switch_from_timer.start(weapon.switch_time)
 		switching_from = true
 		switch_index = -1
 	if Input.is_action_just_pressed("switch secondary") and sec_can_switch and !sec_attacking:
+		add_wendigo_action("switch from " + str(current_secondary))
 		sec_can_switch = false
 		sec_switching_from = true
 		sec_switch_index = -1

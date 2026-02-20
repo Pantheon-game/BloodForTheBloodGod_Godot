@@ -4,6 +4,7 @@ var dead := false
 signal max_hp_change
 @export var max_health := 100.0:
 	set (value):
+		max_health = value
 		emit_signal("max_hp_change")
 
 signal health_change
