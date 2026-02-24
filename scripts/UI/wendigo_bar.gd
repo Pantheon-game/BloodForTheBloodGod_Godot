@@ -7,3 +7,4 @@ func _ready() -> void:
 	
 func _on_wendigo_bar_change() -> void:
 	value = parent.wendigo_bar
+	

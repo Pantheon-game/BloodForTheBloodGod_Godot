@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://djpcs0hcyremp"]
+
+[ext_resource type="PackedScene" uid="uid://dihjy7dh2jmf3" path="res://assets/3d models/Weapons/Primaries/axe/skyforge_steel_war_axe_from_skyrim.glb" id="1_g75qw"]
+[ext_resource type="Script" uid="uid://drxfpoyi5p6jx" path="res://scripts/Weapons/primaries/wendigo_axe.gd" id="1_px6mx"]
+[ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_nsx8p"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_px6mx"]
+height = 2.081543
+
+[node name="wendigo-axe" type="MeshInstance3D" unique_id=644298449 node_paths=PackedStringArray("col_box", "damage_node")]
+script = ExtResource("1_px6mx")
+col_box = NodePath("Sketchfab_Scene/weapon-damage/CollisionShape3D")
+damage_node = NodePath("Sketchfab_Scene/weapon-damage")
+
+[node name="Sketchfab_Scene" parent="." unique_id=348298905 instance=ExtResource("1_g75qw")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.5397396, 0.07717969)
+
+[node name="weapon-damage" parent="Sketchfab_Scene" unique_id=1706470995 node_paths=PackedStringArray("weapon") instance=ExtResource("2_nsx8p")]
+weapon = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/weapon-damage" unique_id=2075718097]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.040771484)
+shape = SubResource("CapsuleShape3D_px6mx")

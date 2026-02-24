@@ -23,14 +23,22 @@ extends CharacterBody3D
 #Shaders
 @export var wendigo_shader : MeshInstance3D
 #Other
+@export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
 @export var floor_ray : RayCast3D
+@export var hands : Node3D
 @export var weapon_hand : Node3D
 @export var weapon_hand_anim : AnimationPlayer
 @export var weapon_hand_anim_tree : AnimationTree
 @export var secondary_hand : Node3D
 @export var secondary_hand_anim : AnimationPlayer
 @export var secondary_hand_anim_tree : AnimationTree
+@export var wendigo_hands : Node3D
+@export var wendigo_weapon_hand : Node3D
+@export var wendigo_weapon_hand_anim : AnimationPlayer
+@export var wendigo_weapon_hand_anim_tree : AnimationTree
+@export var head : Node3D
+@export var wendigo_head : Node3D
 @export var health_comp : Node3D
 @export var camera : Camera3D
 @export var parry_display : ColorRect
@@ -53,7 +61,7 @@ var camera_can_move = true
 var sens := 0.005
 const cam_clamp_down := -65
 const cam_clamp_up := 90
-var fov := 90
+var fov := 100
 const fov_mult := 1.5
 
 #Weapon variables
@@ -229,8 +237,91 @@ var switch_index = 0
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			},
 		},
-	}
+	"wendigo" = {
+		"sword" = {
+			"node": $"wendigo-weapon-hand/weapons/wendigo-sword",
+			"sound_node": $sounds/swing,
+			"base_animation": [ #just for getting the length of the animation
+				weapon_hand_anim.get_animation("two_hand/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand/swing 2"),
+				],
+			"bath": "Sword-State/two hand state/regular atk/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
+			"switch_bath": "Sword-State/switch logic/",
+			"switch_time": 0.2,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/double",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/double",
+			"cooldown": 1.0,
+			"damage_start": 0.4,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			"slam_node": $Slams/two_hand_sword_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
+		},
+		"spear" = {
+			"node": $"wendigo-weapon-hand/weapons/wendigo-spear",
+			"sound_node": $sounds/swing,
+			"base_animation": [
+				weapon_hand_anim.get_animation("two_hand/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand/swing 2"),
+			],
+			"bath": "Spear-State/two hand state/regular atk/",
+			"max_combo": 1,
+			"switch_bath": "Spear-State/switch logic/",
+			"switch_time": 0.3,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/double",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/double",
+			"cooldown": 0.9,
+			"damage_start": 0.25,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			"slam_node": $Slams/two_hand_spear_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
+		},
+		"axe" = {
+			"node": $"wendigo-weapon-hand/weapons/wendigo-axe",
+			"sound_node": $sounds/swing,
+			"base_animation": [ #just for getting the length of the animation
+				weapon_hand_anim.get_animation("two_hand/swing 1"), 
+				weapon_hand_anim.get_animation("two_hand/swing 2"),
+				],
+			"bath": "Axe-State/two hand state/regular atk/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
+			"switch_bath": "Axe-State/switch logic/",
+			"switch_time": 0.1,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/double",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/double",
+			"cooldown": 1.1,
+			"damage_start": 0.3,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			"slam_node": $Slams/two_hand_axe_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
+			},
+		},
 }
 	
 var weapon : Dictionary
@@ -272,6 +363,7 @@ const combo_end := 0.420
 #Primary states
 var current_state = "normal": #Options: normal, two handing
 	set(value):
+		last_state = current_state
 		current_state = value
 		if value != "normal":
 			sec_can_atk = false
@@ -286,6 +378,7 @@ var current_state = "normal": #Options: normal, two handing
 		weapon.node.visible = true
 	
 		set_weapon_anim_speed()
+var last_state : String = "normal"
 
 # Secondary
 var sec_disabled = false:
@@ -403,14 +496,14 @@ var slam_speed = 96.0
 
 #Wendigo mode
 signal wendigo_bar_change
-var wendigo_bar = 0:
+var wendigo_bar = 100:
 	set(value):
 		wendigo_bar = value
 		emit_signal("wendigo_bar_change")
 const wendigo_bar_mult_base = 5
 var wendigo_bar_mult = wendigo_bar_mult_base
 var last_action : Array[String] = []
-const max_actions = 5
+const max_actions = 4
 var repetition_count = 0
 var max_repetition_count = 1
 
@@ -501,7 +594,7 @@ func add_wendigo_meter(current_action) -> void:
 	else:
 		add_wendigo_action(current_action)
 	wendigo_bar += wendigo_bar_mult
-	print("Bar: " + str(wendigo_bar) + "\n" + "Actions" + str(last_action))
+	#print("Bar: " + str(wendigo_bar) + "\n" + "Actions" + str(last_action))
 
 func add_wendigo_action(action) -> void:
 	if !last_action.has(action):
@@ -511,7 +604,7 @@ func add_wendigo_action(action) -> void:
 		last_action.pop_front()
 
 func _ready() -> void:
-	get_tree().debug_collisions_hint = true #makes hitboxes visible
+	#get_tree().debug_collisions_hint = true #makes hitboxes visible
 	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
 	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
@@ -521,7 +614,7 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
-	#print_primary_animation_state()
+	print_primary_animation_state()
 	if slamming and is_on_floor(): #Touch floor = slam finishes
 		slamming = false
 		slam_recovering = true
@@ -598,7 +691,7 @@ func _input(event: InputEvent) -> void:
 	var floor_distance = global_position.distance_to(floor_ray.get_collision_point())
 	if Input.is_action_just_pressed("attack") and can_switch and camera.rotation_degrees.x <= -35 and !slamming and floor_distance >= 2:
 		slam()
-		add_wendigo_meter(str(current_weapon) + "slam")
+		add_wendigo_meter(str(current_weapon) + " " + str(current_state) + "slam")
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
@@ -612,8 +705,8 @@ func _input(event: InputEvent) -> void:
 		two_hand_from_timer.start(weapon.switch_time)
 		
 	#Wendigo mode
-	if Input.is_action_just_pressed("wendigo") and can_switch and !sec_attacking and !attacking:
-		wendigo_shader.visible = not wendigo_shader.visible
+	if Input.is_action_just_pressed("wendigo") and can_switch and !sec_attacking and !attacking and wendigo_bar >= 100:
+		swap_wendigo()
 	
 	#weapon switching
 	if event is InputEventKey and event.pressed and can_switch and !attacking:
@@ -641,6 +734,18 @@ func _input(event: InputEvent) -> void:
 		sec_switching_from = true
 		sec_switch_index = -1
 		sec_switch_from_timer.start(secondary.switch_time)
+
+func swap_wendigo() -> void:
+	var wendigo = false
+	if current_state != "wendigo":
+		wendigo = true
+		current_state = "wendigo"
+		camera_arm.reparent(wendigo_head, true)
+	else:
+		current_state = last_state
+		camera_arm.reparent(wendigo_head, true)
+		
+	wendigo_shader.visible = wendigo
 
 func connect_parry(_weapon: Node3D) -> void:
 	_weapon.damage_node.connect("parried", Callable(self, "_on_parried"))

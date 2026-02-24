@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cjgmf0130b8j8"]
+
+[ext_resource type="PackedScene" uid="uid://blnqjwsuvd3pb" path="res://assets/3d models/Weapons/Primaries/Spear/ancient_spear.glb" id="1_j56v6"]
+[ext_resource type="Script" uid="uid://cy6g8weybkwf8" path="res://scripts/Weapons/primaries/wendigo_spear.gd" id="1_p6pbu"]
+[ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_p6pbu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tbwe8"]
+radius = 0.8178711
+height = 14.511719
+
+[node name="wendigo-spear" type="MeshInstance3D" unique_id=76914770 node_paths=PackedStringArray("col_box", "damage_node")]
+script = ExtResource("1_p6pbu")
+col_box = NodePath("Sketchfab_Scene/weapon-damage/CollisionShape3D")
+damage_node = NodePath("Sketchfab_Scene/weapon-damage")
+
+[node name="Sketchfab_Scene" parent="." unique_id=2066111920 instance=ExtResource("1_j56v6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.295921, 0)
+
+[node name="weapon-damage" parent="Sketchfab_Scene" unique_id=1348739498 node_paths=PackedStringArray("weapon") instance=ExtResource("2_p6pbu")]
+weapon = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/weapon-damage" unique_id=661250831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.316391, 0)
+shape = SubResource("CapsuleShape3D_tbwe8")
+disabled = true
