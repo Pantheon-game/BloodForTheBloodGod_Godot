@@ -1953,9 +1953,9 @@ advance_mode = 2
 advance_expression = "current_state == \"two handing\""
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_c6b1k"]
-"states/two handing/node" = SubResource("AnimationNodeStateMachine_c0hvo")
-"states/two handing/position" = Vector2(479, 100)
-transitions = ["Start", "two handing", SubResource("AnimationNodeStateMachineTransition_7cafx")]
+"states/two hand/node" = SubResource("AnimationNodeStateMachine_c0hvo")
+"states/two hand/position" = Vector2(479, 100)
+transitions = ["Start", "two hand", SubResource("AnimationNodeStateMachineTransition_7cafx")]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s2fe0"]
 animation = &"two_hand/swing 1"
@@ -2034,9 +2034,9 @@ advance_mode = 2
 advance_expression = "current_state == \"two handing\""
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_r3o8i"]
-"states/two handing/node" = SubResource("AnimationNodeStateMachine_ec0nr")
-"states/two handing/position" = Vector2(464, 100)
-transitions = ["Start", "two handing", SubResource("AnimationNodeStateMachineTransition_h8kyk")]
+"states/two hand/node" = SubResource("AnimationNodeStateMachine_ec0nr")
+"states/two hand/position" = Vector2(464, 100)
+transitions = ["Start", "two hand", SubResource("AnimationNodeStateMachineTransition_h8kyk")]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c1wb5"]
 animation = &"switch_from_secondary/Armature"
@@ -2182,11 +2182,11 @@ graph_offset = Vector2(-219, -64)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vglj6"]
 advance_mode = 2
-advance_expression = "sec_switching_from"
+advance_expression = "sec_switching_from or switching_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_04f3q"]
 advance_mode = 2
-advance_expression = "sec_switching_to"
+advance_expression = "sec_switching_to or switching_to"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0uc6c"]
 advance_mode = 2
@@ -2289,27 +2289,27 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ckhnv"]
 advance_mode = 2
-advance_expression = "current_weapon == \"sword\" and !sec_switching_from and !sec_switching_to"
+advance_expression = "current_weapon == \"sword\" and !sec_switching_from and !sec_switching_to and !switching_from and !switching_to"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m882e"]
 advance_mode = 2
-advance_expression = "current_weapon == \"spear\" and !sec_switching_from and !sec_switching_to"
+advance_expression = "current_weapon == \"spear\" and !sec_switching_from and !sec_switching_to and !switching_from and !switching_to"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qay1h"]
 advance_mode = 2
-advance_expression = "current_weapon == \"axe\" and !sec_switching_from and !sec_switching_to"
+advance_expression = "current_weapon == \"axe\" and !sec_switching_from and !sec_switching_to and !switching_from and !switching_to"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kk2fw"]
 advance_mode = 2
-advance_expression = "sec_switching_from"
+advance_expression = "sec_switching_from or switching_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mclat"]
 advance_mode = 2
-advance_expression = "sec_switching_from"
+advance_expression = "sec_switching_from or switching_from"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sfbo7"]
 advance_mode = 2
-advance_expression = "sec_switching_from"
+advance_expression = "sec_switching_from or switching_from"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hembd"]
 states/axe/node = SubResource("AnimationNodeStateMachine_c6b1k")
@@ -2321,7 +2321,7 @@ states/spear/position = Vector2(626, 100)
 states/sword/node = SubResource("AnimationNodeStateMachine_htr72")
 states/sword/position = Vector2(626, -33)
 transitions = ["Start", "switch logic", SubResource("AnimationNodeStateMachineTransition_gcieb"), "switch logic", "sword", SubResource("AnimationNodeStateMachineTransition_ckhnv"), "switch logic", "spear", SubResource("AnimationNodeStateMachineTransition_m882e"), "switch logic", "axe", SubResource("AnimationNodeStateMachineTransition_qay1h"), "sword", "switch logic", SubResource("AnimationNodeStateMachineTransition_kk2fw"), "spear", "switch logic", SubResource("AnimationNodeStateMachineTransition_mclat"), "axe", "switch logic", SubResource("AnimationNodeStateMachineTransition_sfbo7")]
-graph_offset = Vector2(-138, -61)
+graph_offset = Vector2(-9, 18.903019)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_45ubn"]
 animation = &"hatchet-charge/Armature"
@@ -2653,9 +2653,9 @@ advance_expression = "sec_switching_to and current_state == \"normal\""
 states/End/position = Vector2(2187, 118)
 states/Other-State/node = SubResource("AnimationNodeStateMachine_hembd")
 states/Other-State/position = Vector2(627, 100)
-states/Secondary-state/node = SubResource("AnimationNodeStateMachine_iod6y")
-states/Secondary-state/position = Vector2(362, 100)
-transitions = ["Start", "Secondary-state", SubResource("AnimationNodeStateMachineTransition_1moe8"), "Secondary-state", "Other-State", SubResource("AnimationNodeStateMachineTransition_ricxn"), "Other-State", "Secondary-state", SubResource("AnimationNodeStateMachineTransition_743xu")]
+states/Secondary-State/node = SubResource("AnimationNodeStateMachine_iod6y")
+states/Secondary-State/position = Vector2(362, 100)
+transitions = ["Start", "Secondary-State", SubResource("AnimationNodeStateMachineTransition_1moe8"), "Secondary-State", "Other-State", SubResource("AnimationNodeStateMachineTransition_ricxn"), "Other-State", "Secondary-State", SubResource("AnimationNodeStateMachineTransition_743xu")]
 graph_offset = Vector2(-91, -27.38272)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spmwk"]
@@ -3684,7 +3684,7 @@ gradient = SubResource("Gradient_om6q4")
 width = 128
 height = 128
 
-[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "wendigo_shader", "camera_arm", "ray", "floor_ray", "hands", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_hands", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "head", "wendigo_head", "health_comp", "camera", "parry_display") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "wendigo_shader", "camera_arm", "ray", "floor_ray", "hands", "weapon_hand", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_hands", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "head", "wendigo_head", "health_comp", "camera", "parry_display") groups=["player"]]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -3719,7 +3719,6 @@ secondary_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera3D/hands/seco
 wendigo_hands = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands")
 wendigo_weapon_hand = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand")
 wendigo_weapon_hand_anim = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand/wendigo right")
-wendigo_weapon_hand_anim_tree = NodePath("")
 head = NodePath("Head/camera")
 wendigo_head = NodePath("wendigo head/camera")
 health_comp = NodePath("health_comp")
@@ -3953,7 +3952,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.093707606, 0.4370213, 0.18754996, 0.87467504)
+bones/4/rotation = Quaternion(-0.1188859, 0.5544452, 0.17269123, 0.8053784)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -4382,10 +4381,10 @@ libraries/y_bot_idle = ExtResource("4_p1xlc")
 tree_root = SubResource("AnimationNodeStateMachine_bc7xl")
 advance_expression_base_node = NodePath("../../../../../../..")
 anim_player = NodePath("../left_hand")
-"parameters/Other-State/axe/two handing/regular atk/atk1/TimeScale/scale" = 1.0
-"parameters/Other-State/axe/two handing/regular atk/atk2/TimeScale/scale" = 1.0
-"parameters/Other-State/spear/two handing/regular atk/atk1/TimeScale/scale" = 1.0
-"parameters/Other-State/spear/two handing/regular atk/atk2/TimeScale/scale" = 1.0
+"parameters/Other-State/axe/two hand/regular atk/atk1/TimeScale/scale" = 1.0
+"parameters/Other-State/axe/two hand/regular atk/atk2/TimeScale/scale" = 1.0
+"parameters/Other-State/spear/two hand/regular atk/atk1/TimeScale/scale" = 1.0
+"parameters/Other-State/spear/two hand/regular atk/atk2/TimeScale/scale" = 1.0
 "parameters/Other-State/switch logic/switch from/double/axe/TimeScale/scale" = 1.0
 "parameters/Other-State/switch logic/switch from/double/spear/TimeScale/scale" = 1.0
 "parameters/Other-State/switch logic/switch from/double/sword/TimeScale/scale" = 1.0
@@ -4394,15 +4393,15 @@ anim_player = NodePath("../left_hand")
 "parameters/Other-State/switch logic/switch to/double/sword/TimeScale/scale" = 1.0
 "parameters/Other-State/sword/two hand/regular atk/atk1/TimeScale/scale" = 1.0
 "parameters/Other-State/sword/two hand/regular atk/atk2/TimeScale/scale" = 1.0
-"parameters/Secondary-state/Hatchet-State/regular atk/charge/TimeScale/scale" = 1.0
-"parameters/Secondary-state/Hatchet-State/regular atk/throw/TimeScale/scale" = 1.0
-"parameters/Secondary-state/Shield-State/regular atk/going block/TimeScale/scale" = 1.0
-"parameters/Secondary-state/Shield-State/regular atk/parry/TimeScale/scale" = 1.0
-"parameters/Secondary-state/Shield-State/regular atk/stop block/TimeScale/scale" = 1.0
-"parameters/Secondary-state/switch logic/switch from/hatchet/TimeScale/scale" = 1.0
-"parameters/Secondary-state/switch logic/switch from/shield/TimeScale/scale" = 1.0
-"parameters/Secondary-state/switch logic/switch to/hatchet/TimeScale/scale" = 1.0
-"parameters/Secondary-state/switch logic/switch to/shield/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Hatchet-State/regular atk/charge/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Hatchet-State/regular atk/throw/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Shield-State/regular atk/going block/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Shield-State/regular atk/parry/TimeScale/scale" = 1.0
+"parameters/Secondary-State/Shield-State/regular atk/stop block/TimeScale/scale" = 1.0
+"parameters/Secondary-State/switch logic/switch from/hatchet/TimeScale/scale" = 1.0
+"parameters/Secondary-State/switch logic/switch from/shield/TimeScale/scale" = 1.0
+"parameters/Secondary-State/switch logic/switch to/hatchet/TimeScale/scale" = 1.0
+"parameters/Secondary-State/switch logic/switch to/shield/TimeScale/scale" = 1.0
 
 [node name="wendigo hands" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D" unique_id=178228321]
 transform = Transform3D(1, -2.8570482e-14, 0, -2.8570486e-14, 1, 0, 0, 0, 1, 0, 0, 0.05)
@@ -5000,7 +4999,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0032114733, -0.0014757519, 0.009354615, 0.009428179, 0.00043237067, 0.0033049386, -0.000892193, 0.00988106, 0.00125251, -0.31161693, 1.4107056, 0.51166904)
+transform = Transform3D(-0.005664457, -0.0014757513, 0.008107794, 0.008152761, 0.00043236904, 0.005774572, -0.0012027387, 0.009881059, 0.0009582301, -0.31161693, 1.4107056, 0.51166904)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
