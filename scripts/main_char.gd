@@ -614,7 +614,7 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
-	print_primary_animation_state()
+	#print_primary_animation_state()
 	if slamming and is_on_floor(): #Touch floor = slam finishes
 		slamming = false
 		slam_recovering = true
