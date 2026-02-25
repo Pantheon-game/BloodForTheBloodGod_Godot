@@ -39,6 +39,8 @@ extends CharacterBody3D
 @export var wendigo_weapon_hand_anim_tree : AnimationTree
 @export var head : Node3D
 @export var wendigo_head : Node3D
+@export var main_body : Node3D
+@export var wendigo_body : Node3D
 @export var health_comp : Node3D
 @export var camera : Camera3D
 @export var parry_display : ColorRect
@@ -739,10 +741,10 @@ func swap_wendigo() -> void:
 	if current_state != "wendigo":
 		wendigo = true
 		current_state = "wendigo"
-		camera_arm.reparent(wendigo_head, true)
+		camera_arm.reparent(wendigo_head, false)
 	else:
 		current_state = last_state
-		camera_arm.reparent(wendigo_head, true)
+		camera_arm.reparent(wendigo_head, false)
 		
 	wendigo_shader.visible = wendigo
 
