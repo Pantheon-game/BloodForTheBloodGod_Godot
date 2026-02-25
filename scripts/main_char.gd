@@ -43,7 +43,6 @@ extends CharacterBody3D
 @export var camera : Camera3D
 @export var parry_display : ColorRect
 
-
 #Movement
 var movement_enabled = true
 var speed := 12.0
