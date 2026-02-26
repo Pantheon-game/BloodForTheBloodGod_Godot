@@ -3371,6 +3371,7 @@ blend_shape_mode = 0
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_cw4fc"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wxncq"]
+advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xr7wc"]
 advance_mode = 2
