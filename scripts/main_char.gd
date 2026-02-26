@@ -37,6 +37,7 @@ extends CharacterBody3D
 @export var wendigo_weapon_hand : Node3D
 @export var wendigo_weapon_hand_anim : AnimationPlayer
 @export var wendigo_weapon_hand_anim_tree : AnimationTree
+@export var wendigo_secondary_hand_anim_tree : AnimationTree
 @export var head : Node3D
 @export var wendigo_head : Node3D
 @export var main_body : Node3D
@@ -77,14 +78,18 @@ var switch_index = 0
 	"normal" = { #Normal state, 1 handed weapon and secondary
 		"sword" = {
 			"node": $Weapon_hand/Weapons/sword,
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
 				weapon_hand_anim.get_animation("sword_atk/Armature"), 
 				weapon_hand_anim.get_animation("sword_atk_2/Armature")
 				],
 			"bath": "Sword-State/atk state/regular atk/",
-			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_bath": "Sword-State/switch logic/",
+			"sec_bath": "Other-State/sword/two hand/regular atk/",
+			"sec_switch_bath": "Other-State/switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/single",
@@ -104,14 +109,18 @@ var switch_index = 0
 			},
 		"spear" = {
 			"node": $Weapon_hand/Weapons/spear,
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
 				weapon_hand_anim.get_animation("spear_attack_0/Armature"),
 				weapon_hand_anim.get_animation("spear_attack_1/Armature"),
 			],
 			"bath": "Spear-State/atk state/regular atk/",
-			"max_combo": 1,
 			"switch_bath": "Spear-State/switch logic/",
+			"sec_bath": "Other-State/sword/two hand/regular atk/",
+			"sec_switch_bath": "Other-State/switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/single",
@@ -131,14 +140,18 @@ var switch_index = 0
 			},
 		"axe" = {
 			"node": $Weapon_hand/Weapons/axe,
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
 				weapon_hand_anim.get_animation("sword_atk/Armature"), 
 				weapon_hand_anim.get_animation("sword_atk_2/Armature")
 				],
 			"bath": "Axe-State/atk state/regular atk/",
-			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_bath": "Axe-State/switch logic/",
+			"sec_bath": "Other-State/sword/two hand/regular atk/",
+			"sec_switch_bath": "Other-State/switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.15,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/single",
@@ -160,14 +173,18 @@ var switch_index = 0
 	"two handing" = { #Holding primary with 2 hands, simple
 		"sword" = {
 			"node": $"Weapon_hand/Weapons/two handed sword",
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
 				weapon_hand_anim.get_animation("two_hand/swing 1"), 
 				weapon_hand_anim.get_animation("two_hand/swing 2"),
 				],
 			"bath": "Sword-State/two hand state/regular atk/",
-			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_bath": "Sword-State/switch logic/",
+			"sec_bath": "Other-State/sword/two hand/regular atk/",
+			"sec_switch_bath": "Other-State/switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/double",
@@ -187,14 +204,18 @@ var switch_index = 0
 		},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/two handed spear",
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
 				weapon_hand_anim.get_animation("two_hand/swing 1"), 
 				weapon_hand_anim.get_animation("two_hand/swing 2"),
 			],
 			"bath": "Spear-State/two hand state/regular atk/",
-			"max_combo": 1,
 			"switch_bath": "Spear-State/switch logic/",
+			"sec_bath": "Other-State/spear/two hand/regular atk/",
+			"sec_switch_bath": "Other-State/switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.3,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/double",
@@ -214,14 +235,18 @@ var switch_index = 0
 		},
 		"axe" = {
 			"node": $"Weapon_hand/Weapons/two handed axe",
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
 				weapon_hand_anim.get_animation("two_hand/swing 1"), 
 				weapon_hand_anim.get_animation("two_hand/swing 2"),
 				],
 			"bath": "Axe-State/two hand state/regular atk/",
-			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_bath": "Axe-State/switch logic/",
+			"sec_bath": "Other-State/axe/two hand/regular atk/",
+			"sec_switch_bath": "Other-State/switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/double",
@@ -243,14 +268,18 @@ var switch_index = 0
 	"wendigo" = {
 		"sword" = {
 			"node": $"wendigo-weapon-hand/weapons/wendigo-sword",
+			"anim_tree": wendigo_weapon_hand_anim_tree,
+			"sec_anim_tree": wendigo_secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
 				weapon_hand_anim.get_animation("two_hand/swing 1"), 
 				weapon_hand_anim.get_animation("two_hand/swing 2"),
 				],
 			"bath": "Sword-State/regular state/regular atk/",
-			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_bath": "switch logic/",
+			"sec_bath": "Sword-State/regular state/regular atk/",
+			"sec_switch_bath": "switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/sword",
@@ -270,14 +299,18 @@ var switch_index = 0
 		},
 		"spear" = {
 			"node": $"wendigo-weapon-hand/weapons/wendigo-spear",
+			"anim_tree": wendigo_weapon_hand_anim_tree,
+			"sec_anim_tree": wendigo_secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
 				weapon_hand_anim.get_animation("two_hand/swing 1"), 
 				weapon_hand_anim.get_animation("two_hand/swing 2"),
 			],
 			"bath": "Spear-State/regular state/regular atk/",
-			"max_combo": 1,
 			"switch_bath": "switch logic/",
+			"sec_bath": "Spear-State/regular state/regular atk/",
+			"sec_switch_bath": "switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.3,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/spear",
@@ -297,14 +330,18 @@ var switch_index = 0
 		},
 		"axe" = {
 			"node": $"wendigo-weapon-hand/weapons/wendigo-axe",
+			"anim_tree": wendigo_weapon_hand_anim_tree,
+			"sec_anim_tree": wendigo_secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
 				weapon_hand_anim.get_animation("two_hand/swing 1"), 
 				weapon_hand_anim.get_animation("two_hand/swing 2"),
 				],
 			"bath": "Axe-State/regular state/regular atk/",
-			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_bath": "switch logic/",
+			"sec_bath": "Axe-State/regular state/regular atk/",
+			"sec_switch_bath": "switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
 			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
 			"switch_to_anim": "switch to/axe",
@@ -510,7 +547,7 @@ var max_repetition_count = 1
 
 func print_primary_animation_state():
 	var current_path_str = "parameters/playback"
-	var playback = secondary_hand_anim_tree.get(current_path_str)
+	var playback = wendigo_secondary_hand_anim_tree.get(current_path_str)
 	var path_names = []
 
 	while playback:
@@ -526,7 +563,7 @@ func print_primary_animation_state():
 
 		# 2. Construct the path to check if this node IS another StateMachine
 		var next_path_str = "parameters/" + "/".join(path_names) + "/playback"
-		var next_playback = secondary_hand_anim_tree.get(next_path_str)
+		var next_playback = wendigo_secondary_hand_anim_tree.get(next_path_str)
 
 		if next_playback:
 			# It IS a StateMachine, so we dig deeper
@@ -540,30 +577,31 @@ func print_primary_animation_state():
 
 func set_weapon_anim_speed() -> void:
 	for i in weapon["max_combo"] + 1:
-		weapon_hand_anim_tree.set(
+		weapon.anim_tree.set(
 			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
 			weapon.base_animation[i].length / attack_cooldown
-		) #setting the atk animation speed
-		secondary_hand_anim_tree.set(
-			"parameters/Other-State/" + current_weapon + "/two hand/regular atk/atk" + str(i+1) + "/TimeScale/scale",
+		) #setting the atk animation speed (primary hand)
+		weapon.sec_anim_tree.set(
+			"parameters/" + weapon.sec_bath + "atk" + str(i+1) + "/TimeScale/scale",
 			weapon.base_animation[i].length / attack_cooldown
-		) #setting the atk animation speed
-	weapon_hand_anim_tree.set(
+		) #setting the atk animation speed (secondary hand)
+	#Setting the switch speeds
+	weapon.anim_tree.set(
 		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
 		weapon.switch_to_base_anim.length / weapon.switch_time
-	) #setting the primary switch speed
-	weapon_hand_anim_tree.set(
+	) 
+	weapon.anim_tree.set(
 		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
 		weapon.switch_from_base_anim.length / weapon.switch_time
-	) #setting the primary switch speed
-	secondary_hand_anim_tree.set(
-		"parameters/Other-State/switch logic/switch to/double/" + current_weapon + weapon.switch_to_anim + "/TimeScale/scale",
+	) 
+	weapon.sec_anim_tree.set(
+		"parameters/" + weapon.sec_switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
 		weapon.switch_to_base_anim.length / weapon.switch_time
-	) #setting the primary switch speed
-	secondary_hand_anim_tree.set(
-		"parameters/Other-State/switch logic/switch from/double/" + current_weapon + weapon.switch_from_anim + "/TimeScale/scale",
+	) 
+	weapon.sec_anim_tree.set(
+		"parameters/" + weapon.sec_switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
 		weapon.switch_from_base_anim.length / weapon.switch_time
-	) #setting the primary switch speed
+	) 
 	
 	if secondary:
 		set_secondary_anim_speed()
@@ -615,7 +653,7 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
-	#print_primary_animation_state()
+	print_primary_animation_state()
 	if slamming and is_on_floor(): #Touch floor = slam finishes
 		slamming = false
 		slam_recovering = true

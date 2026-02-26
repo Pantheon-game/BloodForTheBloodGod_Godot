@@ -16,6 +16,7 @@ damage_node = NodePath("Sketchfab_Scene/weapon-damage")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.5397396, 0.07717969)
 
 [node name="weapon-damage" parent="Sketchfab_Scene" unique_id=1706470995 node_paths=PackedStringArray("weapon") instance=ExtResource("2_nsx8p")]
+damage = 60.0
 weapon = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/weapon-damage" unique_id=2075718097]

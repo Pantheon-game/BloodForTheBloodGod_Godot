@@ -59,6 +59,7 @@ mesh = SubResource("ArrayMesh_r3xvh")
 skeleton = NodePath("")
 
 [node name="weapon-damage" parent="Circle" unique_id=734673 node_paths=PackedStringArray("weapon") instance=ExtResource("2_r3xvh")]
+damage = 35.0
 weapon = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Circle/weapon-damage" unique_id=412792097]
