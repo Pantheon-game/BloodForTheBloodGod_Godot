@@ -653,7 +653,7 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
-	print_primary_animation_state()
+	#print_primary_animation_state()
 	if slamming and is_on_floor(): #Touch floor = slam finishes
 		slamming = false
 		slam_recovering = true
@@ -779,10 +779,20 @@ func swap_wendigo() -> void:
 	if current_state != "wendigo":
 		wendigo = true
 		current_state = "wendigo"
+		hands.visible = false
+		wendigo_hands.visible = true
+		main_body.visible = false
+		wendigo_body.visible = true
+		sec_disabled = true
 		camera_arm.reparent(wendigo_head, false)
 	else:
 		current_state = last_state
-		camera_arm.reparent(wendigo_head, false)
+		hands.visible = true
+		wendigo_hands.visible = false
+		main_body.visible = true
+		wendigo_body.visible = false
+		sec_disabled = false
+		camera_arm.reparent(head, false)
 		
 	wendigo_shader.visible = wendigo
 
