@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-#Timers
+@export_group("Timers")
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
 @export var attack_timer : Timer
@@ -20,28 +20,34 @@ extends CharacterBody3D
 @export var two_hand_to_timer : Timer
 @export var two_hand_from_timer : Timer
 @export var slam_recover_timer : Timer
-#Shaders
+
+@export_group("Shaders")
 @export var wendigo_shader : MeshInstance3D
-#Other
-@export var camera_arm : SpringArm3D
-@export var ray : RayCast3D
-@export var floor_ray : RayCast3D
-@export var hands : Node3D
+
+@export_group("Body parts")
 @export var weapon_hand : Node3D
-@export var weapon_hand_anim : AnimationPlayer
-@export var weapon_hand_anim_tree : AnimationTree
 @export var secondary_hand : Node3D
-@export var secondary_hand_anim : AnimationPlayer
-@export var secondary_hand_anim_tree : AnimationTree
+@export var hands : Node3D
 @export var wendigo_hands : Node3D
-@export var wendigo_weapon_hand : Node3D
-@export var wendigo_weapon_hand_anim : AnimationPlayer
-@export var wendigo_weapon_hand_anim_tree : AnimationTree
-@export var wendigo_secondary_hand_anim_tree : AnimationTree
 @export var head : Node3D
 @export var wendigo_head : Node3D
 @export var main_body : Node3D
 @export var wendigo_body : Node3D
+
+@export_group("Animation")
+@export var weapon_hand_anim : AnimationPlayer
+@export var weapon_hand_anim_tree : AnimationTree
+@export var secondary_hand_anim : AnimationPlayer
+@export var secondary_hand_anim_tree : AnimationTree
+@export var wendigo_weapon_hand : Node3D
+@export var wendigo_weapon_hand_anim : AnimationPlayer
+@export var wendigo_weapon_hand_anim_tree : AnimationTree
+@export var wendigo_secondary_hand_anim_tree : AnimationTree
+
+@export_group("Other")
+@export var camera_arm : SpringArm3D
+@export var ray : RayCast3D
+@export var floor_ray : RayCast3D
 @export var health_comp : Node3D
 @export var camera : Camera3D
 @export var parry_display : ColorRect
@@ -457,6 +463,7 @@ var sec_attacking = false
 		"throw_time": 0.2, #when hatchet spawns
 		"projectile": preload("res://scenes/Weapons/secondaries/hatchet.tscn"), #the hatchet scene
 		"speed": 69, #the speed of the hatchet
+		#
 		"on_equip": func():
 			pass,
 		"attack": func():
@@ -486,10 +493,12 @@ var sec_attacking = false
 			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
 			],
 		"switch_anim": ["switch to/shield", "switch from/shield"],
+		#Here are some shield specific variables
 		"blocking": false,
 		"parrying": false,
 		"stop_block": false,
 		"can_atk_weapons": ["spear"], #Weapons that can attack while blocking
+		#
 		"on_equip": func():
 			shield_parry_anim_speed(),
 		"attack": func():
@@ -498,10 +507,40 @@ var sec_attacking = false
 			pass,
 		"on_release": func():
 			shield_stop_block(),
+	},
+	"grapple" = {
+		"node": $"secondary-hand/secondaries/grapple",
+		"sound_node": $sounds/swing,
+		"base_animation": [secondary_hand_anim.get_animation("grapple/launch")],
+		"bath": "Secondary-State/Grapple-State/regular atk/",
+		"animation": ["hatchet throw"],
+		"cooldown": 5,
+		"atk_time": 0.69,
+		"can_attack": true,
+		"visible": true,
+		"switch_time": 0.25,
+		"switch_bath": "Secondary-State/switch logic/",
+		"switch_base_anim": [
+			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
+			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
+			],
+		"switch_anim": ["switch to/grapple", "switch from/grapple"],
+		#Here are some grapple specific variables
+		"grappling": false,
+		"retriving": false,
+		#
+		"on_equip": func():
+			pass,
+		"attack": func():
+			secondary.grappling = true,
+		"on_cd_end": func():
+			pass,
+		"on_release": func():
+			secondary.grappling = false,
 	}
 }
 var secondary : Dictionary
-const secondary_index_to_string = ["hatchet", "shield"]
+const secondary_index_to_string = ["hatchet", "shield", "grapple"]
 var _current_secondary_index: int = 0
 var current_secondary_index: int:
 	set(value):
@@ -748,6 +787,7 @@ func _input(event: InputEvent) -> void:
 		swap_wendigo()
 	
 	#weapon switching
+	#For weapon switching with the keybind
 	if event is InputEventKey and event.pressed and can_switch and !attacking:
 		# Is this key mapped to the "equip_weapon" action?
 		if InputMap.event_is_action(event, "equip weapon"):
@@ -761,6 +801,20 @@ func _input(event: InputEvent) -> void:
 					can_switch = false
 					switch_index = i
 					break
+	if event is InputEventKey and event.pressed and can_switch and !attacking:
+		# Is this key mapped to the "equip_weapon" action?
+		if InputMap.event_is_action(event, "equip secondary"):
+			var keys = InputMap.action_get_events("equip secondary") # keys is an Array of InputEventKey assigned to the action
+			for i in range(keys.size()):
+				var mapped_event = keys[i]
+				if event.physical_keycode == mapped_event.physical_keycode and i != current_secondary_index: # Found which binding triggered it!
+					add_wendigo_action("switch from " + str(current_secondary))
+					sec_switch_from_timer.start(secondary.switch_time)
+					sec_switching_from = true
+					sec_can_switch = false
+					sec_switch_index = i
+					break
+	#For switching with scroll wheel
 	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
 		add_wendigo_action("switch from " + str(current_weapon))
 		can_switch = false
