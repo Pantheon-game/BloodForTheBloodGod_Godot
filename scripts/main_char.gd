@@ -20,6 +20,7 @@ extends CharacterBody3D
 @export var two_hand_to_timer : Timer
 @export var two_hand_from_timer : Timer
 @export var slam_recover_timer : Timer
+@export var grapple_retrive_timer : Timer
 
 @export_group("Shaders")
 @export var wendigo_shader : MeshInstance3D
@@ -405,7 +406,7 @@ var combo_count := 0
 const combo_end := 0.420
 
 #Primary states
-var current_state = "normal": #Options: normal, two handing
+var current_state = "normal": #Options: normal, two handing, wendigo
 	set(value):
 		last_state = current_state
 		current_state = value
@@ -528,15 +529,16 @@ var sec_attacking = false
 		#Here are some grapple specific variables
 		"grappling": false,
 		"retriving": false,
+		"retrive_time": 0.2,
 		#
 		"on_equip": func():
 			pass,
 		"attack": func():
-			secondary.grappling = true,
+			grapple_start(),
 		"on_cd_end": func():
 			pass,
 		"on_release": func():
-			secondary.grappling = false,
+			grapple_release(),
 	}
 }
 var secondary : Dictionary
@@ -573,13 +575,15 @@ var slam_speed = 96.0
 
 #Wendigo mode
 signal wendigo_bar_change
-var wendigo_bar = 100:
+var wendigo_bar = 0:
 	set(value):
-		wendigo_bar = value
+		if current_state == "wendigo" and value >= wendigo_bar:
+			return
+		wendigo_bar = clamp(value, 0, 100)
 		emit_signal("wendigo_bar_change")
 const wendigo_bar_mult_base = 5
 var wendigo_bar_mult = wendigo_bar_mult_base
-var last_action : Array[String] = []
+var last_action : Array[Dictionary] = []
 const max_actions = 4
 var repetition_count = 0
 var max_repetition_count = 1
@@ -657,26 +661,28 @@ func set_secondary_anim_speed() -> void:
 			secondary.switch_base_anim[i].length / secondary.switch_time
 		) #setting the secondary switch speed
 
-func add_wendigo_meter(current_action) -> void:
-	var lower_bar = false
-	if last_action.has(current_action):
-		lower_bar = true
+func add_wendigo_meter(action : Dictionary) -> void:
+	var action_name = action.keys()[0]
+	var found = false
+	print(action_name)
 	
-	if lower_bar and repetition_count >= max_repetition_count:
-		wendigo_bar_mult -= 1
-		wendigo_bar_mult = clamp(wendigo_bar_mult, 0, INF)
-		
-	elif lower_bar:
-		repetition_count += 1
-		print("Repetitions: " + str(repetition_count))
-	else:
-		add_wendigo_action(current_action)
-	wendigo_bar += wendigo_bar_mult
-	#print("Bar: " + str(wendigo_bar) + "\n" + "Actions" + str(last_action))
+	for item in last_action:
+		if item.has(action_name):
+			found = true
+			
+			# lower multiplier
+			item[action_name] -= 1
+			item[action_name] = clamp(item[action_name], 0, INF)
+			
+			wendigo_bar += item[action_name]
+			break
+	
+	if !found:
+		add_wendigo_action(action)
+		wendigo_bar += wendigo_bar_mult_base
 
 func add_wendigo_action(action) -> void:
 	if !last_action.has(action):
-		wendigo_bar_mult = wendigo_bar_mult_base
 		last_action.push_back(action)
 	if last_action.size() > max_actions:
 		last_action.pop_front()
@@ -747,16 +753,19 @@ func _physics_process(delta: float) -> void:
 	#attacking
 	#Primary
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
-		add_wendigo_meter(str(current_weapon) + " attack")
+		add_wendigo_meter({str(current_weapon) + " " + str(current_state) + " attack": wendigo_bar_mult_base})
 		weapon["attack"].call()
 	#Secondary
 	if Input.is_action_pressed("attack secondary") and secondaries[current_secondary].can_attack and sec_can_atk:
 		secondary["attack"].call()
 	if Input.is_action_just_released("attack secondary") and secondaries[current_secondary].can_attack and sec_can_atk:
-		add_wendigo_meter(str(current_secondary) + " attack")
 		secondary["on_release"].call()
 	
 	move_and_slide() #Quite literally makes you move
+	
+	if current_state == "wendigo":
+		wendigo_bar -= delta * 5
+		print("Wendigo bar: " + str(wendigo_bar))
 
 func _input(event: InputEvent) -> void:
 	#camera input
@@ -769,11 +778,11 @@ func _input(event: InputEvent) -> void:
 	var floor_distance = global_position.distance_to(floor_ray.get_collision_point())
 	if Input.is_action_just_pressed("attack") and can_switch and camera.rotation_degrees.x <= -35 and !slamming and floor_distance >= 2:
 		slam()
-		add_wendigo_meter(str(current_weapon) + " " + str(current_state) + "slam")
+		add_wendigo_meter({str(current_weapon) + " " + str(current_state) + "slam": wendigo_bar_mult_base})
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
-		add_wendigo_action(str(current_weapon) + "two hand")
+		add_wendigo_action({str(current_weapon) + "two hand": wendigo_bar_mult_base})
 		switching_from = true
 		sec_switching_from = true
 		can_switch = false
@@ -783,7 +792,7 @@ func _input(event: InputEvent) -> void:
 		two_hand_from_timer.start(weapon.switch_time)
 		
 	#Wendigo mode
-	if Input.is_action_just_pressed("wendigo") and can_switch and !sec_attacking and !attacking and wendigo_bar >= 100:
+	if (Input.is_action_just_pressed("wendigo") and can_switch and !sec_attacking and !attacking) and (wendigo_bar >= 100 or current_state == "wendigo"):
 		swap_wendigo()
 	
 	#weapon switching
@@ -795,7 +804,7 @@ func _input(event: InputEvent) -> void:
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_weapon_index: # Found which binding triggered it!
-					add_wendigo_action("switch from " + str(current_weapon))
+					add_wendigo_action({"switch from " + str(current_weapon): wendigo_bar_mult_base})
 					switch_from_timer.start(weapon.switch_time)
 					switching_from = true
 					can_switch = false
@@ -808,7 +817,7 @@ func _input(event: InputEvent) -> void:
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_secondary_index: # Found which binding triggered it!
-					add_wendigo_action("switch from " + str(current_secondary))
+					add_wendigo_action({"switch from " + str(current_secondary): wendigo_bar_mult_base})
 					sec_switch_from_timer.start(secondary.switch_time)
 					sec_switching_from = true
 					sec_can_switch = false
@@ -816,13 +825,13 @@ func _input(event: InputEvent) -> void:
 					break
 	#For switching with scroll wheel
 	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
-		add_wendigo_action("switch from " + str(current_weapon))
+		add_wendigo_action({"switch from " + str(current_weapon): wendigo_bar_mult_base})
 		can_switch = false
 		switch_from_timer.start(weapon.switch_time)
 		switching_from = true
 		switch_index = -1
 	if Input.is_action_just_pressed("switch secondary") and sec_can_switch and !sec_attacking:
-		add_wendigo_action("switch from " + str(current_secondary))
+		add_wendigo_action({"switch from " + str(current_secondary): wendigo_bar_mult_base})
 		sec_can_switch = false
 		sec_switching_from = true
 		sec_switch_index = -1
@@ -910,6 +919,7 @@ func hatchet_charge() -> void:
 	sec_attacking = true
 
 func hatchet_throw() -> void:
+	add_wendigo_meter({str(current_secondary) + " attack": wendigo_bar_mult_base})
 	secondaries[current_secondary].can_attack = false
 	last_secondary = current_secondary
 	can_sec_atk_timer.start(secondary["cooldown"])
@@ -966,6 +976,14 @@ func end_block() -> void:
 	secondary.stop_block = false
 	remove_from_group("block")
 	shield_stop_block_timer.start(secondary.atk_time)
+
+func grapple_start() -> void:
+	secondary.grappling = true
+
+func grapple_release() -> void:
+	secondary.grappling = false
+	secondary.retriving = true
+	grapple_retrive_timer.start(secondary.retrive_time)
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -1110,3 +1128,6 @@ func _on_slam_recovery_timeout() -> void:
 	can_atk = true
 	camera_can_move = true
 	sec_can_atk = true
+
+func _on_grapple_retrived_timeout() -> void:
+	secondary.retriving = false
