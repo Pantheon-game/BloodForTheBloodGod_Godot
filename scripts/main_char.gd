@@ -782,7 +782,6 @@ func _input(event: InputEvent) -> void:
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
-		add_wendigo_action({str(current_weapon) + "two hand": wendigo_bar_mult_base})
 		switching_from = true
 		sec_switching_from = true
 		can_switch = false
@@ -804,7 +803,6 @@ func _input(event: InputEvent) -> void:
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_weapon_index: # Found which binding triggered it!
-					add_wendigo_action({"switch from " + str(current_weapon): wendigo_bar_mult_base})
 					switch_from_timer.start(weapon.switch_time)
 					switching_from = true
 					can_switch = false
@@ -817,7 +815,6 @@ func _input(event: InputEvent) -> void:
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_secondary_index: # Found which binding triggered it!
-					add_wendigo_action({"switch from " + str(current_secondary): wendigo_bar_mult_base})
 					sec_switch_from_timer.start(secondary.switch_time)
 					sec_switching_from = true
 					sec_can_switch = false
@@ -825,13 +822,11 @@ func _input(event: InputEvent) -> void:
 					break
 	#For switching with scroll wheel
 	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
-		add_wendigo_action({"switch from " + str(current_weapon): wendigo_bar_mult_base})
 		can_switch = false
 		switch_from_timer.start(weapon.switch_time)
 		switching_from = true
 		switch_index = -1
 	if Input.is_action_just_pressed("switch secondary") and sec_can_switch and !sec_attacking:
-		add_wendigo_action({"switch from " + str(current_secondary): wendigo_bar_mult_base})
 		sec_can_switch = false
 		sec_switching_from = true
 		sec_switch_index = -1
