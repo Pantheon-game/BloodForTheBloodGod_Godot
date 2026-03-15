@@ -738,22 +738,31 @@ func _physics_process(delta: float) -> void:
 		# Combine input with camera direction
 		var move_dir = (_dir.x * right + _dir.y * forward).normalized()
 		
-		#Apply change fully if on ground, less if in the air
-		if is_on_floor() and !dashing and not is_grappling:
-			if move_dir: #moving
-				velocity.x = move_dir.x * speed
-				velocity.z = move_dir.z * speed
-			else: #standing still
-				velocity.x = 0.0
-				velocity.z = 0.0
-		else: #Mid air movement or Grappling, less control
-			if is_grappling:
-				# Pure acceleration for steering without capping velocity
-				velocity += move_dir * speed * delta * air_control 
+		# --- NEW MOMENTUM-PRESERVING MOVEMENT ---
+		var current_h_vel = Vector3(velocity.x, 0, velocity.z)
+		var target_h_vel = move_dir * speed
+		
+		if not dashing and not is_grappling:
+			if is_on_floor():
+				if current_h_vel.length() > speed:
+					# Friction: Bleed off momentum smoothly on the ground
+					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 3.0)
+				else:
+					# Normal snappy ground movement
+					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 15.0)
 			else:
-				# Standard mid-air lerp (acts like air friction if moving super fast from slingshot)
-				velocity.x = lerp(velocity.x, move_dir.x * speed, delta * air_control)
-				velocity.z = lerp(velocity.z, move_dir.z * speed, delta * air_control)
+				if current_h_vel.length() > speed:
+					# Air Drag: Bleed off momentum very slowly in the air (slingshot carry)
+					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 0.5)
+				else:
+					# Normal mid-air movement
+					current_h_vel = current_h_vel.lerp(target_h_vel, delta * air_control)
+					
+			velocity.x = current_h_vel.x
+			velocity.z = current_h_vel.z
+		elif is_grappling:
+			# Pure acceleration for steering without capping velocity
+			velocity += move_dir * speed * delta * air_control 
 				
 		if is_grappling:
 			var dir_to_point = global_position.direction_to(secondary.grapple_point).normalized()
