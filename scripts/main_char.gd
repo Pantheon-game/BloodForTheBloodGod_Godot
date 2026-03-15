@@ -528,6 +528,11 @@ var sec_attacking = false
 		"switch_anim": ["switch to/grapple", "switch from/grapple"],
 		#Here are some grapple specific variables
 		"grappling": false,
+		"grapple_point": Vector3(),
+		"speed": 35,
+		"max_speed": 75.0,
+		"uplift": 0.1,
+		"auto_disconnect_distance": 2.5,
 		"retriving": false,
 		"retrive_time": 0.2,
 		#
@@ -705,12 +710,20 @@ func _physics_process(delta: float) -> void:
 		slam_recover_timer.start(0.5);
 		velocity = Vector3.ZERO
 		slam_finish()
+		
 	if movement_enabled:
+		var is_grappling = secondary.has("grappling") and secondary.grappling
+		
 		#gravity
-		if not is_on_floor():
+		if not is_on_floor() and not is_grappling:
 			velocity.y -= gravity * delta
-		elif Input.is_action_just_pressed("jump"):
-			velocity.y = jump_pow
+			
+		# Jump (modified to work while grappling to allow slingshotting!)
+		if Input.is_action_just_pressed("jump"):
+			if is_on_floor() or is_grappling:
+				velocity.y = jump_pow
+				if is_grappling:
+					grapple_release()
 		
 		#getting the direction to walk from camera
 		var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
@@ -724,20 +737,42 @@ func _physics_process(delta: float) -> void:
 
 		# Combine input with camera direction
 		var move_dir = (_dir.x * right + _dir.y * forward).normalized()
+		
 		#Apply change fully if on ground, less if in the air
-		if is_on_floor() and !dashing:
+		if is_on_floor() and !dashing and not is_grappling:
 			if move_dir: #moving
 				velocity.x = move_dir.x * speed
 				velocity.z = move_dir.z * speed
 			else: #standing still
 				velocity.x = 0.0
 				velocity.z = 0.0
-		else: #Mid air movement, less control
-			velocity.x = lerp(velocity.x, move_dir.x * speed, delta * air_control)
-			velocity.z = lerp(velocity.z, move_dir.z * speed, delta * air_control)
+		else: #Mid air movement or Grappling, less control
+			if is_grappling:
+				# Pure acceleration for steering without capping velocity
+				velocity += move_dir * speed * delta * air_control 
+			else:
+				# Standard mid-air lerp (acts like air friction if moving super fast from slingshot)
+				velocity.x = lerp(velocity.x, move_dir.x * speed, delta * air_control)
+				velocity.z = lerp(velocity.z, move_dir.z * speed, delta * air_control)
+				
+		if is_grappling:
+			var dir_to_point = global_position.direction_to(secondary.grapple_point).normalized()
 			
-		
+			# Lift bias: look slightly up to counter ground scraping
+			dir_to_point.y += secondary.uplift
+			dir_to_point = dir_to_point.normalized()
 			
+			# Add extreme acceleration towards point
+			velocity += dir_to_point * secondary.speed * delta
+			
+			# Cap the velocity to max_speed while grappling
+			if velocity.length() > secondary.max_speed:
+				velocity = velocity.normalized() * secondary.max_speed
+			
+			# Auto release if close
+			if global_position.distance_to(secondary.grapple_point) < secondary.auto_disconnect_distance:
+				grapple_release()
+				
 		if Input.is_action_just_pressed("dash") and can_dash: #dashing
 			velocity.x = move_dir.x * dash_speed
 			velocity.z = move_dir.z * dash_speed
@@ -746,6 +781,7 @@ func _physics_process(delta: float) -> void:
 			dash_timer.start(0.1)
 			dash_cooldown_time.start(dash_cooldown)
 			can_dash = false
+			
 	#Fov change and to make sure camera doesn't go where it shouldn't
 	var target_fov = fov + clamp(velocity.length(), 0.5, speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
@@ -973,7 +1009,9 @@ func end_block() -> void:
 	shield_stop_block_timer.start(secondary.atk_time)
 
 func grapple_start() -> void:
-	secondary.grappling = true
+	if not secondary.grappling and ray.is_colliding():
+		secondary.grapple_point = ray.get_collision_point()
+		secondary.grappling = true
 
 func grapple_release() -> void:
 	secondary.grappling = false
