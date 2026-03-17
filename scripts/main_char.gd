@@ -1,4 +1,4 @@
-extends CharacterBody3D
+extends Entity
 
 @export_group("Timers")
 @export var dash_timer : Timer
@@ -21,6 +21,7 @@ extends CharacterBody3D
 @export var two_hand_from_timer : Timer
 @export var slam_recover_timer : Timer
 @export var grapple_retrive_timer : Timer
+@export var grapple_start_timer : Timer
 
 @export_group("Shaders")
 @export var wendigo_shader : MeshInstance3D
@@ -45,6 +46,10 @@ extends CharacterBody3D
 @export var wendigo_weapon_hand_anim_tree : AnimationTree
 @export var wendigo_secondary_hand_anim_tree : AnimationTree
 
+@export_group("Momentum Settings")
+@export var ground_momentum_friction := 5.0
+@export var air_momentum_friction := 2.0 
+
 @export_group("Other")
 @export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
@@ -52,6 +57,7 @@ extends CharacterBody3D
 @export var health_comp : Node3D
 @export var camera : Camera3D
 @export var parry_display : ColorRect
+
 
 #Movement
 var movement_enabled = true
@@ -368,7 +374,6 @@ var switch_index = 0
 			},
 		},
 }
-	
 var weapon : Dictionary
 const weapon_index_to_string = ["sword", "spear", "axe"]
 var _current_weapon_index: int = 0
@@ -514,7 +519,7 @@ var sec_attacking = false
 		"sound_node": $sounds/swing,
 		"base_animation": [secondary_hand_anim.get_animation("grapple/launch")],
 		"bath": "Secondary-State/Grapple-State/regular atk/",
-		"animation": ["hatchet throw"],
+		"animation": ["hatchet throw"], # Make sure this points to the right animation if needed
 		"cooldown": 5,
 		"atk_time": 0.69,
 		"can_attack": true,
@@ -526,13 +531,11 @@ var sec_attacking = false
 			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
 			],
 		"switch_anim": ["switch to/grapple", "switch from/grapple"],
-		#Here are some grapple specific variables
+		# Here are some grapple specific variables for instant flinging
 		"grappling": false,
-		"grapple_point": Vector3(),
-		"speed": 35,
-		"max_speed": 75.0,
-		"uplift": 0.1,
-		"auto_disconnect_distance": 2.5,
+		"grapple_start_time": 0.3,
+		"fling_force": 40.0, 
+		"uplift": 0.3,
 		"retriving": false,
 		"retrive_time": 0.2,
 		#
@@ -712,18 +715,13 @@ func _physics_process(delta: float) -> void:
 		slam_finish()
 		
 	if movement_enabled:
-		var is_grappling = secondary.has("grappling") and secondary.grappling
-		
 		#gravity
-		if not is_on_floor() and not is_grappling:
+		if not is_on_floor():
 			velocity.y -= gravity * delta
 			
-		# Jump (modified to work while grappling to allow slingshotting!)
-		if Input.is_action_just_pressed("jump"):
-			if is_on_floor() or is_grappling:
-				velocity.y = jump_pow
-				if is_grappling:
-					grapple_release()
+		# Jump 
+		if Input.is_action_just_pressed("jump") and is_on_floor():
+			velocity.y = jump_pow
 		
 		#getting the direction to walk from camera
 		var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
@@ -738,49 +736,28 @@ func _physics_process(delta: float) -> void:
 		# Combine input with camera direction
 		var move_dir = (_dir.x * right + _dir.y * forward).normalized()
 		
-		# --- NEW MOMENTUM-PRESERVING MOVEMENT ---
+		# --- MOMENTUM-PRESERVING MOVEMENT ---
 		var current_h_vel = Vector3(velocity.x, 0, velocity.z)
 		var target_h_vel = move_dir * speed
 		
-		if not dashing and not is_grappling:
+		if not dashing:
 			if is_on_floor():
 				if current_h_vel.length() > speed:
-					# Friction: Bleed off momentum smoothly on the ground
-					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 3.0)
+					# Friction: Bleed off momentum using your new variable
+					current_h_vel = current_h_vel.lerp(target_h_vel, delta * ground_momentum_friction) 
 				else:
 					# Normal snappy ground movement
 					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 15.0)
 			else:
 				if current_h_vel.length() > speed:
-					# Air Drag: Bleed off momentum very slowly in the air (slingshot carry)
-					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 0.5)
+					# Air Drag: Bleed off momentum using your new variable
+					current_h_vel = current_h_vel.lerp(target_h_vel, delta * air_momentum_friction) 
 				else:
 					# Normal mid-air movement
 					current_h_vel = current_h_vel.lerp(target_h_vel, delta * air_control)
 					
 			velocity.x = current_h_vel.x
 			velocity.z = current_h_vel.z
-		elif is_grappling:
-			# Pure acceleration for steering without capping velocity
-			velocity += move_dir * speed * delta * air_control 
-				
-		if is_grappling:
-			var dir_to_point = global_position.direction_to(secondary.grapple_point).normalized()
-			
-			# Lift bias: look slightly up to counter ground scraping
-			dir_to_point.y += secondary.uplift
-			dir_to_point = dir_to_point.normalized()
-			
-			# Add extreme acceleration towards point
-			velocity += dir_to_point * secondary.speed * delta
-			
-			# Cap the velocity to max_speed while grappling
-			if velocity.length() > secondary.max_speed:
-				velocity = velocity.normalized() * secondary.max_speed
-			
-			# Auto release if close
-			if global_position.distance_to(secondary.grapple_point) < secondary.auto_disconnect_distance:
-				grapple_release()
 				
 		if Input.is_action_just_pressed("dash") and can_dash: #dashing
 			velocity.x = move_dir.x * dash_speed
@@ -994,10 +971,6 @@ func shield_stop_block() -> void:
 
 func shield_parry_anim_speed() -> void:
 	pass
-	#secondary_hand_anim_tree.set(
-		#"parameters/shield parry/TimeScale/scale",
-		#secondary_hand_anim.get_animation("shield_parry/Armature").length / parry_slow_value * parry_slow_duration_divider
-	#)
 
 func _on_enemy_spawned(enemy) -> void:
 	connect_parry(enemy.weapon)
@@ -1018,9 +991,8 @@ func end_block() -> void:
 	shield_stop_block_timer.start(secondary.atk_time)
 
 func grapple_start() -> void:
-	if not secondary.grappling and ray.is_colliding():
-		secondary.grapple_point = ray.get_collision_point()
-		secondary.grappling = true
+	secondary.grappling = true
+	grapple_start_timer.start(secondary.grapple_start_time)
 
 func grapple_release() -> void:
 	secondary.grappling = false
@@ -1173,3 +1145,39 @@ func _on_slam_recovery_timeout() -> void:
 
 func _on_grapple_retrived_timeout() -> void:
 	secondary.retriving = false
+
+func _on_grapple_start_timeout() -> void:
+	# Only fire once per button press / retrieval state
+	if not secondary.grappling and ray.is_colliding():
+		var collider = ray.get_collider()
+		
+		# Check if we hit an enemy that is a CharacterBody3D
+		if collider and collider.is_in_group("enemy") and collider is CharacterBody3D:
+			# Get enemy weight (default to 50 if they don't have the variable)
+			var enemy_weight = 50.0
+			if "weight" in collider:
+				enemy_weight = collider.weight
+				
+			# Calculate the weight difference ratio (Larger / Smaller)
+			var larger_weight = max(weight, enemy_weight)
+			var smaller_weight = max(min(weight, enemy_weight), 0.1) # 0.1 prevents divide by zero errors
+			var ratio = larger_weight / smaller_weight
+			
+			# Math: If ratio is 1, mult is 1. If ratio is 2, mult is 1.5, etc.
+			var multiplier = 1.0 + ((ratio - 1.0) * 0.5)
+			
+			# Apply the multiplier to our base variables
+			var current_force = secondary.fling_force * multiplier
+			var current_uplift = secondary.uplift * multiplier
+				
+			# Apply the instant velocity (flinging)
+			if enemy_weight < weight:
+				# Enemy is lighter: pull enemy to player
+				var pull_dir = collider.global_position.direction_to(global_position).normalized()
+				pull_dir.y += current_uplift # Add arc uplift
+				collider.velocity = pull_dir.normalized() * current_force
+			else:
+				# Enemy is equal or heavier: fling player to enemy
+				var fling_dir = global_position.direction_to(collider.global_position).normalized()
+				fling_dir.y += current_uplift # Add arc uplift
+				velocity = fling_dir.normalized() * current_force

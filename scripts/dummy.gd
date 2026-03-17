@@ -1,4 +1,4 @@
-extends CharacterBody3D
+extends Entity
 
 @export var player : CharacterBody3D
 @export var nav_agent : NavigationAgent3D
@@ -36,21 +36,38 @@ func _ready() -> void:
 	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
 	anim_tree.set("parameters/" + parry_anim + "/TimeScale/scale", parry_base_anim.length / parry_time)
 
-func _process(_delta: float) -> void:
-	#Moving
-	velocity = Vector3.ZERO
-	if !attack:
-		nav_agent.set_target_position(player.global_position)
-		var next_pos = nav_agent.get_next_path_position()
-		velocity = (next_pos - global_position).normalized() * walk_speed
+func _physics_process(delta: float) -> void:
+	# Add gravity so the enemy falls properly when lifted
+	if not is_on_floor():
+		velocity.y -= 20.0 * delta 
 		
-		#Looking
-		look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z))
-		
+	var horizontal_vel = Vector3(velocity.x, 0, velocity.z)
+
+	# If the enemy is moving much faster than walk_speed, they are being flung!
+	if horizontal_vel.length() > walk_speed * 1.5:
+		# Apply friction to slow them down
+		horizontal_vel = horizontal_vel.lerp(Vector3.ZERO, delta * 3.0)
+		velocity.x = horizontal_vel.x
+		velocity.z = horizontal_vel.z
+	else:
+		# Normal Pathfinding
+		if !attack:
+			nav_agent.set_target_position(player.global_position)
+			var next_pos = nav_agent.get_next_path_position()
+			var move_dir = (next_pos - global_position).normalized()
+			
+			# Smoothly transition to walking speed instead of overriding instantly
+			horizontal_vel = horizontal_vel.lerp(move_dir * walk_speed, delta * 10.0)
+			velocity.x = horizontal_vel.x
+			velocity.z = horizontal_vel.z
+			
+			# Looking
+			look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z))
+
 	move_and_slide()
 	
 	if global_position.distance_to(player.global_position) <= 1.5 and !attack: #check if close enough to attack
-			_attack()
+		_attack()
 	
 func _attack() -> void:
 	attack = true
