@@ -515,7 +515,7 @@ var sec_attacking = false
 			shield_stop_block(),
 	},
 	"grapple" = {
-		"node": $"secondary-hand/secondaries/grapple",
+		"node": $"secondary-hand/secondaries/Grapple",
 		"sound_node": $sounds/swing,
 		"base_animation": [secondary_hand_anim.get_animation("grapple/launch")],
 		"bath": "Secondary-State/Grapple-State/regular atk/",
@@ -532,6 +532,8 @@ var sec_attacking = false
 			],
 		"switch_anim": ["switch to/grapple", "switch from/grapple"],
 		# Here are some grapple specific variables for instant flinging
+		"projectile": preload("res://scenes/Weapons/secondaries/grapple.tscn"), # Path to projectile
+		"speed": 80.0, # The speed of the grapple projectile
 		"grappling": false,
 		"grapple_start_time": 0.3,
 		"fling_force": 40.0, 
@@ -540,7 +542,7 @@ var sec_attacking = false
 		"retrive_time": 0.2,
 		#
 		"on_equip": func():
-			grapple_connect(),
+			pass,
 		"attack": func():
 			grapple_start(),
 		"on_cd_end": func():
@@ -990,9 +992,6 @@ func end_block() -> void:
 	remove_from_group("block")
 	shield_stop_block_timer.start(secondary.atk_time)
 
-func grapple_connect() -> void:
-	secondaries.grapple.node.connect("hit", Callable(self, "_on_grapple_hit"))
-
 func grapple_start() -> void:
 	secondary.grappling = true
 	grapple_start_timer.start(secondary.grapple_start_time)
@@ -1002,8 +1001,37 @@ func grapple_release() -> void:
 	secondary.retriving = true
 	grapple_retrive_timer.start(secondary.retrive_time)
 
-func _on_grapple_hit() -> void:
-	pass
+func _on_grapple_hit(collider: Node3D) -> void:
+	# Check if we hit an enemy that is a CharacterBody3D
+	if collider and collider.is_in_group("enemy") and collider is CharacterBody3D:
+		# Get enemy weight (default to 50 if they don't have the variable)
+		var enemy_weight = 50.0
+		if "weight" in collider:
+			enemy_weight = collider.weight
+			
+		# Calculate the weight difference ratio (Larger / Smaller)
+		var larger_weight = max(weight, enemy_weight)
+		var smaller_weight = max(min(weight, enemy_weight), 0.1) # 0.1 prevents divide by zero errors
+		var ratio = larger_weight / smaller_weight
+		
+		# Math: If ratio is 1, mult is 1. If ratio is 2, mult is 1.5, etc.
+		var multiplier = 1.0 + ((ratio - 1.0) * 0.5)
+		
+		# Apply the multiplier to our base variables
+		var current_force = secondary.fling_force * multiplier
+		var current_uplift = secondary.uplift * multiplier
+			
+		# Apply the instant velocity (flinging)
+		if enemy_weight < weight:
+			# Enemy is lighter: pull enemy to player
+			var pull_dir = collider.global_position.direction_to(global_position).normalized()
+			pull_dir.y += current_uplift # Add arc uplift
+			collider.velocity = pull_dir.normalized() * current_force
+		else:
+			# Enemy is equal or heavier: fling player to enemy
+			var fling_dir = global_position.direction_to(collider.global_position).normalized()
+			fling_dir.y += current_uplift # Add arc uplift
+			velocity = fling_dir.normalized() * current_force
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -1165,37 +1193,51 @@ func _on_grapple_retrived_timeout() -> void:
 	secondary.retriving = false
 
 func _on_grapple_start_timeout() -> void:
-	# Only fire once per button press / retrieval state
-	if not secondary.grappling and ray.is_colliding():
-		var collider = ray.get_collider()
+	var projectile_scene: PackedScene = secondary["projectile"]
+	var dir = -camera.global_transform.basis.z.normalized() # Shared direction for physical
+	
+	# Determine target point for the visual projectile based on raycast 
+	# (so it still aims toward the crosshair)
+	var target_point: Vector3
+	if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
+		target_point = ray.get_collision_point()
+	else:
+		target_point = ray.global_position + (dir * 50.0)
 		
-		# Check if we hit an enemy that is a CharacterBody3D
-		if collider and collider.is_in_group("enemy") and collider is CharacterBody3D:
-			# Get enemy weight (default to 50 if they don't have the variable)
-			var enemy_weight = 50.0
-			if "weight" in collider:
-				enemy_weight = collider.weight
-				
-			# Calculate the weight difference ratio (Larger / Smaller)
-			var larger_weight = max(weight, enemy_weight)
-			var smaller_weight = max(min(weight, enemy_weight), 0.1) # 0.1 prevents divide by zero errors
-			var ratio = larger_weight / smaller_weight
-			
-			# Math: If ratio is 1, mult is 1. If ratio is 2, mult is 1.5, etc.
-			var multiplier = 1.0 + ((ratio - 1.0) * 0.5)
-			
-			# Apply the multiplier to our base variables
-			var current_force = secondary.fling_force * multiplier
-			var current_uplift = secondary.uplift * multiplier
-				
-			# Apply the instant velocity (flinging)
-			if enemy_weight < weight:
-				# Enemy is lighter: pull enemy to player
-				var pull_dir = collider.global_position.direction_to(global_position).normalized()
-				pull_dir.y += current_uplift # Add arc uplift
-				collider.velocity = pull_dir.normalized() * current_force
-			else:
-				# Enemy is equal or heavier: fling player to enemy
-				var fling_dir = global_position.direction_to(collider.global_position).normalized()
-				fling_dir.y += current_uplift # Add arc uplift
-				velocity = fling_dir.normalized() * current_force
+	# Calculate the direction from the hand to the target point
+	var visual_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
+	
+	# --- 1. VISUAL PROJECTILE (From Hand, No Collision) ---
+	var proj_visual = projectile_scene.instantiate()
+	proj_visual.parent = self
+	get_tree().current_scene.add_child(proj_visual)
+	
+	proj_visual.global_transform.origin = secondary_hand.global_transform.origin
+	proj_visual.look_at(proj_visual.global_transform.origin + visual_dir, Vector3.UP)
+	proj_visual.direction = visual_dir
+	proj_visual.speed = secondary["speed"]
+	proj_visual.thrown = true
+	
+	proj_visual.visible = true
+	proj_visual.col_box.disabled = true # No physics for the visual representation
+	
+	# --- 2. PHYSICAL PROJECTILE (From Camera, Invisible, Has Collision) ---
+	var proj_physical = projectile_scene.instantiate()
+	proj_physical.parent = self
+	get_tree().current_scene.add_child(proj_physical)
+	
+	proj_physical.global_transform.origin = camera.global_transform.origin
+	proj_physical.look_at(proj_physical.global_transform.origin + dir, Vector3.UP)
+	proj_physical.direction = dir
+	proj_physical.speed = secondary["speed"]
+	proj_physical.thrown = true
+	proj_physical.visual_node = proj_visual
+	
+	proj_physical.visible = false # Invisible hitbox
+	proj_physical.col_box.disabled = false # Active physics
+	
+	# ---> ADD THIS LINE HERE <---
+	proj_physical.connect("hit", Callable(self, "_on_grapple_hit"))
+	
+	# Optional: Connect the projectile's hit signal right here if it isn't connected globally
+	# proj_physical.connect("hit", Callable(self, "_on_grapple_hit"))

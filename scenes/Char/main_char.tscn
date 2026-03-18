@@ -4510,7 +4510,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.10551651, 0.49209434, 0.18116947, 0.8449184)
+bones/4/rotation = Quaternion(-0.103395075, 0.48220062, 0.18238856, 0.8506036)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5763,7 +5763,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0043798843, -0.001475753, 0.008867854, 0.00892888, 0.00043236968, 0.004481979, -0.0010448494, 0.009881052, 0.0011283082, -0.31161794, 1.4209448, 0.51166475)
+transform = Transform3D(-0.0041717296, -0.001475753, 0.0089676585, 0.009031051, 0.0004323691, 0.004272372, -0.0010182312, 0.009881052, 0.0011523869, -0.31161794, 1.4209448, 0.51166475)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -5853,9 +5853,10 @@ transform = Transform3D(0.069818154, -0.38483208, 0.9203422, -0.024829954, 0.921
 visible = false
 parent = NodePath("../../..")
 
-[node name="Grapple" parent="secondary-hand/secondaries" unique_id=1019913652 instance=ExtResource("37_yvmq3")]
-transform = Transform3D(0.0067825317, -0.06702875, 0.99772805, 0.9949194, 0.10067433, -7.450581e-09, -0.1004456, 0.992659, 0.06737105, -0.08445421, -0.008346775, 0.010767136)
+[node name="Grapple" parent="secondary-hand/secondaries" unique_id=1019913652 node_paths=PackedStringArray("parent") instance=ExtResource("37_yvmq3")]
+transform = Transform3D(0.17183289, -0.98132706, 0.08642693, -0.97151, -0.1833405, -0.15018088, 0.16322227, -0.058158636, -0.98487365, -0.0105804205, -0.022280753, 0.064309776)
 visible = false
+parent = NodePath("../../..")
 
 [node name="timers" type="Node" parent="." unique_id=1010033566]
 
