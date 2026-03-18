@@ -71,6 +71,7 @@ func _physics_process(delta: float) -> void:
 	
 func _attack() -> void:
 	attack = true
+	velocity = Vector3(0, 0, 0)
 	attack_timer.start(atk_anim_start)
 	damage_start_timer.start(damage_start)
 

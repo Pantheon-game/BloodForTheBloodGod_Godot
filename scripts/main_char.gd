@@ -540,7 +540,7 @@ var sec_attacking = false
 		"retrive_time": 0.2,
 		#
 		"on_equip": func():
-			pass,
+			grapple_connect(),
 		"attack": func():
 			grapple_start(),
 		"on_cd_end": func():
@@ -990,6 +990,9 @@ func end_block() -> void:
 	remove_from_group("block")
 	shield_stop_block_timer.start(secondary.atk_time)
 
+func grapple_connect() -> void:
+	secondaries.grapple.node.connect("hit", Callable(self, "_on_grapple_hit"))
+
 func grapple_start() -> void:
 	secondary.grappling = true
 	grapple_start_timer.start(secondary.grapple_start_time)
@@ -998,6 +1001,9 @@ func grapple_release() -> void:
 	secondary.grappling = false
 	secondary.retriving = true
 	grapple_retrive_timer.start(secondary.retrive_time)
+
+func _on_grapple_hit() -> void:
+	pass
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -1027,7 +1033,19 @@ func _on_hatchet_throw_timeout() -> void:
 	secondary.sound_node.play()
 	
 	var projectile_scene: PackedScene = secondary["projectile"]
-	var dir = -camera.global_transform.basis.z.normalized() # Shared direction
+	var dir = -camera.global_transform.basis.z.normalized() # Shared direction for physical
+	
+	# Determine target point for the visual projectile based on raycast
+	var target_point: Vector3
+	# Check if colliding AND distance is at least 2 meters
+	if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
+		target_point = ray.get_collision_point()
+	else:
+		# If hitting nothing or collision is too close, project 50 forward from the ray's position
+		target_point = ray.global_position + (dir * 50.0)
+		
+	# Calculate the direction from the hand to the target point
+	var visual_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
 	
 	# --- 1. VISUAL PROJECTILE (From Hand, No Collision) ---
 	var proj_visual = projectile_scene.instantiate()
@@ -1035,8 +1053,8 @@ func _on_hatchet_throw_timeout() -> void:
 	get_tree().current_scene.add_child(proj_visual)
 	
 	proj_visual.global_transform.origin = secondary_hand.global_transform.origin
-	proj_visual.look_at(proj_visual.global_transform.origin + dir, Vector3.UP)
-	proj_visual.direction = dir
+	proj_visual.look_at(proj_visual.global_transform.origin + visual_dir, Vector3.UP)
+	proj_visual.direction = visual_dir
 	proj_visual.speed = secondary["speed"]
 	proj_visual.thrown = true
 	
