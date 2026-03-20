@@ -2806,7 +2806,7 @@ states/woman_stand_Armature|mixamo_com|Layer0/position = Vector2(897, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_w4gkx"), "idle", "walking", SubResource("AnimationNodeStateMachineTransition_fva3d"), "walking", "idle", SubResource("AnimationNodeStateMachineTransition_v72lb"), "walking", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_ynn4s"), "woman_stand_Armature|mixamo_com|Layer0", "walking", SubResource("AnimationNodeStateMachineTransition_51r4y"), "woman_stand_Armature|mixamo_com|Layer0", "attack", SubResource("AnimationNodeStateMachineTransition_p3fdn"), "attack", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_vk0ha"), "attack", "parried", SubResource("AnimationNodeStateMachineTransition_otm3d"), "parried", "idle", SubResource("AnimationNodeStateMachineTransition_xdkte")]
 graph_offset = Vector2(56, 7)
 
-[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer") groups=["enemy"]]
+[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer", "health_comp") groups=["enemy"]]
 script = ExtResource("1_k5f3b")
 nav_agent = NodePath("NavigationAgent3D")
 anim_play = NodePath("woman/AnimationPlayer")
@@ -2821,6 +2821,7 @@ damage_end_timer = NodePath("Timers/attack/damage_end")
 parry_over_timer = NodePath("Timers/parry_over")
 damage_start_timer = NodePath("Timers/attack/damage_start")
 weight = 2
+health_comp = NodePath("health_comp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=470050889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8765197, 0)

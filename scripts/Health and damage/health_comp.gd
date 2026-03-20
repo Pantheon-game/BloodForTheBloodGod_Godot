@@ -1,6 +1,12 @@
 extends Node3D
 
-var dead := false
+signal died
+var dead := false:
+	set(value):
+		dead = value
+		if dead:
+			emit_signal("died")
+
 signal max_hp_change
 @export var max_health := 100.0:
 	set (value):

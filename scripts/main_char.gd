@@ -54,7 +54,6 @@ extends Entity
 @export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
 @export var floor_ray : RayCast3D
-@export var health_comp : Node3D
 @export var camera : Camera3D
 @export var parry_display : ColorRect
 
@@ -812,8 +811,6 @@ func _physics_process(delta: float) -> void:
 			if current_distance < catch_margin:
 				secondary.active_physical.queue_free()
 				secondary.active_visual.queue_free()
-				
-				# --- DELETE THE ROPE ---
 				if is_instance_valid(secondary.rope_node):
 					secondary.rope_node.queue_free()
 					secondary.rope_node = null
