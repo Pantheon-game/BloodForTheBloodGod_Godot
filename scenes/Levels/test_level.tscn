@@ -37,11 +37,11 @@ sounds = {
 "swing": NodePath("Sound/swing")
 }
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2108657819]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2108657819 groups=["enviornment"]]
 transform = Transform3D(1.0000001, 0, 2.3283064e-10, 0, 1, 0, 4.656613e-10, 0, 0.9999999, 0, 0, 0)
 navigation_mesh = SubResource("NavigationMesh_sj2c2")
 
-[node name="wall" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1024574370]
+[node name="wall" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1024574370 groups=["enviornment"]]
 transform = Transform3D(2.2783084, 0, -3.7252903e-09, 0, 3.694963, 0, 0, 0, 2.954578, 1.1309147, 2.3656936, 7.0622516)
 use_collision = true
 material = SubResource("StandardMaterial3D_paw1w")

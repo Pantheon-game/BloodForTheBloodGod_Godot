@@ -43,6 +43,7 @@ player=""
 enemy=""
 block=""
 parry=""
+enviornment=""
 
 [input]
 

@@ -21,7 +21,7 @@ extends Entity
 @export var two_hand_from_timer : Timer
 @export var slam_recover_timer : Timer
 @export var grapple_retrive_timer : Timer
-@export var grapple_start_timer : Timer
+@export var grapple_cd_timer : Timer
 
 @export_group("Shaders")
 @export var wendigo_shader : MeshInstance3D
@@ -520,7 +520,7 @@ var sec_attacking = false
 		"base_animation": [secondary_hand_anim.get_animation("grapple/launch")],
 		"bath": "Secondary-State/Grapple-State/regular atk/",
 		"animation": ["hatchet throw"], # Make sure this points to the right animation if needed
-		"cooldown": 5,
+		"cooldown": 1,
 		"atk_time": 0.69,
 		"can_attack": true,
 		"visible": true,
@@ -533,13 +533,21 @@ var sec_attacking = false
 		"switch_anim": ["switch to/grapple", "switch from/grapple"],
 		# Here are some grapple specific variables for instant flinging
 		"projectile": preload("res://scenes/Weapons/secondaries/grapple.tscn"), # Path to projectile
-		"speed": 80.0, # The speed of the grapple projectile
+		"speed": 50.0, # The speed of the grapple projectile
 		"grappling": false,
+		"hit": false,
 		"grapple_start_time": 0.3,
 		"fling_force": 40.0, 
 		"uplift": 0.3,
 		"retriving": false,
 		"retrive_time": 0.2,
+		"max_distance": 69.0,
+		"is_pulling_back": false,
+		"can_grapple": true,
+		"active_physical": null,
+		"active_visual": null,
+		"start_pos": Vector3.ZERO,
+		"retrieval_groups": ["enemy", "environment"],
 		#
 		"on_equip": func():
 			pass,
@@ -548,7 +556,7 @@ var sec_attacking = false
 		"on_cd_end": func():
 			pass,
 		"on_release": func():
-			grapple_release(),
+			pass,
 	}
 }
 var secondary : Dictionary
@@ -774,6 +782,41 @@ func _physics_process(delta: float) -> void:
 	var target_fov = fov + clamp(velocity.length(), 0.5, speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
+	# Grapple hook
+	if current_secondary == "grapple":
+		# Check max distance (69 meters)
+		if secondary.grappling and is_instance_valid(secondary.active_physical):
+			if secondary.active_physical.global_transform.origin.distance_to(secondary.start_pos) >= secondary.max_distance:
+				grapple_retract()
+				
+		# Handle dynamic retrieval pulling
+		if secondary.is_pulling_back and is_instance_valid(secondary.active_physical) and is_instance_valid(secondary.active_visual):
+			var target_pos = secondary_hand.global_transform.origin
+			var current_distance = secondary.active_physical.global_transform.origin.distance_to(target_pos)
+			var pull_dir = secondary.active_physical.global_transform.origin.direction_to(target_pos).normalized()
+			
+			secondary.active_physical.direction = pull_dir
+			secondary.active_visual.direction = pull_dir
+			
+			# SCALE SPEED: 
+			# Multiplies distance by 5.0 for quick catch-up, but max() ensures it never drops below the base speed (80.0)
+			var dynamic_speed = max(secondary.speed, current_distance * 5.0)
+			secondary.active_physical.speed = dynamic_speed
+			secondary.active_visual.speed = dynamic_speed
+			
+			# Dynamic margin of error to prevent the hook from overshooting the player at high speeds
+			var catch_margin = max(2.0, dynamic_speed * delta * 1.5)
+			
+			# Check if it reached the player
+			if current_distance < catch_margin:
+				secondary.active_physical.queue_free()
+				secondary.active_visual.queue_free()
+				secondary.is_pulling_back = false
+				secondary.active_physical = null
+				secondary.active_visual = null
+				secondary.node.visible = true
+				secondary.can_grapple = true # Allow shooting again now that it has returned!
+	
 	#attacking
 	#Primary
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
@@ -993,45 +1036,104 @@ func end_block() -> void:
 	shield_stop_block_timer.start(secondary.atk_time)
 
 func grapple_start() -> void:
-	secondary.grappling = true
-	grapple_start_timer.start(secondary.grapple_start_time)
+	if !secondary.grappling and secondary.can_grapple:
+		secondary.grappling = true
+		var projectile_scene: PackedScene = secondary["projectile"]
+		var dir = -camera.global_transform.basis.z.normalized()
+		
+		var target_point: Vector3
+		if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
+			target_point = ray.get_collision_point()
+		else:
+			target_point = ray.global_position + (dir * 50.0)
+			
+		var visual_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
+		
+		var proj_visual = projectile_scene.instantiate()
+		proj_visual.parent = self
+		get_tree().current_scene.add_child(proj_visual)
+		
+		proj_visual.global_transform.origin = secondary_hand.global_transform.origin
+		proj_visual.look_at(proj_visual.global_transform.origin + visual_dir, Vector3.UP)
+		proj_visual.direction = visual_dir
+		proj_visual.speed = secondary["speed"]
+		proj_visual.thrown = true
+		proj_visual.visible = true
+		proj_visual.col_box.disabled = true 
+		
+		var proj_physical = projectile_scene.instantiate()
+		proj_physical.parent = self
+		get_tree().current_scene.add_child(proj_physical)
+		
+		proj_physical.global_transform.origin = camera.global_transform.origin
+		proj_physical.look_at(proj_physical.global_transform.origin + dir, Vector3.UP)
+		proj_physical.direction = dir
+		proj_physical.speed = secondary["speed"]
+		proj_physical.thrown = true
+		proj_physical.visual_node = proj_visual
+		proj_physical.visible = false 
+		proj_physical.col_box.disabled = false 
+		
+		proj_physical.connect("hit", Callable(self, "_on_grapple_hit"))
+		
+		secondary.can_grapple = false
+		secondary.node.visible = false
+		
+		# --- STORE TRACKING VARIABLES ---
+		secondary.active_physical = proj_physical
+		secondary.active_visual = proj_visual
+		secondary.start_pos = secondary_hand.global_transform.origin
 
-func grapple_release() -> void:
-	secondary.grappling = false
-	secondary.retriving = true
-	grapple_retrive_timer.start(secondary.retrive_time)
+func grapple_retract() -> void:
+	if secondary.grappling or secondary.is_pulling_back:
+		secondary.grappling = false
+		secondary.is_pulling_back = true # Start physical return
+		secondary.retriving = true       # Trigger animation
+		secondary.hit = false
+		
+		# Turn your retrieve timer back on so the animation state resets properly
+		grapple_retrive_timer.start(secondary.retrive_time)
 
 func _on_grapple_hit(collider: Node3D) -> void:
-	# Check if we hit an enemy that is a CharacterBody3D
-	if collider and collider.is_in_group("enemy") and collider is CharacterBody3D:
-		# Get enemy weight (default to 50 if they don't have the variable)
-		var enemy_weight = 50.0
-		if "weight" in collider:
-			enemy_weight = collider.weight
-			
-		# Calculate the weight difference ratio (Larger / Smaller)
-		var larger_weight = max(weight, enemy_weight)
-		var smaller_weight = max(min(weight, enemy_weight), 0.1) # 0.1 prevents divide by zero errors
-		var ratio = larger_weight / smaller_weight
+	if not collider:
+		return
 		
-		# Math: If ratio is 1, mult is 1. If ratio is 2, mult is 1.5, etc.
-		var multiplier = 1.0 + ((ratio - 1.0) * 0.5)
-		
-		# Apply the multiplier to our base variables
-		var current_force = secondary.fling_force * multiplier
-		var current_uplift = secondary.uplift * multiplier
+	# 1. Check if what we hit is inside our allowed retrieval groups
+	var valid_hit = false
+	for group in secondary.retrieval_groups:
+		if collider.is_in_group(group):
+			valid_hit = true
+			break
 			
-		# Apply the instant velocity (flinging)
-		if enemy_weight < weight:
-			# Enemy is lighter: pull enemy to player
-			var pull_dir = collider.global_position.direction_to(global_position).normalized()
-			pull_dir.y += current_uplift # Add arc uplift
-			collider.velocity = pull_dir.normalized() * current_force
-		else:
-			# Enemy is equal or heavier: fling player to enemy
-			var fling_dir = global_position.direction_to(collider.global_position).normalized()
-			fling_dir.y += current_uplift # Add arc uplift
-			velocity = fling_dir.normalized() * current_force
+	# 2. If it's a valid hit, trigger retrieval (and specific enemy logic if applicable)
+	if valid_hit:
+		secondary.hit = true
+		
+		# Only do the pulling/flinging math if it's an actual enemy character
+		if collider.is_in_group("enemy") and collider is CharacterBody3D:
+			var enemy_weight = 50.0
+			if "weight" in collider:
+				enemy_weight = collider.weight
+				
+			var larger_weight = max(weight, enemy_weight)
+			var smaller_weight = max(min(weight, enemy_weight), 0.1) 
+			var ratio = larger_weight / smaller_weight
+			var multiplier = 1.0 + ((ratio - 1.0) * 0.5)
+			
+			var current_force = secondary.fling_force * multiplier
+			var current_uplift = secondary.uplift * multiplier
+			
+			if enemy_weight < weight:
+				var pull_dir = collider.global_position.direction_to(global_position).normalized()
+				pull_dir.y += current_uplift
+				collider.velocity = pull_dir.normalized() * current_force
+			else:
+				var fling_dir = global_position.direction_to(collider.global_position).normalized()
+				fling_dir.y += current_uplift 
+				velocity = fling_dir.normalized() * current_force
+
+		# --- START RETRIEVING THE HOOK ---
+		grapple_retract()
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -1191,53 +1293,3 @@ func _on_slam_recovery_timeout() -> void:
 
 func _on_grapple_retrived_timeout() -> void:
 	secondary.retriving = false
-
-func _on_grapple_start_timeout() -> void:
-	var projectile_scene: PackedScene = secondary["projectile"]
-	var dir = -camera.global_transform.basis.z.normalized() # Shared direction for physical
-	
-	# Determine target point for the visual projectile based on raycast 
-	# (so it still aims toward the crosshair)
-	var target_point: Vector3
-	if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
-		target_point = ray.get_collision_point()
-	else:
-		target_point = ray.global_position + (dir * 50.0)
-		
-	# Calculate the direction from the hand to the target point
-	var visual_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
-	
-	# --- 1. VISUAL PROJECTILE (From Hand, No Collision) ---
-	var proj_visual = projectile_scene.instantiate()
-	proj_visual.parent = self
-	get_tree().current_scene.add_child(proj_visual)
-	
-	proj_visual.global_transform.origin = secondary_hand.global_transform.origin
-	proj_visual.look_at(proj_visual.global_transform.origin + visual_dir, Vector3.UP)
-	proj_visual.direction = visual_dir
-	proj_visual.speed = secondary["speed"]
-	proj_visual.thrown = true
-	
-	proj_visual.visible = true
-	proj_visual.col_box.disabled = true # No physics for the visual representation
-	
-	# --- 2. PHYSICAL PROJECTILE (From Camera, Invisible, Has Collision) ---
-	var proj_physical = projectile_scene.instantiate()
-	proj_physical.parent = self
-	get_tree().current_scene.add_child(proj_physical)
-	
-	proj_physical.global_transform.origin = camera.global_transform.origin
-	proj_physical.look_at(proj_physical.global_transform.origin + dir, Vector3.UP)
-	proj_physical.direction = dir
-	proj_physical.speed = secondary["speed"]
-	proj_physical.thrown = true
-	proj_physical.visual_node = proj_visual
-	
-	proj_physical.visible = false # Invisible hitbox
-	proj_physical.col_box.disabled = false # Active physics
-	
-	# ---> ADD THIS LINE HERE <---
-	proj_physical.connect("hit", Callable(self, "_on_grapple_hit"))
-	
-	# Optional: Connect the projectile's hit signal right here if it isn't connected globally
-	# proj_physical.connect("hit", Callable(self, "_on_grapple_hit"))

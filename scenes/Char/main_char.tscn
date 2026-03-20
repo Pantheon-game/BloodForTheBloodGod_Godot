@@ -2191,11 +2191,11 @@ advance_expression = "secondary.grappling"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_krhta"]
 advance_mode = 2
-advance_expression = "!secondary.grappling"
+advance_expression = "secondary.retriving"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ca84w"]
+switch_mode = 2
 advance_mode = 2
-advance_expression = "!secondary.retriving"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_y0oj6"]
 states/idle/node = SubResource("AnimationNodeBlendTree_3jaap")
@@ -2205,7 +2205,7 @@ states/launch/position = Vector2(612, 181)
 states/retrive/node = SubResource("AnimationNodeBlendTree_d0o2k")
 states/retrive/position = Vector2(496, 279)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_vy8v8"), "idle", "launch", SubResource("AnimationNodeStateMachineTransition_clnqi"), "launch", "retrive", SubResource("AnimationNodeStateMachineTransition_krhta"), "retrive", "idle", SubResource("AnimationNodeStateMachineTransition_ca84w")]
-graph_offset = Vector2(-264, -40)
+graph_offset = Vector2(-73, 51)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vrcmh"]
 advance_mode = 2
@@ -4381,7 +4381,7 @@ gradient = SubResource("Gradient_om6q4")
 width = 128
 height = 128
 
-[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_start_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "camera_arm", "ray", "floor_ray", "health_comp", "camera", "parry_display") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "camera_arm", "ray", "floor_ray", "health_comp", "camera", "parry_display") groups=["player"]]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -4403,7 +4403,7 @@ two_hand_to_timer = NodePath("timers/two hand to")
 two_hand_from_timer = NodePath("timers/two hand to/two hand from")
 slam_recover_timer = NodePath("timers/slam recovery")
 grapple_retrive_timer = NodePath("timers/grapple retrived")
-grapple_start_timer = NodePath("timers/grapple retrived/grapple start")
+grapple_cd_timer = NodePath("timers/grapple retrived/grapple cd")
 wendigo_shader = NodePath("Head/camera/SpringArm3D/Camera3D/Camera effects/wendigo-vision")
 weapon_hand = NodePath("Weapon_hand/Weapons")
 secondary_hand = NodePath("secondary-hand/secondaries")
@@ -4510,7 +4510,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.103395075, 0.48220062, 0.18238856, 0.8506036)
+bones/4/rotation = Quaternion(-0.10062952, 0.469303, 0.1839288, 0.857787)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5763,7 +5763,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0041717296, -0.001475753, 0.0089676585, 0.009031051, 0.0004323691, 0.004272372, -0.0010182312, 0.009881052, 0.0011523869, -0.31161794, 1.4209448, 0.51166475)
+transform = Transform3D(-0.0038990655, -0.0014757527, 0.009089528, 0.009155928, 0.00043236988, 0.003997748, -0.0009829736, 0.009881052, 0.0011826047, -0.31161794, 1.4209448, 0.51166475)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -5854,7 +5854,7 @@ visible = false
 parent = NodePath("../../..")
 
 [node name="Grapple" parent="secondary-hand/secondaries" unique_id=1019913652 node_paths=PackedStringArray("parent") instance=ExtResource("37_yvmq3")]
-transform = Transform3D(0.17183289, -0.98132706, 0.08642693, -0.97151, -0.1833405, -0.15018088, 0.16322227, -0.058158636, -0.98487365, -0.0105804205, -0.022280753, 0.064309776)
+transform = Transform3D(0.17183287, -0.981327, 0.08642692, -0.97150993, -0.18334049, -0.15018088, 0.16322228, -0.05815863, -0.98487365, -0.010437131, 0.017896831, 0.058850825)
 visible = false
 parent = NodePath("../../..")
 
@@ -5918,7 +5918,7 @@ one_shot = true
 [node name="grapple retrived" type="Timer" parent="timers" unique_id=214809890]
 one_shot = true
 
-[node name="grapple start" type="Timer" parent="timers/grapple retrived" unique_id=436196107]
+[node name="grapple cd" type="Timer" parent="timers/grapple retrived" unique_id=436196107]
 one_shot = true
 
 [node name="health_bar" type="TextureProgressBar" parent="." unique_id=1120318259 node_paths=PackedStringArray("label")]
@@ -6020,4 +6020,4 @@ parent = NodePath("..")
 [connection signal="timeout" from="timers/two hand to/two hand from" to="." method="_on_two_hand_from_timeout"]
 [connection signal="timeout" from="timers/slam recovery" to="." method="_on_slam_recovery_timeout"]
 [connection signal="timeout" from="timers/grapple retrived" to="." method="_on_grapple_retrived_timeout"]
-[connection signal="timeout" from="timers/grapple retrived/grapple start" to="." method="_on_grapple_start_timeout"]
+[connection signal="timeout" from="timers/grapple retrived/grapple cd" to="." method="_on_grapple_cd_timeout"]

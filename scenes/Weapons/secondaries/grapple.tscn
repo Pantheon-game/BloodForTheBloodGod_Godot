@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dnleapsniqgev" path="res://assets/3d models/Weapons/Secondaries/Grapple/stylized_teleport_kunai.glb" id="1_ut3x3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6ovat"]
-radius = 4.711426
-height = 9.422852
+radius = 1.9273682
+height = 3.8547363
 
 [node name="Grapple" type="Node3D" unique_id=1019913652 node_paths=PackedStringArray("col_box")]
 script = ExtResource("1_6ovat")
@@ -17,7 +17,7 @@ transform = Transform3D(-0.10343061, -0.13491093, 0.0010732932, -0.053624667, 0.
 [node name="Area3D" type="Area3D" parent="mesh" unique_id=784669277]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="mesh/Area3D" unique_id=749513520]
-transform = Transform3D(0.67452615, -0.7289531, -0.11682336, 0.6816125, 0.55413896, 0.47783616, -0.2835808, -0.40194097, 0.8706462, 0.026583642, -0.320413, 0.037251085)
+transform = Transform3D(0.6745261, -0.728953, -0.11682345, 0.6816125, 0.5541389, 0.47783625, -0.2835807, -0.40194094, 0.870646, 0.1403215, -0.40685424, 0.09996097)
 shape = SubResource("CapsuleShape3D_6ovat")
 disabled = true
 
