@@ -533,17 +533,19 @@ var sec_attacking = false
 		"switch_anim": ["switch to/grapple", "switch from/grapple"],
 		# Here are some grapple specific variables for instant flinging
 		"projectile": preload("res://scenes/Weapons/secondaries/grapple.tscn"), # Path to projectile
-		"speed": 50.0, # The speed of the grapple projectile
+		"speed": 60.0, # The speed of the grapple projectile
 		"grappling": false,
 		"hit": false,
 		"grapple_start_time": 0.3,
 		"fling_force": 40.0, 
 		"uplift": 0.3,
 		"retriving": false,
+		"retrival_speed": 15,
 		"retrive_time": 0.2,
-		"max_distance": 69.0,
+		"max_distance": 30.0,
 		"is_pulling_back": false,
 		"can_grapple": true,
+		"rope_node": null,
 		"active_physical": null,
 		"active_visual": null,
 		"start_pos": Vector3.ZERO,
@@ -782,7 +784,7 @@ func _physics_process(delta: float) -> void:
 	var target_fov = fov + clamp(velocity.length(), 0.5, speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
-	# Grapple hook
+		# Grapple hook
 	if current_secondary == "grapple":
 		# Check max distance (69 meters)
 		if secondary.grappling and is_instance_valid(secondary.active_physical):
@@ -799,23 +801,28 @@ func _physics_process(delta: float) -> void:
 			secondary.active_visual.direction = pull_dir
 			
 			# SCALE SPEED: 
-			# Multiplies distance by 5.0 for quick catch-up, but max() ensures it never drops below the base speed (80.0)
-			var dynamic_speed = max(secondary.speed, current_distance * 5.0)
+			var dynamic_speed = max(secondary.speed, current_distance * secondary.retrival_speed)
 			secondary.active_physical.speed = dynamic_speed
 			secondary.active_visual.speed = dynamic_speed
 			
-			# Dynamic margin of error to prevent the hook from overshooting the player at high speeds
+			# Dynamic margin of error
 			var catch_margin = max(2.0, dynamic_speed * delta * 1.5)
 			
 			# Check if it reached the player
 			if current_distance < catch_margin:
 				secondary.active_physical.queue_free()
 				secondary.active_visual.queue_free()
+				
+				# --- DELETE THE ROPE ---
+				if is_instance_valid(secondary.rope_node):
+					secondary.rope_node.queue_free()
+					secondary.rope_node = null
+					
 				secondary.is_pulling_back = false
 				secondary.active_physical = null
 				secondary.active_visual = null
 				secondary.node.visible = true
-				secondary.can_grapple = true # Allow shooting again now that it has returned!
+				secondary.can_grapple = true 
 	
 	#attacking
 	#Primary
@@ -833,6 +840,26 @@ func _physics_process(delta: float) -> void:
 	if current_state == "wendigo":
 		wendigo_bar -= delta * 5
 		print("Wendigo bar: " + str(wendigo_bar))
+
+func _process(delta: float) -> void:
+	# Update visual rope position every render frame to prevent visual lagging
+	if current_secondary == "grapple":
+		if is_instance_valid(secondary.rope_node) and is_instance_valid(secondary.active_visual):
+			var hand_pos = secondary_hand.global_transform.origin
+			var hook_pos = secondary.active_visual.global_transform.origin
+			var distance = hand_pos.distance_to(hook_pos)
+			
+			if distance > 0.1:
+				secondary.rope_node.global_transform.origin = hand_pos.lerp(hook_pos, 0.5)
+				
+				# Use a fallback look_at to prevent errors if looking straight up/down
+				var up_vec = Vector3.UP
+				if abs(secondary.rope_node.global_transform.origin.direction_to(hook_pos).y) > 0.99:
+					up_vec = Vector3.FORWARD
+					
+				secondary.rope_node.look_at(hook_pos, up_vec)
+				secondary.rope_node.rotate_object_local(Vector3.RIGHT, PI / 2.0)
+				secondary.rope_node.scale = Vector3(1, distance, 1)
 
 func _input(event: InputEvent) -> void:
 	#camera input
@@ -1083,6 +1110,22 @@ func grapple_start() -> void:
 		secondary.active_physical = proj_physical
 		secondary.active_visual = proj_visual
 		secondary.start_pos = secondary_hand.global_transform.origin
+		
+		# --- CREATE THE ROPE ---
+		var rope = MeshInstance3D.new()
+		var cyl_mesh = CylinderMesh.new()
+		cyl_mesh.top_radius = 0.015 # Thickness of the rope
+		cyl_mesh.bottom_radius = 0.015
+		cyl_mesh.height = 1.0 # Base height, we scale this later
+		
+		# Optional: Add a dark material to the rope
+		var mat = StandardMaterial3D.new()
+		mat.albedo_color = Color(0.1, 0.1, 0.1)
+		cyl_mesh.material = mat
+		
+		rope.mesh = cyl_mesh
+		get_tree().current_scene.add_child(rope)
+		secondary.rope_node = rope
 
 func grapple_retract() -> void:
 	if secondary.grappling or secondary.is_pulling_back:
@@ -1090,6 +1133,7 @@ func grapple_retract() -> void:
 		secondary.is_pulling_back = true # Start physical return
 		secondary.retriving = true       # Trigger animation
 		secondary.hit = false
+		secondary.active_physical.col_box.disabled = true
 		
 		# Turn your retrieve timer back on so the animation state resets properly
 		grapple_retrive_timer.start(secondary.retrive_time)
