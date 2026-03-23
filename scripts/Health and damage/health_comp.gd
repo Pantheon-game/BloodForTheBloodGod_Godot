@@ -1,11 +1,6 @@
 extends Node3D
 
 signal died
-var dead := false:
-	set(value):
-		dead = value
-		if dead:
-			emit_signal("died")
 
 signal max_hp_change
 @export var max_health := 100.0:
@@ -19,8 +14,7 @@ var health : float:
 		health = value
 		emit_signal("health_change")
 		if (value <= 0):
-			dead = true
-			get_parent().queue_free() #deletes the parent
+			emit_signal("died")
 
 func _ready() -> void:
 	health = max_health

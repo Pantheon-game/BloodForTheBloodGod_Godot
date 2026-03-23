@@ -31,6 +31,7 @@ var parry_base_anim = null
 var parry_anim = "parried"
 
 func _ready() -> void:
+	super._ready()
 	parry_base_anim = anim_play.get_animation("woman-parried/ArmatureAction")
 	global_script.emit_signal("enemy_spawned", self)
 	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
@@ -81,6 +82,9 @@ func _on_parried() -> void:
 	attack_end_timer.stop()
 	damage_end_timer.stop()
 	parry_over_timer.start(parry_time)
+
+func _on_death() -> void:
+	queue_free()
 
 func _on_atk_end_timeout() -> void:
 	attack = false

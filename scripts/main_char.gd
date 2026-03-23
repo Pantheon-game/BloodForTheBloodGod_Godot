@@ -707,6 +707,7 @@ func add_wendigo_action(action) -> void:
 		last_action.pop_front()
 
 func _ready() -> void:
+	super._ready()
 	#get_tree().debug_collisions_hint = true #makes hitboxes visible
 	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
 	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused

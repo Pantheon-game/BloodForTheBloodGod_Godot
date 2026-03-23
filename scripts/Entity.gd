@@ -6,4 +6,6 @@ class_name Entity
 
 func _ready() -> void:
 	health_comp.connect("died", Callable(self, "_on_death"))
-	
+
+func _on_death() -> void:
+	pass
