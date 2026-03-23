@@ -44,6 +44,7 @@
 [ext_resource type="AudioStream" uid="uid://dwms8tv4xst0y" path="res://assets/Sounds/Doom Eternal OST - The Only Thing They Fear Is You (Mick Gordon) [Doom Eternal Theme].ogg" id="36_xrrbe"]
 [ext_resource type="PackedScene" uid="uid://ccv7wksp7d4qt" path="res://scenes/Weapons/secondaries/grapple.tscn" id="37_yvmq3"]
 [ext_resource type="Script" uid="uid://b80y3jck5ak2q" path="res://scripts/UI/wendigo_bar.gd" id="39_hca0k"]
+[ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="45_qquej"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m2xt3"]
 radius = 0.20263672
@@ -4381,7 +4382,7 @@ gradient = SubResource("Gradient_om6q4")
 width = 128
 height = 128
 
-[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "camera_arm", "ray", "floor_ray", "camera", "parry_display", "health_comp") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "ui_root", "death_screen", "camera_arm", "ray", "floor_ray", "camera", "parry_display", "health_comp") groups=["player"]]
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -4422,6 +4423,8 @@ wendigo_weapon_hand_anim = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo ha
 wendigo_weapon_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand/Wendigo Right")
 wendigo_secondary_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands/left hand/Wendigo Left")
 air_momentum_friction = 1.5
+ui_root = NodePath("UI")
+death_screen = NodePath("Death screen")
 camera_arm = NodePath("Head/camera/SpringArm3D")
 ray = NodePath("Head/camera/SpringArm3D/Camera3D/front_ray")
 floor_ray = NodePath("FloorRay")
@@ -4510,7 +4513,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.11567591, 0.5394746, 0.17485768, 0.81548214)
+bones/4/rotation = Quaternion(-0.104814574, 0.4888208, 0.18157646, 0.84681654)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5763,7 +5766,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.005361122, -0.0014757531, 0.008311474, 0.008360476, 0.00043236968, 0.005469502, -0.0011665269, 0.009881051, 0.0010020006, -0.31161794, 1.4209448, 0.51166475)
+transform = Transform3D(-0.004311114, -0.0014757527, 0.00890149, 0.008963303, 0.00043236988, 0.004412734, -0.0010360851, 0.009881052, 0.0011363615, -0.31161794, 1.4209448, 0.51166475)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -5921,40 +5924,11 @@ one_shot = true
 [node name="grapple cd" type="Timer" parent="timers/grapple retrived" unique_id=436196107]
 one_shot = true
 
-[node name="health_bar" type="TextureProgressBar" parent="." unique_id=1120318259 node_paths=PackedStringArray("label")]
-offset_right = 1000.0
-offset_bottom = 100.0
-value = 100.0
-texture_under = SubResource("GradientTexture2D_hca0k")
-texture_progress = SubResource("GradientTexture2D_om6q4")
-script = ExtResource("7_f18me")
-label = NodePath("Label")
-
-[node name="Label" type="Label" parent="health_bar" unique_id=2021214570]
-layout_mode = 0
-offset_right = 692.0
-offset_bottom = 95.0
-theme_override_font_sizes/font_size = 69
-text = "100"
-
 [node name="Tab" parent="." unique_id=1288181401 instance=ExtResource("32_3phb2")]
 visible = false
 
 [node name="Pause-Menu" parent="." unique_id=798584953 instance=ExtResource("32_b2dvm")]
 visible = false
-
-[node name="Dot Container" type="CenterContainer" parent="." unique_id=915898165]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="Dot Container" unique_id=1942190194]
-z_index = 15
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-mouse_filter = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1552652051]
 
@@ -5986,19 +5960,99 @@ autoplay = true
 bus = &"Music"
 parameters/looping = true
 
-[node name="Wendigo bar" type="TextureProgressBar" parent="." unique_id=198453580 node_paths=PackedStringArray("parent")]
+[node name="UI" type="Control" parent="." unique_id=2034669393]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="health_bar" type="TextureProgressBar" parent="UI" unique_id=1120318259 node_paths=PackedStringArray("label")]
+layout_mode = 1
+offset_right = 1000.0
+offset_bottom = 100.0
+value = 100.0
+texture_under = SubResource("GradientTexture2D_hca0k")
+texture_progress = SubResource("GradientTexture2D_om6q4")
+script = ExtResource("7_f18me")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="UI/health_bar" unique_id=2021214570]
+layout_mode = 0
+offset_right = 692.0
+offset_bottom = 95.0
+theme_override_font_sizes/font_size = 69
+text = "100"
+
+[node name="Dot Container" type="CenterContainer" parent="UI" unique_id=915898165]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/Dot Container" unique_id=1942190194]
+z_index = 15
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Wendigo bar" type="TextureProgressBar" parent="UI" unique_id=198453580 node_paths=PackedStringArray("parent")]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.9
 anchor_right = 0.5
 anchor_bottom = 0.9
+offset_left = -64.0
+offset_top = -128.0
+offset_right = 64.0
 grow_horizontal = 2
 grow_vertical = 0
 fill_mode = 5
 texture_under = SubResource("GradientTexture2D_mkeho")
 texture_progress = SubResource("GradientTexture2D_pg18r")
 script = ExtResource("39_hca0k")
-parent = NodePath("..")
+parent = NodePath("../..")
+
+[node name="Death screen" type="Control" parent="." unique_id=987981074]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Death screen" unique_id=752003402]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0, 0, 0.8784314)
+
+[node name="Label" type="Label" parent="Death screen" unique_id=1792327766]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.35
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.5
+offset_top = -11.5
+offset_right = 34.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("45_qquej")
+theme_override_colors/font_color = Color(1, 0.30005085, 0.23680493, 1)
+theme_override_font_sizes/font_size = 128
+text = "You Died"
 
 [connection signal="timeout" from="timers/dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="timers/dash_timer/dash_cooldown" to="." method="_on_dash_cooldown"]

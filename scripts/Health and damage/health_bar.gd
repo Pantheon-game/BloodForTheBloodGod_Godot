@@ -1,6 +1,6 @@
 extends TextureProgressBar
 
-@onready var health_comp = $"../health_comp"
+@onready var health_comp = $"../../health_comp"
 @export var label : Label
 
 func _ready() -> void:

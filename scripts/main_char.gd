@@ -50,13 +50,16 @@ extends Entity
 @export var ground_momentum_friction := 5.0
 @export var air_momentum_friction := 2.0 
 
+@export_group("UI")
+@export var ui_root : Control
+@export var death_screen : Control
+
 @export_group("Other")
 @export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
 @export var floor_ray : RayCast3D
 @export var camera : Camera3D
 @export var parry_display : ColorRect
-
 
 #Movement
 var movement_enabled = true
@@ -607,104 +610,15 @@ const max_actions = 4
 var repetition_count = 0
 var max_repetition_count = 1
 
-func print_primary_animation_state():
-	var current_path_str = "parameters/playback"
-	var playback = wendigo_secondary_hand_anim_tree.get(current_path_str)
-	var path_names = []
-
-	while playback:
-		# 1. Get the name of the current node playing in this machine
-		var current_node_name = playback.get_current_node()
-		
-		# If the machine is just starting/transitioning, it might return empty
-		if current_node_name == "":
-			path_names.append("[Transitioning...]")
-			break
-			
-		path_names.append(current_node_name)
-
-		# 2. Construct the path to check if this node IS another StateMachine
-		var next_path_str = "parameters/" + "/".join(path_names) + "/playback"
-		var next_playback = wendigo_secondary_hand_anim_tree.get(next_path_str)
-
-		if next_playback:
-			# It IS a StateMachine, so we dig deeper
-			playback = next_playback
-		else:
-			# It is NOT a StateMachine (it's an Animation, BlendSpace, or BlendTree)
-			# We are at the end of the chain.
-			break
-
-	print("Current Animation Path: ", " -> ".join(path_names))
-
-func set_weapon_anim_speed() -> void:
-	for i in weapon["max_combo"] + 1:
-		weapon.anim_tree.set(
-			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
-			weapon.base_animation[i].length / attack_cooldown
-		) #setting the atk animation speed (primary hand)
-		weapon.sec_anim_tree.set(
-			"parameters/" + weapon.sec_bath + "atk" + str(i+1) + "/TimeScale/scale",
-			weapon.base_animation[i].length / attack_cooldown
-		) #setting the atk animation speed (secondary hand)
-	#Setting the switch speeds
-	weapon.anim_tree.set(
-		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
-		weapon.switch_to_base_anim.length / weapon.switch_time
-	) 
-	weapon.anim_tree.set(
-		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
-		weapon.switch_from_base_anim.length / weapon.switch_time
-	) 
-	weapon.sec_anim_tree.set(
-		"parameters/" + weapon.sec_switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
-		weapon.switch_to_base_anim.length / weapon.switch_time
-	) 
-	weapon.sec_anim_tree.set(
-		"parameters/" + weapon.sec_switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
-		weapon.switch_from_base_anim.length / weapon.switch_time
-	) 
-	
-	if secondary:
-		set_secondary_anim_speed()
-
-func set_secondary_anim_speed() -> void:
-	for i in range(secondary.animation.size()):
-		secondary_hand_anim_tree.set(
-			"parameters/" + secondary.bath + secondary.animation[i] + "/TimeScale/scale",
-			secondary.base_animation[i].length / secondary.atk_time
-		) #setting the secondary atk animation speed
-	for i in range(secondary.switch_anim.size()):
-		secondary_hand_anim_tree.set(
-			"parameters/" + secondary.switch_bath + secondary.switch_anim[i] + "/TimeScale/scale",
-			secondary.switch_base_anim[i].length / secondary.switch_time
-		) #setting the secondary switch speed
-
-func add_wendigo_meter(action : Dictionary) -> void:
-	var action_name = action.keys()[0]
-	var found = false
-	print(action_name)
-	
-	for item in last_action:
-		if item.has(action_name):
-			found = true
-			
-			# lower multiplier
-			item[action_name] -= 1
-			item[action_name] = clamp(item[action_name], 0, INF)
-			
-			wendigo_bar += item[action_name]
-			break
-	
-	if !found:
-		add_wendigo_action(action)
-		wendigo_bar += wendigo_bar_mult_base
-
-func add_wendigo_action(action) -> void:
-	if !last_action.has(action):
-		last_action.push_back(action)
-	if last_action.size() > max_actions:
-		last_action.pop_front()
+var can_do_anything := true:
+	set(value):
+		can_do_anything = value
+		can_atk = value
+		sec_can_atk = value
+		can_switch = value
+		sec_can_switch = value
+		camera_can_move = value
+		movement_enabled = value
 
 func _ready() -> void:
 	super._ready()
@@ -924,6 +838,106 @@ func _input(event: InputEvent) -> void:
 		sec_switch_index = -1
 		sec_switch_from_timer.start(secondary.switch_time)
 
+func print_primary_animation_state():
+	var current_path_str = "parameters/playback"
+	var playback = wendigo_secondary_hand_anim_tree.get(current_path_str)
+	var path_names = []
+
+	while playback:
+		# 1. Get the name of the current node playing in this machine
+		var current_node_name = playback.get_current_node()
+		
+		# If the machine is just starting/transitioning, it might return empty
+		if current_node_name == "":
+			path_names.append("[Transitioning...]")
+			break
+			
+		path_names.append(current_node_name)
+
+		# 2. Construct the path to check if this node IS another StateMachine
+		var next_path_str = "parameters/" + "/".join(path_names) + "/playback"
+		var next_playback = wendigo_secondary_hand_anim_tree.get(next_path_str)
+
+		if next_playback:
+			# It IS a StateMachine, so we dig deeper
+			playback = next_playback
+		else:
+			# It is NOT a StateMachine (it's an Animation, BlendSpace, or BlendTree)
+			# We are at the end of the chain.
+			break
+
+	print("Current Animation Path: ", " -> ".join(path_names))
+
+func set_weapon_anim_speed() -> void:
+	for i in weapon["max_combo"] + 1:
+		weapon.anim_tree.set(
+			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
+			weapon.base_animation[i].length / attack_cooldown
+		) #setting the atk animation speed (primary hand)
+		weapon.sec_anim_tree.set(
+			"parameters/" + weapon.sec_bath + "atk" + str(i+1) + "/TimeScale/scale",
+			weapon.base_animation[i].length / attack_cooldown
+		) #setting the atk animation speed (secondary hand)
+	#Setting the switch speeds
+	weapon.anim_tree.set(
+		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
+		weapon.switch_to_base_anim.length / weapon.switch_time
+	) 
+	weapon.anim_tree.set(
+		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
+		weapon.switch_from_base_anim.length / weapon.switch_time
+	) 
+	weapon.sec_anim_tree.set(
+		"parameters/" + weapon.sec_switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
+		weapon.switch_to_base_anim.length / weapon.switch_time
+	) 
+	weapon.sec_anim_tree.set(
+		"parameters/" + weapon.sec_switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
+		weapon.switch_from_base_anim.length / weapon.switch_time
+	) 
+	
+	if secondary:
+		set_secondary_anim_speed()
+
+func set_secondary_anim_speed() -> void:
+	for i in range(secondary.animation.size()):
+		secondary_hand_anim_tree.set(
+			"parameters/" + secondary.bath + secondary.animation[i] + "/TimeScale/scale",
+			secondary.base_animation[i].length / secondary.atk_time
+		) #setting the secondary atk animation speed
+	for i in range(secondary.switch_anim.size()):
+		secondary_hand_anim_tree.set(
+			"parameters/" + secondary.switch_bath + secondary.switch_anim[i] + "/TimeScale/scale",
+			secondary.switch_base_anim[i].length / secondary.switch_time
+		) #setting the secondary switch speed
+
+func add_wendigo_meter(action : Dictionary) -> void:
+	var action_name = action.keys()[0]
+	var found = false
+	print(action_name)
+	
+	for item in last_action:
+		if item.has(action_name):
+			found = true
+			
+			# lower multiplier
+			item[action_name] -= 1
+			item[action_name] = clamp(item[action_name], 0, INF)
+			
+			wendigo_bar += item[action_name]
+			break
+	
+	if !found:
+		add_wendigo_action(action)
+		wendigo_bar += wendigo_bar_mult_base
+
+func add_wendigo_action(action) -> void:
+	if !last_action.has(action):
+		last_action.push_back(action)
+	if last_action.size() > max_actions:
+		last_action.pop_front()
+
+
 func swap_wendigo() -> void:
 	var wendigo = false
 	if current_state != "wendigo":
@@ -1135,6 +1149,13 @@ func grapple_retract() -> void:
 		
 		# Turn your retrieve timer back on so the animation state resets properly
 		grapple_retrive_timer.start(secondary.retrive_time)
+
+func _on_death() -> void:
+	ui_root.visible = false
+	death_screen.visible = true
+	can_do_anything = false
+	global_script.emit_signal("player_died", self)
+	global_script.player_dead()
 
 func _on_grapple_hit(collider: Node3D) -> void:
 	if not collider:

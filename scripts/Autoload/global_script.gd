@@ -1,19 +1,24 @@
 extends Node
 
 signal enemy_spawned(enemy)
+signal player_died(player)
 signal paused(value)
 signal tabbed(value)
 
 var main_menu = "res://scenes/UI/main_menu.tscn"
 var can_pause = true
+var cant_menu = false:
+	set(value):
+		cant_menu = value
+		can_pause = value
 
 func _input(_event: InputEvent) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if Input.is_action_just_pressed("Pause"):
-		if can_pause:
+		if can_pause and !cant_menu:
 			emit_signal("paused", get_tree().paused)
 			pause()
-		else:
+		elif !cant_menu and !can_pause:
 			emit_signal("paused", get_tree().paused)
 		
 	if Input.is_action_just_pressed("tab"):
@@ -25,3 +30,6 @@ func pause() -> void:
 		get_tree().paused = not get_tree().paused
 		var mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_CAPTURED
 		Input.set_mouse_mode(mouse_mode) # move mouse = move camera
+
+func player_dead() -> void:
+	cant_menu = true
