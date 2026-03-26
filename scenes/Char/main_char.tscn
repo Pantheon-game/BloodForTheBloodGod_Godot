@@ -4513,7 +4513,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.104814574, 0.4888208, 0.18157646, 0.84681654)
+bones/4/rotation = Quaternion(-0.093919255, 0.4380084, 0.18744405, 0.8741811)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5766,7 +5766,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.004311114, -0.0014757527, 0.00890149, 0.008963303, 0.00043236988, 0.004412734, -0.0010360851, 0.009881052, 0.0011363615, -0.31161794, 1.4209448, 0.51166475)
+transform = Transform3D(-0.003232584, -0.0014757528, 0.009347332, 0.0094206855, 0.00043237035, 0.0033262142, -0.0008950187, 0.009881052, 0.0012504925, -0.31161794, 1.4209448, 0.51166475)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true

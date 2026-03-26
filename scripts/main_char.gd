@@ -1145,7 +1145,7 @@ func grapple_retract() -> void:
 		secondary.is_pulling_back = true # Start physical return
 		secondary.retriving = true       # Trigger animation
 		secondary.hit = false
-		secondary.active_physical.col_box.disabled = true
+		secondary.active_physical.col_box.set_deferred("disabled", true)
 		
 		# Turn your retrieve timer back on so the animation state resets properly
 		grapple_retrive_timer.start(secondary.retrive_time)

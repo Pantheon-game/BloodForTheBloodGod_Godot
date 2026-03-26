@@ -2820,7 +2820,7 @@ attack_end_timer = NodePath("Timers/attack/atk_end")
 damage_end_timer = NodePath("Timers/attack/damage_end")
 parry_over_timer = NodePath("Timers/parry_over")
 damage_start_timer = NodePath("Timers/attack/damage_start")
-weight = 2
+weight = 4
 health_comp = NodePath("health_comp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=470050889]
