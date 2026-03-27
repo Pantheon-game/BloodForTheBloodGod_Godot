@@ -1156,6 +1156,7 @@ func _on_death() -> void:
 	can_do_anything = false
 	global_script.emit_signal("player_died", self)
 	global_script.player_dead()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE) # move mouse = move camera
 
 func _on_grapple_hit(collider: Node3D) -> void:
 	if not collider:

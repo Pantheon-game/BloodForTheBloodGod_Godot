@@ -94,7 +94,7 @@ theme = ExtResource("3_feath")
 text = "Quit to main menu"
 alignment = 0
 
-[node name="Options" parent="." unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons") instance=ExtResource("4_feath")]
+[node name="Options" parent="." unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons", "audio_sliders", "audio_labels") instance=ExtResource("4_feath")]
 visible = false
 elements = {
 "Audio": NodePath("Audio"),
@@ -115,6 +115,18 @@ graphics_buttons = {
 "Upscaling Quality": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Upscaling quality"),
 "VSync": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/VSYNC"),
 "Window Mode": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Window mode")
+}
+audio_sliders = {
+"Master": NodePath("Audio/ScrollContainer/GridContainer/Master/master-slider"),
+"Music": NodePath("Audio/ScrollContainer/GridContainer/Music/music-slider"),
+"Sound": NodePath("Audio/ScrollContainer/GridContainer/Sound Effects/sound-slider"),
+"Voicelines": NodePath("Audio/ScrollContainer/GridContainer/Voicelines/voicelines-slider")
+}
+audio_labels = {
+"Master": NodePath("Audio/ScrollContainer/GridContainer/Master/master-value"),
+"Music": NodePath("Audio/ScrollContainer/GridContainer/Music/music-value"),
+"Sound": NodePath("Audio/ScrollContainer/GridContainer/Sound Effects/sound-value"),
+"Voicelines": NodePath("Audio/ScrollContainer/GridContainer/Voicelines/voicelines-value")
 }
 
 [connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/Continue" to="Pause-Menu" method="_on_continue_pressed"]

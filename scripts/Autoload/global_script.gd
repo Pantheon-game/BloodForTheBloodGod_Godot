@@ -11,9 +11,11 @@ var cant_menu = false:
 	set(value):
 		cant_menu = value
 		can_pause = value
+		
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _input(_event: InputEvent) -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS
 	if Input.is_action_just_pressed("Pause"):
 		if can_pause and !cant_menu:
 			emit_signal("paused", get_tree().paused)
