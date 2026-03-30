@@ -5,6 +5,7 @@ signal player_died(player)
 signal paused(value)
 signal tabbed(value)
 
+var player = null
 var main_menu = "res://scenes/UI/main_menu.tscn"
 var can_pause = true
 var cant_menu = false:
@@ -35,3 +36,19 @@ func pause() -> void:
 
 func player_dead() -> void:
 	cant_menu = true
+
+func save_game() -> void:
+	pass
+
+func load_save_data(index : int):
+	var file_name = "user://save" + str(index) + ".json"
+	if !FileAccess.file_exists(file_name):
+		return
+	var file = FileAccess.open(file_name, FileAccess.READ)
+	var data = JSON.parse_string(file.get_as_text())
+	file.close()
+	
+	return data
+
+func load_game() -> void:
+	pass

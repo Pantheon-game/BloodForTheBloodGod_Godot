@@ -624,6 +624,7 @@ func _ready() -> void:
 	super._ready()
 	#get_tree().debug_collisions_hint = true #makes hitboxes visible
 	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
+	global_script.player = self
 	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
 	floor_snap_length = 2.0 #reduce snapping
@@ -936,7 +937,6 @@ func add_wendigo_action(action) -> void:
 		last_action.push_back(action)
 	if last_action.size() > max_actions:
 		last_action.pop_front()
-
 
 func swap_wendigo() -> void:
 	var wendigo = false
