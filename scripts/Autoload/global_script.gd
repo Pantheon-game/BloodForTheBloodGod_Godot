@@ -38,7 +38,8 @@ func player_dead() -> void:
 	cant_menu = true
 
 func save_game() -> void:
-	pass
+	if player:
+		pass
 
 func load_save_data(index : int):
 	var file_name = "user://save" + str(index) + ".json"
