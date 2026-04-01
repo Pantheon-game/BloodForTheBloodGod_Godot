@@ -1,6 +1,5 @@
 extends Entity
 
-@export var player : CharacterBody3D
 @export var nav_agent : NavigationAgent3D
 @export var anim_play : AnimationPlayer
 @export var anim_tree : AnimationTree
@@ -52,8 +51,8 @@ func _physics_process(delta: float) -> void:
 		velocity.z = horizontal_vel.z
 	else:
 		# Normal Pathfinding
-		if !attack:
-			nav_agent.set_target_position(player.global_position)
+		if !attack and global_script.player:
+			nav_agent.set_target_position(global_script.player.global_position)
 			var next_pos = nav_agent.get_next_path_position()
 			var move_dir = (next_pos - global_position).normalized()
 			
@@ -63,12 +62,13 @@ func _physics_process(delta: float) -> void:
 			velocity.z = horizontal_vel.z
 			
 			# Looking
-			look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z))
+			look_at(Vector3(global_script.player.global_position.x, global_position.y, global_script.player.global_position.z))
 
 	move_and_slide()
 	
-	if global_position.distance_to(player.global_position) <= 1.5 and !attack: #check if close enough to attack
-		_attack()
+	if global_script.player:
+		if global_position.distance_to(global_script.player.global_position) <= 1.5 and !attack: #check if close enough to attack
+			_attack()
 	
 func _attack() -> void:
 	attack = true

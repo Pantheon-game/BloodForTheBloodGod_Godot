@@ -5,6 +5,11 @@ signal player_died(player)
 signal paused(value)
 signal tabbed(value)
 
+#Saving variables
+var current_save = 0
+var last_used_save = 0
+var last_used_save_dir = "user://last_save.json"
+
 var player = null
 var main_menu = "res://scenes/UI/main_menu.tscn"
 var can_pause = true
@@ -12,9 +17,15 @@ var cant_menu = false:
 	set(value):
 		cant_menu = value
 		can_pause = value
-		
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	if FileAccess.file_exists(last_used_save_dir):
+		var file = FileAccess.open(last_used_save_dir, FileAccess.READ)
+		var data = JSON.parse_string(file.get_as_text())
+		
+		last_used_save = data.save
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Pause"):
@@ -39,10 +50,16 @@ func player_dead() -> void:
 
 func save_game() -> void:
 	if player:
-		pass
-
-func load_save_data(index : int):
-	var file_name = "user://save" + str(index) + ".json"
+		var _data = {
+			"save": current_save
+		}
+		var _file = FileAccess.open(last_used_save_dir, FileAccess.WRITE)
+		_file.store_string(JSON.stringify(_data, "\t"))
+		_file.close()
+		
+		
+func load_save_data():
+	var file_name = "user://save" + str(current_save) + ".json"
 	if !FileAccess.file_exists(file_name):
 		return
 	var file = FileAccess.open(file_name, FileAccess.READ)

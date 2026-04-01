@@ -18,7 +18,7 @@ albedo_color = Color(1, 0, 0, 1)
 albedo_color = Color(0.25734428, 0.10651765, 1.2032688e-08, 1)
 
 [node name="test_level" type="Node3D" unique_id=2080338359]
-transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, 0, 0, -0.19575179)
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, 0, 0, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=192270410]
 environment = SubResource("Environment_2venv")
@@ -30,9 +30,8 @@ light_energy = 2.0
 [node name="Player" parent="." unique_id=282817453 instance=ExtResource("1_2venv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2886218, 0)
 
-[node name="dummy" parent="." unique_id=511974085 node_paths=PackedStringArray("player", "sounds") instance=ExtResource("2_sj2c2")]
+[node name="dummy" parent="." unique_id=511974085 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011549048, 2.5178833, -13.266994)
-player = NodePath("../Player")
 sounds = {
 "swing": NodePath("Sound/swing")
 }
