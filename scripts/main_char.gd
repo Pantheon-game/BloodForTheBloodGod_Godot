@@ -70,7 +70,7 @@ var dashing := false
 var can_dash := true
 var running : bool = false
 var air_control := 3.0
-var jump_pow := 10.0
+var jump_pow := 8.0
 const gravity := 20.0
 
 #Camera
@@ -522,7 +522,7 @@ var sec_attacking = false
 		"base_animation": [secondary_hand_anim.get_animation("grapple/launch")],
 		"bath": "Secondary-State/Grapple-State/regular atk/",
 		"animation": ["hatchet throw"], # Make sure this points to the right animation if needed
-		"cooldown": 1,
+		"cooldown": 0.25,
 		"atk_time": 0.69,
 		"can_attack": true,
 		"visible": true,
@@ -627,7 +627,7 @@ func _ready() -> void:
 	global_script.player = self
 	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
-	floor_snap_length = 2.0 #reduce snapping
+	floor_snap_length = 0.3 #reduce snapping
 	current_weapon = "sword"
 	current_secondary = "hatchet"
 	combo_count = -1 #just so that combo doesn't start at second anim
@@ -666,6 +666,9 @@ func _physics_process(delta: float) -> void:
 		# --- MOMENTUM-PRESERVING MOVEMENT ---
 		var current_h_vel = Vector3(velocity.x, 0, velocity.z)
 		var target_h_vel = move_dir * speed
+		
+		if is_on_floor():
+			target_h_vel = target_h_vel.slide(get_floor_normal()).normalized() * speed
 		
 		if not dashing:
 			if is_on_floor():
@@ -735,18 +738,7 @@ func _physics_process(delta: float) -> void:
 				secondary.active_physical = null
 				secondary.active_visual = null
 				secondary.node.visible = true
-				secondary.can_grapple = true 
-	
-	#attacking
-	#Primary
-	if Input.is_action_pressed("attack") and !attacking and can_atk: 
-		add_wendigo_meter({str(current_weapon) + " " + str(current_state) + " attack": wendigo_bar_mult_base})
-		weapon["attack"].call()
-	#Secondary
-	if Input.is_action_pressed("attack secondary") and secondaries[current_secondary].can_attack and sec_can_atk:
-		secondary["attack"].call()
-	if Input.is_action_just_released("attack secondary") and secondaries[current_secondary].can_attack and sec_can_atk:
-		secondary["on_release"].call()
+				grapple_cd_timer.start(secondary.cooldown)
 	
 	move_and_slide() #Quite literally makes you move
 	
@@ -773,6 +765,16 @@ func _process(delta: float) -> void:
 				secondary.rope_node.look_at(hook_pos, up_vec)
 				secondary.rope_node.rotate_object_local(Vector3.RIGHT, PI / 2.0)
 				secondary.rope_node.scale = Vector3(1, distance, 1)
+	#attacking
+	#Primary
+	if Input.is_action_pressed("attack") and !attacking and can_atk: 
+		add_wendigo_meter({str(current_weapon) + " " + str(current_state) + " attack": wendigo_bar_mult_base})
+		weapon["attack"].call()
+	#Secondary
+	if Input.is_action_pressed("attack secondary") and secondary.can_attack and sec_can_atk:
+		secondary["attack"].call()
+	if Input.is_action_just_released("attack secondary") and secondary.can_attack and sec_can_atk:
+		secondary["on_release"].call()
 
 func _input(event: InputEvent) -> void:
 	#camera input
@@ -1159,45 +1161,33 @@ func _on_death() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE) # move mouse = move camera
 
 func _on_grapple_hit(collider: Node3D) -> void:
-	if not collider:
-		return
+	secondary.hit = true
+	
+	# Only do the pulling/flinging math if it's an actual enemy character
+	if collider.is_in_group("enemy") and collider is CharacterBody3D:
+		var enemy_weight = 50.0
+		if "weight" in collider:
+			enemy_weight = collider.weight
+			
+		var larger_weight = max(weight, enemy_weight)
+		var smaller_weight = max(min(weight, enemy_weight), 0.1) 
+		var ratio = larger_weight / smaller_weight
+		var multiplier = 1.0 + ((ratio - 1.0) * 0.5)
 		
-	# 1. Check if what we hit is inside our allowed retrieval groups
-	var valid_hit = false
-	for group in secondary.retrieval_groups:
-		if collider.is_in_group(group):
-			valid_hit = true
-			break
-			
-	# 2. If it's a valid hit, trigger retrieval (and specific enemy logic if applicable)
-	if valid_hit:
-		secondary.hit = true
+		var current_force = secondary.fling_force * multiplier
+		var current_uplift = secondary.uplift * multiplier
 		
-		# Only do the pulling/flinging math if it's an actual enemy character
-		if collider.is_in_group("enemy") and collider is CharacterBody3D:
-			var enemy_weight = 50.0
-			if "weight" in collider:
-				enemy_weight = collider.weight
-				
-			var larger_weight = max(weight, enemy_weight)
-			var smaller_weight = max(min(weight, enemy_weight), 0.1) 
-			var ratio = larger_weight / smaller_weight
-			var multiplier = 1.0 + ((ratio - 1.0) * 0.5)
-			
-			var current_force = secondary.fling_force * multiplier
-			var current_uplift = secondary.uplift * multiplier
-			
-			if enemy_weight < weight:
-				var pull_dir = collider.global_position.direction_to(global_position).normalized()
-				pull_dir.y += current_uplift
-				collider.velocity = pull_dir.normalized() * current_force
-			else:
-				var fling_dir = global_position.direction_to(collider.global_position).normalized()
-				fling_dir.y += current_uplift 
-				velocity = fling_dir.normalized() * current_force
+		if enemy_weight < weight:
+			var pull_dir = collider.global_position.direction_to(global_position).normalized()
+			pull_dir.y += current_uplift
+			collider.velocity = pull_dir.normalized() * current_force
+		else:
+			var fling_dir = global_position.direction_to(collider.global_position).normalized()
+			fling_dir.y += current_uplift 
+			velocity = fling_dir.normalized() * current_force
 
-		# --- START RETRIEVING THE HOOK ---
-		grapple_retract()
+	# --- START RETRIEVING THE HOOK ---
+	grapple_retract()
 
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
@@ -1356,4 +1346,9 @@ func _on_slam_recovery_timeout() -> void:
 	sec_can_atk = true
 
 func _on_grapple_retrived_timeout() -> void:
+	secondary.can_grapple = false
 	secondary.retriving = false
+	grapple_cd_timer.start(secondary.cooldown)
+
+func _on_grapple_cd_timeout() -> void:
+	secondary.can_grapple = true

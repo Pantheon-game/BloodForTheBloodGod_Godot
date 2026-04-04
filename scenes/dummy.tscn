@@ -11,6 +11,10 @@
 radius = 0.35986328
 height = 1.7573242
 
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_v72lb"]
+margin = 1.0
+length = 2.0063145
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boqxu"]
 resource_name = "Beta_Joints_MAT1"
 cull_mode = 2
@@ -2826,6 +2830,10 @@ health_comp = NodePath("health_comp")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=470050889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8765197, 0)
 shape = SubResource("CapsuleShape3D_w33u5")
+
+[node name="CollisionRay" type="CollisionShape3D" parent="." unique_id=1973311476]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.7360036, 0)
+shape = SubResource("SeparationRayShape3D_v72lb")
 
 [node name="health_comp" parent="." unique_id=1225337236 instance=ExtResource("1_ooq1w")]
 

@@ -142,5 +142,5 @@ wendigo={
 
 [physics]
 
-common/physics_jitter_fix=0.0
+common/physics_jitter_fix=2.0
 common/physics_interpolation=true

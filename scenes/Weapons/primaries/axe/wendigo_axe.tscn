@@ -22,3 +22,4 @@ weapon = NodePath("../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/weapon-damage" unique_id=2075718097]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.040771484)
 shape = SubResource("CapsuleShape3D_px6mx")
+disabled = true
