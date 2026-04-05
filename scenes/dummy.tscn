@@ -13,7 +13,7 @@ height = 1.7573242
 
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_v72lb"]
 margin = 1.0
-length = 2.0063145
+length = 2.2259471
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boqxu"]
 resource_name = "Beta_Joints_MAT1"
