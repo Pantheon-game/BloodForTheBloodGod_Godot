@@ -71,7 +71,6 @@ var can_dash := true
 var running : bool = false
 var air_control := 3.0
 var jump_pow := 8.0
-const gravity := 20.0
 
 #Camera
 var camera_can_move = true
@@ -628,7 +627,6 @@ func _ready() -> void:
 	global_script.player = self
 	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
-	floor_snap_length = 0.69 #reduce snapping
 	current_weapon = "sword"
 	current_secondary = "hatchet"
 	combo_count = -1 #just so that combo doesn't start at second anim
