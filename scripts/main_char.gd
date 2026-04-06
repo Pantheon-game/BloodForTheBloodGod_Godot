@@ -597,6 +597,7 @@ var slam_speed = 96.0
 
 #Wendigo mode
 signal wendigo_bar_change
+var wendigo_decay_rate = 20.0 #Per second
 var wendigo_bar = 0:
 	set(value):
 		if current_state == "wendigo" and value >= wendigo_bar:
@@ -743,10 +744,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide() #Quite literally makes you move
 	
 	if current_state == "wendigo":
-		wendigo_bar -= delta * 5
-		print("Wendigo bar: " + str(wendigo_bar))
+		wendigo_bar -= delta * wendigo_decay_rate
+		if wendigo_bar <= 0:
+			swap_wendigo()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	# Update visual rope position every render frame to prevent visual lagging
 	if current_secondary == "grapple":
 		if is_instance_valid(secondary.rope_node) and is_instance_valid(secondary.active_visual):
@@ -775,6 +777,7 @@ func _process(delta: float) -> void:
 		secondary["attack"].call()
 	if Input.is_action_just_released("attack secondary") and secondary.can_attack and sec_can_atk:
 		secondary["on_release"].call()
+
 
 func _input(event: InputEvent) -> void:
 	#camera input
@@ -1013,7 +1016,7 @@ func slam_finish() -> void:
 
 func basic_slam() -> void:
 	pass
-	
+
 func basic_on_slam_end() -> void:
 	emit_signal("atk")
 	weapon.slam_node.visible = true
