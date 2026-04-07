@@ -47,10 +47,6 @@
 [ext_resource type="Script" uid="uid://cqd1g0lqwt0vl" path="res://scripts/UI/death_screen.gd" id="45_nqfql"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="45_qquej"]
 
-[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_nqfql"]
-margin = 1.0
-length = 2.4683785
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nqfql"]
 radius = 0.31201172
 height = 1.9277344
@@ -4387,7 +4383,7 @@ gradient = SubResource("Gradient_om6q4")
 width = 128
 height = 128
 
-[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "ui_root", "death_screen", "camera_arm", "ray", "floor_ray", "camera", "parry_display", "health_comp") groups=["player", "save"]]
+[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "ui_root", "death_screen", "camera_arm", "ray", "floor_ray", "parry_display", "health_comp", "camera", "camera_smooth", "stair_ray_down", "stair_ray_front") groups=["player", "save"]]
 floor_max_angle = 0.87266463
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
@@ -4411,40 +4407,48 @@ two_hand_from_timer = NodePath("timers/two hand to/two hand from")
 slam_recover_timer = NodePath("timers/slam recovery")
 grapple_retrive_timer = NodePath("timers/grapple retrived")
 grapple_cd_timer = NodePath("timers/grapple retrived/grapple cd")
-wendigo_shader = NodePath("Head/camera/SpringArm3D/Camera3D/Camera effects/wendigo-vision")
+wendigo_shader = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/Camera effects/wendigo-vision")
 weapon_hand = NodePath("Weapon_hand/Weapons")
 secondary_hand = NodePath("secondary-hand/secondaries")
-hands = NodePath("Head/camera/SpringArm3D/Camera3D/hands")
-wendigo_hands = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands")
+hands = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands")
+wendigo_hands = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands")
 head = NodePath("Head/camera")
 wendigo_head = NodePath("wendigo head/camera")
 main_body = NodePath("y_bot")
 wendigo_body = NodePath("wendigo")
-weapon_hand_anim = NodePath("Head/camera/SpringArm3D/Camera3D/hands/right hand/right_hand")
-weapon_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera3D/hands/right hand/right_hand_tree")
-secondary_hand_anim = NodePath("Head/camera/SpringArm3D/Camera3D/hands/left hand/left_hand")
-secondary_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera3D/hands/left hand/left_hand_tree")
-wendigo_weapon_hand = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand")
-wendigo_weapon_hand_anim = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand/wendigo right")
-wendigo_weapon_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand/Wendigo Right")
-wendigo_secondary_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera3D/wendigo hands/left hand/Wendigo Left")
+weapon_hand_anim = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand/right_hand")
+weapon_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand/right_hand_tree")
+secondary_hand_anim = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand/left_hand")
+secondary_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand/left_hand_tree")
+wendigo_weapon_hand = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand")
+wendigo_weapon_hand_anim = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand/wendigo right")
+wendigo_weapon_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand/Wendigo Right")
+wendigo_secondary_hand_anim_tree = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/left hand/Wendigo Left")
 air_momentum_friction = 1.5
 ui_root = NodePath("UI")
 death_screen = NodePath("Death screen")
 camera_arm = NodePath("Head/camera/SpringArm3D")
-ray = NodePath("Head/camera/SpringArm3D/Camera3D/front_ray")
+ray = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D/front_ray")
 floor_ray = NodePath("FloorRay")
-camera = NodePath("Head/camera/SpringArm3D/Camera3D")
 parry_display = NodePath("CanvasLayer/Parry display")
 health_comp = NodePath("health_comp")
+camera = NodePath("Head/camera/SpringArm3D/Camera-smooth/Camera3D")
+camera_smooth = NodePath("Head/camera/SpringArm3D/Camera-smooth")
+stair_ray_down = NodePath("Stair rays/Stair ray down")
+stair_ray_front = NodePath("Stair rays/Stair ray up")
 
 [node name="FloorRay" type="RayCast3D" parent="." unique_id=1810590781]
 target_position = Vector3(0, -100, 0)
 debug_shape_thickness = 5
 
-[node name="CollisonRay" type="CollisionShape3D" parent="." unique_id=1934516125]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.9244646, 4.3787555e-08)
-shape = SubResource("SeparationRayShape3D_nqfql")
+[node name="Stair rays" type="Node3D" parent="." unique_id=535711332]
+
+[node name="Stair ray up" type="RayCast3D" parent="Stair rays" unique_id=834418764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5318366, 0.38056353)
+target_position = Vector3(0, -0.55, 0)
+
+[node name="Stair ray down" type="RayCast3D" parent="Stair rays" unique_id=877416372]
+target_position = Vector3(0, -0.75, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556238490]
 physics_interpolation_mode = 1
@@ -4466,30 +4470,33 @@ transform = Transform3D(0.9999994, 7.30025e-12, 0, -7.251918e-12, 0.9999992, 3.5
 transform = Transform3D(0.9999999, 2.4292627e-14, 0, 7.299997e-12, 1, 1.0658141e-14, -5.684342e-14, 1.4210855e-14, 1, 0, 0, 0)
 spring_length = -3.0
 
-[node name="Camera3D" type="Camera3D" parent="Head/camera/SpringArm3D" unique_id=1388357173]
-transform = Transform3D(-100.00005, -9.288933e-10, -8.742307e-06, -1.8654724e-09, 100.00009, -5.092579e-08, 8.742281e-06, 4.5474735e-13, -100.00007, 0, 12.905441, 4.472258)
+[node name="Camera-smooth" type="Node3D" parent="Head/camera/SpringArm3D" unique_id=1153133168]
+transform = Transform3D(1, 2.4292625e-14, 0, -7.251918e-12, 0.99999994, -3.5527137e-15, 5.684342e-14, 3.5527137e-15, 1, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head/camera/SpringArm3D/Camera-smooth" unique_id=1388357173]
+transform = Transform3D(-100.00007, -2.7915386e-09, -8.742307e-06, -1.8654724e-09, 100.00011, -5.0923063e-08, 8.742289e-06, -4.5474735e-13, -100.00009, 0, 0, 0)
 fov = 100.0
 near = 0.02
 
-[node name="Camera effects" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D" unique_id=1396287186]
+[node name="Camera effects" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D" unique_id=1396287186]
 transform = Transform3D(-1, -8.780967e-05, 5.8387434e-07, -8.780967e-05, 1, -4.893259e-08, -5.8387e-07, -4.8983857e-08, -1, 0, 0, 0)
 
-[node name="wendigo-vision" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/Camera effects" unique_id=444718324]
+[node name="wendigo-vision" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/Camera effects" unique_id=444718324]
 visible = false
 extra_cull_margin = 309.13
 mesh = SubResource("QuadMesh_hca0k")
 surface_material_override/0 = SubResource("ShaderMaterial_mkeho")
 
-[node name="hands" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D" unique_id=1137903198]
+[node name="hands" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D" unique_id=1137903198]
 transform = Transform3D(1, -2.8570482e-14, 0, -2.8570486e-14, 1, 0, 0, 0, 1, 0, 0, 0.05)
 
-[node name="right hand" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D/hands" unique_id=639394135]
+[node name="right hand" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands" unique_id=639394135]
 transform = Transform3D(-1, 8.742278e-08, 0, 3.821371e-15, 4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, -1.665, 0)
 
-[node name="Armature" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D/hands/right hand" unique_id=1625569451]
+[node name="Armature" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand" unique_id=1625569451]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Head/camera/SpringArm3D/Camera3D/hands/right hand/Armature" unique_id=127568551]
+[node name="Skeleton3D" type="Skeleton3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand/Armature" unique_id=127568551]
 bones/0/name = "mixamorig_Spine2"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, -8.781108e-05, -1.4074429e-10, -4.9644586e-07, -0.005655169, 0.99998397, -8.780968e-05, -0.99998397, -0.005655169, -0.0022591343, -4.2760863, -134.72104)
@@ -4523,7 +4530,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.11494896, 0.5360843, 0.1753364, 0.81771487)
+bones/4/rotation = Quaternion(-0.09573597, 0.446481, 0.18652272, 0.8698843)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -4666,21 +4673,21 @@ bones/24/position = Vector3(-1.0810925e-05, 2.9238772, 2.0841817e-06)
 bones/24/rotation = Quaternion(0.44624043, -0.0066206637, 0.0057674735, 0.89487016)
 bones/24/scale = Vector3(1, 0.99999994, 0.99999994)
 
-[node name="Alpha_Joints" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/hands/right hand/Armature/Skeleton3D" unique_id=1034922869]
+[node name="Alpha_Joints" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand/Armature/Skeleton3D" unique_id=1034922869]
 mesh = SubResource("ArrayMesh_yvmq3")
 skin = SubResource("Skin_qquej")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="Alpha_Surface" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/hands/right hand/Armature/Skeleton3D" unique_id=1880940599]
+[node name="Alpha_Surface" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand/Armature/Skeleton3D" unique_id=1880940599]
 mesh = SubResource("ArrayMesh_nqfql")
 skin = SubResource("Skin_qquej")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="right_hand" type="AnimationPlayer" parent="Head/camera/SpringArm3D/Camera3D/hands/right hand" unique_id=2104912492]
+[node name="right_hand" type="AnimationPlayer" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand" unique_id=2104912492]
 libraries/spear_attack_0 = ExtResource("2_1jj5t")
 libraries/spear_attack_1 = ExtResource("3_ldr7l")
 libraries/spear_idle = ExtResource("3_fjuci")
@@ -4691,9 +4698,9 @@ libraries/sword_atk_2 = ExtResource("3_kifvg")
 libraries/sword_idle = ExtResource("3_p1xlc")
 libraries/two_hand = ExtResource("21_s6gav")
 
-[node name="right_hand_tree" type="AnimationTree" parent="Head/camera/SpringArm3D/Camera3D/hands/right hand" unique_id=1618168001]
+[node name="right_hand_tree" type="AnimationTree" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand" unique_id=1618168001]
 tree_root = SubResource("AnimationNodeStateMachine_vktsx")
-advance_expression_base_node = NodePath("../../../../../../..")
+advance_expression_base_node = NodePath("../../../../../../../..")
 anim_player = NodePath("../right_hand")
 "parameters/Axe-State/atk state/regular atk/atk1/TimeScale/scale" = 1.0
 "parameters/Axe-State/atk state/regular atk/atk2/TimeScale/scale" = 1.0
@@ -4729,13 +4736,13 @@ anim_player = NodePath("../right_hand")
 "parameters/Sword-State/two hand state/slam atk/slam land/TimeScale/scale" = 1.0
 "parameters/for orginazation/TimeScale/scale" = 1.0
 
-[node name="left hand" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D/hands" unique_id=2127273302]
+[node name="left hand" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands" unique_id=2127273302]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1.665, 0)
 
-[node name="Armature" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D/hands/left hand" unique_id=1658609483]
+[node name="Armature" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand" unique_id=1658609483]
 transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Head/camera/SpringArm3D/Camera3D/hands/left hand/Armature" unique_id=945953547]
+[node name="Skeleton3D" type="Skeleton3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand/Armature" unique_id=945953547]
 bones/0/name = "mixamorig_Spine2"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, -8.781108e-05, -1.4074429e-10, -4.9644586e-07, -0.005655169, 0.99998397, -8.780968e-05, -0.99998397, -0.005655169, -0.0022591343, -4.2760863, -134.72104)
@@ -4919,21 +4926,21 @@ bones/25/position = Vector3(-6.105696, 9.106346, 0.7570734)
 bones/25/rotation = Quaternion(0.4538376, -0.5448471, 0.5511401, 0.4397927)
 bones/25/scale = Vector3(1.0000001, 1.0000002, 1)
 
-[node name="Alpha_Joints" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/hands/left hand/Armature/Skeleton3D" unique_id=893509679]
+[node name="Alpha_Joints" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand/Armature/Skeleton3D" unique_id=893509679]
 mesh = SubResource("ArrayMesh_vogtu")
 skin = SubResource("Skin_fuvd2")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="Alpha_Surface" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/hands/left hand/Armature/Skeleton3D" unique_id=391166624]
+[node name="Alpha_Surface" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand/Armature/Skeleton3D" unique_id=391166624]
 mesh = SubResource("ArrayMesh_8vha4")
 skin = SubResource("Skin_fuvd2")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="left_hand" type="AnimationPlayer" parent="Head/camera/SpringArm3D/Camera3D/hands/left hand" unique_id=387198090]
+[node name="left_hand" type="AnimationPlayer" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand" unique_id=387198090]
 libraries/grapple = ExtResource("12_5vkfw")
 libraries/hatchet-charge = ExtResource("10_1qp34")
 libraries/hatchet-idle = ExtResource("7_8d65m")
@@ -4949,9 +4956,9 @@ libraries/sword_idle = ExtResource("3_p1xlc")
 libraries/two_hand = ExtResource("21_s6gav")
 libraries/y_bot_idle = ExtResource("4_p1xlc")
 
-[node name="left_hand_tree" type="AnimationTree" parent="Head/camera/SpringArm3D/Camera3D/hands/left hand" unique_id=361076730]
+[node name="left_hand_tree" type="AnimationTree" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand" unique_id=361076730]
 tree_root = SubResource("AnimationNodeStateMachine_bc7xl")
-advance_expression_base_node = NodePath("../../../../../../..")
+advance_expression_base_node = NodePath("../../../../../../../..")
 anim_player = NodePath("../left_hand")
 "parameters/Other-State/axe/two hand/regular atk/atk1/TimeScale/scale" = 1.0
 "parameters/Other-State/axe/two hand/regular atk/atk2/TimeScale/scale" = 1.0
@@ -4977,17 +4984,17 @@ anim_player = NodePath("../left_hand")
 "parameters/Secondary-State/switch logic/switch to/hatchet/TimeScale/scale" = 1.0
 "parameters/Secondary-State/switch logic/switch to/shield/TimeScale/scale" = 1.0
 
-[node name="wendigo hands" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D" unique_id=178228321]
+[node name="wendigo hands" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D" unique_id=178228321]
 transform = Transform3D(1, -2.8570482e-14, 0, -2.8570486e-14, 1, 0, 0, 0, 1, 0, 0, 0.05)
 visible = false
 
-[node name="right hand" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands" unique_id=1502134801]
+[node name="right hand" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands" unique_id=1502134801]
 transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, -1.669, 0)
 
-[node name="Armature" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand" unique_id=134669116]
+[node name="Armature" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand" unique_id=134669116]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand/Armature" unique_id=968384257]
+[node name="Skeleton3D" type="Skeleton3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand/Armature" unique_id=968384257]
 bones/0/name = "mixamorig_Spine2"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, -8.781108e-05, -1.4074429e-10, -4.9644586e-07, -0.005655169, 0.99998397, -8.780968e-05, -0.99998397, -0.005655169, -0.0022591343, -4.2760863, -134.72104)
@@ -5164,21 +5171,21 @@ bones/24/position = Vector3(3.9236966e-07, 2.923884, -8.087638e-06)
 bones/24/rotation = Quaternion(-8.301742e-05, -0.008498836, 0.002206195, 0.99996144)
 bones/24/scale = Vector3(1, 0.99999994, 0.99999994)
 
-[node name="Alpha_Joints" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand/Armature/Skeleton3D" unique_id=357024505]
+[node name="Alpha_Joints" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand/Armature/Skeleton3D" unique_id=357024505]
 mesh = SubResource("ArrayMesh_fka0a")
 skin = SubResource("Skin_vrq0f")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="Alpha_Surface" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand/Armature/Skeleton3D" unique_id=772945110]
+[node name="Alpha_Surface" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand/Armature/Skeleton3D" unique_id=772945110]
 mesh = SubResource("ArrayMesh_yh5x6")
 skin = SubResource("Skin_vrq0f")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="wendigo right" type="AnimationPlayer" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand" unique_id=931476693]
+[node name="wendigo right" type="AnimationPlayer" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand" unique_id=931476693]
 libraries/spear_attack_0 = ExtResource("2_1jj5t")
 libraries/spear_attack_1 = ExtResource("3_ldr7l")
 libraries/spear_idle = ExtResource("3_fjuci")
@@ -5191,9 +5198,9 @@ libraries/sword_atk_2 = ExtResource("3_kifvg")
 libraries/sword_idle = ExtResource("3_p1xlc")
 libraries/two_hand = ExtResource("21_s6gav")
 
-[node name="Wendigo Right" type="AnimationTree" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand" unique_id=1790709965]
+[node name="Wendigo Right" type="AnimationTree" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand" unique_id=1790709965]
 tree_root = SubResource("AnimationNodeStateMachine_m4kog")
-advance_expression_base_node = NodePath("../../../../../../..")
+advance_expression_base_node = NodePath("../../../../../../../..")
 anim_player = NodePath("../wendigo right")
 "parameters/Axe-State/regular state/regular atk/atk1/TimeScale/scale" = 1.0
 "parameters/Axe-State/regular state/regular atk/atk2/TimeScale/scale" = 1.0
@@ -5213,13 +5220,13 @@ anim_player = NodePath("../wendigo right")
 "parameters/switch logic/switch to/spear/TimeScale/scale" = 1.0
 "parameters/switch logic/switch to/sword/TimeScale/scale" = 1.0
 
-[node name="left hand" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands" unique_id=2070566298]
+[node name="left hand" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands" unique_id=2070566298]
 transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, -1.669, 0)
 
-[node name="Armature" type="Node3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/left hand" unique_id=317433841]
+[node name="Armature" type="Node3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/left hand" unique_id=317433841]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/left hand/Armature" unique_id=945457505]
+[node name="Skeleton3D" type="Skeleton3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/left hand/Armature" unique_id=945457505]
 bones/0/name = "mixamorig_Spine2"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, -8.781108e-05, -1.4074429e-10, -4.9644586e-07, -0.005655169, 0.99998397, -8.780968e-05, -0.99998397, -0.005655169, -0.0022591343, -4.2760863, -134.72104)
@@ -5403,21 +5410,21 @@ bones/25/position = Vector3(-6.105696, 9.106346, 0.7570734)
 bones/25/rotation = Quaternion(0.4538376, -0.5448471, 0.5511401, 0.4397927)
 bones/25/scale = Vector3(1.0000001, 1.0000002, 1)
 
-[node name="Alpha_Joints" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/left hand/Armature/Skeleton3D" unique_id=520541115]
+[node name="Alpha_Joints" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/left hand/Armature/Skeleton3D" unique_id=520541115]
 mesh = SubResource("ArrayMesh_hca0k")
 skin = SubResource("Skin_mkeho")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="Alpha_Surface" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/left hand/Armature/Skeleton3D" unique_id=1205640877]
+[node name="Alpha_Surface" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/left hand/Armature/Skeleton3D" unique_id=1205640877]
 mesh = SubResource("ArrayMesh_om6q4")
 skin = SubResource("Skin_mkeho")
 metadata/extras = {
 "currentUVSet": "map1"
 }
 
-[node name="wendigo left" type="AnimationPlayer" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/left hand" unique_id=711712414]
+[node name="wendigo left" type="AnimationPlayer" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/left hand" unique_id=711712414]
 libraries/switch_from_primary = ExtResource("5_gj8go")
 libraries/switch_from_secondary = ExtResource("6_s34cb")
 libraries/switch_to_primary = ExtResource("8_m1nq4")
@@ -5425,9 +5432,9 @@ libraries/switch_to_secondary = ExtResource("9_gi6wv")
 libraries/two_hand = ExtResource("21_s6gav")
 libraries/y_bot_idle = ExtResource("4_p1xlc")
 
-[node name="Wendigo Left" type="AnimationTree" parent="Head/camera/SpringArm3D/Camera3D/wendigo hands/left hand" unique_id=607723462]
+[node name="Wendigo Left" type="AnimationTree" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/left hand" unique_id=607723462]
 tree_root = SubResource("AnimationNodeStateMachine_p3gj5")
-advance_expression_base_node = NodePath("../../../../../../..")
+advance_expression_base_node = NodePath("../../../../../../../..")
 anim_player = NodePath("../wendigo left")
 "parameters/Axe-State/regular state/regular atk/atk1/TimeScale/scale" = 1.0
 "parameters/Axe-State/regular state/regular atk/atk2/TimeScale/scale" = 1.0
@@ -5446,7 +5453,7 @@ anim_player = NodePath("../wendigo left")
 "parameters/switch logic/switch to/spear/TimeScale/scale" = 1.0
 "parameters/switch logic/switch to/sword/TimeScale/scale" = 1.0
 
-[node name="front_ray" type="RayCast3D" parent="Head/camera/SpringArm3D/Camera3D" unique_id=1321769935]
+[node name="front_ray" type="RayCast3D" parent="Head/camera/SpringArm3D/Camera-smooth/Camera3D" unique_id=1321769935]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 target_position = Vector3(0, -69, 0)
 collide_with_areas = true
@@ -5750,11 +5757,11 @@ metadata/extras = {
 libraries/ = SubResource("AnimationLibrary_5vkfw")
 
 [node name="wendigo-weapon-hand" type="BoneAttachment3D" parent="." unique_id=1193329528]
-transform = Transform3D(1.2501699e-08, -0.01, 1.7409642e-06, 1.9469073e-09, -1.7419326e-06, -0.010000001, 0.010000001, 1.27749695e-08, 5.038011e-10, -0.7378643, 1.496334, 0.1207519)
+transform = Transform3D(1.2501699e-08, -0.01, 1.7409642e-06, 1.9469073e-09, -1.7419326e-06, -0.010000001, 0.010000001, 1.27749695e-08, 5.038011e-10, -0.73785305, 1.3672796, 0.07602936)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
-external_skeleton = NodePath("../Head/camera/SpringArm3D/Camera3D/wendigo hands/right hand/Armature/Skeleton3D")
+external_skeleton = NodePath("../Head/camera/SpringArm3D/Camera-smooth/Camera3D/wendigo hands/right hand/Armature/Skeleton3D")
 
 [node name="weapons" type="Node3D" parent="wendigo-weapon-hand" unique_id=1904749532]
 
@@ -5776,11 +5783,11 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.005291924, -0.0014757531, 0.008355703, 0.008405604, 0.00043236974, 0.0053998916, -0.0011581669, 0.009881052, 0.0010116526, -0.3116177, 1.4209458, 0.51166475)
+transform = Transform3D(-0.0034135955, -0.0014757524, 0.0092827575, 0.009354277, 0.0004323705, 0.0035086335, -0.0009191471, 0.009881052, 0.0012328657, -0.31160638, 1.2918915, 0.4669422)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
-external_skeleton = NodePath("../Head/camera/SpringArm3D/Camera3D/hands/right hand/Armature/Skeleton3D")
+external_skeleton = NodePath("../Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/right hand/Armature/Skeleton3D")
 
 [node name="Weapons" type="Node3D" parent="Weapon_hand" unique_id=1442156145]
 transform = Transform3D(100, 3.7252914e-06, -8.9406985e-06, -3.7252914e-06, 100, -1.4435504e-06, 8.9406985e-06, 1.4435508e-06, 100, 1.2052288, 9.766525, 2.0996857)
@@ -5847,11 +5854,11 @@ parent = NodePath("../..")
 damage = 60.0
 
 [node name="secondary-hand" type="BoneAttachment3D" parent="." unique_id=475022658]
-transform = Transform3D(-7.0478636e-09, 0.01, 1.7535375e-06, -2.4057158e-09, 1.7534073e-06, -0.009999999, -0.01, -6.6102075e-09, 2.6836733e-09, 0.7377339, 1.5005932, 0.12074973)
+transform = Transform3D(-7.0478636e-09, 0.01, 1.7535375e-06, -2.4057158e-09, 1.7534073e-06, -0.009999999, -0.01, -6.6102075e-09, 2.6836733e-09, 0.73774517, 1.3715389, 0.076027185)
 bone_name = "mixamorig_LeftHand"
 bone_idx = 4
 use_external_skeleton = true
-external_skeleton = NodePath("../Head/camera/SpringArm3D/Camera3D/hands/left hand/Armature/Skeleton3D")
+external_skeleton = NodePath("../Head/camera/SpringArm3D/Camera-smooth/Camera3D/hands/left hand/Armature/Skeleton3D")
 
 [node name="secondaries" type="Node3D" parent="secondary-hand" unique_id=893177432]
 transform = Transform3D(-0.3530085, -99.08896, 13.463124, -2.597298, 13.4677515, 99.0549, -99.96565, -4.4703484e-06, -2.6211777, -3.5551384e-08, 7.179132, 1.7412465)
@@ -6098,6 +6105,9 @@ anchor_left = 0.5
 anchor_top = 0.75
 anchor_right = 0.5
 anchor_bottom = 0.75
+offset_left = -274.5
+offset_top = -107.0
+offset_right = 274.5
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("45_qquej")

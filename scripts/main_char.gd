@@ -58,12 +58,10 @@ extends Entity
 @export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
 @export var floor_ray : RayCast3D
-@export var camera : Camera3D
 @export var parry_display : ColorRect
 
 #Movement
 var movement_enabled = true
-var speed := 12.0
 var dash_speed := 100.0
 var dash_cooldown := 1.0
 var dashing := false
@@ -632,8 +630,9 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
 	#print_primary_animation_state()
-	if slamming and is_on_floor(): #Touch floor = slam finishes
+	if slamming and (is_on_floor() or _snapped_to_stairs_last_frame): #Touch floor = slam finishes
 		slamming = false
 		slam_recovering = true
 		slam_recover_timer.start(0.5);
@@ -646,7 +645,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y -= gravity * delta
 			
 		# Jump 
-		if Input.is_action_just_pressed("jump") and is_on_floor():
+		if Input.is_action_just_pressed("jump") and (is_on_floor() or _snapped_to_stairs_last_frame) :
 			velocity.y = jump_pow
 		
 		#getting the direction to walk from camera
@@ -739,7 +738,11 @@ func _physics_process(delta: float) -> void:
 				secondary.node.visible = true
 				grapple_cd_timer.start(secondary.cooldown)
 	
-	move_and_slide() #Quite literally makes you move
+	if not _snap_up_stairs_check(delta):
+		move_and_slide() #Quite literally makes you move
+		_snap_down_to_stairs_check()
+	
+	_slide_camera_smooth_back_to_origin(delta)
 	
 	if current_state == "wendigo":
 		wendigo_bar -= delta * wendigo_decay_rate
@@ -775,7 +778,6 @@ func _process(_delta: float) -> void:
 		secondary["attack"].call()
 	if Input.is_action_just_released("attack secondary") and secondary.can_attack and sec_can_atk:
 		secondary["on_release"].call()
-
 
 func _input(event: InputEvent) -> void:
 	#camera input

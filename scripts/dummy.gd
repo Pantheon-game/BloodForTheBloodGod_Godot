@@ -37,6 +37,7 @@ func _ready() -> void:
 	anim_tree.set("parameters/" + parry_anim + "/TimeScale/scale", parry_base_anim.length / parry_time)
 
 func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
 	# Add gravity so the enemy falls properly when lifted
 	if not is_on_floor():
 		velocity.y -= gravity * delta 
@@ -64,7 +65,9 @@ func _physics_process(delta: float) -> void:
 			# Looking
 			look_at(Vector3(global_script.player.global_position.x, global_position.y, global_script.player.global_position.z))
 
-	move_and_slide()
+	if not _snap_up_stairs_check(delta):
+		move_and_slide() #Quite literally makes you move
+		_snap_down_to_stairs_check()
 	
 	if global_script.player:
 		if global_position.distance_to(global_script.player.global_position) <= 1.5 and !attack: #check if close enough to attack
