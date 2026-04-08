@@ -24,7 +24,7 @@ const CROUCH_JUMP_ADD = CROUCH_TRANSLATE * 0.9 # * 0.9 for sourcelike camera jit
 
 func _ready() -> void:
 	floor_max_angle = 45
-	floor_snap_length = 0.0 #reduce snapping
+	floor_snap_length = 0.6 #reduce snapping
 	health_comp.connect("died", Callable(self, "_on_death"))
 
 func _physics_process(delta: float) -> void: 

@@ -632,7 +632,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	#print_primary_animation_state()
-	if slamming and (is_on_floor() or _snapped_to_stairs_last_frame): #Touch floor = slam finishes
+	if slamming and is_on_floor(): #Touch floor = slam finishes
 		slamming = false
 		slam_recovering = true
 		slam_recover_timer.start(0.5);
@@ -645,7 +645,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y -= gravity * delta
 			
 		# Jump 
-		if Input.is_action_just_pressed("jump") and (is_on_floor() or _snapped_to_stairs_last_frame) :
+		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_pow
 		
 		#getting the direction to walk from camera
@@ -665,7 +665,7 @@ func _physics_process(delta: float) -> void:
 		var current_h_vel = Vector3(velocity.x, 0, velocity.z)
 		var target_h_vel = move_dir * speed
 		
-		if is_on_floor() and get_floor_normal() != Vector3.ZERO:
+		if is_on_floor():
 			target_h_vel = target_h_vel.slide(get_floor_normal()).normalized() * speed
 		
 		if not dashing:
@@ -738,11 +738,11 @@ func _physics_process(delta: float) -> void:
 				secondary.node.visible = true
 				grapple_cd_timer.start(secondary.cooldown)
 	
-	if not _snap_up_stairs_check(delta):
-		move_and_slide() #Quite literally makes you move
-		_snap_down_to_stairs_check()
+	#if not _snap_up_stairs_check(delta):
+	move_and_slide() #Quite literally makes you move
+		#_snap_down_to_stairs_check()
 	
-	_slide_camera_smooth_back_to_origin(delta)
+	#_slide_camera_smooth_back_to_origin(delta)
 	
 	if current_state == "wendigo":
 		wendigo_bar -= delta * wendigo_decay_rate
