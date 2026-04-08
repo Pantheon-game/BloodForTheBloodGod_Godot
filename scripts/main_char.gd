@@ -738,11 +738,11 @@ func _physics_process(delta: float) -> void:
 				secondary.node.visible = true
 				grapple_cd_timer.start(secondary.cooldown)
 	
-	#if not _snap_up_stairs_check(delta):
-	move_and_slide() #Quite literally makes you move
-		#_snap_down_to_stairs_check()
+	if not _snap_up_stairs_check(delta):
+		move_and_slide() #Quite literally makes you move
+		_snap_down_to_stairs_check()
 	
-	#_slide_camera_smooth_back_to_origin(delta)
+	_slide_camera_smooth_back_to_origin(delta)
 	
 	if current_state == "wendigo":
 		wendigo_bar -= delta * wendigo_decay_rate

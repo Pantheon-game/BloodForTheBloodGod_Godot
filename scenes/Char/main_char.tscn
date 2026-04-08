@@ -4384,6 +4384,7 @@ width = 128
 height = 128
 
 [node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "ui_root", "death_screen", "camera_arm", "ray", "floor_ray", "parry_display", "health_comp", "camera", "camera_smooth", "stair_ray_down", "stair_ray_front") groups=["player", "save"]]
+safe_margin = 0.005
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -4528,7 +4529,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.11851328, 0.5527073, 0.17294715, 0.8065722)
+bones/4/rotation = Quaternion(-0.09370708, 0.43701878, 0.18755025, 0.8746763)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5781,7 +5782,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0056294324, -0.0014757527, 0.00813214, 0.008177582, 0.00043236988, 0.0057393527, -0.0011985966, 0.009881052, 0.0009634084, -0.31160638, 1.3431916, 0.4669422)
+transform = Transform3D(-0.0032114177, -0.0014757531, 0.009354626, 0.009428191, 0.00043237052, 0.0033048822, -0.00089218613, 0.009881052, 0.0012525156, -0.31160638, 1.3431916, 0.4669422)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true

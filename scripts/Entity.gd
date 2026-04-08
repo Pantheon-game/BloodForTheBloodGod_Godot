@@ -23,7 +23,7 @@ const CROUCH_TRANSLATE = 0.7
 const CROUCH_JUMP_ADD = CROUCH_TRANSLATE * 0.9 # * 0.9 for sourcelike camera jitter in air on crouch, makes for a nice notifier
 
 func _ready() -> void:
-	floor_max_angle = 45
+	floor_max_angle = deg_to_rad(60.0)
 	floor_snap_length = 0.6 #reduce snapping
 	health_comp.connect("died", Callable(self, "_on_death"))
 
