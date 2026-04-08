@@ -10,13 +10,13 @@ material = SubResource("StandardMaterial3D_fmm3q")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0d2ju"]
 
-[node name="black-cube" type="Node3D" unique_id=1424296484 groups=["enviornment"]]
+[node name="black-cube" type="Node3D" unique_id=1424296484 groups=["environment"]]
 
 [node name="black-cube" type="MeshInstance3D" parent="." unique_id=695338625]
 mesh = SubResource("BoxMesh_fmm3q")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="black-cube" unique_id=1857287516 groups=["enviornment"]]
+[node name="StaticBody3D" type="StaticBody3D" parent="black-cube" unique_id=1857287516 groups=["environment"]]
 physics_material_override = SubResource("PhysicsMaterial_58hs7")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="black-cube/StaticBody3D" unique_id=1367304055 groups=["enviornment"]]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="black-cube/StaticBody3D" unique_id=1367304055 groups=["environment"]]
 shape = SubResource("BoxShape3D_0d2ju")

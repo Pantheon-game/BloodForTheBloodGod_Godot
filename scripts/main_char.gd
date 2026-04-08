@@ -665,7 +665,7 @@ func _physics_process(delta: float) -> void:
 		var current_h_vel = Vector3(velocity.x, 0, velocity.z)
 		var target_h_vel = move_dir * speed
 		
-		if is_on_floor():
+		if is_on_floor() and get_floor_normal() != Vector3.ZERO:
 			target_h_vel = target_h_vel.slide(get_floor_normal()).normalized() * speed
 		
 		if not dashing:
@@ -757,7 +757,7 @@ func _process(_delta: float) -> void:
 			var hook_pos = secondary.active_visual.global_transform.origin
 			var distance = hand_pos.distance_to(hook_pos)
 			
-			if distance > 0.1:
+			if distance > 0.5:
 				secondary.rope_node.global_transform.origin = hand_pos.lerp(hook_pos, 0.5)
 				
 				# Use a fallback look_at to prevent errors if looking straight up/down

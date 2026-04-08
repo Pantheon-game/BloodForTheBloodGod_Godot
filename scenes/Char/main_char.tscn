@@ -48,7 +48,7 @@
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="45_qquej"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nqfql"]
-radius = 0.31201172
+radius = 0.2211914
 height = 1.9277344
 
 [sub_resource type="QuadMesh" id="QuadMesh_hca0k"]
@@ -4385,6 +4385,7 @@ height = 128
 
 [node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "ui_root", "death_screen", "camera_arm", "ray", "floor_ray", "parry_display", "health_comp", "camera", "camera_smooth", "stair_ray_down", "stair_ray_front") groups=["player", "save"]]
 floor_max_angle = 1.134464
+safe_margin = 0.005
 script = ExtResource("1_a6rub")
 dash_timer = NodePath("timers/dash_timer")
 dash_cooldown_time = NodePath("timers/dash_timer/dash_cooldown")
@@ -4530,7 +4531,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.1104736, 0.5152127, 0.17819005, 0.8310234)
+bones/4/rotation = Quaternion(-0.116418555, 0.5429382, 0.17436408, 0.8131802)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5783,7 +5784,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.004862242, -0.001475753, 0.00861283, 0.008668133, 0.00043236968, 0.0049675456, -0.0011054805, 0.009881052, 0.0010689726, -0.31160638, 1.2918915, 0.4669422)
+transform = Transform3D(-0.0054316293, -0.001475753, 0.00826557, 0.008313648, 0.0004323696, 0.0055404208, -0.0011750077, 0.009881052, 0.0009920415, -0.31160638, 1.2918915, 0.4669422)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
