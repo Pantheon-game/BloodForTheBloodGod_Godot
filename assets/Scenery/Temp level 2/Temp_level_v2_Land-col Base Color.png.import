@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p0gamki62ngw"
+uid="uid://coy6vet80l4me"
 path.s3tc="res://.godot/imported/Temp_level_v2_Land-col Base Color.png-aaf5b121436e76382622d78357fd6ac7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "f54ebd051ce008267d7949b6a369e779"
+"md5": "5e14f7d749b39a7d88a4b979fefcd4f9"
 }
 
 [deps]

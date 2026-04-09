@@ -46,7 +46,6 @@ parry=""
 save="This will be saved"
 nav-group=""
 environment=""
-enviornment=""
 
 [input]
 
@@ -145,4 +144,5 @@ wendigo={
 [physics]
 
 common/physics_jitter_fix=2.0
+3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true

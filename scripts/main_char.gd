@@ -548,7 +548,6 @@ var sec_attacking = false
 		"active_physical": null,
 		"active_visual": null,
 		"start_pos": Vector3.ZERO,
-		"retrieval_groups": ["enemy", "environment"],
 		#
 		"on_equip": func():
 			pass,

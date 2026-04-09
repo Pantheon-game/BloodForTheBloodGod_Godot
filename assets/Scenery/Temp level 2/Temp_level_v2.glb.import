@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dsxa4igjq4n3d"
+uid="uid://d3hy57xke2aec"
 path="res://.godot/imported/Temp_level_v2.glb-fd4eb034114f804f6f7df4420995901c.scn"
 
 [deps]
@@ -33,7 +33,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="uid://b8mnrlsvo70qc"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""

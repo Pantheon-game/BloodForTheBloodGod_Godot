@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbh47pux8os23"
+uid="uid://cq6s02jb2c0tn"
 path.s3tc="res://.godot/imported/Temp_level_v2_Bottom-col Base Color.png-b92f74932727d9a0eb381f336577d093.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "08970d9605ef9702320afe721831e613"
+"md5": "1c802fa069a86ba297e0cbacd21e8640"
 }
 
 [deps]

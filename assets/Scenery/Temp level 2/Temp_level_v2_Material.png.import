@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://igq7ua04behq"
-path.s3tc="res://.godot/imported/Temp_level_v2_Area-col Base Color.png-406cf7d8433499747b37663b4bd64009.s3tc.ctex"
+uid="uid://ksabuiwoqb7d"
+path.s3tc="res://.godot/imported/Temp_level_v2_Material.png-deadbfd341f317b933df85ddd0a2918e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "88e36d5fe9302a64cc74767b67d15404"
+"md5": "1b66f16973cfba1d07cc2e0e87afe667"
 }
 
 [deps]
 
-source_file="res://assets/Scenery/Temp level 2/Temp_level_v2_Area-col Base Color.png"
-dest_files=["res://.godot/imported/Temp_level_v2_Area-col Base Color.png-406cf7d8433499747b37663b4bd64009.s3tc.ctex"]
+source_file="res://assets/Scenery/Temp level 2/Temp_level_v2_Material.png"
+dest_files=["res://.godot/imported/Temp_level_v2_Material.png-deadbfd341f317b933df85ddd0a2918e.s3tc.ctex"]
 
 [params]
 

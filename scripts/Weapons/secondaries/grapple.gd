@@ -7,7 +7,7 @@ var speed : float
 var thrown : bool = false
 var visual_node : Node3D
 
-const hittable_groups = ["enemy", "enviornment"]
+const hittable_groups = ["enemy", "environment"]
 
 signal hit(grapple_hook)
 
