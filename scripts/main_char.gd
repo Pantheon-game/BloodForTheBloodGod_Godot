@@ -629,7 +629,6 @@ func _ready() -> void:
 	combo_count = -1 #just so that combo doesn't start at second anim
 
 func _physics_process(delta: float) -> void:
-	super._physics_process(delta)
 	#print_primary_animation_state()
 	if slamming and is_on_floor(): #Touch floor = slam finishes
 		slamming = false
@@ -639,10 +638,7 @@ func _physics_process(delta: float) -> void:
 		slam_finish()
 		
 	if movement_enabled:
-		#gravity
-		if not is_on_floor():
-			velocity.y -= gravity * delta
-			
+		
 		# Jump 
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_pow
@@ -695,6 +691,8 @@ func _physics_process(delta: float) -> void:
 			dash_cooldown_time.start(dash_cooldown)
 			can_dash = false
 			
+		super._physics_process(delta)
+			
 	#Fov change and to make sure camera doesn't go where it shouldn't
 	var target_fov = fov + clamp(velocity.length(), 0.5, speed)
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
@@ -736,10 +734,6 @@ func _physics_process(delta: float) -> void:
 				secondary.active_visual = null
 				secondary.node.visible = true
 				grapple_cd_timer.start(secondary.cooldown)
-	
-	if not _snap_up_stairs_check(delta):
-		move_and_slide() #Quite literally makes you move
-		_snap_down_to_stairs_check()
 	
 	_slide_camera_smooth_back_to_origin(delta)
 	

@@ -28,7 +28,12 @@ func _ready() -> void:
 	health_comp.connect("died", Callable(self, "_on_death"))
 
 func _physics_process(delta: float) -> void: 
+	velocity.y -= gravity * delta 
 	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
+	
+	if not _snap_up_stairs_check(delta):
+		move_and_slide() #Quite literally makes you move
+		_snap_down_to_stairs_check()
 
 func _on_death() -> void:
 	pass
