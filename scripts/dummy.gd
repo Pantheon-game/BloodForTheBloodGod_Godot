@@ -18,6 +18,8 @@ var walk_speed := 8.0
 #attacking
 var atk_anim_start = 0.2
 var damage_start = 0.4
+var target_distance = 1.5
+var can_move = true
 signal atk
 var attacking := false:
 	set(value):
@@ -31,6 +33,9 @@ var parry_anim = "parried"
 
 func _ready() -> void:
 	super._ready()
+	
+	nav_agent.target_desired_distance = target_distance
+	
 	parry_base_anim = anim_play.get_animation("woman-parried/ArmatureAction")
 	global_script.emit_signal("enemy_spawned", self)
 	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
@@ -40,35 +45,42 @@ func _physics_process(delta: float) -> void:
 	var horizontal_vel = Vector3(velocity.x, 0, velocity.z)
 
 	# If the enemy is moving much faster than walk_speed, they are being flung!
-	if horizontal_vel.length() > walk_speed * 1.5:
-		# Apply friction to slow them down
-		horizontal_vel = horizontal_vel.lerp(Vector3.ZERO, delta * 3.0)
-		velocity.x = horizontal_vel.x
-		velocity.z = horizontal_vel.z
-	else:
-		# Normal Pathfinding
-		if !attack and global_script.player:
-			nav_agent.set_target_position(global_script.player.global_position)
-			var next_pos = nav_agent.get_next_path_position()
-			var move_dir = (next_pos - global_position).normalized()
-			
-			# Smoothly transition to walking speed instead of overriding instantly
-			horizontal_vel = horizontal_vel.lerp(move_dir * walk_speed, delta * 10.0)
+	if can_move:
+		if horizontal_vel.length() > walk_speed * 1.5:
+			# Apply friction to slow them down
+			horizontal_vel = horizontal_vel.lerp(Vector3.ZERO, delta * 3.0)
 			velocity.x = horizontal_vel.x
 			velocity.z = horizontal_vel.z
-			
-			# Looking
-			look_at(Vector3(global_script.player.global_position.x, global_position.y, global_script.player.global_position.z))
-
+		else:
+			# Normal Pathfinding
+			if !attack and global_script.player:
+				nav_agent.set_target_position(global_script.player.global_position)
+				var next_pos = nav_agent.get_next_path_position()
+				var move_dir = (next_pos - global_position).normalized()
+				
+				var path = nav_agent.get_current_navigation_path()
+				var path_dist = 0.0
+				
+				for i in range(path.size() - 1):
+					path_dist += path[i].distance_to(path[i + 1])
+				
+				print("Nav dist: " + str(path_dist))
+				print("Straight dist: " + str(global_position.distance_to(global_script.player.global_position)))
+				
+				# Smoothly transition to walking speed instead of overriding instantly
+				horizontal_vel = horizontal_vel.lerp(move_dir * walk_speed, delta * 10.0)
+				velocity.x = horizontal_vel.x
+				velocity.z = horizontal_vel.z
+				
+				# Looking
+				look_at(Vector3(nav_agent.get_next_path_position().x, global_position.y, nav_agent.get_next_path_position().z))
+	else:
+		velocity = Vector3(0, 0, 0)
 	super._physics_process(delta)
-	
-	if global_script.player:
-		if global_position.distance_to(global_script.player.global_position) <= 1.5 and !attack: #check if close enough to attack
-			_attack()
 	
 func _attack() -> void:
 	attack = true
-	velocity = Vector3(0, 0, 0)
+	can_move = false
 	attack_timer.start(atk_anim_start)
 	damage_start_timer.start(damage_start)
 
@@ -85,6 +97,7 @@ func _on_death() -> void:
 func _on_atk_end_timeout() -> void:
 	attack = false
 	attacking = false
+	can_move = true
 
 func _on_attack_timeout() -> void:
 	attacking = true
@@ -93,7 +106,7 @@ func _on_attack_timeout() -> void:
 	damage_end_timer.start(anim_play.get_animation("attack").length * 0.6)
 
 func _on_damage_end_timeout() -> void:
-	weapon.col_box.disabled = true
+	weapon.col_box.set_deferred("disabled", true)
 
 func _on_parry_over_timeout() -> void:
 	parried = false
@@ -102,3 +115,7 @@ func _on_parry_over_timeout() -> void:
 
 func _on_damage_start_timeout() -> void:
 	weapon.col_box.disabled = false
+
+func _on_navigation_agent_3d_target_reached() -> void:
+	if global_script.player and !attack:
+		_attack()

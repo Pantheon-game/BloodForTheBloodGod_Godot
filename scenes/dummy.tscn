@@ -3276,6 +3276,7 @@ stream = ExtResource("6_v72lb")
 max_distance = 5.0
 bus = &"Sound"
 
+[connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
 [connection signal="timeout" from="Timers/attack" to="." method="_on_attack_timeout"]
 [connection signal="timeout" from="Timers/attack/atk_end" to="." method="_on_atk_end_timeout"]
 [connection signal="timeout" from="Timers/attack/damage_end" to="." method="_on_damage_end_timeout"]

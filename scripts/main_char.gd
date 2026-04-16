@@ -587,6 +587,7 @@ var current_secondary: String:
 var last_secondary : String
 
 #Slam 
+var slam_dir = Vector3.DOWN #Just to set the variable, also nice if setting the dir doesn't work
 var slamming = false
 var slam_recovering = false
 var slam_speed = 96.0
@@ -630,15 +631,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	#print_primary_animation_state()
-	if slamming and is_on_floor(): #Touch floor = slam finishes
-		slamming = false
-		slam_recovering = true
-		slam_recover_timer.start(0.5);
-		velocity = Vector3.ZERO
-		slam_finish()
+	if slamming: #Touch floor = slam finishes
+		if is_on_floor():
+			slamming = false
+			slam_recovering = true
+			slam_recover_timer.start(0.5);
+			velocity = Vector3.ZERO
+			slam_finish()
+		else:
+			move_and_slide()
 		
 	if movement_enabled:
-		
 		# Jump 
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_pow
@@ -913,7 +916,6 @@ func set_secondary_anim_speed() -> void:
 func add_wendigo_meter(action : Dictionary) -> void:
 	var action_name = action.keys()[0]
 	var found = false
-	print(action_name)
 	
 	for item in last_action:
 		if item.has(action_name):
@@ -988,8 +990,6 @@ func slam() -> void:
 	camera_can_move = false
 	slamming = true
 	weapon.node.col_box.disabled = false
-	
-	var slam_dir = Vector3.DOWN #Just to set the variable, also nice if setting the dir doesn't work
 	
 	if ray.is_colliding():
 		var target_point = ray.get_collision_point()

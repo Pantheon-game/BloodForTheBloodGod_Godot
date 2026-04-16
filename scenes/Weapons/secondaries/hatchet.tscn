@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://bvptrx3egttjx" path="res://scripts/Weapons/secondaries/hatchet.gd" id="1_udnkw"]
 [ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_udnkw"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_udnkw"]
-size = Vector3(6.132324, 65.93515, 27.371338)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_udnkw"]
+radius = 25.204102
+height = 84.57919
 
 [node name="hatchet" type="Node3D" unique_id=1141184959 node_paths=PackedStringArray("col_box", "damage_node")]
 script = ExtResource("1_udnkw")
@@ -21,6 +22,6 @@ damage = 100.0
 weapon = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hatchet-model/weapon-damage" unique_id=1755757471]
-transform = Transform3D(1.0000072, -5.225047e-09, -1.648441e-07, 1.7888851e-08, 1.0000162, 3.236346e-07, 1.4994293e-07, -2.658926e-07, 1.0000176, -0.76636297, 14.43086, 7.5171084)
-shape = SubResource("BoxShape3D_udnkw")
+transform = Transform3D(1, 1.4349082e-08, 8.195639e-08, -1.4349098e-08, 1, 1.9698064e-07, -8.195639e-08, -1.9698064e-07, 1, -0.7663635, 12.563521, 7.517086)
+shape = SubResource("CapsuleShape3D_udnkw")
 disabled = true
