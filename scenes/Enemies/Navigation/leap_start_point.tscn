@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1eaj6r3od1u5"]
+
+[ext_resource type="Script" uid="uid://boe7f4l3rg320" path="res://scripts/Enemies/Navigation/leap_start_point.gd" id="1_u3iwl"]
+
+[node name="Leap-Start-Point" type="Node3D" unique_id=308938016]
+script = ExtResource("1_u3iwl")

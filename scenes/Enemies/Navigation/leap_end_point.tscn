@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://livde66rpr4r"]
+
+[ext_resource type="Script" uid="uid://cm8hd3bootek4" path="res://scripts/Enemies/Navigation/leap_end_point.gd" id="1_hue7j"]
+
+[node name="Leap_end_point" type="Node3D" unique_id=449480722]
+script = ExtResource("1_hue7j")

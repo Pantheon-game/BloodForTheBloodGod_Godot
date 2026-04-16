@@ -11,7 +11,7 @@ class_name Entity
 @export var stair_ray_down : RayCast3D
 @export var stair_ray_front : RayCast3D
 
-const gravity := 20.0
+var gravity := 20.0
 
 #Stairs
 const MAX_STEP_HEIGHT = 0.5

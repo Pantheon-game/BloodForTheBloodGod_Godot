@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dc1uo7vdux2y0" path="res://scenes/Char/main_char.tscn" id="1_2venv"]
 [ext_resource type="PackedScene" uid="uid://cn5r76ycvqseg" path="res://scenes/dummy.tscn" id="2_sj2c2"]
 [ext_resource type="PackedScene" uid="uid://d3hy57xke2aec" path="res://assets/Scenery/Temp level 2/Temp_level_v2.glb" id="3_ok3lu"]
+[ext_resource type="PackedScene" uid="uid://c1eaj6r3od1u5" path="res://scenes/Enemies/Navigation/leap_start_point.tscn" id="4_2t416"]
+[ext_resource type="PackedScene" uid="uid://livde66rpr4r" path="res://scenes/Enemies/Navigation/leap_end_point.tscn" id="5_wa5q0"]
 
 [sub_resource type="Environment" id="Environment_2venv"]
 background_mode = 1
@@ -41,3 +43,53 @@ transform = Transform3D(1, 0, -4.656613e-10, 0, 1, 0, 4.656613e-10, 0, 1, 0, 0, 
 navigation_mesh = SubResource("NavigationMesh_sj2c2")
 
 [node name="Temp_level_v2" parent="." unique_id=730204160 groups=["environment", "nav-group"] instance=ExtResource("3_ok3lu")]
+
+[node name="Leap points" type="Node" parent="." unique_id=17773893]
+
+[node name="Leap-Start-Point" parent="Leap points" unique_id=308938016 node_paths=PackedStringArray("leap_end") groups=["Leap_Start"] instance=ExtResource("4_2t416")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.432184, 8.693164, -22.451881)
+leap_end = NodePath("../Leap_end_point")
+
+[node name="Leap_end_point" parent="Leap points" unique_id=449480722 node_paths=PackedStringArray("leap_start") groups=["Leap_End"] instance=ExtResource("5_wa5q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.547031, 15.722505, -37.555885)
+leap_start = NodePath("../Leap-Start-Point")
+
+[node name="Leap-Start-Point2" parent="Leap points" unique_id=1751845200 node_paths=PackedStringArray("leap_end") groups=["Leap_Start"] instance=ExtResource("4_2t416")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.21797, 6.2749863, -16.814354)
+leap_end = NodePath("../Leap_end_point2")
+
+[node name="Leap_end_point2" parent="Leap points" unique_id=553977015 node_paths=PackedStringArray("leap_start") groups=["Leap_End"] instance=ExtResource("5_wa5q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.885834, 15.722505, -37.555885)
+leap_start = NodePath("../Leap-Start-Point2")
+
+[node name="Leap-Start-Point3" parent="Leap points" unique_id=2000487472 node_paths=PackedStringArray("leap_end") groups=["Leap_Start"] instance=ExtResource("4_2t416")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 15.722504, -55.99237)
+leap_end = NodePath("../Leap_end_point3")
+
+[node name="Leap_end_point3" parent="Leap points" unique_id=291538604 node_paths=PackedStringArray("leap_start") groups=["Leap_End"] instance=ExtResource("5_wa5q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.64644, 24.263649, -63.587128)
+leap_start = NodePath("../Leap-Start-Point3")
+
+[node name="Leap-Start-Point4" parent="Leap points" unique_id=1772472134 node_paths=PackedStringArray("leap_end") groups=["Leap_Start"] instance=ExtResource("4_2t416")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.076904, 15.722504, -68.28143)
+leap_end = NodePath("../Leap_end_point4")
+
+[node name="Leap_end_point4" parent="Leap points" unique_id=1986488591 node_paths=PackedStringArray("leap_start") groups=["Leap_End"] instance=ExtResource("5_wa5q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.379631, 24.263649, -67.40087)
+leap_start = NodePath("../Leap-Start-Point4")
+
+[node name="Leap-Start-Point5" parent="Leap points" unique_id=377015242 node_paths=PackedStringArray("leap_end") groups=["Leap_Start"] instance=ExtResource("4_2t416")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.58113, 15.722504, -78.37515)
+leap_end = NodePath("../Leap_end_point5")
+
+[node name="Leap_end_point5" parent="Leap points" unique_id=231543591 node_paths=PackedStringArray("leap_start") groups=["Leap_End"] instance=ExtResource("5_wa5q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.735706, 24.263649, -72.286026)
+leap_start = NodePath("../Leap-Start-Point5")
+
+[node name="Leap-Start-Point6" parent="Leap points" unique_id=1450534777 node_paths=PackedStringArray("leap_end") groups=["Leap_Start"] instance=ExtResource("4_2t416")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.113155, 19.741749, -67.40069)
+leap_end = NodePath("../Leap_end_point6")
+
+[node name="Leap_end_point6" parent="Leap points" unique_id=687136710 node_paths=PackedStringArray("leap_start") groups=["Leap_End"] instance=ExtResource("5_wa5q0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.777092, 24.263649, -67.42772)
+leap_start = NodePath("../Leap-Start-Point6")
