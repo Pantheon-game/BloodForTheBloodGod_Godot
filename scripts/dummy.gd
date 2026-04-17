@@ -19,9 +19,10 @@ extends Entity
 var walk_speed := 8.0
 #Jumping
 const leap_delay := 0.2
+var leap_cancel = false
 var leaping := false # Changed to false by default
-var leap_duration := 0.6 # How long the jump takes
-var leap_height := 2.0 # How high the jump arc is
+var leap_duration := 1.3 # How long the jump takes
+var leap_height := 6.0 # How high the jump arc is
 var leap_start_pos := Vector3.ZERO
 var leap_end_pos := Vector3.ZERO
 
@@ -53,11 +54,15 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if leaping:
-		super._physics_process(delta)
-		return
+		if is_on_floor() and leap_cancel:
+			leap_cancel = false
+			leaping = false
+		else:
+			super._physics_process(delta)
+			return
 	
 	var horizontal_vel = Vector3(velocity.x, 0, velocity.z)
-
+	
 	# If the enemy is moving much faster than walk_speed, they are being flung!
 	if can_move:
 		if horizontal_vel.length() > walk_speed * 1.5:
@@ -113,7 +118,23 @@ func _on_death() -> void:
 	queue_free()
 
 func jump(start_pos: Vector3, end_pos: Vector3) -> void:
-	pass
+	print("Enemy jumped")
+	# 2. Calculate the displacement (difference between end and start)
+	var displacement = end_pos - start_pos
+	
+	# 3. Calculate exactly how much velocity is needed
+	# Horizontal velocity is simply Distance / Time
+	var velocity_xz = Vector3(displacement.x, 0, displacement.z) / leap_duration
+	
+	# Vertical velocity needs to account for gravity pulling it down over time
+	# Formula: V_y = (Distance_Y / Time) + (0.5 * Gravity * Time)
+	var velocity_y = (displacement.y / leap_duration) + (0.5 * gravity * leap_duration)
+	
+	# 4. Apply the calculated velocity directly to the enemy
+	velocity = Vector3(velocity_xz.x, velocity_y, velocity_xz.z)
+	
+	# 5. Start the timer for the exact duration of the leap
+	leap_end_timer.start(leap_duration)
 
 func _on_atk_end_timeout() -> void:
 	attack = false
@@ -144,7 +165,6 @@ func _on_navigation_agent_3d_target_reached() -> void:
 func _on_navigation_agent_3d_link_reached(details: Dictionary) -> void:
 	if leaping:
 		return
-		
 	# 1. Stop normal movement
 	leaping = true
 	
@@ -165,5 +185,8 @@ func _on_leap_delay_timeout() -> void:
 	jump(leap_start_pos, leap_end_pos)
 
 func _on_leap_land_timeout() -> void:
-	leaping = false
-	velocity = Vector3.ZERO
+	if is_on_floor():
+		leaping = false
+		velocity = Vector3.ZERO
+	else:
+		leap_cancel = true

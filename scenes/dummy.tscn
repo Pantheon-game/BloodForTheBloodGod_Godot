@@ -3273,8 +3273,10 @@ one_shot = true
 one_shot = true
 
 [node name="leap_delay" type="Timer" parent="Timers" unique_id=234602775]
+one_shot = true
 
 [node name="leap_land" type="Timer" parent="Timers/leap_delay" unique_id=1967071770]
+one_shot = true
 
 [node name="Sound" type="Node3D" parent="." unique_id=1791421002]
 
