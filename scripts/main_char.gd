@@ -55,6 +55,7 @@ extends Entity
 @export var death_screen : Control
 
 @export_group("Other")
+@export var camera : Camera3D
 @export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
 @export var floor_ray : RayCast3D
@@ -72,7 +73,7 @@ var jump_pow := 8.0
 
 #Camera
 var camera_can_move = true
-var sens := 0.005
+var sens := 0.002
 const cam_clamp_down := -65
 const cam_clamp_up := 90
 var fov := 100
@@ -640,7 +641,7 @@ func _physics_process(delta: float) -> void:
 			slam_finish()
 		else:
 			move_and_slide()
-		
+	
 	if movement_enabled:
 		# Jump 
 		if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -668,12 +669,7 @@ func _physics_process(delta: float) -> void:
 		
 		if not dashing:
 			if is_on_floor():
-				if current_h_vel.length() > speed:
-					# Friction: Bleed off momentum using your new variable
-					current_h_vel = current_h_vel.lerp(target_h_vel, delta * ground_momentum_friction) 
-				else:
-					# Normal snappy ground movement
-					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 15.0)
+					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 15)
 			else:
 				if current_h_vel.length() > speed:
 					# Air Drag: Bleed off momentum using your new variable
@@ -684,7 +680,7 @@ func _physics_process(delta: float) -> void:
 					
 			velocity.x = current_h_vel.x
 			velocity.z = current_h_vel.z
-				
+		
 		if Input.is_action_just_pressed("dash") and can_dash: #dashing
 			velocity.x = move_dir.x * dash_speed
 			velocity.z = move_dir.z * dash_speed
@@ -693,14 +689,11 @@ func _physics_process(delta: float) -> void:
 			dash_timer.start(0.1)
 			dash_cooldown_time.start(dash_cooldown)
 			can_dash = false
-			
+		
 		super._physics_process(delta)
-			
-	#Fov change and to make sure camera doesn't go where it shouldn't
-	var target_fov = fov + clamp(velocity.length(), 0.5, speed)
-	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	
 		# Grapple hook
+	
 	if current_secondary == "grapple":
 		# Check max distance (69 meters)
 		if secondary.grappling and is_instance_valid(secondary.active_physical):
@@ -738,14 +731,13 @@ func _physics_process(delta: float) -> void:
 				secondary.node.visible = true
 				grapple_cd_timer.start(secondary.cooldown)
 	
-	_slide_camera_smooth_back_to_origin(delta)
-	
 	if current_state == "wendigo":
 		wendigo_bar -= delta * wendigo_decay_rate
 		if wendigo_bar <= 0:
 			swap_wendigo()
 
 func _process(_delta: float) -> void:
+	#_slide_camera_smooth_back_to_origin(delta)
 	# Update visual rope position every render frame to prevent visual lagging
 	if current_secondary == "grapple":
 		if is_instance_valid(secondary.rope_node) and is_instance_valid(secondary.active_visual):
@@ -778,7 +770,7 @@ func _process(_delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	#camera input
 	if event is InputEventMouseMotion and camera_can_move: 
-		rotation.y = (rotation.y - event.relative.x * sens) 
+		rotation.y = (rotation.y - event.relative.x * sens)
 		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 	

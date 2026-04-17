@@ -37,6 +37,5 @@ func _on_body_entered(body: Node3D) -> void:
 			health_comp.health = health_comp.health - damage
 			weapon.on_atk()
 
-
 func _on_atk() -> void:
 	hit_list.clear()

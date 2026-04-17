@@ -2806,7 +2806,7 @@ states/woman_stand_Armature|mixamo_com|Layer0/position = Vector2(897, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_w4gkx"), "idle", "walking", SubResource("AnimationNodeStateMachineTransition_fva3d"), "walking", "idle", SubResource("AnimationNodeStateMachineTransition_v72lb"), "walking", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_ynn4s"), "woman_stand_Armature|mixamo_com|Layer0", "walking", SubResource("AnimationNodeStateMachineTransition_51r4y"), "woman_stand_Armature|mixamo_com|Layer0", "attack", SubResource("AnimationNodeStateMachineTransition_p3fdn"), "attack", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_vk0ha"), "attack", "parried", SubResource("AnimationNodeStateMachineTransition_otm3d"), "parried", "idle", SubResource("AnimationNodeStateMachineTransition_xdkte")]
 graph_offset = Vector2(56, 7)
 
-[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "ray_cast", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer", "health_comp", "stair_ray_down", "stair_ray_front") groups=["enemy"]]
+[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer", "health_comp", "stair_ray_down", "stair_ray_front") groups=["enemy"]]
 script = ExtResource("1_k5f3b")
 nav_agent = NodePath("NavigationAgent3D")
 anim_play = NodePath("woman/AnimationPlayer")
@@ -2815,7 +2815,6 @@ weapon = NodePath("woman/Armature/Skeleton3D/BoneAttachment3D/Weapons/Sword")
 sounds = {
 "swing": NodePath("Sound/swing")
 }
-ray_cast = NodePath("RayCast3D")
 attack_timer = NodePath("Timers/attack")
 attack_end_timer = NodePath("Timers/attack/atk_end")
 damage_end_timer = NodePath("Timers/attack/damage_end")
@@ -2843,6 +2842,7 @@ shape = SubResource("CapsuleShape3D_w33u5")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=689358206]
 path_height_offset = 0.25
+avoidance_enabled = true
 
 [node name="woman" type="Node3D" parent="." unique_id=555060395]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -3277,11 +3277,8 @@ stream = ExtResource("6_v72lb")
 max_distance = 5.0
 bus = &"Sound"
 
-[node name="RayCast3D" type="RayCast3D" parent="." unique_id=86988607]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.599031, 0)
-target_position = Vector3(0, -300, 0)
-
 [connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
 [connection signal="timeout" from="Timers/attack" to="." method="_on_attack_timeout"]
 [connection signal="timeout" from="Timers/attack/atk_end" to="." method="_on_atk_end_timeout"]
 [connection signal="timeout" from="Timers/attack/damage_end" to="." method="_on_damage_end_timeout"]

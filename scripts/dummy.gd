@@ -59,13 +59,10 @@ func _physics_process(delta: float) -> void:
 				var move_dir = (next_pos - global_position).normalized()
 				
 				var path = nav_agent.get_current_navigation_path()
-				var path_dist = 0.0
+				var _path_dist = 0.0
 				
 				for i in range(path.size() - 1):
-					path_dist += path[i].distance_to(path[i + 1])
-				
-				print("Nav dist: " + str(path_dist))
-				print("Straight dist: " + str(global_position.distance_to(global_script.player.global_position)))
+					_path_dist += path[i].distance_to(path[i + 1])
 				
 				# Smoothly transition to walking speed instead of overriding instantly
 				horizontal_vel = horizontal_vel.lerp(move_dir * walk_speed, delta * 10.0)
@@ -73,7 +70,13 @@ func _physics_process(delta: float) -> void:
 				velocity.z = horizontal_vel.z
 				
 				# Looking
-				look_at(Vector3(nav_agent.get_next_path_position().x, global_position.y, nav_agent.get_next_path_position().z))
+				var target_pos = nav_agent.get_next_path_position()
+				# Flatten the target to your current height as you were already doing
+				var look_target = Vector3(target_pos.x, global_position.y, target_pos.z)
+				
+				# Only look if the target isn't on top of us
+				if global_position.distance_to(look_target) > 0.1:
+					look_at(look_target)
 	else:
 		velocity = Vector3(0, 0, 0)
 	super._physics_process(delta)
@@ -114,7 +117,7 @@ func _on_parry_over_timeout() -> void:
 	attacking = false
 
 func _on_damage_start_timeout() -> void:
-	weapon.col_box.disabled = false
+	weapon.col_box.set_deferred("disabled", false)
 
 func _on_navigation_agent_3d_target_reached() -> void:
 	if global_script.player and !attack:

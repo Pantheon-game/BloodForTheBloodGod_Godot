@@ -22,6 +22,6 @@ damage = 100.0
 weapon = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hatchet-model/weapon-damage" unique_id=1755757471]
-transform = Transform3D(1, 1.4349082e-08, 8.195639e-08, -1.4349098e-08, 1, 1.9698064e-07, -8.195639e-08, -1.9698064e-07, 1, -0.7663635, 12.563521, 7.517086)
+transform = Transform3D(1, 2.2484503e-08, 1.2968667e-07, -2.2484528e-08, 1, 1.960475e-07, -1.2968667e-07, -1.960475e-07, 1, -0.7663635, 12.563519, 7.517085)
 shape = SubResource("CapsuleShape3D_udnkw")
 disabled = true

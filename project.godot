@@ -150,6 +150,6 @@ wendigo={
 [physics]
 
 3d/run_on_separate_thread=true
-common/physics_jitter_fix=2.0
+common/physics_jitter_fix=10.0
 3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true

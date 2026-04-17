@@ -7,7 +7,7 @@ extends Node3D
 
 @export var thrown = false
 @export var spin_speed := 20.0 # radians per second
-var gravity = 0.69
+var gravity = 0.5
 var speed := 40.0
 
 var direction: Vector3 = Vector3.ZERO
@@ -22,6 +22,6 @@ func _physics_process(delta: float) -> void:
 		direction.y -= gravity * delta
 
 func on_atk() -> void:
-	queue_free()
 	if visual_node:
 		visual_node.queue_free()
+	queue_free()
