@@ -2806,7 +2806,7 @@ states/woman_stand_Armature|mixamo_com|Layer0/position = Vector2(897, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_w4gkx"), "idle", "walking", SubResource("AnimationNodeStateMachineTransition_fva3d"), "walking", "idle", SubResource("AnimationNodeStateMachineTransition_v72lb"), "walking", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_ynn4s"), "woman_stand_Armature|mixamo_com|Layer0", "walking", SubResource("AnimationNodeStateMachineTransition_51r4y"), "woman_stand_Armature|mixamo_com|Layer0", "attack", SubResource("AnimationNodeStateMachineTransition_p3fdn"), "attack", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_vk0ha"), "attack", "parried", SubResource("AnimationNodeStateMachineTransition_otm3d"), "parried", "idle", SubResource("AnimationNodeStateMachineTransition_xdkte")]
 graph_offset = Vector2(56, 7)
 
-[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer", "health_comp", "stair_ray_down", "stair_ray_front") groups=["enemy"]]
+[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer", "leap_delay_timer", "leap_end_timer", "health_comp", "stair_ray_down", "stair_ray_front") groups=["enemy"]]
 script = ExtResource("1_k5f3b")
 nav_agent = NodePath("NavigationAgent3D")
 anim_play = NodePath("woman/AnimationPlayer")
@@ -2820,6 +2820,8 @@ attack_end_timer = NodePath("Timers/attack/atk_end")
 damage_end_timer = NodePath("Timers/attack/damage_end")
 parry_over_timer = NodePath("Timers/parry_over")
 damage_start_timer = NodePath("Timers/attack/damage_start")
+leap_delay_timer = NodePath("Timers/leap_delay")
+leap_end_timer = NodePath("Timers/leap_delay/leap_land")
 weight = 4
 health_comp = NodePath("health_comp")
 stair_ray_down = NodePath("Stair rays/Stair ray down")
@@ -3270,6 +3272,10 @@ one_shot = true
 [node name="parry_over" type="Timer" parent="Timers" unique_id=1898392001]
 one_shot = true
 
+[node name="leap_delay" type="Timer" parent="Timers" unique_id=234602775]
+
+[node name="leap_land" type="Timer" parent="Timers/leap_delay" unique_id=1967071770]
+
 [node name="Sound" type="Node3D" parent="." unique_id=1791421002]
 
 [node name="swing" type="AudioStreamPlayer3D" parent="Sound" unique_id=573732938]
@@ -3277,6 +3283,7 @@ stream = ExtResource("6_v72lb")
 max_distance = 5.0
 bus = &"Sound"
 
+[connection signal="link_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_link_reached"]
 [connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
 [connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
 [connection signal="timeout" from="Timers/attack" to="." method="_on_attack_timeout"]
@@ -3284,3 +3291,5 @@ bus = &"Sound"
 [connection signal="timeout" from="Timers/attack/damage_end" to="." method="_on_damage_end_timeout"]
 [connection signal="timeout" from="Timers/attack/damage_start" to="." method="_on_damage_start_timeout"]
 [connection signal="timeout" from="Timers/parry_over" to="." method="_on_parry_over_timeout"]
+[connection signal="timeout" from="Timers/leap_delay" to="." method="_on_leap_delay_timeout"]
+[connection signal="timeout" from="Timers/leap_delay/leap_land" to="." method="_on_leap_land_timeout"]

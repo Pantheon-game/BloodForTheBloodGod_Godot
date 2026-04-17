@@ -6,14 +6,24 @@ extends Entity
 @export var weapon : Node3D
 @export var sounds : Dictionary[String, AudioStreamPlayer3D]
 #Timers
+@export_group("Timers")
 @export var attack_timer : Timer
 @export var attack_end_timer : Timer
 @export var damage_end_timer : Timer
 @export var parry_over_timer : Timer
 @export var damage_start_timer : Timer
+@export var leap_delay_timer : Timer
+@export var leap_end_timer : Timer
 
 #movement
 var walk_speed := 8.0
+#Jumping
+const leap_delay := 0.2
+var leaping := false # Changed to false by default
+var leap_duration := 0.6 # How long the jump takes
+var leap_height := 2.0 # How high the jump arc is
+var leap_start_pos := Vector3.ZERO
+var leap_end_pos := Vector3.ZERO
 
 #attacking
 var atk_anim_start = 0.2
@@ -42,6 +52,10 @@ func _ready() -> void:
 	anim_tree.set("parameters/" + parry_anim + "/TimeScale/scale", parry_base_anim.length / parry_time)
 
 func _physics_process(delta: float) -> void:
+	if leaping:
+		super._physics_process(delta)
+		return
+	
 	var horizontal_vel = Vector3(velocity.x, 0, velocity.z)
 
 	# If the enemy is moving much faster than walk_speed, they are being flung!
@@ -79,6 +93,7 @@ func _physics_process(delta: float) -> void:
 					look_at(look_target)
 	else:
 		velocity = Vector3(0, 0, 0)
+	
 	super._physics_process(delta)
 	
 func _attack() -> void:
@@ -96,6 +111,9 @@ func _on_parried() -> void:
 
 func _on_death() -> void:
 	queue_free()
+
+func jump(start_pos: Vector3, end_pos: Vector3) -> void:
+	pass
 
 func _on_atk_end_timeout() -> void:
 	attack = false
@@ -122,3 +140,30 @@ func _on_damage_start_timeout() -> void:
 func _on_navigation_agent_3d_target_reached() -> void:
 	if global_script.player and !attack:
 		_attack()
+
+func _on_navigation_agent_3d_link_reached(details: Dictionary) -> void:
+	if leaping:
+		return
+		
+	# 1. Stop normal movement
+	leaping = true
+	
+	# 2. Store the start and end positions for the leap
+	leap_start_pos = details["link_entry_position"]
+	leap_end_pos = details["link_exit_position"]
+	
+	# Optional: Look at the jump destination immediately
+	var look_target = Vector3(leap_end_pos.x, global_position.y, leap_end_pos.z)
+	if global_position.distance_to(look_target) > 0.1:
+		look_at(look_target)
+	
+	# 3. Start the delay timer
+	leap_delay_timer.start(leap_delay)
+
+func _on_leap_delay_timeout() -> void:
+	# Trigger the actual jump once the delay finishes
+	jump(leap_start_pos, leap_end_pos)
+
+func _on_leap_land_timeout() -> void:
+	leaping = false
+	velocity = Vector3.ZERO
