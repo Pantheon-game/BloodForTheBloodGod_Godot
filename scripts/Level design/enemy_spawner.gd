@@ -1,26 +1,41 @@
 extends Node3D
 
 @export var waves : Array[Wave]
+@export var col_box : CollisionShape3D
 
-var max_waves
-var current_wave = 0
-var next_wave = 0
+#Wave logic
+var max_waves = 0
+var current_wave = -1
+
+#
+var min_enemy_count = 2
+var enemy_count = 0
 
 func _ready() -> void:
-	max_waves = waves.size()
-	var wave  := waves[0]
+	
+	
+	max_waves = waves.size() - 1
+	for a in range(waves.size()):
+		for i in range(waves[a].enemies.size()):
+			waves[a].enemies[i].connect("enemy_died", Callable(self, "_on_enemy_death"))
+			waves[a].enemies[i].visible = false
+			waves[a].enemies[i].process_mode = Node.PROCESS_MODE_DISABLED
+
+func spawn_wave() -> void:
+	current_wave += 1
+	var wave  = waves[current_wave]
 	for i in range(wave.enemies.size()):
-		wave.enemies[i].visible = false
-		wave.enemies[i].process_mode = Node.PROCESS_MODE_DISABLED
+		enemy_count += 1
+		wave.enemies[i].visible = true
+		wave.enemies[i].process_mode = Node.PROCESS_MODE_PAUSABLE
+		await get_tree().create_timer(0.1).timeout
+
+func _on_enemy_death() -> void:
+	enemy_count -= 1
+	if enemy_count < min_enemy_count and max_waves > current_wave:
+		spawn_wave()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	if next_wave >= max_waves:
-		return
-	
 	if body.is_in_group("player"):
-		var wave  = waves[next_wave]
-		for i in range(wave.enemies.size()):
-			wave.enemies[i].visible = true
-			wave.enemies[i].process_mode = Node.PROCESS_MODE_PAUSABLE
-			current_wave = next_wave
-			next_wave += 1
+		spawn_wave()
+		col_box.disabled = true

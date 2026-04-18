@@ -12,9 +12,12 @@ extends Entity
 @export var damage_end_timer : Timer
 @export var parry_over_timer : Timer
 @export var damage_start_timer : Timer
+@export var re_target_timer : Timer
 @export var leap_delay_timer : Timer
 @export var leap_end_timer : Timer
 @export var leap_land_delay_timer : Timer
+
+signal enemy_died()
 
 #movement
 var walk_speed := 8.0
@@ -81,15 +84,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			# Normal Pathfinding
 			if !attack and global_script.player:
-				nav_agent.set_target_position(global_script.player.global_position)
 				var next_pos = nav_agent.get_next_path_position()
 				var move_dir = (next_pos - global_position).normalized()
-				
-				var path = nav_agent.get_current_navigation_path()
-				var _path_dist = 0.0
-				
-				for i in range(path.size() - 1):
-					_path_dist += path[i].distance_to(path[i + 1])
 				
 				# Smoothly transition to walking speed instead of overriding instantly
 				horizontal_vel = horizontal_vel.lerp(move_dir * walk_speed, delta * 10.0)
@@ -123,6 +119,10 @@ func _on_parried() -> void:
 	parry_over_timer.start(parry_time)
 
 func _on_death() -> void:
+	emit_signal("enemy_died")
+	
+	for child in get_children():
+		remove_child(child)
 	queue_free()
 
 func jump(start_pos: Vector3, end_pos: Vector3) -> void:
@@ -192,3 +192,6 @@ func _on_leap_land_timeout() -> void:
 func _on_leap_landing_anim_timeout() -> void:
 	leaping = false
 	leap_landing = false
+
+func _on_retarget_timeout() -> void:
+	nav_agent.set_target_position(global_script.player.global_position)

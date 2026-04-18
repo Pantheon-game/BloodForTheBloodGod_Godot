@@ -29,30 +29,6 @@ environment = SubResource("Environment_2venv")
 transform = Transform3D(0.99998355, 0.0020477974, 0.0053613614, -0.0020477972, -0.7453713, 0.6666465, 0.0053613614, -0.6666465, -0.74535483, 22.618118, 65.09778, -60.897392)
 light_energy = 2.0
 
-[node name="dummy" parent="." unique_id=511974085 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.72077, 24.266157, -64.87916)
-sounds = {
-"swing": NodePath("Sound/swing")
-}
-
-[node name="dummy2" parent="." unique_id=1641342381 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.550846, 24.266157, -64.89399)
-sounds = {
-"swing": NodePath("../dummy/Sound/swing")
-}
-
-[node name="dummy3" parent="." unique_id=915425967 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.497112, 15.725012, -46.937008)
-sounds = {
-"swing": NodePath("../dummy/Sound/swing")
-}
-
-[node name="dummy4" parent="." unique_id=1881502400 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.365957, 15.725012, -46.878242)
-sounds = {
-"swing": NodePath("../dummy/Sound/swing")
-}
-
 [node name="Player" parent="." unique_id=282817453 instance=ExtResource("1_2venv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.58275, 19.565573, -4.294525)
 
@@ -105,9 +81,178 @@ end_position = Vector3(-0.5332222, -6.957408, 4.838032)
 
 [node name="Enemy-spawner" parent="." unique_id=465548994 node_paths=PackedStringArray("waves") instance=ExtResource("4_2t416")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.545609, 22.69627, -63.021736)
-waves = [NodePath("Wave1")]
+waves = [NodePath("Wave1"), NodePath("Wave2")]
 
-[node name="Wave1" parent="Enemy-spawner" unique_id=2101355734 node_paths=PackedStringArray("enemies") instance=ExtResource("5_wa5q0")]
-enemies = [NodePath("../../dummy"), NodePath("../../dummy2"), NodePath("../../dummy3"), NodePath("../../dummy4")]
+[node name="Wave1" parent="Enemy-spawner" unique_id=2101355734 instance=ExtResource("5_wa5q0")]
+
+[node name="dummy" parent="Enemy-spawner/Wave1" unique_id=511974085 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -34.919903, 24.266157, -64.7722)
+sounds = {
+"swing": NodePath("Sound/swing")
+}
+
+[node name="dummy2" parent="Enemy-spawner/Wave1" unique_id=746362703 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -39.75, 24.266157, -64.772194)
+sounds = {
+"swing": NodePath("../dummy/Sound/swing")
+}
+
+[node name="dummy3" parent="Enemy-spawner/Wave1" unique_id=915425967 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -39.641106, 15.725012, -46.81546)
+sounds = {
+"swing": NodePath("../dummy/Sound/swing")
+}
+
+[node name="dummy4" parent="Enemy-spawner/Wave1" unique_id=1881502400 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -20.509861, 15.725012, -46.81546)
+sounds = {
+"swing": NodePath("../dummy/Sound/swing")
+}
+
+[node name="Wave2" parent="Enemy-spawner" unique_id=1492858025 instance=ExtResource("5_wa5q0")]
+
+[node name="dummy5" parent="Enemy-spawner/Wave2" unique_id=1641342381 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -21.153292, 44.126778, -64.77221)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy6" parent="Enemy-spawner/Wave2" unique_id=1450761722 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -22.79119, 44.126778, -64.77221)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy7" parent="Enemy-spawner/Wave2" unique_id=906864799 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -24.169775, 44.126778, -64.77221)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy8" parent="Enemy-spawner/Wave2" unique_id=295114748 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -25.807673, 44.126778, -64.77221)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy9" parent="Enemy-spawner/Wave2" unique_id=559090932 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -27.75906, 44.126778, -64.77221)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy10" parent="Enemy-spawner/Wave2" unique_id=1312854981 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -29.396957, 44.126778, -64.77221)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy11" parent="Enemy-spawner/Wave2" unique_id=964360659 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -30.775545, 44.126778, -64.77221)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy12" parent="Enemy-spawner/Wave2" unique_id=2056766538 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -32.41344, 44.126778, -64.77221)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy13" parent="Enemy-spawner/Wave2" unique_id=1103569820 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -21.153292, 44.126778, -62.95591)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy14" parent="Enemy-spawner/Wave2" unique_id=1519804864 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -22.79119, 44.126778, -62.95591)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy15" parent="Enemy-spawner/Wave2" unique_id=1628874187 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -24.169775, 44.126778, -62.95591)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy16" parent="Enemy-spawner/Wave2" unique_id=1484011038 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -25.807673, 44.126778, -62.95591)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy17" parent="Enemy-spawner/Wave2" unique_id=2054918234 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -27.75906, 44.126778, -62.95591)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy18" parent="Enemy-spawner/Wave2" unique_id=215753204 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -29.396957, 44.126778, -62.95591)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy19" parent="Enemy-spawner/Wave2" unique_id=1804652936 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -30.775547, 44.126778, -62.95591)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy20" parent="Enemy-spawner/Wave2" unique_id=1195846352 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -32.41344, 44.126778, -62.95591)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy21" parent="Enemy-spawner/Wave2" unique_id=312915253 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -21.153292, 44.126778, -61.1713)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy22" parent="Enemy-spawner/Wave2" unique_id=343439032 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -22.79119, 44.126778, -61.1713)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy23" parent="Enemy-spawner/Wave2" unique_id=1130048525 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -24.169775, 44.126778, -61.1713)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy24" parent="Enemy-spawner/Wave2" unique_id=1921451627 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -25.807673, 44.126778, -61.1713)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy25" parent="Enemy-spawner/Wave2" unique_id=536024930 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -27.75906, 44.126778, -61.1713)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy26" parent="Enemy-spawner/Wave2" unique_id=1191146359 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -29.396957, 44.126778, -61.1713)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy27" parent="Enemy-spawner/Wave2" unique_id=233012976 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -30.775547, 44.126778, -61.1713)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
+
+[node name="dummy28" parent="Enemy-spawner/Wave2" unique_id=242012821 node_paths=PackedStringArray("sounds") instance=ExtResource("2_sj2c2")]
+transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, -32.41344, 44.126778, -61.1713)
+sounds = {
+"swing": NodePath("../../Wave1/dummy/Sound/swing")
+}
 
 [editable path="Enemy-spawner"]

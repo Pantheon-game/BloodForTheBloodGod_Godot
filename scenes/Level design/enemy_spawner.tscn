@@ -5,8 +5,9 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_ukgar"]
 radius = 42.97893
 
-[node name="Enemy-spawner" type="Node3D" unique_id=465548994]
+[node name="Enemy-spawner" type="Node3D" unique_id=465548994 node_paths=PackedStringArray("col_box")]
 script = ExtResource("1_m0nfs")
+col_box = NodePath("Area3D/CollisionShape3D")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=266112268]
 

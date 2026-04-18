@@ -2,4 +2,7 @@ extends Node
 
 class_name Wave
 
-@export var enemies : Array[CharacterBody3D]
+var enemies : Array[Node]
+
+func _ready() -> void:
+	enemies = get_children()
