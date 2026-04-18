@@ -14,11 +14,14 @@ extends Entity
 @export var damage_start_timer : Timer
 @export var leap_delay_timer : Timer
 @export var leap_end_timer : Timer
+@export var leap_land_delay_timer : Timer
 
 #movement
 var walk_speed := 8.0
 #Jumping
-const leap_delay := 0.2
+var leap_delay := 0.2
+var leap_land_delay := 0.2
+var leap_landing = false
 var leap_cancel = false
 var leaping := false # Changed to false by default
 var leap_duration := 1.3 # How long the jump takes
@@ -50,13 +53,18 @@ func _ready() -> void:
 	parry_base_anim = anim_play.get_animation("woman-parried/ArmatureAction")
 	global_script.emit_signal("enemy_spawned", self)
 	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
+	
 	anim_tree.set("parameters/" + parry_anim + "/TimeScale/scale", parry_base_anim.length / parry_time)
+	anim_tree.set("parameters/leap-jump/Timescale/scale", leap_delay)
+	anim_tree.set("parameters/leap-land/Timescale/scale", leap_land_delay)
 
 func _physics_process(delta: float) -> void:
 	if leaping:
 		if is_on_floor() and leap_cancel:
 			leap_cancel = false
-			leaping = false
+			leap_landing = true
+			velocity = Vector3.ZERO
+			leap_land_delay_timer.start(leap_land_delay)
 		else:
 			super._physics_process(delta)
 			return
@@ -118,22 +126,11 @@ func _on_death() -> void:
 	queue_free()
 
 func jump(start_pos: Vector3, end_pos: Vector3) -> void:
-	print("Enemy jumped")
-	# 2. Calculate the displacement (difference between end and start)
 	var displacement = end_pos - start_pos
-	
-	# 3. Calculate exactly how much velocity is needed
-	# Horizontal velocity is simply Distance / Time
 	var velocity_xz = Vector3(displacement.x, 0, displacement.z) / leap_duration
-	
 	# Vertical velocity needs to account for gravity pulling it down over time
-	# Formula: V_y = (Distance_Y / Time) + (0.5 * Gravity * Time)
 	var velocity_y = (displacement.y / leap_duration) + (0.5 * gravity * leap_duration)
-	
-	# 4. Apply the calculated velocity directly to the enemy
 	velocity = Vector3(velocity_xz.x, velocity_y, velocity_xz.z)
-	
-	# 5. Start the timer for the exact duration of the leap
 	leap_end_timer.start(leap_duration)
 
 func _on_atk_end_timeout() -> void:
@@ -186,7 +183,12 @@ func _on_leap_delay_timeout() -> void:
 
 func _on_leap_land_timeout() -> void:
 	if is_on_floor():
-		leaping = false
+		leap_landing = true
+		leap_land_delay_timer.start(leap_land_delay)
 		velocity = Vector3.ZERO
 	else:
 		leap_cancel = true
+
+func _on_leap_landing_anim_timeout() -> void:
+	leaping = false
+	leap_landing = false
