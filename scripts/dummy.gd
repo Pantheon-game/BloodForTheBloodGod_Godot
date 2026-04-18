@@ -12,7 +12,6 @@ extends Entity
 @export var damage_end_timer : Timer
 @export var parry_over_timer : Timer
 @export var damage_start_timer : Timer
-@export var re_target_timer : Timer
 @export var leap_delay_timer : Timer
 @export var leap_end_timer : Timer
 @export var leap_land_delay_timer : Timer
@@ -74,7 +73,6 @@ func _physics_process(delta: float) -> void:
 	
 	var horizontal_vel = Vector3(velocity.x, 0, velocity.z)
 	
-	# If the enemy is moving much faster than walk_speed, they are being flung!
 	if can_move:
 		if horizontal_vel.length() > walk_speed * 1.5:
 			# Apply friction to slow them down
@@ -92,10 +90,8 @@ func _physics_process(delta: float) -> void:
 				velocity.x = horizontal_vel.x
 				velocity.z = horizontal_vel.z
 				
-				# Looking
-				var target_pos = nav_agent.get_next_path_position()
 				# Flatten the target to your current height as you were already doing
-				var look_target = Vector3(target_pos.x, global_position.y, target_pos.z)
+				var look_target = Vector3(next_pos.x, global_position.y, next_pos.z)
 				
 				# Only look if the target isn't on top of us
 				if global_position.distance_to(look_target) > 0.1:

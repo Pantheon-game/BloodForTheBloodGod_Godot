@@ -8,6 +8,10 @@
 
 config_version=5
 
+[accessibility]
+
+general/updates_per_second=30
+
 [animation]
 
 compatibility/default_parent_skeleton_in_mesh_instance_3d=true
@@ -150,4 +154,5 @@ wendigo={
 3d/run_on_separate_thread=true
 common/physics_jitter_fix=10.0
 3d/physics_engine="Jolt Physics"
+3d/solver/solver_iterations=8
 common/physics_interpolation=true

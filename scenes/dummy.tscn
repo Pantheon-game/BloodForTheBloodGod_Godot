@@ -3329,7 +3329,7 @@ one_shot = true
 one_shot = true
 
 [node name="re-target" type="Timer" parent="Timers" unique_id=1183942440]
-wait_time = 0.3
+wait_time = 0.15
 autostart = true
 
 [node name="Sound" type="Node3D" parent="." unique_id=1791421002]
