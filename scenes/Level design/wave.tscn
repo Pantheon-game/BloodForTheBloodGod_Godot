@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cev36b5xopnot"]
+
+[ext_resource type="Script" uid="uid://bo3cr4oyavy1w" path="res://scripts/Level design/wave.gd" id="1_mqi3t"]
+
+[node name="Wave" type="Node" unique_id=2101355734]
+script = ExtResource("1_mqi3t")
