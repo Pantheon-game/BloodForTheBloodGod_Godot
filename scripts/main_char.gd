@@ -669,7 +669,7 @@ func _physics_process(delta: float) -> void:
 		
 		if not dashing:
 			if is_on_floor():
-					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 15)
+					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 25)
 			else:
 				if current_h_vel.length() > speed:
 					# Air Drag: Bleed off momentum using your new variable
@@ -736,9 +736,13 @@ func _physics_process(delta: float) -> void:
 		if wendigo_bar <= 0:
 			swap_wendigo()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	#_slide_camera_smooth_back_to_origin(delta)
-	# Update visual rope position every render frame to prevent visual lagging
+	
+	#Fov change and to make sure camera doesn't go where it shouldn't
+	var target_fov = fov + clamp(velocity.length(), 0.5, speed)
+	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
+	# Update visual rope position
 	if current_secondary == "grapple":
 		if is_instance_valid(secondary.rope_node) and is_instance_valid(secondary.active_visual):
 			var hand_pos = secondary_hand.global_transform.origin

@@ -57,7 +57,7 @@ size = Vector2(2, 2)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mkeho"]
 render_priority = 0
 shader = ExtResource("32_v6uss")
-shader_parameter/threshold = 0.150000007125
+shader_parameter/threshold = 0.2250000106875
 shader_parameter/softness = 0.0
 shader_parameter/noise_strength = 0.150000007125
 shader_parameter/noise_scale = 150.0
@@ -4529,7 +4529,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.118602574, 0.5531237, 0.17288594, 0.8062867)
+bones/4/rotation = Quaternion(-0.11564372, 0.5393245, 0.17487894, 0.8155814)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5782,7 +5782,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0056378283, -0.0014757521, 0.008126322, 0.00817165, 0.00043236997, 0.0057477956, -0.0011995907, 0.009881052, 0.00096216984, -0.31160635, 1.3599157, 0.46694225)
+transform = Transform3D(-0.0053580627, -0.0014757524, 0.008313447, 0.008362491, 0.00043236968, 0.005466424, -0.0011661575, 0.009881052, 0.0010024293, -0.31160635, 1.3599157, 0.46694225)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
