@@ -1,4 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://cvsjcv3nfejaf"]
 
+[ext_resource type="FontFile" uid="uid://d2ojdwj401txg" path="res://Fonts/Norse-KaWl.otf" id="1_bwc8d"]
+
 [resource]
+default_font = ExtResource("1_bwc8d")
 default_font_size = 54

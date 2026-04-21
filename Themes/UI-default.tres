@@ -1,4 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://cf4ne8b5k4nkg"]
 
+[ext_resource type="FontFile" uid="uid://ctrerjy8pt4l6" path="res://Fonts/NorseBold-2Kge.otf" id="1_jeyt7"]
+
 [resource]
+default_font = ExtResource("1_jeyt7")
 default_font_size = 72

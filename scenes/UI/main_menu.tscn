@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://0phbsqjf24vi" path="res://scripts/UI/main_menu.gd" id="1_yonvy"]
 [ext_resource type="Texture2D" uid="uid://bhfayd8nne2nv" path="res://icon.svg" id="3_5jstl"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_e2p27"]
-[ext_resource type="Theme" uid="uid://cvsjcv3nfejaf" path="res://Themes/UI-default-small.tres" id="4_ngj32"]
 [ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="6_ngj32"]
 
 [node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("main_pause_menu", "loading_screen", "options_menu")]
@@ -53,7 +52,7 @@ text = "Blood for the blood god"
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme = ExtResource("4_ngj32")
+theme = ExtResource("3_e2p27")
 text = "Continue"
 alignment = 0
 
@@ -61,7 +60,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme = ExtResource("4_ngj32")
+theme = ExtResource("3_e2p27")
 text = "Choose Save"
 alignment = 0
 
@@ -69,7 +68,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme = ExtResource("4_ngj32")
+theme = ExtResource("3_e2p27")
 text = "New Save"
 alignment = 0
 
@@ -77,7 +76,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme = ExtResource("4_ngj32")
+theme = ExtResource("3_e2p27")
 text = "Options
 "
 alignment = 0
@@ -86,7 +85,7 @@ alignment = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme = ExtResource("4_ngj32")
+theme = ExtResource("3_e2p27")
 text = "Quit"
 alignment = 0
 
@@ -130,7 +129,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 84
 text = "Loading"
 
-[node name="Options" parent="." unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons") instance=ExtResource("6_ngj32")]
+[node name="Options" parent="." unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons", "audio_sliders", "audio_labels") instance=ExtResource("6_ngj32")]
 visible = false
 elements = {
 "Audio": NodePath("Audio"),
@@ -151,6 +150,18 @@ graphics_buttons = {
 "Upscaling Quality": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Upscaling quality"),
 "VSync": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/VSYNC"),
 "Window Mode": NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Window mode")
+}
+audio_sliders = {
+"Master": NodePath("Audio/ScrollContainer/GridContainer/Master/master-slider"),
+"Music": NodePath("Audio/ScrollContainer/GridContainer/Music/music-slider"),
+"Sound": NodePath("Audio/ScrollContainer/GridContainer/Sound Effects/sound-slider"),
+"Voicelines": NodePath("Audio/ScrollContainer/GridContainer/Voicelines/voicelines-slider")
+}
+audio_labels = {
+"Master": NodePath("Audio/ScrollContainer/GridContainer/Master/master-value"),
+"Music": NodePath("Audio/ScrollContainer/GridContainer/Music/music-value"),
+"Sound": NodePath("Audio/ScrollContainer/GridContainer/Sound Effects/sound-value"),
+"Voicelines": NodePath("Audio/ScrollContainer/GridContainer/Voicelines/voicelines-value")
 }
 
 [node name="ColorRect" type="ColorRect" parent="Options" unique_id=1081426863]

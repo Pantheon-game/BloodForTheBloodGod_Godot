@@ -16,7 +16,7 @@ extends Entity
 @export var leap_end_timer : Timer
 @export var leap_land_delay_timer : Timer
 
-signal enemy_died()
+signal enemy_died
 
 #movement
 var walk_speed := 8.0
