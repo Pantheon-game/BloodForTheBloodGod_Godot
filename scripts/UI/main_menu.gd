@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+@export var main_menu_vid : AnimatedSprite2D
 @export var main_pause_menu : Control
 @export var loading_screen : Control
 @export var options_menu : Control
