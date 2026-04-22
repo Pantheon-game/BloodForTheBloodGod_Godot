@@ -1,4 +1,5 @@
 extends Entity
+class_name Player
 
 @export_group("Timers")
 @export var dash_timer : Timer

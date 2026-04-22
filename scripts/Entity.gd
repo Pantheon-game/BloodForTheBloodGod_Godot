@@ -2,7 +2,7 @@ extends CharacterBody3D
 class_name Entity
 
 @export var weight : int = 3
-@export var health_comp : Node3D
+@export var health_comp : Health_comp
 
 @export_group("Stair rays")
 @export var stair_ray_down : RayCast3D
