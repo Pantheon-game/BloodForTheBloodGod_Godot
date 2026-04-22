@@ -1,5 +1,6 @@
 extends Control
 
+@export var background : ColorRect
 @export var elements : Dictionary[String, Control]
 @export var graphics_buttons : Dictionary[String, OptionButton]
 @export var sharpness_slider : HSlider
@@ -156,6 +157,11 @@ const GRAPHICS_PRESET_KEYS : Array[String] = ["Lighting", "Shadows", "Textures",
 }
 
 func _ready() -> void:
+	if global_script.in_main_menu:
+		background.visible = true
+	else:
+		background.visible = false
+	
 	# Move window to the primary display on startup
 	current_display = DisplayServer.get_primary_screen()
 	DisplayServer.window_set_current_screen(current_display)

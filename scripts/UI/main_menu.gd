@@ -11,6 +11,7 @@ var in_main_menu = true:
 		global_script.can_pause = value
 
 func _ready() -> void:
+	global_script.in_main_menu = true
 	global_script.connect("paused", Callable(self, "_on_pause"))
 
 func launch_game() -> void:
@@ -22,6 +23,7 @@ func launch_game() -> void:
 		# You could update a progress bar here!
 		await get_tree().process_frame 
 	
+	global_script.in_main_menu = false
 	var new_scene = ResourceLoader.load_threaded_get(scene_path)
 	get_tree().change_scene_to_packed(new_scene)
 

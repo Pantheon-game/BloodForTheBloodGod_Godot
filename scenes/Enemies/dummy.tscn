@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://cn5r76ycvqseg"]
 
-[ext_resource type="Script" uid="uid://b5homskbc8b4u" path="res://scripts/dummy.gd" id="1_k5f3b"]
-[ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="1_ooq1w"]
-[ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/primaries/Sword/sword_scene.tscn" id="3_6m2ry"]
-[ext_resource type="AnimationLibrary" uid="uid://dkrpf7d47dell" path="res://assets/Animations/Test character/Woman/woman-parried.blend" id="4_fva3d"]
-[ext_resource type="AnimationLibrary" uid="uid://bfqtpe5jqpmdh" path="res://assets/Animations/Test character/Woman/woman.blend" id="4_p3fdn"]
-[ext_resource type="AnimationLibrary" uid="uid://bjul2hy6vygkr" path="res://assets/Animations/Test character/Woman/woman_stand.blend" id="4_w4gkx"]
-[ext_resource type="AudioStream" uid="uid://dxg1jim5umnc" path="res://assets/Sounds/minecraft-sword-swing.wav" id="6_v72lb"]
+[ext_resource type="Script" uid="uid://b5homskbc8b4u" path="res://scripts/dummy.gd" id="1_8vic5"]
+[ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="2_c4rx4"]
+[ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/primaries/Sword/sword_scene.tscn" id="3_1byby"]
+[ext_resource type="AnimationLibrary" uid="uid://bfqtpe5jqpmdh" path="res://assets/Animations/Test character/Woman/woman.blend" id="4_k0wm6"]
+[ext_resource type="AnimationLibrary" uid="uid://dkrpf7d47dell" path="res://assets/Animations/Test character/Woman/woman-parried.blend" id="5_p64pd"]
+[ext_resource type="AnimationLibrary" uid="uid://bjul2hy6vygkr" path="res://assets/Animations/Test character/Woman/woman_stand.blend" id="6_wtq3n"]
+[ext_resource type="AudioStream" uid="uid://dxg1jim5umnc" path="res://assets/Sounds/minecraft-sword-swing.wav" id="7_ixtrx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w33u5"]
 radius = 0.35986328
@@ -2847,10 +2847,10 @@ states/walking/position = Vector2(545, 100)
 states/woman_stand_Armature|mixamo_com|Layer0/node = SubResource("AnimationNodeAnimation_fva3d")
 states/woman_stand_Armature|mixamo_com|Layer0/position = Vector2(897, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_w4gkx"), "idle", "walking", SubResource("AnimationNodeStateMachineTransition_fva3d"), "walking", "idle", SubResource("AnimationNodeStateMachineTransition_v72lb"), "walking", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_ynn4s"), "woman_stand_Armature|mixamo_com|Layer0", "walking", SubResource("AnimationNodeStateMachineTransition_51r4y"), "woman_stand_Armature|mixamo_com|Layer0", "attack", SubResource("AnimationNodeStateMachineTransition_p3fdn"), "attack", "woman_stand_Armature|mixamo_com|Layer0", SubResource("AnimationNodeStateMachineTransition_vk0ha"), "attack", "parried", SubResource("AnimationNodeStateMachineTransition_otm3d"), "parried", "idle", SubResource("AnimationNodeStateMachineTransition_xdkte"), "walking", "leap-jump", SubResource("AnimationNodeStateMachineTransition_oj3qe"), "leap-jump", "leap-land", SubResource("AnimationNodeStateMachineTransition_180eo"), "leap-land", "walking", SubResource("AnimationNodeStateMachineTransition_pxfyi")]
-graph_offset = Vector2(-206, -93)
+graph_offset = Vector2(55, 15)
 
 [node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "attack_timer", "attack_end_timer", "damage_end_timer", "parry_over_timer", "damage_start_timer", "leap_delay_timer", "leap_end_timer", "leap_land_delay_timer", "health_comp", "stair_ray_down", "stair_ray_front") groups=["enemy"]]
-script = ExtResource("1_k5f3b")
+script = ExtResource("1_8vic5")
 nav_agent = NodePath("NavigationAgent3D")
 anim_play = NodePath("woman/AnimationPlayer")
 anim_tree = NodePath("woman/AnimationTree")
@@ -2884,7 +2884,7 @@ target_position = Vector3(0, -0.55, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8763366, 0)
 shape = SubResource("CapsuleShape3D_w33u5")
 
-[node name="health_comp" parent="." unique_id=1225337236 instance=ExtResource("1_ooq1w")]
+[node name="health_comp" parent="." unique_id=1225337236 instance=ExtResource("2_c4rx4")]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=689358206]
 path_height_offset = 0.25
@@ -3284,15 +3284,15 @@ bone_idx = 9
 [node name="Weapons" type="Node3D" parent="woman/Armature/Skeleton3D/BoneAttachment3D" unique_id=590491084]
 transform = Transform3D(0.17263393, 0.98498607, 0, -0.98498607, 0.17263393, 0, 0, 0, 1, 0, 5.643217, -2.0911824e-14)
 
-[node name="Sword" parent="woman/Armature/Skeleton3D/BoneAttachment3D/Weapons" unique_id=296250510 node_paths=PackedStringArray("parent") instance=ExtResource("3_6m2ry")]
+[node name="Sword" parent="woman/Armature/Skeleton3D/BoneAttachment3D/Weapons" unique_id=296250510 node_paths=PackedStringArray("parent") instance=ExtResource("3_1byby")]
 transform = Transform3D(-29.61065, 4.8176303, 0, -4.8176303, -29.61065, 0, 0, 0, 30, 1.08246745e-14, 1.6344803e-21, 2.898811)
 parent = NodePath("../../../../../..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="woman" unique_id=1926361176]
 libraries/ = SubResource("AnimationLibrary_sk6hg")
-libraries/woman = ExtResource("4_p3fdn")
-libraries/woman-parried = ExtResource("4_fva3d")
-libraries/woman_stand = ExtResource("4_w4gkx")
+libraries/woman = ExtResource("4_k0wm6")
+libraries/woman-parried = ExtResource("5_p64pd")
+libraries/woman_stand = ExtResource("6_wtq3n")
 
 [node name="AnimationTree" type="AnimationTree" parent="woman" unique_id=1724381624]
 tree_root = SubResource("AnimationNodeStateMachine_p3fdn")
@@ -3335,7 +3335,7 @@ autostart = true
 [node name="Sound" type="Node3D" parent="." unique_id=1791421002]
 
 [node name="swing" type="AudioStreamPlayer3D" parent="Sound" unique_id=573732938]
-stream = ExtResource("6_v72lb")
+stream = ExtResource("7_ixtrx")
 max_distance = 5.0
 bus = &"Sound"
 

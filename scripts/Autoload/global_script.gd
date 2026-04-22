@@ -6,6 +6,7 @@ signal paused(value)
 signal tabbed(value)
 
 #Saving variables
+var in_main_menu = true
 var current_save = 0
 var last_used_save = 0
 var last_used_save_dir = "user://last_save.json"

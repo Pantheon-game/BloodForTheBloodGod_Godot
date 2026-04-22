@@ -147,6 +147,7 @@ func _on_parry_over_timeout() -> void:
 	parried = false
 	attack = false
 	attacking = false
+	can_move = true
 
 func _on_damage_start_timeout() -> void:
 	weapon.col_box.set_deferred("disabled", false)

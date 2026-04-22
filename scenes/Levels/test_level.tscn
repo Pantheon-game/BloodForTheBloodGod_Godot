@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cy5u07j4pdqld"]
 
 [ext_resource type="PackedScene" uid="uid://dc1uo7vdux2y0" path="res://scenes/Char/main_char.tscn" id="1_2venv"]
-[ext_resource type="PackedScene" uid="uid://cn5r76ycvqseg" path="res://scenes/dummy.tscn" id="2_sj2c2"]
+[ext_resource type="PackedScene" uid="uid://cn5r76ycvqseg" path="res://scenes/Enemies/dummy.tscn" id="2_sj2c2"]
 [ext_resource type="PackedScene" uid="uid://d3hy57xke2aec" path="res://assets/Scenery/Temp level 2/Temp_level_v2.glb" id="3_ok3lu"]
 [ext_resource type="PackedScene" uid="uid://dv0tycx5cw3sh" path="res://scenes/Level design/enemy_spawner.tscn" id="4_2t416"]
 [ext_resource type="PackedScene" uid="uid://cev36b5xopnot" path="res://scenes/Level design/wave.tscn" id="5_wa5q0"]

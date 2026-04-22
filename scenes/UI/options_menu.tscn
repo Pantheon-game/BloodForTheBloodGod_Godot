@@ -6,7 +6,7 @@
 [ext_resource type="Theme" uid="uid://cvsjcv3nfejaf" path="res://Themes/UI-default-small.tres" id="4_6mmsa"]
 [ext_resource type="FontFile" uid="uid://d2ojdwj401txg" path="res://Fonts/Norse-KaWl.otf" id="4_ijsq6"]
 
-[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons", "sharpness_slider", "sharpness_label", "audio_sliders", "audio_labels")]
+[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("background", "elements", "graphics_buttons", "sharpness_slider", "sharpness_label", "audio_sliders", "audio_labels")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3t8k5")
+background = NodePath("ColorRect")
 elements = {
 "Audio": NodePath("Audio"),
 "Controls": NodePath("Controls"),
@@ -48,6 +49,15 @@ audio_labels = {
 "Sound": NodePath("Audio/ScrollContainer/GridContainer/Sound Effects/sound-value"),
 "Voicelines": NodePath("Audio/ScrollContainer/GridContainer/Voicelines/voicelines-value")
 }
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1908729750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
 
 [node name="Top Bar" type="HBoxContainer" parent="." unique_id=110204665]
 layout_mode = 1
