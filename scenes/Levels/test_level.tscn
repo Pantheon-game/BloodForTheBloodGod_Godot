@@ -20,7 +20,6 @@ agent_max_climb = 0.6
 agent_max_slope = 60.0
 
 [node name="test_level" type="Node3D" unique_id=2080338359]
-transform = Transform3D(0.9999953, 0, 0.0030717745, 0, 1, 0, -0.0030717745, 0, 0.9999953, 0, 0, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=192270410]
 environment = SubResource("Environment_2venv")

@@ -6,6 +6,7 @@ signal paused(value)
 signal tabbed(value)
 
 #Saving variables
+var save_list : Array[String] = []
 var save_count = 0
 var in_main_menu = true
 var current_save : int = 0
@@ -36,6 +37,7 @@ func _ready() -> void:
 		while file_name != "":
 			# Check if it's a file and not a directory
 			if !dir.current_is_dir():
+				save_list.push_back(file_name)
 				save_count += 1
 				file_name = dir.get_next()
 	
@@ -68,7 +70,8 @@ func player_dead() -> void:
 	cant_menu = true
 
 func make_new_save():
-	var file_name = "user://saves/save" + str(current_save) + ".txt"
+	save_list.push_back("save" + str(current_save) + ".txt")
+	var file_name = "user://saves/" + save_list[current_save - 1]
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.close()
 
@@ -85,7 +88,9 @@ func save_game() -> void:
 		"level_scene_dir": "res://scenes/Levels/test_level.tscn", #temporary variable
 	}
 	
-	var file_name = "user://saves/save" + str(current_save) + ".txt"
+	if save_list.size() < current_save:
+		save_list.push_back("save" + str(current_save) + ".txt")
+	var file_name = "user://saves/" + save_list[current_save - 1]
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
@@ -103,7 +108,9 @@ func launch_game(scene_path : String) -> void:
 	get_tree().change_scene_to_packed(new_scene)
 
 func load_save_data():
-	var file_name = "user://saves/save" + str(current_save) + ".txt"
+	if save_list.size() < current_save:
+		save_list.push_back("save" + str(current_save) + ".txt")
+	var file_name = "user://saves/" + save_list[current_save - 1]
 	if !FileAccess.file_exists(file_name):
 		return
 	var file = FileAccess.open(file_name, FileAccess.READ)
