@@ -69,8 +69,27 @@ func pause() -> void:
 func player_dead() -> void:
 	cant_menu = true
 
+func get_save_first_int() -> int:
+	var existing_indices = []
+	
+	for file_name in save_list:
+		var numeric_part = file_name.get_basename().replace("save", "")
+		if numeric_part.is_valid_int():
+			existing_indices.append(numeric_part.to_int())
+	
+	existing_indices.sort()
+	
+	var target = 1
+	for index in existing_indices:
+		if index == target:
+			target += 1
+		elif index > target:
+			break
+			
+	return target
+
 func make_new_save():
-	save_list.push_back("save" + str(current_save) + ".txt")
+	save_list.push_back("save" + str(get_save_first_int()) + ".txt")
 	var file_name = "user://saves/" + save_list[current_save - 1]
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.close()
@@ -89,7 +108,7 @@ func save_game() -> void:
 	}
 	
 	if save_list.size() < current_save:
-		save_list.push_back("save" + str(current_save) + ".txt")
+		save_list.push_back("save" + str(get_save_first_int()) + ".txt")
 	var file_name = "user://saves/" + save_list[current_save - 1]
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
@@ -109,7 +128,7 @@ func launch_game(scene_path : String) -> void:
 
 func load_save_data():
 	if save_list.size() < current_save:
-		save_list.push_back("save" + str(current_save) + ".txt")
+		save_list.push_back("save" + str(get_save_first_int()) + ".txt")
 	var file_name = "user://saves/" + save_list[current_save - 1]
 	if !FileAccess.file_exists(file_name):
 		return

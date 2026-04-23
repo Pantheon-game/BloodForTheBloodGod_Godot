@@ -6,10 +6,9 @@
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_e2p27"]
 [ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="6_ngj32"]
 
-[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("main_menu_vid", "main_pause_menu", "loading_screen", "options_menu")]
+[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("main_pause_menu", "loading_screen", "options_menu")]
 process_mode = 3
 script = ExtResource("1_yonvy")
-main_menu_vid = NodePath("")
 main_pause_menu = NodePath("Main pause screen")
 loading_screen = NodePath("Loading screen")
 options_menu = NodePath("Options")
@@ -37,7 +36,7 @@ grow_vertical = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.14
-anchor_top = 0.2
+anchor_top = 0.15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 0
@@ -46,7 +45,12 @@ theme_override_constants/separation = 30
 [node name="Title" type="Label" parent="Main pause screen/VBoxContainer" unique_id=408344432]
 layout_mode = 2
 theme = ExtResource("3_e2p27")
+theme_override_font_sizes/font_size = 108
 text = "Blood for the blood god"
+
+[node name="space" type="Label" parent="Main pause screen/VBoxContainer" unique_id=1152514097]
+layout_mode = 2
+theme = ExtResource("3_e2p27")
 
 [node name="Continue" type="Button" parent="Main pause screen/VBoxContainer" unique_id=1867105473]
 layout_mode = 2
