@@ -27,7 +27,10 @@ func _on_continue_pressed() -> void:
 	
 	await global_script.launch_game(main_scene)
 	
-	global_script.load_game(global_script.last_used_save)
+	if global_script.last_used_save < global_script.save_list.size():
+		global_script.load_game(global_script.last_used_save)
+	else:
+		global_script.load_game(1)
 	
 func _on_choose_save_pressed() -> void:
 	pass # Replace with function body.
