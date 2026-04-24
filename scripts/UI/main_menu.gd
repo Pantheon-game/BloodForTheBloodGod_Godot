@@ -49,6 +49,12 @@ func create_new_save_button() -> void:
 		new_save_btn.button.pressed.connect(func(): _load_selected_save(index))
 		new_save_btn.delete_button.pressed.connect(func(): _delete_selected_save(index))
 		save_button_container.add_child(new_save_btn)
+	
+	var has_saves = global_script.save_list.size() > 0
+	continue_button.disabled = !has_saves
+	choose_save_button.disabled = !has_saves
+	continue_button.modulate = Color(1, 1, 1, 1) if has_saves else Color(0.5, 0.5, 0.5, 1)
+	choose_save_button.modulate = Color(1, 1, 1, 1) if has_saves else Color(0.5, 0.5, 0.5, 1)
 
 func _on_pause(_value) -> void:
 	if !in_main_menu:
