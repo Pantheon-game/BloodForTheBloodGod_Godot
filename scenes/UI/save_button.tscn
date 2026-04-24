@@ -1,11 +1,16 @@
-[gd_scene format=3 uid="uid://fn6yom5hvwfh"]
+[gd_scene format=3 uid="uid://bpx2i7deq1lba"]
 
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="1_1rdlv"]
+[ext_resource type="Script" uid="uid://cojplwqtlhoe2" path="res://scripts/UI/save_button.gd" id="1_c0xdn"]
 
-[node name="Save_button" type="Control" unique_id=740197557]
+[node name="Save_button" type="Control" unique_id=740197557 node_paths=PackedStringArray("label", "button")]
+custom_minimum_size = Vector2(0, 160)
 layout_mode = 3
 anchor_right = 0.5
 anchor_bottom = 0.15
+script = ExtResource("1_c0xdn")
+label = NodePath("Label")
+button = NodePath("Button")
 
 [node name="Button" type="Button" parent="." unique_id=551101018]
 layout_mode = 1

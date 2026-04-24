@@ -1,9 +1,12 @@
 extends CanvasLayer
 
-@export var main_menu_vid : AnimatedSprite2D
 @export var main_pause_menu : Control
 @export var loading_screen : Control
 @export var options_menu : Control
+@export var choose_save_menu : Control
+@export var save_button_container : VBoxContainer
+
+var save_button = preload("res://scenes/UI/save_button.tscn")
 
 var main_scene = "res://scenes/Levels/test_level.tscn"
 var in_main_menu = true:
@@ -12,12 +15,37 @@ var in_main_menu = true:
 		global_script.can_pause = value
 
 func _ready() -> void:
+	create_new_save_button(global_script.last_used_save)
+	for i in range(global_script.save_list.size()):
+		if i != global_script.last_used_save:
+			create_new_save_button(i)
+	
 	global_script.in_main_menu = true
 	global_script.connect("paused", Callable(self, "_on_pause"))
+
+func _load_selected_save(save_index: int) -> void:
+	global_script.can_pause = true
+	choose_save_menu.visible = false
+	loading_screen.visible = true
+	
+	await global_script.launch_game(main_scene)
+	global_script.load_game(save_index)
+
+func create_new_save_button(index : int) -> void:
+	if global_script.save_list.size() > index:
+		var new_save_btn = save_button.instantiate()
+		
+		var save_text = global_script.save_list[index].get_basename().replace("save", "Save ")
+		save_text = save_text.get_basename().replace(".txt", "")
+		new_save_btn.label.text = save_text
+		
+		new_save_btn.button.pressed.connect(func(): _load_selected_save(index))
+		save_button_container.add_child(new_save_btn)
 
 func _on_pause(_value) -> void:
 	if !in_main_menu:
 		options_menu.visible = false
+		choose_save_menu.visible = false
 		main_pause_menu.visible = true
 		in_main_menu = true
 
@@ -31,9 +59,11 @@ func _on_continue_pressed() -> void:
 		global_script.load_game(global_script.last_used_save)
 	else:
 		global_script.load_game(1)
-	
+
 func _on_choose_save_pressed() -> void:
-	pass # Replace with function body.
+	main_pause_menu.visible = false
+	choose_save_menu.visible = true
+	in_main_menu = false
 
 func _on_new_save_pressed() -> void:
 	global_script.save_count += 1

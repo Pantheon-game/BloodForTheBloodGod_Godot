@@ -37,16 +37,15 @@ func _ready() -> void:
 		while file_name != "":
 			# Check if it's a file and not a directory
 			if !dir.current_is_dir():
-				save_list.push_back(file_name)
+				save_list.push_front(file_name)
 				save_count += 1
 				file_name = dir.get_next()
-	
+				
 	if FileAccess.file_exists(last_used_save_dir):
 		var file = FileAccess.open(last_used_save_dir, FileAccess.READ)
 		var data = JSON.parse_string(file.get_as_text())
 		
 		last_used_save = data.save
-		print(str(last_used_save))
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Pause"):
@@ -89,12 +88,13 @@ func get_save_first_int() -> int:
 	return target
 
 func make_new_save():
-	save_list.push_back("save" + str(get_save_first_int()) + ".txt")
+	save_list.push_front("save" + str(get_save_first_int()) + ".txt")
 	var file_name = "user://saves/" + save_list[current_save - 1]
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.close()
 
 func save_game() -> void:
+	last_used_save = current_save
 	var _data = {
 		"save": current_save
 	}
@@ -108,7 +108,7 @@ func save_game() -> void:
 	}
 	
 	if save_list.size() < current_save:
-		save_list.push_back("save" + str(get_save_first_int()) + ".txt")
+		save_list.push_front("save" + str(get_save_first_int()) + ".txt")
 	var file_name = "user://saves/" + save_list[current_save - 1]
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
@@ -122,13 +122,13 @@ func launch_game(scene_path : String) -> void:
 		# You could update a progress bar here!
 		await get_tree().process_frame 
 	
-	global_script.in_main_menu = false
+	in_main_menu = false
 	var new_scene = ResourceLoader.load_threaded_get(scene_path)
 	get_tree().change_scene_to_packed(new_scene)
 
 func load_save_data():
 	if save_list.size() < current_save:
-		save_list.push_back("save" + str(get_save_first_int()) + ".txt")
+		save_list.push_front("save" + str(get_save_first_int()) + ".txt")
 	var file_name = "user://saves/" + save_list[current_save - 1]
 	if !FileAccess.file_exists(file_name):
 		return
