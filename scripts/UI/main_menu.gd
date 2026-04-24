@@ -15,10 +15,13 @@ var in_main_menu = true:
 		global_script.can_pause = value
 
 func _ready() -> void:
-	create_new_save_button(global_script.last_used_save)
+	#sorting the save list:
+	var sorted_list : Array[String]
+	for i in global_script.last_used_save_list:
+		sorted_list.push_back(global_script.save_list[i])
+	global_script.save_list = sorted_list
 	for i in range(global_script.save_list.size()):
-		if i != global_script.last_used_save:
-			create_new_save_button(i)
+		create_new_save_button(i)
 	
 	global_script.in_main_menu = true
 	global_script.connect("paused", Callable(self, "_on_pause"))
@@ -58,7 +61,7 @@ func _on_continue_pressed() -> void:
 	if global_script.last_used_save < global_script.save_list.size():
 		global_script.load_game(global_script.last_used_save)
 	else:
-		global_script.load_game(1)
+		global_script.load_game(0)
 
 func _on_choose_save_pressed() -> void:
 	main_pause_menu.visible = false
@@ -67,7 +70,6 @@ func _on_choose_save_pressed() -> void:
 
 func _on_new_save_pressed() -> void:
 	global_script.save_count += 1
-	global_script.current_save = global_script.save_count
 	global_script.make_new_save()
 	
 	main_pause_menu.visible = false

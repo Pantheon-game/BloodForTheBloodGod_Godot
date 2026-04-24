@@ -5,12 +5,18 @@ signal player_died(player)
 signal paused(value)
 signal tabbed(value)
 
-#Saving variables
 var save_list : Array[String] = []
 var save_count = 0
 var in_main_menu = true
-var current_save : int = 0
-var last_used_save : int = 1
+var last_used_save : int = 0
+var last_used_save_list : Array[int]
+var current_save : int = 0:
+	set(value):
+		last_used_save = value
+		current_save = value
+		if last_used_save_list.has(value):
+			last_used_save_list.erase(value)
+		last_used_save_list.push_front(current_save)
 var last_used_save_dir = "user://last_save.txt"
 
 var player : Player = null
@@ -24,7 +30,6 @@ var cant_menu = false:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
-	#Makes the save directory if it doesn't exist
 	var dir_path = "user://saves/"
 	if !DirAccess.dir_exists_absolute(dir_path):
 		DirAccess.make_dir_absolute(dir_path)
@@ -35,17 +40,17 @@ func _ready() -> void:
 		var file_name = dir.get_next()
 		
 		while file_name != "":
-			# Check if it's a file and not a directory
 			if !dir.current_is_dir():
 				save_list.push_front(file_name)
 				save_count += 1
-				file_name = dir.get_next()
-				
+			file_name = dir.get_next()
+	
 	if FileAccess.file_exists(last_used_save_dir):
 		var file = FileAccess.open(last_used_save_dir, FileAccess.READ)
 		var data = JSON.parse_string(file.get_as_text())
-		
-		last_used_save = data.save
+		if data and data.has("save"):
+			last_used_save_list.assign(data.save)
+			last_used_save = last_used_save_list[0]
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Pause"):
@@ -63,7 +68,7 @@ func pause() -> void:
 	if (get_tree().current_scene.scene_file_path != main_menu) and can_pause:
 		get_tree().paused = not get_tree().paused
 		var mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_CAPTURED
-		Input.set_mouse_mode(mouse_mode) # move mouse = move camera
+		Input.set_mouse_mode(mouse_mode)
 
 func player_dead() -> void:
 	cant_menu = true
@@ -89,14 +94,15 @@ func get_save_first_int() -> int:
 
 func make_new_save():
 	save_list.push_front("save" + str(get_save_first_int()) + ".txt")
-	var file_name = "user://saves/" + save_list[current_save - 1]
+	current_save = 0
+	var file_name = "user://saves/" + save_list[current_save]
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.close()
 
 func save_game() -> void:
 	last_used_save = current_save
 	var _data = {
-		"save": current_save
+		"save": last_used_save_list
 	}
 	var _file = FileAccess.open(last_used_save_dir, FileAccess.WRITE)
 	_file.store_string(JSON.stringify(_data, "\t"))
@@ -104,12 +110,13 @@ func save_game() -> void:
 	
 	var data = {
 		"max_hp": player.health_comp.max_health,
-		"level_scene_dir": "res://scenes/Levels/test_level.tscn", #temporary variable
+		"level_scene_dir": "res://scenes/Levels/test_level.tscn",
 	}
 	
-	if save_list.size() < current_save:
+	if current_save >= save_list.size():
 		save_list.push_front("save" + str(get_save_first_int()) + ".txt")
-	var file_name = "user://saves/" + save_list[current_save - 1]
+		current_save = 0
+	var file_name = "user://saves/" + save_list[current_save]
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
@@ -117,9 +124,7 @@ func save_game() -> void:
 func launch_game(scene_path : String) -> void:
 	ResourceLoader.load_threaded_request(scene_path)
 	
-	# Check progress in a loop or _process
 	while ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		# You could update a progress bar here!
 		await get_tree().process_frame 
 	
 	in_main_menu = false
@@ -127,9 +132,9 @@ func launch_game(scene_path : String) -> void:
 	get_tree().change_scene_to_packed(new_scene)
 
 func load_save_data():
-	if save_list.size() < current_save:
-		save_list.push_front("save" + str(get_save_first_int()) + ".txt")
-	var file_name = "user://saves/" + save_list[current_save - 1]
+	if current_save >= save_list.size():
+		return
+	var file_name = "user://saves/" + save_list[current_save]
 	if !FileAccess.file_exists(file_name):
 		return
 	var file = FileAccess.open(file_name, FileAccess.READ)
@@ -144,9 +149,8 @@ func load_game(save: int) -> void:
 	
 	if data:
 		await launch_game(data.level_scene_dir)
-		await get_tree().process_frame #Just so player could spawn in
+		await get_tree().process_frame
 		player.health_comp.max_health = data.max_hp
 	else:
 		save_count += 1
-		current_save = save_count
 		make_new_save()
