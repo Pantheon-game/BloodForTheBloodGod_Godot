@@ -5,6 +5,8 @@ signal player_died(player)
 signal paused(value)
 signal tabbed(value)
 
+#Save vars
+var save_dir_path = "user://saves/"
 var save_list : Array[String] = []
 var save_count = 0
 var in_main_menu = true
@@ -30,27 +32,8 @@ var cant_menu = false:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
-	var dir_path = "user://saves/"
-	if !DirAccess.dir_exists_absolute(dir_path):
-		DirAccess.make_dir_absolute(dir_path)
-	
-	var dir = DirAccess.open(dir_path)
-	if dir:
-		dir.list_dir_begin()
-		var file_name = dir.get_next()
-		
-		while file_name != "":
-			if !dir.current_is_dir():
-				save_list.push_front(file_name)
-				save_count += 1
-			file_name = dir.get_next()
-	
-	if FileAccess.file_exists(last_used_save_dir):
-		var file = FileAccess.open(last_used_save_dir, FileAccess.READ)
-		var data = JSON.parse_string(file.get_as_text())
-		if data and data.has("save"):
-			last_used_save_list.assign(data.save)
-			last_used_save = last_used_save_list[0]
+	if !DirAccess.dir_exists_absolute(save_dir_path):
+		DirAccess.make_dir_absolute(save_dir_path)
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Pause"):
@@ -73,17 +56,52 @@ func pause() -> void:
 func player_dead() -> void:
 	cant_menu = true
 
+func get_save_count() -> void:
+	save_list.clear()
+	save_count = 0
+	var dir = DirAccess.open(save_dir_path)
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		
+		while file_name != "":
+			if !dir.current_is_dir():
+				save_list.push_back(file_name)
+				save_count += 1
+			file_name = dir.get_next()
+	
+	save_list.sort_custom(func(a, b):
+		return a.to_int() < b.to_int()
+	)
+	
+	if FileAccess.file_exists(last_used_save_dir):
+		var file = FileAccess.open(last_used_save_dir, FileAccess.READ)
+		var data = JSON.parse_string(file.get_as_text())
+		if !data and !data.has("save"):
+			return
+		if data.save != []:
+			last_used_save_list.assign(data.save)
+			last_used_save = last_used_save_list[0]
+			var sorted_list : Array[String]
+			for i in last_used_save_list:
+				for save_name in save_list:
+					if save_name.to_int() == i:
+						sorted_list.push_back(save_name)
+						break
+			for save_name in save_list:
+				if !sorted_list.has(save_name):
+					sorted_list.push_back(save_name)
+			save_list = sorted_list
+
 func get_save_first_int() -> int:
 	var existing_indices = []
 	
 	for file_name in save_list:
-		var numeric_part = file_name.get_basename().replace("save", "")
-		if numeric_part.is_valid_int():
-			existing_indices.append(numeric_part.to_int())
+		existing_indices.append(file_name.to_int())
 	
 	existing_indices.sort()
 	
-	var target = 1
+	var target = 0
 	for index in existing_indices:
 		if index == target:
 			target += 1
@@ -92,15 +110,30 @@ func get_save_first_int() -> int:
 			
 	return target
 
+func delete_save(index : int) -> void:
+	var save_number = save_list[index].to_int()
+	var file_name = "user://saves/" + save_list[index]
+	DirAccess.remove_absolute(file_name)
+	
+	if last_used_save_list.has(save_number):
+		last_used_save_list.erase(save_number)
+	save_list.remove_at(index)
+	save_count -= 1
+	
+	var _data = {
+		"save": last_used_save_list
+	}
+	var _file = FileAccess.open(last_used_save_dir, FileAccess.WRITE)
+	_file.store_string(JSON.stringify(_data, "\t"))
+	_file.close()
+
 func make_new_save():
-	save_list.push_front("save" + str(get_save_first_int()) + ".txt")
-	current_save = 0
-	var file_name = "user://saves/" + save_list[current_save]
+	save_list.push_back(str(current_save) + "save.txt")
+	var file_name = "user://saves/" + str(current_save) + "save.txt"
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.close()
 
 func save_game() -> void:
-	last_used_save = current_save
 	var _data = {
 		"save": last_used_save_list
 	}
@@ -113,10 +146,10 @@ func save_game() -> void:
 		"level_scene_dir": "res://scenes/Levels/test_level.tscn",
 	}
 	
-	if current_save >= save_list.size():
-		save_list.push_front("save" + str(get_save_first_int()) + ".txt")
-		current_save = 0
-	var file_name = "user://saves/" + save_list[current_save]
+	var target_file_name = str(current_save) + "save.txt"
+	if !save_list.has(target_file_name):
+		save_list.push_back(target_file_name)
+	var file_name = "user://saves/" + target_file_name
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
@@ -132,9 +165,10 @@ func launch_game(scene_path : String) -> void:
 	get_tree().change_scene_to_packed(new_scene)
 
 func load_save_data():
-	if current_save >= save_list.size():
+	var target_file_name = str(current_save) + "save.txt"
+	if !save_list.has(target_file_name):
 		return
-	var file_name = "user://saves/" + save_list[current_save]
+	var file_name = "user://saves/" + target_file_name
 	if !FileAccess.file_exists(file_name):
 		return
 	var file = FileAccess.open(file_name, FileAccess.READ)

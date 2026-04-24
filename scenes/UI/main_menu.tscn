@@ -6,7 +6,7 @@
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_e2p27"]
 [ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="6_ngj32"]
 
-[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("main_pause_menu", "loading_screen", "options_menu", "choose_save_menu", "save_button_container")]
+[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("main_pause_menu", "loading_screen", "options_menu", "choose_save_menu", "save_button_container", "continue_button", "choose_save_button")]
 process_mode = 3
 script = ExtResource("1_yonvy")
 main_pause_menu = NodePath("Main pause screen")
@@ -14,6 +14,8 @@ loading_screen = NodePath("Loading screen")
 options_menu = NodePath("Options")
 choose_save_menu = NodePath("Choose-save")
 save_button_container = NodePath("Choose-save/ScrollContainer/VBoxContainer")
+continue_button = NodePath("Main pause screen/VBoxContainer/Continue")
+choose_save_button = NodePath("Main pause screen/VBoxContainer/Choose save")
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=88270153]
 anchors_preset = 15

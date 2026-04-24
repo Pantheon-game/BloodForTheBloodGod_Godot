@@ -37,10 +37,10 @@ func _on_reset_from_last_check_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_quit_to_desktop_pressed() -> void:
-	global_script.save_game()
+	await global_script.save_game()
 	get_tree().quit()
 
 func _on_quit_to_main_menu_pressed() -> void:
-	global_script.save_game()
+	await global_script.save_game()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(global_script.main_menu)

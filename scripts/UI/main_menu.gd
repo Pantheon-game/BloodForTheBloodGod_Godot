@@ -6,6 +6,10 @@ extends CanvasLayer
 @export var choose_save_menu : Control
 @export var save_button_container : VBoxContainer
 
+@export_group("buttons")
+@export var continue_button : Button
+@export var choose_save_button : Button
+
 var save_button = preload("res://scenes/UI/save_button.tscn")
 
 var main_scene = "res://scenes/Levels/test_level.tscn"
@@ -15,34 +19,35 @@ var in_main_menu = true:
 		global_script.can_pause = value
 
 func _ready() -> void:
-	#sorting the save list:
-	var sorted_list : Array[String]
-	for i in global_script.last_used_save_list:
-		sorted_list.push_back(global_script.save_list[i])
-	global_script.save_list = sorted_list
-	for i in range(global_script.save_list.size()):
-		create_new_save_button(i)
-	
 	global_script.in_main_menu = true
 	global_script.connect("paused", Callable(self, "_on_pause"))
+	global_script.get_save_count()
+	create_new_save_button()
 
 func _load_selected_save(save_index: int) -> void:
 	global_script.can_pause = true
 	choose_save_menu.visible = false
 	loading_screen.visible = true
-	
+	global_script.current_save = global_script.save_list[save_index].to_int()
 	await global_script.launch_game(main_scene)
-	global_script.load_game(save_index)
+	global_script.load_game(global_script.current_save)
 
-func create_new_save_button(index : int) -> void:
-	if global_script.save_list.size() > index:
+func _delete_selected_save(index : int) -> void:
+	global_script.delete_save(index)
+	create_new_save_button()
+
+func create_new_save_button() -> void:
+	for child in save_button_container.get_children():
+		save_button_container.remove_child(child)
+	
+	for index in range(global_script.save_list.size()):
 		var new_save_btn = save_button.instantiate()
 		
-		var save_text = global_script.save_list[index].get_basename().replace("save", "Save ")
-		save_text = save_text.get_basename().replace(".txt", "")
+		var save_text = "Save " + str(global_script.save_list[index].to_int()+1)
 		new_save_btn.label.text = save_text
 		
 		new_save_btn.button.pressed.connect(func(): _load_selected_save(index))
+		new_save_btn.delete_button.pressed.connect(func(): _delete_selected_save(index))
 		save_button_container.add_child(new_save_btn)
 
 func _on_pause(_value) -> void:
@@ -58,10 +63,7 @@ func _on_continue_pressed() -> void:
 	
 	await global_script.launch_game(main_scene)
 	
-	if global_script.last_used_save < global_script.save_list.size():
-		global_script.load_game(global_script.last_used_save)
-	else:
-		global_script.load_game(0)
+	global_script.load_game(global_script.last_used_save)
 
 func _on_choose_save_pressed() -> void:
 	main_pause_menu.visible = false
@@ -69,6 +71,7 @@ func _on_choose_save_pressed() -> void:
 	in_main_menu = false
 
 func _on_new_save_pressed() -> void:
+	global_script.current_save = global_script.get_save_first_int()
 	global_script.save_count += 1
 	global_script.make_new_save()
 	

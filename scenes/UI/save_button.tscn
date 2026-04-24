@@ -2,8 +2,12 @@
 
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="1_1rdlv"]
 [ext_resource type="Script" uid="uid://cojplwqtlhoe2" path="res://scripts/UI/save_button.gd" id="1_c0xdn"]
+[ext_resource type="Texture2D" uid="uid://dl7dod3daundb" path="res://assets/UI/Icons/trash-can.png" id="3_hpi4h"]
 
-[node name="Save_button" type="Control" unique_id=740197557 node_paths=PackedStringArray("label", "button")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpi4h"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Save_button" type="Control" unique_id=740197557 node_paths=PackedStringArray("label", "button", "delete_button")]
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 3
 anchor_right = 0.5
@@ -11,6 +15,7 @@ anchor_bottom = 0.15
 script = ExtResource("1_c0xdn")
 label = NodePath("Label")
 button = NodePath("Button")
+delete_button = NodePath("delete-button")
 
 [node name="Button" type="Button" parent="." unique_id=551101018]
 layout_mode = 1
@@ -20,6 +25,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_icon = true
+
+[node name="delete-button" type="Button" parent="." unique_id=2103285170]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9
+anchor_top = 0.3
+anchor_right = 1.0
+anchor_bottom = 0.7
+offset_left = -8.0
+offset_top = -36.0
+offset_bottom = 35.999992
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_hpi4h")
+icon = ExtResource("3_hpi4h")
+icon_alignment = 1
 
 [node name="Label" type="Label" parent="." unique_id=513777566]
 layout_mode = 1
