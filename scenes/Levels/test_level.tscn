@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d3hy57xke2aec" path="res://assets/Scenery/Temp level 2/Temp_level_v2.glb" id="3_ok3lu"]
 [ext_resource type="PackedScene" uid="uid://dv0tycx5cw3sh" path="res://scenes/Level design/enemy_spawner.tscn" id="4_2t416"]
 [ext_resource type="PackedScene" uid="uid://cev36b5xopnot" path="res://scenes/Level design/wave.tscn" id="5_wa5q0"]
+[ext_resource type="PackedScene" uid="uid://dnn5npesy1spt" path="res://scenes/Level design/checkpoint.tscn" id="6_ka0q3"]
 
 [sub_resource type="Environment" id="Environment_2venv"]
 background_mode = 1
@@ -78,9 +79,10 @@ transform = Transform3D(0.9999953, 0, 0.003071774, 0, 1, 0, -0.003071774, 0, 0.9
 start_position = Vector3(0.76859283, -0.64939785, -2.6836624)
 end_position = Vector3(-0.5332222, -6.957408, 4.838032)
 
-[node name="Enemy-spawner" parent="." unique_id=465548994 node_paths=PackedStringArray("waves") instance=ExtResource("4_2t416")]
+[node name="Enemy-spawner" parent="." unique_id=465548994 node_paths=PackedStringArray("waves") groups=["enemy-spawner"] instance=ExtResource("4_2t416")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.545609, 22.69627, -63.021736)
 waves = [NodePath("Wave1"), NodePath("Wave2")]
+spawner_id = "main_spawner"
 
 [node name="Wave1" parent="Enemy-spawner" unique_id=2101355734 instance=ExtResource("5_wa5q0")]
 
@@ -254,4 +256,14 @@ sounds = {
 "swing": NodePath("../../Wave1/dummy/Sound/swing")
 }
 
+[node name="Checkpoints" type="Node" parent="." unique_id=553701971]
+
+[node name="checkpoint" parent="Checkpoints" unique_id=235317940 instance=ExtResource("6_ka0q3")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, -8.588757, 14.89905, -4.4392166)
+
+[node name="checkpoint2" parent="Checkpoints" unique_id=483113081 instance=ExtResource("6_ka0q3")]
+transform = Transform3D(19.377386, 0, 0, 0, 20.473377, 0, 0, 0, 2.534453, -11.964394, 15.816656, -33.09848)
+
 [editable path="Enemy-spawner"]
+[editable path="Checkpoints/checkpoint"]
+[editable path="Checkpoints/checkpoint2"]

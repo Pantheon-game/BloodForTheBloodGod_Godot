@@ -2,6 +2,8 @@ extends Node
 
 signal enemy_spawned(enemy)
 signal player_died(player)
+signal wave_started
+signal wave_ended
 signal paused(value)
 signal tabbed(value)
 
@@ -21,6 +23,9 @@ var current_save : int = 0:
 		last_used_save_list.push_front(current_save)
 var last_used_save_dir = "user://last_save.txt"
 
+
+#Other vars
+var completed_spawners : Array[String]
 var player : Player = null
 var main_menu = "res://scenes/UI/main_menu.tscn"
 var can_pause = true
@@ -55,6 +60,21 @@ func pause() -> void:
 
 func player_dead() -> void:
 	cant_menu = true
+
+func string_to_vector3(s: String) -> Vector3:
+	s = s.replace("(", "").replace(")", "")
+	var parts = s.split(",")
+	return Vector3(
+		parts[0].strip_edges().to_float(),
+		parts[1].strip_edges().to_float(),
+		parts[2].strip_edges().to_float()
+	)
+
+func _on_level_entered() -> void:
+	for i in get_tree().get_nodes_in_group("enemy-spawner"):
+		var temp = i.spawner_id
+		if completed_spawners.has(i.spawner_id):
+			i.queue_free()
 
 func get_save_count() -> void:
 	save_list.clear()
@@ -144,6 +164,8 @@ func save_game() -> void:
 	var data = {
 		"max_hp": player.health_comp.max_health,
 		"level_scene_dir": "res://scenes/Levels/test_level.tscn",
+		"position": player.global_position,
+		"spawners": completed_spawners,
 	}
 	
 	var target_file_name = str(current_save) + "save.txt"
@@ -181,10 +203,13 @@ func load_game(save: int) -> void:
 	current_save = save
 	var data = load_save_data()
 	
-	if data:
-		await launch_game(data.level_scene_dir)
-		await get_tree().process_frame
-		player.health_comp.max_health = data.max_hp
-	else:
-		save_count += 1
-		make_new_save()
+	#Assignin values
+	completed_spawners.assign(data.spawners)
+	
+	await launch_game(data.level_scene_dir)
+	await get_tree().process_frame
+	
+	_on_level_entered()
+	
+	player.health_comp.max_health = data.max_hp
+	player.global_position = string_to_vector3(data.position)

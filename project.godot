@@ -50,6 +50,7 @@ parry=""
 save="This will be saved"
 nav-group=""
 environment=""
+enemy-spawner=""
 
 [input]
 

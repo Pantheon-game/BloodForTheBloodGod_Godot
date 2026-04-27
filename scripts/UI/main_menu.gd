@@ -83,7 +83,7 @@ func _on_new_save_pressed() -> void:
 	
 	main_pause_menu.visible = false
 	loading_screen.visible = true
-	global_script.launch_game(main_scene)
+	await global_script.launch_game(main_scene)
 
 func _on_options_pressed() -> void:
 	for i in options_menu.elements:

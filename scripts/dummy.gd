@@ -117,6 +117,9 @@ func _on_parried() -> void:
 func _on_death() -> void:
 	emit_signal("enemy_died")
 	
+	set_process(false)
+	set_physics_process(false)
+	
 	for child in get_children():
 		remove_child(child)
 	queue_free()
