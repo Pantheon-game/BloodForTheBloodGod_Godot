@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dcugxp74jc1rr" path="res://scripts/main_char.gd" id="1_a6rub"]
 [ext_resource type="AnimationLibrary" uid="uid://deakfrba8yjka" path="res://assets/Animations/Test character/primaries/spear/spear_attack_0.blend" id="2_1jj5t"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/primaries/Sword/sword_scene.tscn" id="2_f18me"]
+[ext_resource type="Shader" uid="uid://c4o2cp44yqhbm" path="res://shaders/Player/parry_impact_1.gdshader" id="2_nqfql"]
 [ext_resource type="AnimationLibrary" uid="uid://l0xpb0svcgc7" path="res://assets/Animations/Test character/primaries/Sword/sword_atk.blend" id="2_rvqa8"]
 [ext_resource type="AnimationLibrary" uid="uid://cet8687o1rfev" path="res://assets/Animations/Test character/primaries/spear/spear_idle.blend" id="3_fjuci"]
 [ext_resource type="AnimationLibrary" uid="uid://d4bqmlv5shqko" path="res://assets/Animations/Test character/primaries/Sword/sword_atk_2.blend" id="3_kifvg"]
@@ -54,7 +55,7 @@ height = 1.9277344
 [sub_resource type="QuadMesh" id="QuadMesh_hca0k"]
 size = Vector2(2, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mkeho"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vogtu"]
 render_priority = 0
 shader = ExtResource("32_v6uss")
 shader_parameter/threshold = 0.2250000106875
@@ -63,6 +64,15 @@ shader_parameter/noise_strength = 0.150000007125
 shader_parameter/noise_scale = 150.0
 shader_parameter/dark_color = Color(0, 0, 0, 1)
 shader_parameter/light_color = Color(1, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mkeho"]
+render_priority = 0
+shader = ExtResource("2_nqfql")
+shader_parameter/threshold = 0.2250000106875
+shader_parameter/noise_strength = 0.0
+shader_parameter/noise_scale = 150.0
+shader_parameter/dark_color = Color(0, 0, 0, 1)
+shader_parameter/light_color = Color(1, 0.95, 0.35, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gcgti"]
 resource_name = "Alpha_Joints_MAT.001"
@@ -4431,14 +4441,14 @@ camera = NodePath("Head/camera/SpringArm3D/Camera control/Camera3D")
 camera_arm = NodePath("Head/camera/SpringArm3D")
 ray = NodePath("Head/camera/SpringArm3D/Camera control/Camera3D/front_ray")
 floor_ray = NodePath("FloorRay")
-parry_display = NodePath("CanvasLayer/Parry display")
+parry_display = NodePath("Head/camera/SpringArm3D/Camera control/Camera3D/Camera effects/parry-impact-frames")
 health_comp = NodePath("health_comp")
 stair_ray_down = NodePath("Stair rays/Stair ray down")
 stair_ray_front = NodePath("Stair rays/Stair ray up")
 
 [node name="FloorRay" type="RayCast3D" parent="." unique_id=1810590781]
 target_position = Vector3(0, -100, 0)
-debug_shape_thickness = 5
+debug_shape_thickness = 1
 
 [node name="Stair rays" type="Node3D" parent="." unique_id=535711332]
 
@@ -4484,6 +4494,14 @@ transform = Transform3D(-1, -8.780967e-05, 5.8387434e-07, -8.780967e-05, 1, -4.8
 visible = false
 extra_cull_margin = 309.13
 mesh = SubResource("QuadMesh_hca0k")
+surface_material_override/0 = SubResource("ShaderMaterial_vogtu")
+
+[node name="parry-impact-frames" type="MeshInstance3D" parent="Head/camera/SpringArm3D/Camera control/Camera3D/Camera effects" unique_id=22798096]
+transform = Transform3D(1, 3.5256162e-19, 0, 3.523357e-19, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+extra_cull_margin = 309.13
+mesh = SubResource("QuadMesh_hca0k")
+skeleton = NodePath("../wendigo-vision")
 surface_material_override/0 = SubResource("ShaderMaterial_mkeho")
 
 [node name="hands" type="Node3D" parent="Head/camera/SpringArm3D/Camera control/Camera3D" unique_id=1137903198]
@@ -4529,7 +4547,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.1189427, 0.5547101, 0.17265213, 0.80519605)
+bones/4/rotation = Quaternion(-0.11272296, 0.525703, 0.17677571, 0.8244273)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5782,7 +5800,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.0056697833, -0.0014757515, 0.00810406, 0.008148953, 0.00043236907, 0.0057799276, -0.0012033685, 0.009881051, 0.00095743896, -0.31160635, 1.3599157, 0.46694225)
+transform = Transform3D(-0.005078964, -0.0014757521, 0.008486834, 0.008539449, 0.00043236997, 0.0051856367, -0.0011322176, 0.009881052, 0.0010406118, -0.31160635, 1.3599157, 0.46694225)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -5945,18 +5963,6 @@ visible = false
 
 [node name="Pause-Menu" parent="." unique_id=798584953 instance=ExtResource("32_b2dvm")]
 visible = false
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1552652051]
-
-[node name="Parry display" type="ColorRect" parent="CanvasLayer" unique_id=1818712821]
-visible = false
-z_index = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.9999997, 0.9701565, 0.6823446, 0.7921569)
 
 [node name="sounds" type="Node3D" parent="." unique_id=1273992217]
 

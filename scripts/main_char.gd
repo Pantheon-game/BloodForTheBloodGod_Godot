@@ -60,7 +60,7 @@ class_name Player
 @export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
 @export var floor_ray : RayCast3D
-@export var parry_display : ColorRect
+@export var parry_display : MeshInstance3D
 
 #Movement
 var movement_enabled = true
@@ -75,7 +75,7 @@ var jump_pow := 8.0
 #Camera
 var camera_can_move = true
 var sens := 0.002
-const cam_clamp_down := -65
+const cam_clamp_down := -75
 const cam_clamp_up := 90
 var fov := 100
 const fov_mult := 1.5
@@ -588,6 +588,13 @@ var current_secondary: String:
 		return _current_secondary
 var last_secondary : String
 
+#Parry
+var impact_mat: ShaderMaterial
+var impact_tween: Tween
+var parry_original_threshold = 0.225
+var parry_min_threshold = 0.01
+var parry_max_threshold = 0.5
+
 #Slam 
 var slam_dir = Vector3.DOWN #Just to set the variable, also nice if setting the dir doesn't work
 var slamming = false
@@ -631,6 +638,10 @@ func _ready() -> void:
 	current_weapon = "sword"
 	current_secondary = "hatchet"
 	combo_count = -1 #just so that combo doesn't start at second anim
+	
+	impact_mat = load("res://scenes/Char/main_char.tscn::ShaderMaterial_mkeho")
+	impact_mat = impact_mat.duplicate() as ShaderMaterial
+	parry_display.material_override = impact_mat
 
 func _physics_process(delta: float) -> void:
 	#print_primary_animation_state()
@@ -782,7 +793,7 @@ func _input(event: InputEvent) -> void:
 	
 	#Slam attack
 	var floor_distance = global_position.distance_to(floor_ray.get_collision_point())
-	if Input.is_action_just_pressed("attack") and can_switch and camera.rotation_degrees.x <= -35 and !slamming and floor_distance >= 2:
+	if Input.is_action_just_pressed("attack") and can_switch and camera.rotation_degrees.x <= -35 and !slamming and floor_distance >= 2 and !sec_attacking:
 		slam()
 		add_wendigo_meter({str(current_weapon) + " " + str(current_state) + "slam": wendigo_bar_mult_base})
 	
@@ -803,7 +814,6 @@ func _input(event: InputEvent) -> void:
 	#weapon switching
 	#For weapon switching with the keybind
 	if event is InputEventKey and event.pressed and can_switch and !attacking:
-		# Is this key mapped to the "equip_weapon" action?
 		if InputMap.event_is_action(event, "equip weapon"):
 			var keys = InputMap.action_get_events("equip weapon") # keys is an Array of InputEventKey assigned to the action
 			for i in range(keys.size()):
@@ -1063,6 +1073,11 @@ func _on_parried() -> void:
 	Engine.time_scale = parry_slow_value
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
 	parry_anim_timer.start(secondary_hand_anim.get_animation("shield_parry/Armature").length)
+	
+	if impact_tween: impact_tween.kill()
+	impact_tween = create_tween()
+	impact_tween.tween_property(impact_mat, "shader_parameter/threshold", parry_min_threshold, parry_slow_value/parry_slow_duration_divider*0.5)
+	impact_tween.tween_property(impact_mat, "shader_parameter/threshold", parry_max_threshold, parry_slow_value/parry_slow_duration_divider*0.5)
 
 func end_block() -> void:
 	secondary.blocking = false
@@ -1305,6 +1320,10 @@ func _on_parry_timer_timeout() -> void:
 	Engine.time_scale = 1
 	parried = false
 	parry_display.visible = false
+
+	if impact_tween: impact_tween.kill()
+	if impact_mat:
+		impact_mat.set_shader_parameter("threshold", parry_original_threshold)
 	
 func _on_damage_timer_timeout() -> void:
 	weapon.node.col_box.disabled = false

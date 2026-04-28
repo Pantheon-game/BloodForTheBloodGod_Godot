@@ -72,9 +72,10 @@ func string_to_vector3(s: String) -> Vector3:
 
 func _on_level_entered() -> void:
 	for i in get_tree().get_nodes_in_group("enemy-spawner"):
-		var temp = i.spawner_id
 		if completed_spawners.has(i.spawner_id):
-			i.queue_free()
+			i.col_box.disabled = true
+		else:
+			i.col_box.disabled = false
 
 func get_save_count() -> void:
 	save_list.clear()

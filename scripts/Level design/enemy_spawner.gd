@@ -28,7 +28,7 @@ func spawn_wave() -> void:
 		enemy_count += 1
 		wave.enemies[i].visible = true
 		wave.enemies[i].process_mode = Node.PROCESS_MODE_PAUSABLE
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.1).timeout #Delay each enemy spawn by 0.1 seconds, no frame drops
 
 func _on_enemy_death() -> void:
 	enemy_count -= 1
@@ -38,7 +38,7 @@ func _on_enemy_death() -> void:
 		global_script.emit_signal("wave_ended")
 		global_script.completed_spawners.push_back(spawner_id)
 		global_script.save_game()
-		queue_free()
+		col_box.disabled = true
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):

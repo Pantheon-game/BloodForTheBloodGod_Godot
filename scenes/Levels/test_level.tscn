@@ -262,7 +262,7 @@ sounds = {
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, -8.588757, 14.89905, -4.4392166)
 
 [node name="checkpoint2" parent="Checkpoints" unique_id=483113081 instance=ExtResource("6_ka0q3")]
-transform = Transform3D(19.377386, 0, 0, 0, 20.473377, 0, 0, 0, 2.534453, -11.964394, 15.816656, -33.09848)
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -11.964394, 15.816656, -26.57272)
 
 [editable path="Enemy-spawner"]
 [editable path="Checkpoints/checkpoint"]
