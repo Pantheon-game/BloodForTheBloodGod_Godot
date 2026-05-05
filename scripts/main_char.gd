@@ -590,9 +590,9 @@ var last_secondary : String
 
 #Parry
 var impact_mat: ShaderMaterial
-var impact_tween: Tween
 var parry_original_threshold = 0.5
-var parry_min_threshold = 0.01
+var parry_1_threshold = 0.01
+var parry_2_threshold = 0.3
 
 #Slam 
 var slam_dir = Vector3.DOWN #Just to set the variable, also nice if setting the dir doesn't work
@@ -1073,9 +1073,10 @@ func _on_parried() -> void:
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
 	parry_anim_timer.start(secondary_hand_anim.get_animation("shield_parry/Armature").length)
 	
-	if impact_tween: impact_tween.kill()
-	impact_tween = create_tween()
-	impact_tween.tween_property(impact_mat, "shader_parameter/threshold", parry_min_threshold, parry_slow_value/parry_slow_duration_divider)
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3)
+	impact_mat.set_shader_parameter("threshold", parry_1_threshold)
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3)
+	impact_mat.set_shader_parameter("threshold", parry_2_threshold)
 
 func end_block() -> void:
 	secondary.blocking = false
@@ -1319,7 +1320,6 @@ func _on_parry_timer_timeout() -> void:
 	parried = false
 	parry_display.visible = false
 
-	if impact_tween: impact_tween.kill()
 	if impact_mat:
 		impact_mat.set_shader_parameter("threshold", parry_original_threshold)
 	
