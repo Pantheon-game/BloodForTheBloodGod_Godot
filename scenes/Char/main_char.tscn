@@ -48,6 +48,7 @@
 [ext_resource type="Texture2D" uid="uid://7rm1u4xm81uv" path="res://assets/UI/Icons/Better_to_die_with_honor_than_live_in_shame_5c30c0c7-7679-4c3b-bc45-7f5263c88ea8-removebg-preview.png" id="45_fuvd2"]
 [ext_resource type="Script" uid="uid://cqd1g0lqwt0vl" path="res://scripts/UI/death_screen.gd" id="45_nqfql"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="45_qquej"]
+[ext_resource type="Texture2D" uid="uid://cnalerkt5slfu" path="res://assets/UI/Icons/flasks.png" id="46_8vha4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nqfql"]
 radius = 0.27685547
@@ -4375,24 +4376,29 @@ gradient = SubResource("Gradient_mkeho")
 width = 1000
 height = 100
 
-[sub_resource type="Gradient" id="Gradient_hca0k"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0, 0, 0, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vha4"]
+atlas = ExtResource("46_8vha4")
+region = Rect2(0, 0, 1000, 1000)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_mkeho"]
-gradient = SubResource("Gradient_hca0k")
-width = 128
-height = 128
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7161"]
+atlas = ExtResource("46_8vha4")
+region = Rect2(1000, 0, 1000, 1000)
 
-[sub_resource type="Gradient" id="Gradient_om6q4"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0, 1, 0, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgbqv"]
+atlas = ExtResource("46_8vha4")
+region = Rect2(2000, 0, 1000, 1000)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_pg18r"]
-gradient = SubResource("Gradient_om6q4")
-width = 128
-height = 128
+[sub_resource type="AtlasTexture" id="AtlasTexture_45ubn"]
+atlas = ExtResource("46_8vha4")
+region = Rect2(0, 1000, 1000, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqq1d"]
+atlas = ExtResource("46_8vha4")
+region = Rect2(1000, 1000, 1000, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6av1"]
+atlas = ExtResource("46_8vha4")
+region = Rect2(2000, 1000, 1000, 1000)
 
 [node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "wendigo_shader", "weapon_hand", "secondary_hand", "hands", "wendigo_hands", "head", "wendigo_head", "main_body", "wendigo_body", "weapon_hand_anim", "weapon_hand_anim_tree", "secondary_hand_anim", "secondary_hand_anim_tree", "wendigo_weapon_hand", "wendigo_weapon_hand_anim", "wendigo_weapon_hand_anim_tree", "wendigo_secondary_hand_anim_tree", "ui_root", "death_screen", "camera", "camera_arm", "ray", "floor_ray", "parry_display", "health_comp", "stair_ray_down", "stair_ray_front") groups=["player", "save"]]
 safe_margin = 0.005
@@ -4548,7 +4554,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(1, -4.7594595e-09, 4.7598996e-09, 4.7594573e-09, 0.99999994, 5.926886e-07, -4.7599023e-09, -5.9268854e-07, 1, 1.3268641e-05, 27.614447, -7.780383e-06)
 bones/4/enabled = true
 bones/4/position = Vector3(-3.7686668e-06, 27.614454, 1.5095962e-05)
-bones/4/rotation = Quaternion(-0.11875155, 0.5538186, 0.17278369, 0.8058095)
+bones/4/rotation = Quaternion(-0.09982499, 0.4655509, 0.18436669, 0.8598292)
 bones/4/scale = Vector3(1, 0.99999994, 1)
 bones/5/name = "mixamorig_RightHandThumb1"
 bones/5/parent = 4
@@ -5801,7 +5807,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(-0.005651831, -0.0014757519, 0.00811659, 0.008161728, 0.0004323684, 0.0057618762, -0.001201246, 0.009881052, 0.000960101, -0.31160635, 1.3599157, 0.46694225)
+transform = Transform3D(-0.003819494, -0.001475752, 0.009123251, 0.009190511, 0.00043237026, 0.003917593, -0.0009726021, 0.009881052, 0.0011911475, -0.31160635, 1.3599157, 0.46694225)
 bone_name = "mixamorig_RightHand"
 bone_idx = 4
 use_external_skeleton = true
@@ -6022,23 +6028,73 @@ layout_mode = 2
 texture = ExtResource("45_fuvd2")
 expand_mode = 1
 
-[node name="Wendigo bar" type="TextureProgressBar" parent="UI" unique_id=198453580 node_paths=PackedStringArray("parent")]
+[node name="Wendigo  flask" type="Control" parent="UI" unique_id=371549298 node_paths=PackedStringArray("parent", "flask_images")]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.9
-anchor_right = 0.5
+anchor_left = 0.475
+anchor_top = 0.81
+anchor_right = 0.525
 anchor_bottom = 0.9
-offset_left = -64.0
-offset_top = -128.0
-offset_right = 64.0
 grow_horizontal = 2
-grow_vertical = 0
-fill_mode = 5
-texture_under = SubResource("GradientTexture2D_mkeho")
-texture_progress = SubResource("GradientTexture2D_pg18r")
+grow_vertical = 2
 script = ExtResource("39_hca0k")
 parent = NodePath("../..")
+flask_images = [NodePath("CenterContainer/flask 0"), NodePath("CenterContainer/flask 1"), NodePath("CenterContainer/flask 2"), NodePath("CenterContainer/flask 3"), NodePath("CenterContainer/flask 4"), NodePath("CenterContainer/flask 5")]
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/Wendigo  flask" unique_id=1824083937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="flask 0" type="TextureRect" parent="UI/Wendigo  flask/CenterContainer" unique_id=1292328734]
+visible = false
+custom_minimum_size = Vector2(169, 169)
+layout_mode = 2
+texture = SubResource("AtlasTexture_8vha4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flask 1" type="TextureRect" parent="UI/Wendigo  flask/CenterContainer" unique_id=620910527]
+visible = false
+custom_minimum_size = Vector2(169, 169)
+layout_mode = 2
+texture = SubResource("AtlasTexture_i7161")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flask 2" type="TextureRect" parent="UI/Wendigo  flask/CenterContainer" unique_id=1999022855]
+visible = false
+custom_minimum_size = Vector2(169, 169)
+layout_mode = 2
+texture = SubResource("AtlasTexture_tgbqv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flask 3" type="TextureRect" parent="UI/Wendigo  flask/CenterContainer" unique_id=891302578]
+visible = false
+custom_minimum_size = Vector2(169, 169)
+layout_mode = 2
+texture = SubResource("AtlasTexture_45ubn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flask 4" type="TextureRect" parent="UI/Wendigo  flask/CenterContainer" unique_id=1290142523]
+visible = false
+custom_minimum_size = Vector2(169, 169)
+layout_mode = 2
+texture = SubResource("AtlasTexture_aqq1d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flask 5" type="TextureRect" parent="UI/Wendigo  flask/CenterContainer" unique_id=216935020]
+visible = false
+custom_minimum_size = Vector2(169, 169)
+layout_mode = 2
+texture = SubResource("AtlasTexture_k6av1")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Death screen" type="Control" parent="." unique_id=987981074]
 process_mode = 3

@@ -603,11 +603,12 @@ var slam_speed = 96.0
 #Wendigo mode
 signal wendigo_bar_change
 var wendigo_decay_rate = 20.0 #Per second
-var wendigo_bar = 0:
+var wendigo_bar_max = 100
+var wendigo_bar = 77:
 	set(value):
 		if current_state == "wendigo" and value >= wendigo_bar:
 			return
-		wendigo_bar = clamp(value, 0, 100)
+		wendigo_bar = clamp(value, 0, wendigo_bar_max)
 		emit_signal("wendigo_bar_change")
 const wendigo_bar_mult_base = 5
 var wendigo_bar_mult = wendigo_bar_mult_base
@@ -807,7 +808,7 @@ func _input(event: InputEvent) -> void:
 		two_hand_from_timer.start(weapon.switch_time)
 		
 	#Wendigo mode
-	if (Input.is_action_just_pressed("wendigo") and can_switch and !sec_attacking and !attacking) and (wendigo_bar >= 100 or current_state == "wendigo"):
+	if (Input.is_action_just_pressed("wendigo") and can_switch and !sec_attacking and !attacking) and (wendigo_bar >= wendigo_bar_max or current_state == "wendigo"):
 		swap_wendigo()
 	
 	#weapon switching
