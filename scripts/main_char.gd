@@ -604,7 +604,7 @@ var slam_speed = 96.0
 signal wendigo_bar_change
 var wendigo_decay_rate = 20.0 #Per second
 var wendigo_bar_max = 100
-var wendigo_bar = 77:
+var wendigo_bar = 0:
 	set(value):
 		if current_state == "wendigo" and value >= wendigo_bar:
 			return
