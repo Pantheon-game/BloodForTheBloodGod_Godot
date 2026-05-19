@@ -209,6 +209,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 0
+theme_override_constants/separation = 16
 
 [node name="back" type="Button" parent="Choose-save/ScrollContainer/VBoxContainer2" unique_id=730040072]
 custom_minimum_size = Vector2(320, 140)
