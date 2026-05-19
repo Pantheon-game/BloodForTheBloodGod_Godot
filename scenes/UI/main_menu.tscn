@@ -6,16 +6,23 @@
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_e2p27"]
 [ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="6_ngj32"]
 
-[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("main_pause_menu", "loading_screen", "options_menu", "choose_save_menu", "save_button_container", "continue_button", "choose_save_button")]
+[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("menus", "loading_screen", "save_button_container", "continue_button", "choose_save_button", "confirm_delete", "confirm_label", "confirm_button", "decline_button")]
 process_mode = 3
 script = ExtResource("1_yonvy")
-main_pause_menu = NodePath("Main pause screen")
+menus = {
+"choose_save_menu": NodePath("Choose-save"),
+"confirm_delete": NodePath("Confirm delete"),
+"main_pause_menu": NodePath("Main pause screen"),
+"options_menu": NodePath("Options")
+}
 loading_screen = NodePath("Loading screen")
-options_menu = NodePath("Options")
-choose_save_menu = NodePath("Choose-save")
-save_button_container = NodePath("Choose-save/ScrollContainer/VBoxContainer")
+save_button_container = NodePath("Choose-save/ScrollContainer/VBoxContainer2/VBoxContainer")
 continue_button = NodePath("Main pause screen/VBoxContainer/Continue")
 choose_save_button = NodePath("Main pause screen/VBoxContainer/Choose save")
+confirm_delete = NodePath("Confirm delete")
+confirm_label = NodePath("Confirm delete/Confirmation label")
+confirm_button = NodePath("Confirm delete/Confirm")
+decline_button = NodePath("Confirm delete/Decline")
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=88270153]
 anchors_preset = 15
@@ -187,18 +194,102 @@ anchors_preset = -1
 anchor_left = 0.2
 anchor_top = 0.1
 anchor_right = 0.8
-anchor_bottom = 1.0
+anchor_bottom = 0.95
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Choose-save/ScrollContainer" unique_id=63504201]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Choose-save/ScrollContainer" unique_id=1824564609]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Choose-save/ScrollContainer/VBoxContainer2" unique_id=63504201]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 0
+
+[node name="back" type="Button" parent="Choose-save/ScrollContainer/VBoxContainer2" unique_id=730040072]
+custom_minimum_size = Vector2(320, 140)
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("3_e2p27")
+text = "Back"
+
+[node name="Confirm delete" type="Control" parent="." unique_id=2059941746]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Confirm delete" unique_id=222482989]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="Confirmation label" type="Label" parent="Confirm delete" unique_id=1872095654]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.3
+anchor_right = 0.5
+anchor_bottom = 0.3
+offset_left = -568.5
+offset_top = -36.0
+offset_right = 568.5
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_e2p27")
+text = "Are you sure you wanna delete "
+horizontal_alignment = 1
+
+[node name="Decline" type="Button" parent="Confirm delete" unique_id=1011094493]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.55
+anchor_top = 0.45
+anchor_right = 0.7
+anchor_bottom = 0.5
+offset_left = -11.099976
+offset_top = -40.0
+offset_right = 74.900024
+offset_bottom = 40.0
+grow_vertical = 2
+theme = ExtResource("3_e2p27")
+theme_override_colors/font_color = Color(0, 0.83, 0.04149996, 1)
+text = "No"
+
+[node name="Confirm" type="Button" parent="Confirm delete" unique_id=252261249]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.45
+anchor_right = 0.45
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -40.0
+offset_right = 43.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_e2p27")
+theme_override_colors/font_color = Color(0.88, 0, 0, 1)
+text = "Yes"
 
 [connection signal="pressed" from="Main pause screen/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/Choose save" to="." method="_on_choose_save_pressed"]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/New Save" to="." method="_on_new_save_pressed"]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/quit to desktop" to="." method="_on_quit_to_desktop_pressed"]
+[connection signal="pressed" from="Choose-save/ScrollContainer/VBoxContainer2/back" to="." method="_on_choose_save_back_pressed"]
+[connection signal="pressed" from="Confirm delete/Decline" to="." method="_on_decline_pressed"]
+[connection signal="pressed" from="Confirm delete/Confirm" to="." method="_on_confirm_pressed"]
