@@ -128,6 +128,8 @@ func _on_confirm_pressed() -> void:
 	global_script.delete_save(selected_save_index)
 	create_new_save_button()
 	_on_pause(get_tree().paused)
+	if global_script.save_count <= 0:
+		_on_pause(get_tree().paused)
 
 func _on_choose_save_back_pressed() -> void:
 	_on_pause(get_tree().paused)
