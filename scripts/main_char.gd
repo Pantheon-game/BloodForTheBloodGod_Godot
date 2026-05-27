@@ -23,6 +23,8 @@ class_name Player
 @export var slam_recover_timer : Timer
 @export var grapple_retrive_timer : Timer
 @export var grapple_cd_timer : Timer
+@export var two_hand_sword_parry_timer : Timer
+@export var two_hand_sword_parry_end_timer : Timer
 
 @export_group("Shaders")
 @export var wendigo_shader : MeshInstance3D
@@ -112,6 +114,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/single",
 			"cooldown": 0.7,
 			"damage_start": 0.2,
+			"on_equip": func():
+				pass,
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -143,6 +147,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/single",
 			"cooldown": 0.5,
 			"damage_start": 0.15,
+			"on_equip": func():
+				pass,
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -174,6 +180,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/single",
 			"cooldown": 0.8,
 			"damage_start": 0.25,
+			"on_equip": func():
+				pass,
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -207,6 +215,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/double",
 			"cooldown": 1.0,
 			"damage_start": 0.4,
+			"on_equip": func():
+				on_two_hand_sword(),
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -216,8 +226,15 @@ var can_sec_action = false
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			#Here are some variables for the secondary action
 			"sec_action": func():
 				sword_sec_action(),
+			"parry_time": 0.2,
+			"parry_end_time": 0.5,
+			"parry_end_anim": false,
+			"parrying": false,
+			"parry_start_animation": weapon_hand_anim.get_animation("two_hand/parry start"),
+			"parry_end_animation": weapon_hand_anim.get_animation("two_hand/parry end"),
 		},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/two handed spear",
@@ -240,6 +257,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/double",
 			"cooldown": 0.9,
 			"damage_start": 0.25,
+			"on_equip": func():
+				pass,
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -249,6 +268,7 @@ var can_sec_action = false
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			#Here are some variables for the secondary action
 			"sec_action": func():
 				spear_sec_action(),
 		},
@@ -273,6 +293,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/double",
 			"cooldown": 1.1,
 			"damage_start": 0.3,
+			"on_equip": func():
+				pass,
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -282,6 +304,7 @@ var can_sec_action = false
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			#Here are some variables for the secondary action
 			"sec_action": func():
 				axe_sec_action(),
 			},
@@ -308,6 +331,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/sword",
 			"cooldown": 1.0,
 			"damage_start": 0.4,
+			"on_equip": func():
+				pass,
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -341,6 +366,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/spear",
 			"cooldown": 0.9,
 			"damage_start": 0.25,
+			"on_equip": func():
+				pass,
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -374,6 +401,8 @@ var can_sec_action = false
 			"switch_from_anim": "switch from/axe",
 			"cooldown": 1.1,
 			"damage_start": 0.3,
+			"on_equip": func():
+				pass,
 			"attack": func(): 
 				basic_swing(),
 			"on_cd_end": func():
@@ -388,7 +417,10 @@ var can_sec_action = false
 			},
 		},
 }
-var weapon : Dictionary
+var weapon : Dictionary:
+	set(value):
+		weapon = value
+		weapon["on_equip"].call()
 const weapon_index_to_string = ["sword", "spear", "axe"]
 var _current_weapon_index: int = 0
 var current_weapon_index: int:
@@ -617,7 +649,7 @@ var slam_speed = 96.0
 
 #Wendigo mode
 signal wendigo_bar_change
-var wendigo_decay_rate = 20.0 #Per second
+var wendigo_decay_rate = 5.0 #Per second
 var wendigo_bar_max = 100
 var wendigo_bar = 0:
 	set(value):
@@ -1009,8 +1041,35 @@ func basic_swing() -> void:
 func basic_swing_end() -> void:
 	weapon.node.col_box.disabled = true
 
+func on_two_hand_sword() -> void:
+	print("Ran parry speed func")
+	#Parry anim speed
+	weapon.anim_tree.set(
+		"parameters/Sword-State/two hand state/parry/Parry start/TimeScale/scale",
+		weapon.parry_start_animation.length / weapon.parry_time
+	)
+	
+	secondary_hand_anim_tree.set(
+		"parameters/Other-State/sword/two hand/Parry/Parry start/TimeScale/scale",
+		weapon.parry_start_animation.length / weapon.parry_time
+	)
+	
+	#Parry end anim speed
+	weapon.anim_tree.set(
+		"parameters/Sword-State/two hand state/parry/Parry end/TimeScale/scale",
+		weapon.parry_end_animation.length / weapon.parry_end_time
+	)
+	
+	secondary_hand_anim_tree.set(
+		"parameters/Other-State/sword/two hand/Parry/Parry end/TimeScale/scale",
+		weapon.parry_end_animation.length / weapon.parry_end_time
+	)
+
 func sword_sec_action() -> void:
-	print("Something")
+	weapon.parrying = true
+	can_sec_action = false
+	add_to_group("parry")
+	two_hand_sword_parry_timer.start(weapon.parry_time)
 
 func spear_sec_action() -> void:
 	pass
@@ -1400,3 +1459,13 @@ func _on_grapple_retrived_timeout() -> void:
 
 func _on_grapple_cd_timeout() -> void:
 	secondary.can_grapple = true
+
+func _on_two_hand_sword_parry_timeout() -> void:
+	remove_from_group("parry")
+	weapon.parrying = false
+	weapon.parry_end_anim = true
+	two_hand_sword_parry_end_timer.start(weapon.parry_end_time)
+
+func _on_two_hand_sword_parry_end_timeout() -> void:
+	weapon.parry_end_anim = false
+	can_sec_action = true
