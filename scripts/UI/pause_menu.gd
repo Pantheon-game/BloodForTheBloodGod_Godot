@@ -41,4 +41,5 @@ func _on_quit_to_desktop_pressed() -> void:
 
 func _on_quit_to_main_menu_pressed() -> void:
 	get_tree().paused = false
+	get_tree().reload_current_scene()
 	get_tree().change_scene_to_file(global_script.main_menu)

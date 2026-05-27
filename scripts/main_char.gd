@@ -88,6 +88,7 @@ var switching_from = false
 var switching_to = false
 var state_changing = false
 var switch_index = 0
+var can_sec_action = false
 @onready var weapons = {
 	"normal" = { #Normal state, 1 handed weapon and secondary
 		"sword" = {
@@ -215,6 +216,8 @@ var switch_index = 0
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			"sec_action": func():
+				sword_sec_action(),
 		},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/two handed spear",
@@ -246,6 +249,8 @@ var switch_index = 0
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			"sec_action": func():
+				spear_sec_action(),
 		},
 		"axe" = {
 			"node": $"Weapon_hand/Weapons/two handed axe",
@@ -277,6 +282,8 @@ var switch_index = 0
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			"sec_action": func():
+				axe_sec_action(),
 			},
 		},
 	"wendigo" = {
@@ -310,6 +317,8 @@ var switch_index = 0
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			"sec_action": func():
+				wendigo_sword_sec_action(),
 		},
 		"spear" = {
 			"node": $"wendigo-weapon-hand/weapons/wendigo-spear",
@@ -341,6 +350,8 @@ var switch_index = 0
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			"sec_action": func():
+				wendigo_spear_sec_action(),
 		},
 		"axe" = {
 			"node": $"wendigo-weapon-hand/weapons/wendigo-axe",
@@ -372,6 +383,8 @@ var switch_index = 0
 				basic_slam(),
 			"on_slam_end": func():
 				basic_on_slam_end(),
+			"sec_action": func():
+				wendigo_axe_sec_action(),
 			},
 		},
 }
@@ -419,9 +432,11 @@ var current_state = "normal": #Options: normal, two handing, wendigo
 		if value != "normal":
 			sec_can_atk = false
 			sec_can_switch = false
+			can_sec_action = true
 		else:
 			sec_can_atk = true
 			sec_can_switch = true
+			can_sec_action = false
 		
 		weapon.node.visible = false
 		weapon = weapons[current_state][current_weapon]
@@ -781,6 +796,9 @@ func _process(delta: float) -> void:
 	#Secondary
 	if Input.is_action_pressed("attack secondary") and secondary.can_attack and sec_can_atk:
 		secondary["attack"].call()
+	if Input.is_action_pressed("attack secondary") and can_sec_action:
+		weapon["sec_action"].call()
+	
 	if Input.is_action_just_released("attack secondary") and secondary.can_attack and sec_can_atk:
 		secondary["on_release"].call()
 
@@ -990,6 +1008,24 @@ func basic_swing() -> void:
 
 func basic_swing_end() -> void:
 	weapon.node.col_box.disabled = true
+
+func sword_sec_action() -> void:
+	print("Something")
+
+func spear_sec_action() -> void:
+	pass
+
+func axe_sec_action() -> void:
+	pass
+
+func wendigo_sword_sec_action() -> void:
+	pass
+
+func wendigo_spear_sec_action() -> void:
+	pass
+
+func wendigo_axe_sec_action() -> void:
+	pass
 
 func slam() -> void:
 	can_atk = false
