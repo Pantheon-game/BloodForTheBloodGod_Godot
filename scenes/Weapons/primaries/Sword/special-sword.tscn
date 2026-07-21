@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b5baj86qukv5c"]
+
+[ext_resource type="PackedScene" uid="uid://ckksbu76ehxpx" path="res://assets/3d models/Weapons/Primaries/Sword/Sword.blend" id="1_1xl1w"]
+[ext_resource type="Script" uid="uid://yjb1gfg4qfwf" path="res://scripts/Weapons/primaries/special_sword.gd" id="1_al2ht"]
+[ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_al2ht"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxkew"]
+radius = 0.2368164
+height = 1.7237549
+
+[node name="special sword" type="MeshInstance3D" unique_id=1600648099 node_paths=PackedStringArray("col_box", "damage_node")]
+script = ExtResource("1_al2ht")
+col_box = NodePath("Sword/weapon_damage/CollisionShape3D")
+damage_node = NodePath("Sword/weapon_damage")
+
+[node name="Sword" parent="." unique_id=1921358244 instance=ExtResource("1_1xl1w")]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0.58502936, 0, 0)
+
+[node name="weapon_damage" parent="Sword" unique_id=1917826952 node_paths=PackedStringArray("weapon") instance=ExtResource("2_al2ht")]
+transform = Transform3D(0.9999998, -3.5527137e-14, 0, 3.5527137e-14, 0.9999998, 0, 0, 0, 0.99999976, 0, 0, 0)
+damage = 25.0
+weapon = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sword/weapon_damage" unique_id=1763511698]
+transform = Transform3D(1, 1.3925543e-18, 0, -1.3925543e-18, 1, 0, 0, 0, 1, -2.0540549e-19, 0.13922423, 0)
+shape = SubResource("CapsuleShape3D_lxkew")
+disabled = true
+debug_color = Color(0.034287, 0.6444126, 5.7756904e-07, 0.78039217)

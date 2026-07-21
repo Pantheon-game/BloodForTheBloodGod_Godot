@@ -309,7 +309,7 @@ var can_sec_action = false
 				axe_sec_action(),
 			},
 		},
-	"wendigo" = {
+	"wendigo" = { #Transformation
 		"sword" = {
 			"node": $"wendigo-weapon-hand/weapons/wendigo-sword",
 			"anim_tree": wendigo_weapon_hand_anim_tree,
@@ -416,6 +416,104 @@ var can_sec_action = false
 				wendigo_axe_sec_action(),
 			},
 		},
+	"special stance" = { #either dual wield or something special
+		"sword" = {
+			"node": $"Weapon_hand/Weapons/special-sword",
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
+			"sound_node": $sounds/swing,
+			"base_animation": [ #just for getting the length of the animation
+				weapon_hand_anim.get_animation("sword_atk/Armature"), 
+				weapon_hand_anim.get_animation("sword_atk_2/Armature")
+				],
+			"bath": "Sword-State/atk state/regular atk/",
+			"switch_bath": "Sword-State/switch logic/",
+			"sec_bath": "Other-State/sword/two hand/regular atk/",
+			"sec_switch_bath": "Other-State/switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
+			"switch_time": 0.1,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/single",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/single",
+			"cooldown": 0.7,
+			"damage_start": 0.2,
+			"on_equip": func():
+				pass,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			"slam_node": $Slams/sword_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
+			},
+		"spear" = {
+			"node": $"Weapon_hand/Weapons/special-spear",
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
+			"sound_node": $sounds/swing,
+			"base_animation": [
+				weapon_hand_anim.get_animation("spear_attack_0/Armature"),
+				weapon_hand_anim.get_animation("spear_attack_1/Armature"),
+			],
+			"bath": "Spear-State/atk state/regular atk/",
+			"switch_bath": "Spear-State/switch logic/",
+			"sec_bath": "Other-State/sword/two hand/regular atk/",
+			"sec_switch_bath": "Other-State/switch logic/",
+			"max_combo": 1, #-1 of the actual count (starts from 0)
+			"switch_time": 0.2,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/single",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/single",
+			"cooldown": 0.5,
+			"damage_start": 0.15,
+			"on_equip": func():
+				pass,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			"slam_node": $Slams/spear_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
+			},
+		"axe" = {
+			"node": $"Weapon_hand/Weapons/special-axe",
+			"anim_tree": weapon_hand_anim_tree,
+			"sec_anim_tree": secondary_hand_anim_tree,
+			"sound_node": $sounds/swing,
+			"base_animation": [ #just for getting the length of the animation
+				weapon_hand_anim.get_animation("special-axe/attack")
+				],
+			"bath": "Axe-State/special stance/regular atk/",
+			"switch_bath": "Axe-State/switch logic/",
+			"max_combo": 0, #-1 of the actual count (starts from 0)
+			"switch_time": 0.15,
+			"switch_to_base_anim": weapon_hand_anim.get_animation("switch_to_primary/Armature"),
+			"switch_to_anim": "switch to/special",
+			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
+			"switch_from_anim": "switch from/special",
+			"cooldown": 0.8,
+			"damage_start": [[0.2, 0.4]],
+			"on_equip": func():
+				pass,
+			"attack": func(): 
+				basic_swing(),
+			"on_cd_end": func():
+				basic_swing_end(),
+			"slam_node": $Slams/axe_slam_wave,
+			"on_slam": func():
+				basic_slam(),
+			"on_slam_end": func():
+				basic_on_slam_end(),
+			},
+		},
 }
 var weapon : Dictionary:
 	set(value):
@@ -457,7 +555,7 @@ var combo_count := 0
 const combo_end := 0.420
 
 #Primary states
-var current_state = "normal": #Options: normal, two handing, wendigo
+var current_state = "normal": #Options: normal, two handing, wendigo, special stance
 	set(value):
 		last_state = current_state
 		current_state = value
