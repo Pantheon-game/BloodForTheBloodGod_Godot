@@ -807,11 +807,11 @@ func _physics_process(delta: float) -> void:
 		
 		#getting the direction to walk from camera
 		var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
-		var forward = -camera.global_transform.basis.z
+		var forward = -camera_arm.global_transform.basis.z
 		forward.y = 0
 		forward = forward.normalized()
 
-		var right = camera.global_transform.basis.x
+		var right = camera_arm.global_transform.basis.x
 		right.y = 0
 		right = right.normalized()
 
@@ -838,6 +838,7 @@ func _physics_process(delta: float) -> void:
 					
 			velocity.x = current_h_vel.x
 			velocity.z = current_h_vel.z
+			rotation.y = atan2(move_dir.x, move_dir.z)
 		
 		if Input.is_action_just_pressed("dash") and can_dash: #dashing
 			velocity.x = move_dir.x * dash_speed
