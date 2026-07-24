@@ -79,7 +79,7 @@ var camera_can_move = true
 var sens := 0.002
 const cam_clamp_down := -75
 const cam_clamp_up := 90
-var fov := 100
+var fov := 90
 const fov_mult := 1.5
 
 #Weapon variables
@@ -935,9 +935,9 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	#camera input
 	if event is InputEventMouseMotion and camera_can_move: 
-		rotation.y = (rotation.y - event.relative.x * sens)
-		camera.rotation.x = (camera.rotation.x - event.relative.y * sens) 
-		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
+		camera_arm.rotation.y = (camera_arm.rotation.y - event.relative.x * sens)
+		camera_arm.rotation.x = (camera_arm.rotation.x - event.relative.y * sens) 
+		camera_arm.rotation.x = clampf(camera_arm.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 	
 	#Slam attack
 	var floor_distance = global_position.distance_to(floor_ray.get_collision_point())
