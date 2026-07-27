@@ -4,11 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://opudk6fwbc3c" path="res://assets/3d models/Weapons/Primaries/axe/woodsmans_axe.glb" id="1_odfv6"]
 [ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_iupxe"]
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_lj0sp"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gsdwv"]
 radius = 0.25
 height = 1.2404175
 
 [node name="axe" type="MeshInstance3D" unique_id=395269865 node_paths=PackedStringArray("col_box", "damage_node")]
+mesh = SubResource("ArrayMesh_lj0sp")
 script = ExtResource("1_gsdwv")
 col_box = NodePath("axe model/weapon-damage/CollisionShape3D")
 damage_node = NodePath("axe model/weapon-damage")

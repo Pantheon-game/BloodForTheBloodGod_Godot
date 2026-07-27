@@ -40,6 +40,7 @@ class_name Player
 @export var wendigo_body : Node3D
 
 @export_group("Animation")
+@export var main_body_anim_tree : AnimationTree
 @export var weapon_hand_anim : AnimationPlayer
 @export var weapon_hand_anim_tree : AnimationTree
 @export var secondary_hand_anim : AnimationPlayer
@@ -73,6 +74,7 @@ var can_dash := true
 var running : bool = false
 var air_control := 3.0
 var jump_pow := 8.0
+var jumping = false
 
 #Camera
 var camera_can_move = true
@@ -540,7 +542,7 @@ var current_weapon: String:
 		
 		weapon.node.visible = true
 		
-		set_weapon_anim_speed()
+		#set_weapon_anim_speed()
 	get:
 		return _current_weapon
 signal atk
@@ -573,7 +575,7 @@ var current_state = "normal": #Options: normal, two handing, wendigo, special st
 		attack_cooldown = weapon["cooldown"]
 		weapon.node.visible = true
 	
-		set_weapon_anim_speed()
+		#set_weapon_anim_speed()
 var last_state : String = "normal"
 
 # Secondary
@@ -727,7 +729,7 @@ var current_secondary: String:
 		
 		secondary.node.visible = true
 		
-		set_secondary_anim_speed()
+		#set_secondary_anim_speed()
 		secondary.on_equip.call()
 	get:
 		return _current_secondary
@@ -804,6 +806,7 @@ func _physics_process(delta: float) -> void:
 		# Jump 
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_pow
+			jumping = true
 		
 		#getting the direction to walk from camera
 		var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
@@ -835,10 +838,11 @@ func _physics_process(delta: float) -> void:
 				else:
 					# Normal mid-air movement
 					current_h_vel = current_h_vel.lerp(target_h_vel, delta * air_control)
-					
+			
 			velocity.x = current_h_vel.x
 			velocity.z = current_h_vel.z
-			rotation.y = atan2(move_dir.x, move_dir.z)
+			if move_dir.length() > 0.01:
+				rotation.y = atan2(move_dir.x, move_dir.z)
 		
 		if Input.is_action_just_pressed("dash") and can_dash: #dashing
 			velocity.x = move_dir.x * dash_speed
@@ -1056,7 +1060,8 @@ func set_weapon_anim_speed() -> void:
 	) 
 	
 	if secondary:
-		set_secondary_anim_speed()
+		pass
+		#set_secondary_anim_speed()
 
 func set_secondary_anim_speed() -> void:
 	for i in range(secondary.animation.size()):
@@ -1568,3 +1573,7 @@ func _on_two_hand_sword_parry_timeout() -> void:
 func _on_two_hand_sword_parry_end_timeout() -> void:
 	weapon.parry_end_anim = false
 	can_sec_action = true
+
+func _on_main_body_tree_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "Jump":
+		jumping = false
