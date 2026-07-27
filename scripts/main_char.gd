@@ -1129,6 +1129,7 @@ func equip_weapon(index) -> void:
 	current_weapon = weapon_index_to_string[index]
 
 func basic_swing() -> void:
+	main_body_anim_tree.set("parameters/Primary attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	can_combo_timer.stop() #wouldn't affect atk anim mid animation
 	#Combo management
 	if combo_count < weapon["max_combo"]: 
@@ -1400,6 +1401,7 @@ func _on_grapple_hit(collider: Node3D) -> void:
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
 	attacking = false
+	main_body_anim_tree.set("parameters/Primary attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 	weapon["on_cd_end"].call()
 
 func _on_combo_end_timeout() -> void:
@@ -1575,5 +1577,6 @@ func _on_two_hand_sword_parry_end_timeout() -> void:
 	can_sec_action = true
 
 func _on_main_body_tree_animation_finished(anim_name: StringName) -> void:
+	print("Finished the animation")
 	if anim_name == "Jump":
 		jumping = false
