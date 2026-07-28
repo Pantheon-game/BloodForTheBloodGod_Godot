@@ -1283,9 +1283,9 @@ func _on_parried() -> void:
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
 	parry_anim_timer.start(secondary_hand_anim.get_animation("shield_parry/Armature").length)
 	
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3)
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
 	impact_mat.set_shader_parameter("threshold", parry_1_threshold)
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3)
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
 	impact_mat.set_shader_parameter("threshold", parry_2_threshold)
 
 func end_block() -> void:

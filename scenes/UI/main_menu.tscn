@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://0phbsqjf24vi" path="res://scripts/UI/main_menu.gd" id="1_yonvy"]
 [ext_resource type="VideoStream" uid="uid://cax6eono8uom6" path="res://assets/Scenery/Main menu videos/main_vid_better.ogv" id="2_e2p27"]
-[ext_resource type="Texture2D" uid="uid://bhfayd8nne2nv" path="res://icon.svg" id="3_5jstl"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_e2p27"]
+[ext_resource type="Texture2D" uid="uid://7rm1u4xm81uv" path="res://assets/UI/Icons/Better_to_die_with_honor_than_live_in_shame_5c30c0c7-7679-4c3b-bc45-7f5263c88ea8-removebg-preview.png" id="4_e2p27"]
 [ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="6_ngj32"]
 
 [node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("menus", "loading_screen", "save_button_container", "continue_button", "choose_save_button", "confirm_delete", "confirm_label", "confirm_button", "decline_button")]
@@ -136,13 +136,14 @@ theme_override_constants/separation = 20
 
 [node name="TextureRect" type="TextureRect" parent="Loading screen/CenterContainer/VBoxContainer" unique_id=351154542]
 layout_mode = 2
-texture = ExtResource("3_5jstl")
+texture = ExtResource("4_e2p27")
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="Loading screen/CenterContainer/VBoxContainer" unique_id=1207549379]
 layout_mode = 2
 theme_override_font_sizes/font_size = 84
 text = "Loading"
+horizontal_alignment = 1
 
 [node name="Options" parent="." unique_id=1755524459 node_paths=PackedStringArray("elements", "graphics_buttons", "audio_sliders", "audio_labels") instance=ExtResource("6_ngj32")]
 visible = false
