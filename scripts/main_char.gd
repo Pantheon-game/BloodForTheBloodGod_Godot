@@ -25,6 +25,7 @@ class_name Player
 @export var grapple_cd_timer : Timer
 @export var two_hand_sword_parry_timer : Timer
 @export var two_hand_sword_parry_end_timer : Timer
+@export var jump_timer : Timer
 
 @export_group("Shaders")
 @export var wendigo_shader : MeshInstance3D
@@ -74,6 +75,7 @@ var can_dash := true
 var running : bool = false
 var air_control := 3.0
 var jump_pow := 8.0
+var jump_anim_time = 0.28
 var jumping = false
 
 #Camera
@@ -807,6 +809,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_pow
 			jumping = true
+			jump_timer.start(jump_anim_time)
 		
 		#getting the direction to walk from camera
 		var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
@@ -930,12 +933,17 @@ func _process(delta: float) -> void:
 		weapon["attack"].call()
 	#Secondary
 	if Input.is_action_pressed("attack secondary") and secondary.can_attack and sec_can_atk:
+		if !sec_attacking:
+			print(main_body_anim_tree.get("parameters/Secondary press oneshot/request"))
+			main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		secondary["attack"].call()
 	if Input.is_action_pressed("attack secondary") and can_sec_action:
 		weapon["sec_action"].call()
 	
 	if Input.is_action_just_released("attack secondary") and secondary.can_attack and sec_can_atk:
 		secondary["on_release"].call()
+		main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+		main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 func _input(event: InputEvent) -> void:
 	#camera input
@@ -1352,6 +1360,7 @@ func grapple_start() -> void:
 
 func grapple_retract() -> void:
 	if secondary.grappling or secondary.is_pulling_back:
+		main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		secondary.grappling = false
 		secondary.is_pulling_back = true # Start physical return
 		secondary.retriving = true       # Trigger animation
@@ -1401,7 +1410,7 @@ func _on_grapple_hit(collider: Node3D) -> void:
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
 	attacking = false
-	main_body_anim_tree.set("parameters/Primary attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	main_body_anim_tree.set("parameters/Primary attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	weapon["on_cd_end"].call()
 
 func _on_combo_end_timeout() -> void:
@@ -1471,6 +1480,8 @@ func _on_hatchet_throw_timeout() -> void:
 	# Specifics for Physical only:
 	proj_physical.visible = false # Invisible hitbox
 	proj_physical.col_box.disabled = false # Active physics
+	
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func _on_switch_to_timeout() -> void:
 	switching_to = false
@@ -1516,6 +1527,7 @@ func _on_shield_start_block_timeout() -> void:
 func _on_shield_stop_block_timeout() -> void:
 	sec_attacking = false
 	can_atk = true
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func _on_parry_timer_timeout() -> void:
 	Engine.time_scale = 1
@@ -1562,6 +1574,7 @@ func _on_grapple_retrived_timeout() -> void:
 	secondary.can_grapple = false
 	secondary.retriving = false
 	grapple_cd_timer.start(secondary.cooldown)
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func _on_grapple_cd_timeout() -> void:
 	secondary.can_grapple = true
@@ -1576,7 +1589,5 @@ func _on_two_hand_sword_parry_end_timeout() -> void:
 	weapon.parry_end_anim = false
 	can_sec_action = true
 
-func _on_main_body_tree_animation_finished(anim_name: StringName) -> void:
-	print("Finished the animation")
-	if anim_name == "Jump":
-		jumping = false
+func _on_jump_timer_timeout() -> void:
+	jumping = false
