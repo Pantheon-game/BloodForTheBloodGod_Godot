@@ -934,7 +934,6 @@ func _process(delta: float) -> void:
 	#Secondary
 	if Input.is_action_pressed("attack secondary") and secondary.can_attack and sec_can_atk:
 		if !sec_attacking:
-			print(main_body_anim_tree.get("parameters/Secondary press oneshot/request"))
 			main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		secondary["attack"].call()
 	if Input.is_action_pressed("attack secondary") and can_sec_action:
@@ -979,7 +978,8 @@ func _input(event: InputEvent) -> void:
 			var keys = InputMap.action_get_events("equip weapon") # keys is an Array of InputEventKey assigned to the action
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
-				if event.physical_keycode == mapped_event.physical_keycode and i != current_weapon_index: # Found which binding triggered it!
+				if event.physical_keycode == mapped_event.physical_keycode and i != current_weapon_index:
+					main_body_anim_tree.set("parameters/Primary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 					switch_from_timer.start(weapon.switch_time)
 					switching_from = true
 					can_switch = false
@@ -991,7 +991,7 @@ func _input(event: InputEvent) -> void:
 			var keys = InputMap.action_get_events("equip secondary") # keys is an Array of InputEventKey assigned to the action
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
-				if event.physical_keycode == mapped_event.physical_keycode and i != current_secondary_index: # Found which binding triggered it!
+				if event.physical_keycode == mapped_event.physical_keycode and i != current_secondary_index:
 					sec_switch_from_timer.start(secondary.switch_time)
 					sec_switching_from = true
 					sec_can_switch = false
@@ -999,6 +999,7 @@ func _input(event: InputEvent) -> void:
 					break
 	#For switching with scroll wheel
 	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
+		main_body_anim_tree.set("parameters/Primary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		can_switch = false
 		switch_from_timer.start(weapon.switch_time)
 		switching_from = true
@@ -1485,6 +1486,7 @@ func _on_hatchet_throw_timeout() -> void:
 
 func _on_switch_to_timeout() -> void:
 	switching_to = false
+	main_body_anim_tree.set("parameters/Primary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	can_switch = true
 
 func _on_switch_from_timeout() -> void:
