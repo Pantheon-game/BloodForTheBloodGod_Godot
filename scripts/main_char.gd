@@ -98,13 +98,16 @@ var can_sec_action = false
 				main_body_anim.get_animation("sword attack 2")
 				],
 			"bath": "Primary attack state/sword/regular",
-			"switch_bath": "Sword-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Sword/regular/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Sword/regular/switch from/TimeScale/scale"
+				],
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
-			"switch_to_base_anim": main_body_anim.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/single",
-			"switch_from_base_anim": main_body_anim.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/single",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 0.6, #How fast the attack is
 			"damage_start": 0.2,
 			"on_equip": func():
@@ -128,13 +131,16 @@ var can_sec_action = false
 				main_body_anim.get_animation("spear attack 2")
 			],
 			"bath": "Primary attack state/spear/regular/playback",
-			"switch_bath": "Spear-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Sword/regular/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Sword/regular/switch from/TimeScale/scale"
+				],
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
-			"switch_to_base_anim": main_body_anim.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/single",
-			"switch_from_base_anim": main_body_anim.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/single",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 0.5,
 			"damage_start": 0.15,
 			"on_equip": func():
@@ -158,13 +164,16 @@ var can_sec_action = false
 				main_body_anim.get_animation("sword attack 2")
 				],
 			"bath": "Primary attack state/axe/regular/playback",
-			"switch_bath": "Axe-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Sword/regular/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Sword/regular/switch from/TimeScale/scale"
+				],
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.15,
-			"switch_to_base_anim": main_body_anim.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/single",
-			"switch_from_base_anim": main_body_anim.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/single",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 0.8,
 			"damage_start": 0.25,
 			"on_equip": func():
@@ -190,13 +199,16 @@ var can_sec_action = false
 				main_body_anim.get_animation("two hand attack 2")
 				],
 			"bath": "Primary attack state/sword/two hand/playback", 
-			"switch_bath": "Sword-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Sword/two hand/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Sword/two hand/switch from/TimeScale/scale"
+				],
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
-			"switch_to_base_anim": main_body_anim.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/double",
-			"switch_from_base_anim": main_body_anim.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/double",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 1.0,
 			"damage_start": 0.4,
 			"on_equip": func():
@@ -229,13 +241,16 @@ var can_sec_action = false
 				main_body_anim.get_animation("two hand attack 2")
 			],
 			"bath": "Primary attack state/spear/two hand/playback",
-			"switch_bath": "Spear-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Spear/two hand/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Spear/two hand/switch from/TimeScale/scale"
+				],
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.3,
-			"switch_to_base_anim": main_body_anim.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/double",
-			"switch_from_base_anim": main_body_anim.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/double",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 0.9,
 			"damage_start": 0.25,
 			"on_equip": func():
@@ -262,15 +277,16 @@ var can_sec_action = false
 				main_body_anim.get_animation("two hand attack 2")
 			],
 			"bath": "Primary attack state/axe/two hand/playback",
-			"switch_bath": "Axe-State/switch logic/",
-			"sec_bath": "Other-State/axe/two hand/regular atk/",
-			"sec_switch_bath": "Other-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Axe/two hand/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Axe/two hand/switch from/TimeScale/scale"
+				],
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
-			"switch_to_base_anim": main_body_anim.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/double",
-			"switch_from_base_anim": main_body_anim.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/double",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 1.1,
 			"damage_start": 0.3,
 			"on_equip": func():
@@ -395,17 +411,20 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				main_body_anim.get_animation("sword_atk/Armature"), 
-				main_body_anim.get_animation("sword_atk_2/Armature")
+				main_body_anim.get_animation("sword attack 1"), 
+				main_body_anim.get_animation("sword attack 2")
 			],
 			"bath": "Sword-State/atk state/regular atk/",
-			"switch_bath": "Sword-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Sword/special stance/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Sword/special stance/switch from/TimeScale/scale"
+				],
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
-			"switch_to_base_anim": main_body_anim_tree.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/single",
-			"switch_from_base_anim": main_body_anim_tree.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/single",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 0.7,
 			"damage_start": 0.2,
 			"on_equip": func():
@@ -425,17 +444,20 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
-				main_body_anim.get_animation("spear_attack_0/Armature"),
-				main_body_anim.get_animation("spear_attack_1/Armature"),
+				main_body_anim.get_animation("spear attack 1"),
+				main_body_anim.get_animation("spear attack 2"),
 			],
 			"bath": "Spear-State/atk state/regular atk/",
-			"switch_bath": "Spear-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Spear/special stance/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Spear/special stance/switch from/TimeScale/scale"
+				],
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
-			"switch_to_base_anim": main_body_anim.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/single",
-			"switch_from_base_anim": main_body_anim.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/single",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 0.5,
 			"damage_start": 0.15,
 			"on_equip": func():
@@ -458,13 +480,16 @@ var can_sec_action = false
 				main_body_anim.get_animation("special-axe/attack")
 			],
 			"bath": "Axe-State/special stance/regular atk/",
-			"switch_bath": "Axe-State/switch logic/",
+			"switch_bath": [
+				"parameters/Primary switch state/Axe/special stance/switch to/TimeScale/scale", 
+				"parameters/Primary switch state/Axe/special stance/switch from/TimeScale/scale"
+				],
 			"max_combo": 0, #-1 of the actual count (starts from 0)
 			"switch_time": 0.15,
-			"switch_to_base_anim": main_body_anim.get_animation("switch to primary"),
-			"switch_to_anim": "switch to/special",
-			"switch_from_base_anim": main_body_anim.get_animation("switch from primary"),
-			"switch_from_anim": "switch from/special",
+			"switch_base_anim": [
+				main_body_anim.get_animation("switch to primary"), 
+				main_body_anim.get_animation("switch from primary")
+				],
 			"cooldown": 0.8,
 			"damage_start": [[0.2, 0.4]],
 			"on_equip": func():
@@ -975,6 +1000,11 @@ func set_weapon_anim_speed() -> void:
 			"parameters/" + weapon.bath + "/atk" + str(i+1) + "/TimeScale/scale",
 			weapon.base_animation[i].length / attack_cooldown
 		) #setting the atk animation speed (primary hand)
+	for i in weapon.switch_bath.size():
+		weapon.anim_tree.set(
+			weapon.switch_bath[i],
+			weapon.switch_base_anim[i].length / weapon.switch_time
+		)
 
 func set_secondary_anim_speed() -> void:
 	for i in range(secondary.bath.size()):
