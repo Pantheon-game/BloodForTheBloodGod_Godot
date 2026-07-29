@@ -41,6 +41,7 @@ class_name Player
 @export var wendigo_body : Node3D
 
 @export_group("Animation")
+@export var main_body_anim : AnimationPlayer
 @export var main_body_anim_tree : AnimationTree
 @export var weapon_hand_anim : AnimationPlayer
 @export var weapon_hand_anim_tree : AnimationTree
@@ -99,14 +100,14 @@ var can_sec_action = false
 	"normal" = { #Normal state, 1 handed weapon and secondary
 		"sword" = {
 			"node": $Weapon_hand/Weapons/sword,
-			"anim_tree": weapon_hand_anim_tree,
+			"anim_tree": main_body_anim_tree,
 			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				weapon_hand_anim.get_animation("sword_atk/Armature"), 
-				weapon_hand_anim.get_animation("sword_atk_2/Armature")
+				main_body_anim.get_animation("sword attack 1"), 
+				main_body_anim.get_animation("sword attack 2")
 				],
-			"bath": "Sword-State/atk state/regular atk/",
+			"bath": "Primary attack state/sword/regular",
 			"switch_bath": "Sword-State/switch logic/",
 			"sec_bath": "Other-State/sword/two hand/regular atk/",
 			"sec_switch_bath": "Other-State/switch logic/",
@@ -116,7 +117,7 @@ var can_sec_action = false
 			"switch_to_anim": "switch to/single",
 			"switch_from_base_anim": weapon_hand_anim.get_animation("switch_from_primary/Armature"),
 			"switch_from_anim": "switch from/single",
-			"cooldown": 0.7,
+			"cooldown": 0.6, #How fast the attack is
 			"damage_start": 0.2,
 			"on_equip": func():
 				pass,
@@ -132,14 +133,14 @@ var can_sec_action = false
 			},
 		"spear" = {
 			"node": $Weapon_hand/Weapons/spear,
-			"anim_tree": weapon_hand_anim_tree,
+			"anim_tree": main_body_anim_tree,
 			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
-				weapon_hand_anim.get_animation("spear_attack_0/Armature"),
-				weapon_hand_anim.get_animation("spear_attack_1/Armature"),
+				main_body_anim.get_animation("spear attack 1"), 
+				main_body_anim.get_animation("spear attack 2")
 			],
-			"bath": "Spear-State/atk state/regular atk/",
+			"bath": "Primary attack state/spear/regular/playback",
 			"switch_bath": "Spear-State/switch logic/",
 			"sec_bath": "Other-State/sword/two hand/regular atk/",
 			"sec_switch_bath": "Other-State/switch logic/",
@@ -165,14 +166,14 @@ var can_sec_action = false
 			},
 		"axe" = {
 			"node": $Weapon_hand/Weapons/axe,
-			"anim_tree": weapon_hand_anim_tree,
+			"anim_tree": main_body_anim_tree,
 			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				weapon_hand_anim.get_animation("sword_atk/Armature"), 
-				weapon_hand_anim.get_animation("sword_atk_2/Armature")
+				main_body_anim.get_animation("sword attack 1"), 
+				main_body_anim.get_animation("sword attack 2")
 				],
-			"bath": "Axe-State/atk state/regular atk/",
+			"bath": "Primary attack state/axe/regular/playback",
 			"switch_bath": "Axe-State/switch logic/",
 			"sec_bath": "Other-State/sword/two hand/regular atk/",
 			"sec_switch_bath": "Other-State/switch logic/",
@@ -200,14 +201,14 @@ var can_sec_action = false
 	"two handing" = { #Holding primary with 2 hands, simple
 		"sword" = {
 			"node": $"Weapon_hand/Weapons/two handed sword",
-			"anim_tree": weapon_hand_anim_tree,
+			"anim_tree": main_body_anim_tree,
 			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				weapon_hand_anim.get_animation("two_hand/swing 1"), 
-				weapon_hand_anim.get_animation("two_hand/swing 2"),
+				main_body_anim.get_animation("two hand attack 1"), 
+				main_body_anim.get_animation("two hand attack 2")
 				],
-			"bath": "Sword-State/two hand state/regular atk/",
+			"bath": "Primary attack state/sword/two hand/playback", 
 			"switch_bath": "Sword-State/switch logic/",
 			"sec_bath": "Other-State/sword/two hand/regular atk/",
 			"sec_switch_bath": "Other-State/switch logic/",
@@ -242,14 +243,14 @@ var can_sec_action = false
 		},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/two handed spear",
-			"anim_tree": weapon_hand_anim_tree,
+			"anim_tree": main_body_anim_tree,
 			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
-				weapon_hand_anim.get_animation("two_hand/swing 1"), 
-				weapon_hand_anim.get_animation("two_hand/swing 2"),
+				main_body_anim.get_animation("two hand attack 1"), 
+				main_body_anim.get_animation("two hand attack 2")
 			],
-			"bath": "Spear-State/two hand state/regular atk/",
+			"bath": "Primary attack state/spear/two hand/playback",
 			"switch_bath": "Spear-State/switch logic/",
 			"sec_bath": "Other-State/spear/two hand/regular atk/",
 			"sec_switch_bath": "Other-State/switch logic/",
@@ -278,14 +279,14 @@ var can_sec_action = false
 		},
 		"axe" = {
 			"node": $"Weapon_hand/Weapons/two handed axe",
-			"anim_tree": weapon_hand_anim_tree,
+			"anim_tree": main_body_anim_tree,
 			"sec_anim_tree": secondary_hand_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				weapon_hand_anim.get_animation("two_hand/swing 1"), 
-				weapon_hand_anim.get_animation("two_hand/swing 2"),
-				],
-			"bath": "Axe-State/two hand state/regular atk/",
+				main_body_anim.get_animation("two hand attack 1"), 
+				main_body_anim.get_animation("two hand attack 2")
+			],
+			"bath": "Primary attack state/axe/two hand/playback",
 			"switch_bath": "Axe-State/switch logic/",
 			"sec_bath": "Other-State/axe/two hand/regular atk/",
 			"sec_switch_bath": "Other-State/switch logic/",
@@ -544,7 +545,7 @@ var current_weapon: String:
 		
 		weapon.node.visible = true
 		
-		#set_weapon_anim_speed()
+		set_weapon_anim_speed()
 	get:
 		return _current_weapon
 signal atk
@@ -577,7 +578,7 @@ var current_state = "normal": #Options: normal, two handing, wendigo, special st
 		attack_cooldown = weapon["cooldown"]
 		weapon.node.visible = true
 	
-		#set_weapon_anim_speed()
+		set_weapon_anim_speed()
 var last_state : String = "normal"
 
 # Secondary
@@ -791,6 +792,9 @@ func _ready() -> void:
 	impact_mat = load("res://scenes/Char/main_char.tscn::ShaderMaterial_mkeho")
 	impact_mat = impact_mat.duplicate() as ShaderMaterial
 	parry_display.material_override = impact_mat
+	
+	print(attack_cooldown)
+	print(main_body_anim_tree.get("parameters/Primary attack state/sword/regular/atk1/TimeScale/scale"))
 
 func _physics_process(delta: float) -> void:
 	#print_primary_animation_state()
@@ -1042,35 +1046,12 @@ func print_primary_animation_state():
 
 func set_weapon_anim_speed() -> void:
 	for i in weapon["max_combo"] + 1:
-		weapon.anim_tree.set(
-			"parameters/" + weapon.bath + "atk" + str(i+1) + "/TimeScale/scale",
+		main_body_anim_tree.set(
+			"parameters/" + weapon.bath + "/atk" + str(i+1) + "/TimeScale/scale",
 			weapon.base_animation[i].length / attack_cooldown
 		) #setting the atk animation speed (primary hand)
-		weapon.sec_anim_tree.set(
-			"parameters/" + weapon.sec_bath + "atk" + str(i+1) + "/TimeScale/scale",
-			weapon.base_animation[i].length / attack_cooldown
-		) #setting the atk animation speed (secondary hand)
-	#Setting the switch speeds
-	weapon.anim_tree.set(
-		"parameters/" + weapon.switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
-		weapon.switch_to_base_anim.length / weapon.switch_time
-	) 
-	weapon.anim_tree.set(
-		"parameters/" + weapon.switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
-		weapon.switch_from_base_anim.length / weapon.switch_time
-	) 
-	weapon.sec_anim_tree.set(
-		"parameters/" + weapon.sec_switch_bath + weapon.switch_to_anim + "/TimeScale/scale",
-		weapon.switch_to_base_anim.length / weapon.switch_time
-	) 
-	weapon.sec_anim_tree.set(
-		"parameters/" + weapon.sec_switch_bath + weapon.switch_from_anim + "/TimeScale/scale",
-		weapon.switch_from_base_anim.length / weapon.switch_time
-	) 
-	
-	if secondary:
-		pass
-		#set_secondary_anim_speed()
+		print("parameters/" + weapon.bath + "/atk" + str(i+1) + "/TimeScale/scale")
+		print("parameters/Primary attack state/sword/regular/atk1/TimeScale/scale")
 
 func set_secondary_anim_speed() -> void:
 	for i in range(secondary.animation.size()):
@@ -1275,6 +1256,7 @@ func _on_enemy_spawned(enemy) -> void:
 	connect_parry(enemy.weapon)
 
 func _on_parried() -> void:
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	secondary.sound_node.play()
 	parried = true
 	parry_anim = true
@@ -1283,9 +1265,9 @@ func _on_parried() -> void:
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
 	parry_anim_timer.start(secondary_hand_anim.get_animation("shield_parry/Armature").length)
 	
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3)
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
 	impact_mat.set_shader_parameter("threshold", parry_1_threshold)
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3)
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
 	impact_mat.set_shader_parameter("threshold", parry_2_threshold)
 
 func end_block() -> void:
