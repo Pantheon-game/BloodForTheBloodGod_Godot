@@ -602,9 +602,8 @@ var sec_attacking = false
 	"hatchet" = {
 		"node": $"secondary-hand/secondaries/hatchet",
 		"sound_node": $sounds/parry,
-		"base_animation": [secondary_hand_anim.get_animation("hatchet-throw/Armature")],
-		"bath": "Secondary-State/Hatchet-State/regular atk/",
-		"animation": ["hatchet throw"],
+		"base_animation": [secondary_hand_anim.get_animation("hatchet throw")],
+		"bath": ["Secondary release state/Hatchet/"],
 		"cooldown": 5,
 		"atk_time": 0.69,
 		"can_attack": true,
@@ -612,8 +611,8 @@ var sec_attacking = false
 		"switch_time": 0.25,
 		"switch_bath": "Secondary-State/switch logic/",
 		"switch_base_anim": [
-			secondary_hand_anim.get_animation("switch_to_secondary/Armature"),
-			secondary_hand_anim.get_animation("switch_from_secondary/Armature"),
+			secondary_hand_anim.get_animation("switch_to_secondary"),
+			secondary_hand_anim.get_animation("switch_from_secondary"),
 			],
 		"switch_anim": ["switch to/hatchet", "switch from/hatchet"],
 		#Here are some hatchet specific variables
@@ -633,12 +632,11 @@ var sec_attacking = false
 	"shield" = {
 		"node": $"secondary-hand/secondaries/shield",
 		"sound_node": $sounds/parry,
-		"bath": "Secondary-State/Shield-State/regular atk/",
+		"bath": ["Secondary release state/Shield/", "Secondary press state/Shield/going block/"],
 		"base_animation": [
-			secondary_hand_anim.get_animation("shield_going_block/Armature"),
-			secondary_hand_anim.get_animation("shield_going_from_block/Armature")
-			],
-		"animation": ["shield going block", "shield stop block"],
+			secondary_hand_anim.get_animation("shield_going_from_block"),
+			secondary_hand_anim.get_animation("shield_going_block"),
+		],
 		"cooldown": 5,
 		"atk_time": 0.3, #in this cases amount of time parry lasts and time to put shield back
 		"can_attack": true,
@@ -668,9 +666,8 @@ var sec_attacking = false
 	"grapple" = {
 		"node": $"secondary-hand/secondaries/Grapple",
 		"sound_node": $sounds/swing,
-		"base_animation": [secondary_hand_anim.get_animation("grapple/launch")],
-		"bath": "Secondary-State/Grapple-State/regular atk/",
-		"animation": ["hatchet throw"], # Make sure this points to the right animation if needed
+		"base_animation": [secondary_hand_anim.get_animation("grapple retrive")],
+		"bath": ["Secondary release state/Grapple/"],
 		"cooldown": 0.25,
 		"atk_time": 0.69,
 		"can_attack": true,
@@ -792,9 +789,6 @@ func _ready() -> void:
 	impact_mat = load("res://scenes/Char/main_char.tscn::ShaderMaterial_mkeho")
 	impact_mat = impact_mat.duplicate() as ShaderMaterial
 	parry_display.material_override = impact_mat
-	
-	print(attack_cooldown)
-	print(main_body_anim_tree.get("parameters/Primary attack state/sword/regular/atk1/TimeScale/scale"))
 
 func _physics_process(delta: float) -> void:
 	#print_primary_animation_state()
@@ -1050,20 +1044,13 @@ func set_weapon_anim_speed() -> void:
 			"parameters/" + weapon.bath + "/atk" + str(i+1) + "/TimeScale/scale",
 			weapon.base_animation[i].length / attack_cooldown
 		) #setting the atk animation speed (primary hand)
-		print("parameters/" + weapon.bath + "/atk" + str(i+1) + "/TimeScale/scale")
-		print("parameters/Primary attack state/sword/regular/atk1/TimeScale/scale")
 
 func set_secondary_anim_speed() -> void:
-	for i in range(secondary.animation.size()):
+	for i in range(secondary.bath.size()):
 		secondary_hand_anim_tree.set(
-			"parameters/" + secondary.bath + secondary.animation[i] + "/TimeScale/scale",
+			"parameters/" + secondary.bath[i] + "/TimeScale/scale",
 			secondary.base_animation[i].length / secondary.atk_time
 		) #setting the secondary atk animation speed
-	for i in range(secondary.switch_anim.size()):
-		secondary_hand_anim_tree.set(
-			"parameters/" + secondary.switch_bath + secondary.switch_anim[i] + "/TimeScale/scale",
-			secondary.switch_base_anim[i].length / secondary.switch_time
-		) #setting the secondary switch speed
 
 func add_wendigo_meter(action : Dictionary) -> void:
 	var action_name = action.keys()[0]
