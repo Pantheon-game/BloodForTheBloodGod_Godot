@@ -595,10 +595,13 @@ var sec_attacking = false
 		"can_attack": true,
 		"visible": true,
 		"switch_time": 0.25,
-		"switch_bath": "Secondary-State/switch logic/",
+		"switch_bath": [
+			"parameters/Secondary switch state/Hatchet/switch to/TimeScale/scale", 
+			"parameters/Secondary switch state/Hatchet/switch from/TimeScale/scale"
+			],
 		"switch_base_anim": [
-			main_body_anim.get_animation("switch_to_secondary"),
-			main_body_anim.get_animation("switch_from_secondary"),
+			main_body_anim.get_animation("switch to secondary"),
+			main_body_anim.get_animation("switch from secondary"),
 			],
 		"switch_anim": ["switch to/hatchet", "switch from/hatchet"],
 		#Here are some hatchet specific variables
@@ -607,7 +610,7 @@ var sec_attacking = false
 		"speed": 69, #the speed of the hatchet
 		#
 		"on_equip": func():
-			pass,
+			hatchet_on_equip(),
 		"attack": func():
 			hatchet_charge(),
 		"on_cd_end": func():
@@ -620,18 +623,21 @@ var sec_attacking = false
 		"sound_node": $sounds/parry,
 		"bath": ["Secondary release state/Shield/", "Secondary press state/Shield/going block/"],
 		"base_animation": [
-			main_body_anim.get_animation("shield_going_from_block"),
-			main_body_anim.get_animation("shield_going_block"),
+			main_body_anim.get_animation("shield going from block"),
+			main_body_anim.get_animation("shield going block"),
 		],
 		"cooldown": 5,
 		"atk_time": 0.3, #in this cases amount of time parry lasts and time to put shield back
 		"can_attack": true,
 		"visible": true,
 		"switch_time": 0.25,
-		"switch_bath": "Secondary-State/switch logic/",
+		"switch_bath": [
+			"parameters/Secondary switch state/Shield/switch to/TimeScale/scale", 
+			"parameters/Secondary switch state/Shield/switch from/TimeScale/scale"
+			],
 		"switch_base_anim": [
-			main_body_anim.get_animation("switch_to_secondary/Armature"),
-			main_body_anim.get_animation("switch_from_secondary/Armature"),
+			main_body_anim.get_animation("switch to secondary"),
+			main_body_anim.get_animation("switch from secondary"),
 		],
 		"switch_anim": ["switch to/shield", "switch from/shield"],
 		#Here are some shield specific variables
@@ -659,10 +665,13 @@ var sec_attacking = false
 		"can_attack": true,
 		"visible": true,
 		"switch_time": 0.25,
-		"switch_bath": "Secondary-State/switch logic/",
+		"switch_bath": [
+			"parameters/Secondary switch state/Grapple/switch to/TimeScale/scale", 
+			"parameters/Secondary switch state/Grapple/switch from/TimeScale/scale"
+			],
 		"switch_base_anim": [
-			main_body_anim.get_animation("switch_to_secondary/Armature"),
-			main_body_anim.get_animation("switch_from_secondary/Armature"),
+			main_body_anim.get_animation("switch to secondary"),
+			main_body_anim.get_animation("switch from secondary"),
 			],
 		"switch_anim": ["switch to/grapple", "switch from/grapple"],
 		# Here are some grapple specific variables for instant flinging
@@ -715,7 +724,7 @@ var current_secondary: String:
 		
 		secondary.node.visible = true
 		
-		#set_secondary_anim_speed()
+		set_secondary_anim_speed()
 		secondary.on_equip.call()
 	get:
 		return _current_secondary
@@ -951,9 +960,10 @@ func _input(event: InputEvent) -> void:
 		sec_can_switch = false
 		two_hand_from_timer.start(weapon.switch_time)
 		
-	#Wendigo mode
+	#Wendigo mode (currently disabled)
 	if (Input.is_action_just_pressed("wendigo") and can_switch and !sec_attacking and !attacking) and (wendigo_bar >= wendigo_bar_max or current_state == "wendigo"):
-		swap_wendigo()
+		#swap_wendigo()
+		pass
 	
 	#weapon switching
 	#For weapon switching with the keybind
@@ -976,6 +986,7 @@ func _input(event: InputEvent) -> void:
 			for i in range(keys.size()):
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_secondary_index:
+					main_body_anim_tree.set("parameters/Secondary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 					sec_switch_from_timer.start(secondary.switch_time)
 					sec_switching_from = true
 					sec_can_switch = false
@@ -989,29 +1000,35 @@ func _input(event: InputEvent) -> void:
 		switching_from = true
 		switch_index = -1
 	if Input.is_action_just_pressed("switch secondary") and sec_can_switch and !sec_attacking:
+		main_body_anim_tree.set("parameters/Secondary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		sec_can_switch = false
 		sec_switching_from = true
 		sec_switch_index = -1
 		sec_switch_from_timer.start(secondary.switch_time)
 
 func set_weapon_anim_speed() -> void:
-	for i in weapon["max_combo"] + 1:
+	for i in weapon["max_combo"] + 1: #setting the secondary atk animation speed
 		weapon.anim_tree.set(
 			"parameters/" + weapon.bath + "/atk" + str(i+1) + "/TimeScale/scale",
 			weapon.base_animation[i].length / attack_cooldown
-		) #setting the atk animation speed (primary hand)
-	for i in weapon.switch_bath.size():
+		) 
+	for i in weapon.switch_bath.size(): #Settings switch speed
 		weapon.anim_tree.set(
 			weapon.switch_bath[i],
 			weapon.switch_base_anim[i].length / weapon.switch_time
 		)
 
 func set_secondary_anim_speed() -> void:
-	for i in range(secondary.bath.size()):
+	for i in range(secondary.bath.size()): #setting the secondary atk animation speed
 		main_body_anim_tree.set(
 			"parameters/" + secondary.bath[i] + "/TimeScale/scale",
 			secondary.base_animation[i].length / secondary.atk_time
-		) #setting the secondary atk animation speed
+		) 
+	for i in secondary.switch_bath.size(): #Settings switch speed
+		main_body_anim_tree.set(
+			secondary.switch_bath[i],
+			secondary.switch_base_anim[i].length / secondary.switch_time
+		) 
 
 func add_wendigo_meter(action : Dictionary) -> void:
 	var action_name = action.keys()[0]
@@ -1165,6 +1182,10 @@ func hatchet_cd_back() -> void:
 		secondary["node"].visible = true
 	secondaries["hatchet"]["visible"] = true
 	secondaries["hatchet"].can_attack = true
+
+func hatchet_on_equip() -> void:
+	if !secondaries["hatchet"]["visible"]:
+		secondary.node.visible = false
 
 func shield_block() -> void:
 	if !secondary.blocking and !sec_attacking:
@@ -1421,6 +1442,7 @@ func _on_switch_from_timeout() -> void:
 	switch_to_timer.start(weapon.switch_time)
 
 func _on_sec_switch_to_timeout() -> void:
+	main_body_anim_tree.set("parameters/Secondary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	sec_switching_to = false
 	sec_can_switch = true
 
