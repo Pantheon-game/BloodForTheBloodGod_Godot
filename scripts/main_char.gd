@@ -20,7 +20,6 @@ class_name Player
 @export var parry_anim_timer : Timer
 @export var two_hand_to_timer : Timer
 @export var two_hand_from_timer : Timer
-@export var slam_recover_timer : Timer
 @export var grapple_retrive_timer : Timer
 @export var grapple_cd_timer : Timer
 @export var two_hand_sword_parry_timer : Timer
@@ -116,11 +115,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/sword_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			},
 		"spear" = {
 			"node": $Weapon_hand/Weapons/spear,
@@ -149,11 +143,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/spear_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			},
 		"axe" = {
 			"node": $Weapon_hand/Weapons/axe,
@@ -182,11 +171,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/axe_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			},
 		},
 	"two handing" = { #Holding primary with 2 hands, simple
@@ -217,11 +201,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/two_hand_sword_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				sword_sec_action(),
@@ -259,11 +238,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/two_hand_spear_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				spear_sec_action(),
@@ -295,11 +269,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/two_hand_axe_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				axe_sec_action(),
@@ -433,11 +402,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/sword_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/special-spear",
@@ -466,11 +430,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/spear_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			},
 		"axe" = {
 			"node": $"Weapon_hand/Weapons/special-axe",
@@ -498,11 +457,6 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
-			"slam_node": $Slams/axe_slam_wave,
-			"on_slam": func():
-				basic_slam(),
-			"on_slam_end": func():
-				basic_on_slam_end(),
 			},
 		},
 }
@@ -736,12 +690,6 @@ var parry_original_threshold = 0.5
 var parry_1_threshold = 0.01
 var parry_2_threshold = 0.3
 
-#Slam 
-var slam_dir = Vector3.DOWN #Just to set the variable, also nice if setting the dir doesn't work
-var slamming = false
-var slam_recovering = false
-var slam_speed = 96.0
-
 #Wendigo mode
 signal wendigo_bar_change
 var wendigo_decay_rate = 5.0 #Per second
@@ -785,18 +733,7 @@ func _ready() -> void:
 	impact_mat = impact_mat.duplicate() as ShaderMaterial
 	parry_display.material_override = impact_mat
 
-func _physics_process(delta: float) -> void:
-	#print_primary_animation_state()
-	if slamming: #Touch floor = slam finishes
-		if is_on_floor():
-			slamming = false
-			slam_recovering = true
-			slam_recover_timer.start(0.5);
-			velocity = Vector3.ZERO
-			slam_finish()
-		else:
-			move_and_slide()
-	
+func _physics_process(delta: float) -> void:	
 	if movement_enabled:
 		# Jump 
 		if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -943,12 +880,6 @@ func _input(event: InputEvent) -> void:
 		camera_arm.rotation.y = (camera_arm.rotation.y - event.relative.x * sens)
 		camera_arm.rotation.x = (camera_arm.rotation.x - event.relative.y * sens) 
 		camera_arm.rotation.x = clampf(camera_arm.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
-	
-	#Slam attack
-	var floor_distance = global_position.distance_to(floor_ray.get_collision_point())
-	if Input.is_action_just_pressed("attack") and can_switch and camera.rotation_degrees.x <= -35 and !slamming and floor_distance >= 2 and !sec_attacking:
-		slam()
-		add_wendigo_meter({str(current_weapon) + " " + str(current_state) + "slam": wendigo_bar_mult_base})
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
@@ -1134,37 +1065,6 @@ func wendigo_spear_sec_action() -> void:
 
 func wendigo_axe_sec_action() -> void:
 	pass
-
-func slam() -> void:
-	can_atk = false
-	sec_can_atk = false
-	movement_enabled = false
-	camera_can_move = false
-	slamming = true
-	weapon.node.col_box.disabled = false
-	
-	if ray.is_colliding():
-		var target_point = ray.get_collision_point()
-		#Use rays origin, otherwise you might go flying
-		slam_dir = ray.global_position.direction_to(target_point)
-	else:
-		slam_dir = -ray.global_transform.basis.z.normalized()
-		slam_dir.y = -0.5
-		slam_dir = slam_dir.normalized()
-	
-	velocity = slam_dir * slam_speed
-	weapon.on_slam.call()
-
-func slam_finish() -> void:
-	weapon.node.col_box.disabled = true
-	weapon.on_slam_end.call()
-
-func basic_slam() -> void:
-	pass
-
-func basic_on_slam_end() -> void:
-	emit_signal("atk")
-	weapon.slam_node.visible = true
 
 func hatchet_charge() -> void:
 	sec_attacking = true
@@ -1505,13 +1405,6 @@ func _on_parry_anim_timer_timeout() -> void:
 	parry_anim = false
 	sec_attacking = false
 	can_atk = true
-
-func _on_slam_recovery_timeout() -> void:
-	slam_recovering = false
-	movement_enabled = true
-	can_atk = true
-	camera_can_move = true
-	sec_can_atk = true
 
 func _on_grapple_retrived_timeout() -> void:
 	secondary.can_grapple = false

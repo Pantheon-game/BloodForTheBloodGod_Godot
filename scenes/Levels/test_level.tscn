@@ -268,7 +268,6 @@ transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -11.964394, 15.816656, -26
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=1655750691]
 occluder = ExtResource("7_gd42f")
 
-[editable path="Temp_level_v2"]
 [editable path="Enemy-spawner"]
 [editable path="Checkpoints/checkpoint"]
 [editable path="Checkpoints/checkpoint2"]

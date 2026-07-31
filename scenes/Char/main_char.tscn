@@ -2992,7 +2992,7 @@ states/Sword-State/position = Vector2(420, 1)
 transitions = ["Start", "switch logic", SubResource("AnimationNodeStateMachineTransition_vnew3"), "switch logic", "Sword-State", SubResource("AnimationNodeStateMachineTransition_q8wo0"), "Sword-State", "switch logic", SubResource("AnimationNodeStateMachineTransition_bq22n"), "Spear-State", "switch logic", SubResource("AnimationNodeStateMachineTransition_f4pyj"), "switch logic", "Spear-State", SubResource("AnimationNodeStateMachineTransition_yxt0c"), "switch logic", "Axe-State", SubResource("AnimationNodeStateMachineTransition_87avo"), "Axe-State", "switch logic", SubResource("AnimationNodeStateMachineTransition_4n3pm")]
 graph_offset = Vector2(-263, -70)
 
-[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "slam_recover_timer", "grapple_retrive_timer", "grapple_cd_timer", "two_hand_sword_parry_timer", "two_hand_sword_parry_end_timer", "jump_timer", "wendigo_shader", "head", "wendigo_head", "main_body", "wendigo_body", "secondary_hand", "main_body_anim", "main_body_anim_tree", "ui_root", "death_screen", "camera", "camera_arm", "ray", "floor_ray", "parry_display", "health_comp", "stair_ray_down", "stair_ray_front") groups=["player", "save"]]
+[node name="Player" type="CharacterBody3D" unique_id=346672991 node_paths=PackedStringArray("dash_timer", "dash_cooldown_time", "attack_timer", "damage_timer", "can_combo_timer", "switch_to_timer", "switch_from_timer", "sec_switch_to_timer", "sec_switch_from_timer", "secondary_atk_timer", "can_sec_atk_timer", "hatchet_throw_timer", "shield_start_block_timer", "shield_stop_block_timer", "parry_timer", "parry_anim_timer", "two_hand_to_timer", "two_hand_from_timer", "grapple_retrive_timer", "grapple_cd_timer", "two_hand_sword_parry_timer", "two_hand_sword_parry_end_timer", "jump_timer", "wendigo_shader", "head", "wendigo_head", "main_body", "wendigo_body", "secondary_hand", "main_body_anim", "main_body_anim_tree", "ui_root", "death_screen", "camera", "camera_arm", "ray", "floor_ray", "parry_display", "health_comp", "stair_ray_down", "stair_ray_front") groups=["player", "save"]]
 collision_layer = 2
 collision_mask = 3
 safe_margin = 0.005
@@ -3015,7 +3015,6 @@ parry_timer = NodePath("timers/parry timer")
 parry_anim_timer = NodePath("timers/parry timer/parry anim timer")
 two_hand_to_timer = NodePath("timers/two hand to")
 two_hand_from_timer = NodePath("timers/two hand to/two hand from")
-slam_recover_timer = NodePath("timers/slam recovery")
 grapple_retrive_timer = NodePath("timers/grapple retrived")
 grapple_cd_timer = NodePath("timers/grapple retrived/grapple cd")
 two_hand_sword_parry_timer = NodePath("timers/two hand sword parry")
@@ -3050,36 +3049,36 @@ debug_shape_thickness = 1
 [node name="y_bot_full" parent="Main Body" unique_id=710700778 instance=ExtResource("2_y4w8g")]
 
 [node name="Skeleton3D" parent="Main Body/y_bot_full/Armature" parent_id_path=PackedInt32Array(710700778, 1540711061) index="0" unique_id=833334534]
-bones/0/position = Vector3(-0.32173213, 0.5034485, -98.957214)
-bones/0/rotation = Quaternion(-0.7309528, -0.048702408, 0.012080385, 0.6805808)
+bones/0/position = Vector3(-0.10370296, 0.084003806, -98.959145)
+bones/0/rotation = Quaternion(-0.7298444, -0.05184621, 0.014025607, 0.68150026)
 bones/1/position = Vector3(9.123874, -6.6571736, -0.055402916)
-bones/1/rotation = Quaternion(0.13880384, 0.07031053, 0.98469317, -0.07854479)
+bones/1/rotation = Quaternion(0.13815673, 0.07317986, 0.9846234, -0.077938035)
 bones/2/position = Vector3(-5.807895e-07, 40.59943, 2.302748e-06)
-bones/2/rotation = Quaternion(-0.13103886, -0.0077941176, 0.031853415, 0.99083483)
-bones/3/rotation = Quaternion(0.5350499, -0.022724863, -0.028787958, 0.84402394)
+bones/2/rotation = Quaternion(-0.13048178, -0.011973256, 0.03262121, 0.99084157)
+bones/3/rotation = Quaternion(0.53396815, -0.022567458, -0.028669205, 0.844717)
 bones/4/position = Vector3(-1.3371248e-06, 15.7215605, -2.2535346e-08)
 bones/4/rotation = Quaternion(0.2693437, -0.032375794, -0.014591611, 0.9623892)
 bones/5/position = Vector3(-9.125031, -6.655593, -0.055352516)
-bones/5/rotation = Quaternion(-0.09218171, -0.02132271, 0.9951812, -0.025733583)
+bones/5/rotation = Quaternion(-0.09159947, -0.015979096, 0.99533796, -0.025622658)
 bones/6/position = Vector3(1.2037563e-06, 40.599453, 3.418698e-08)
-bones/6/rotation = Quaternion(-0.08246745, 0.08413214, -0.025979478, 0.99269634)
-bones/7/rotation = Quaternion(0.5732894, 0.013158821, -0.009451902, 0.8191928)
+bones/6/rotation = Quaternion(-0.08407141, 0.08386918, -0.025850834, 0.99258745)
+bones/7/rotation = Quaternion(0.57130706, 0.010674236, -0.008215204, 0.82062584)
 bones/8/position = Vector3(2.7726385e-06, 15.721557, 2.4674068e-06)
-bones/8/rotation = Quaternion(0.287211, 0.03189958, 0.014116727, 0.957232)
+bones/8/rotation = Quaternion(0.2882827, 0.03189445, 0.014095401, 0.9569102)
 bones/9/position = Vector3(0.0008597548, 9.92347, -1.2273353)
-bones/9/rotation = Quaternion(-0.02832664, 0.015372353, 0.024893802, 0.9991705)
+bones/9/rotation = Quaternion(-0.025758317, 0.013391305, 0.025489131, 0.9992535)
 bones/10/position = Vector3(3.0414757e-08, 11.731976, -1.0810488e-06)
-bones/10/rotation = Quaternion(0.010251547, 0.0023500938, 0.014472319, 0.99983996)
+bones/10/rotation = Quaternion(0.011978213, 0.0019458253, 0.014816964, 0.99981666)
 bones/11/position = Vector3(7.126695e-10, 13.458834, -5.4270686e-08)
-bones/11/rotation = Quaternion(0.06781841, 0.0031859498, 0.014152183, 0.9975922)
+bones/11/rotation = Quaternion(0.06924222, 0.003007121, 0.014715972, 0.9974869)
 bones/12/position = Vector3(6.1058254, 9.106257, 0.7570605)
-bones/12/rotation = Quaternion(-0.59949374, -0.43330207, 0.5085032, -0.44077328)
+bones/12/rotation = Quaternion(-0.5997738, -0.43264937, 0.50557095, -0.44439158)
 bones/13/position = Vector3(1.6619106e-06, 12.922283, 8.400631e-06)
-bones/13/rotation = Quaternion(0.5435935, 0.17891757, 0.20585866, 0.7937991)
+bones/13/rotation = Quaternion(0.5449865, 0.18187773, 0.20695986, 0.7918824)
 bones/14/position = Vector3(1.228785e-05, 27.404688, 1.0866722e-05)
-bones/14/rotation = Quaternion(5.397656e-07, 9.262424e-09, 0.013332477, 0.9999112)
+bones/14/rotation = Quaternion(5.6195506e-07, -9.229402e-09, 0.013689151, 0.9999063)
 bones/15/position = Vector3(-2.7797166e-06, 27.614454, -5.2466623e-07)
-bones/15/rotation = Quaternion(0.046448518, -0.28424335, 0.027375037, 0.95723504)
+bones/15/rotation = Quaternion(0.04437551, -0.2893628, 0.030955398, 0.9556892)
 bones/16/position = Vector3(-2.8220387, 12.266617, 0.23181751)
 bones/16/rotation = Quaternion(0.06621737, 0.0007335122, 0.008435716, 0.9977693)
 bones/17/position = Vector3(-6.4727925e-07, 3.8919685, 4.1988415e-06)
@@ -3111,16 +3110,16 @@ bones/29/rotation = Quaternion(-0.14270633, 0.08659761, -0.24053395, 0.9561795)
 bones/30/position = Vector3(-3.993511e-06, 4.38212, -1.9663124e-05)
 bones/30/rotation = Quaternion(-0.12102237, -0.07554128, 0.024054134, 0.9894789)
 bones/31/position = Vector3(2.5837437e-05, 15.027746, 0.8779032)
-bones/31/rotation = Quaternion(0.053581536, -0.0022459081, 0.0030550996, 0.9985564)
-bones/32/rotation = Quaternion(-0.07522063, 0.0066519664, -0.001336406, 0.9971439)
+bones/31/rotation = Quaternion(0.053870965, -0.0019144047, 0.004674544, 0.99853516)
+bones/32/rotation = Quaternion(-0.075546004, 0.008695623, 7.700429e-05, 0.99710447)
 bones/33/position = Vector3(-6.105698, 9.106334, 0.7570742)
-bones/33/rotation = Quaternion(0.6037214, -0.43071023, 0.52306473, 0.4200149)
+bones/33/rotation = Quaternion(0.60323447, -0.4310856, 0.5215362, 0.4222244)
 bones/34/position = Vector3(7.3770923e-07, 12.922296, 1.7999464e-05)
-bones/34/rotation = Quaternion(0.46342146, -0.26465255, -0.22843884, 0.81425756)
+bones/34/rotation = Quaternion(0.465337, -0.26114914, -0.22931063, 0.8140512)
 bones/35/position = Vector3(1.0363658e-06, 27.404675, -3.0791937e-06)
-bones/35/rotation = Quaternion(2.5895585e-07, 4.116732e-08, -0.0577327, 0.99833214)
+bones/35/rotation = Quaternion(1.362387e-07, 9.557622e-09, -0.05834488, 0.9982965)
 bones/36/position = Vector3(1.0283127e-05, 27.614462, 2.8473605e-06)
-bones/36/rotation = Quaternion(0.0550627, 0.17717154, -0.0036366105, 0.9826318)
+bones/36/rotation = Quaternion(0.0537279, 0.1756891, -0.0054207537, 0.9829635)
 bones/37/position = Vector3(2.822044, 12.266607, 0.23183967)
 bones/37/rotation = Quaternion(0.059512995, -0.0009915924, -0.010980555, 0.99816674)
 bones/38/position = Vector3(-4.1816782e-07, 3.8919606, 1.2486239e-06)
@@ -3413,7 +3412,7 @@ parent = NodePath("../../..")
 [node name="health_comp" parent="." unique_id=1962001966 instance=ExtResource("5_a0gy4")]
 
 [node name="Weapon_hand" type="BoneAttachment3D" parent="." unique_id=1662323919]
-transform = Transform3D(0.0041429596, 0.00026670634, 0.0090975175, 0.0006503923, -0.009978823, -3.6402046e-06, 0.009078153, 0.0005932017, -0.004151532, -0.24629672, 0.8380181, 0.006675925)
+transform = Transform3D(0.004041183, 0.00029910542, 0.00914218, 0.0006373233, -0.0099795675, 4.4784247e-05, 0.009124836, 0.00056455337, -0.0040519885, -0.2426284, 0.8377051, -0.0012935066)
 bone_name = "mixamorig_RightHand"
 bone_idx = 36
 use_external_skeleton = true
@@ -3506,7 +3505,7 @@ parent = NodePath("../..")
 damage = 60.0
 
 [node name="secondary-hand" type="BoneAttachment3D" parent="." unique_id=475022658]
-transform = Transform3D(0.0012376395, 0.00014333389, -0.009922083, -0.00081526814, -0.009963683, -0.0002456288, -0.009889568, 0.0008393164, -0.0012214585, 0.2545267, 0.86312187, 0.016505502)
+transform = Transform3D(0.0013943309, 0.00016954917, -0.009900865, -0.0007442311, -0.009968458, -0.00027551726, -0.009874306, 0.0007752695, -0.0013773143, 0.25787726, 0.86403, 0.012384863)
 bone_name = "mixamorig_LeftHand"
 bone_idx = 15
 use_external_skeleton = true
@@ -3582,9 +3581,6 @@ one_shot = true
 one_shot = true
 
 [node name="two hand from" type="Timer" parent="timers/two hand to" unique_id=1186713286]
-one_shot = true
-
-[node name="slam recovery" type="Timer" parent="timers" unique_id=414775761]
 one_shot = true
 
 [node name="grapple retrived" type="Timer" parent="timers" unique_id=214809890]
@@ -4307,7 +4303,6 @@ debug_shape_thickness = 1
 [connection signal="timeout" from="timers/damage timer" to="." method="_on_damage_timer_timeout"]
 [connection signal="timeout" from="timers/two hand to" to="." method="_on_two_hand_to_timeout"]
 [connection signal="timeout" from="timers/two hand to/two hand from" to="." method="_on_two_hand_from_timeout"]
-[connection signal="timeout" from="timers/slam recovery" to="." method="_on_slam_recovery_timeout"]
 [connection signal="timeout" from="timers/grapple retrived" to="." method="_on_grapple_retrived_timeout"]
 [connection signal="timeout" from="timers/grapple retrived/grapple cd" to="." method="_on_grapple_cd_timeout"]
 [connection signal="timeout" from="timers/two hand sword parry" to="." method="_on_two_hand_sword_parry_timeout"]
