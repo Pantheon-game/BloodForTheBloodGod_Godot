@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://ble58cl6yhyfv" path="res://scenes/Weapons/weapon_damage.tscn" id="2_udnkw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_udnkw"]
-radius = 25.204102
-height = 84.57919
+radius = 13.096191
+height = 63.388695
 
 [node name="hatchet" type="Node3D" unique_id=1141184959 node_paths=PackedStringArray("col_box", "damage_node")]
 script = ExtResource("1_udnkw")
@@ -22,7 +22,7 @@ damage = 100.0
 weapon = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hatchet-model/weapon-damage" unique_id=1755757471]
-transform = Transform3D(1, 2.2484503e-08, 1.2968667e-07, -2.2484528e-08, 1, 1.960475e-07, -1.2968667e-07, -1.960475e-07, 1, -0.7663635, 12.563519, 7.517085)
+transform = Transform3D(1, -3.2769094e-09, 1.10594556e-07, -2.5116606e-08, 0.99997693, 1.6158447e-07, -1.611188e-07, -1.9464642e-07, 0.99998844, -0.7663633, 12.759342, 7.517081)
 shape = SubResource("CapsuleShape3D_udnkw")
 disabled = true
 debug_color = Color(1, 0, 0.09803922, 0.5921569)

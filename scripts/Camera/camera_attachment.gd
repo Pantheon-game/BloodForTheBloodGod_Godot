@@ -10,9 +10,12 @@ var max_lock_distance = 40.0
 var lock_on_targets : Array[Node] = []
 
 func _physics_process(delta: float) -> void:
-	# Moves camera to player position
-	global_position = player.global_position
-	global_position.y = player.global_position.y + Height
+	# Calculate where the camera SHOULD be
+	var target_position = player.global_position
+	target_position.y += Height
+	
+	# Smoothly interpolate towards the target
+	global_position = global_position.lerp(target_position, player.speed * delta)
 	
 	update_lock_on_targets()
 	update_reticle()

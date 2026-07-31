@@ -30,8 +30,6 @@ class_name Player
 @export var wendigo_shader : MeshInstance3D
 
 @export_group("Body parts")
-@export var head : Node3D
-@export var wendigo_head : Node3D
 @export var main_body : Node3D
 @export var wendigo_body : Node3D
 @export var secondary_hand : Node3D
@@ -995,7 +993,6 @@ func swap_wendigo() -> void:
 		main_body.visible = false
 		wendigo_body.visible = true
 		sec_disabled = true
-		camera_arm.reparent(wendigo_head, false)
 	else:
 		current_state = last_state
 		main_body.visible = true
@@ -1003,7 +1000,6 @@ func swap_wendigo() -> void:
 		main_body.visible = true
 		wendigo_body.visible = false
 		sec_disabled = false
-		camera_arm.reparent(head, false)
 		
 	wendigo_shader.visible = wendigo
 
