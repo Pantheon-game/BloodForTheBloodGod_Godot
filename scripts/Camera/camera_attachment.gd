@@ -10,8 +10,8 @@ var max_lock_distance = 40.0
 var lock_on_targets : Array[Entity] = []
 var lock_on_main : Entity = null
 var locked_on = false
-var lock_on_rotation_speed = 0.5
-var lock_on_rot_curve_mult = 32.0
+var lock_on_rotation_speed = 2.0
+var lock_on_rot_curve_mult = 16.0
 
 func _physics_process(delta: float) -> void:
 	var target_position = player.global_position
@@ -29,6 +29,11 @@ func _physics_process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("lock on") and is_instance_valid(lock_on_main):
 		locked_on = !locked_on
+	if Input.is_action_just_pressed("change lock on"):
+		for target in lock_on_targets:
+			if target != lock_on_main and is_instance_valid(target):
+				set_lock_target(target)
+				return
 
 func update_lock_on_targets() -> void:
 	var damageables = get_tree().get_nodes_in_group("enemy")
@@ -47,7 +52,7 @@ func update_lock_on_targets() -> void:
 		var angle_alignment = camera_forward.dot(dir_to_target)
 		
 		# Skip targets who are not visible to the camera (behind or to the side)
-		if angle_alignment < 0.6:
+		if angle_alignment < 0.45:
 			continue
 			
 		# Calculate the score, based on distance to player and angle from camera center
@@ -76,7 +81,7 @@ func set_lock_target(target: Entity) -> void:
 		lock_on_main.tree_exited.connect(_on_lock_target_exited)
 
 func update_reticle() -> void:
-	if lock_on_targets.is_empty():
+	if lock_on_targets.is_empty() and !is_instance_valid(lock_on_main):
 		reticle.hide()
 		return
 	
@@ -92,6 +97,7 @@ func update_reticle() -> void:
 
 func apply_lock_on_rotation(delta) -> void:
 	if !is_instance_valid(lock_on_main):
+		locked_on = false
 		return
 	var target_pos = lock_on_main.global_position
 	target_pos.y = global_position.y # Ignore vertical difference
@@ -108,11 +114,11 @@ func apply_lock_on_rotation(delta) -> void:
 	rotation.y = lerp_angle(
 		rotation.y,
 		target_yaw,
-		get_physics_process_delta_time() * speed
+		delta * speed
 	)
 
 func _on_lock_target_exited() -> void:
 	for target in lock_on_targets:
 		if target != lock_on_main and is_instance_valid(target):
 			set_lock_target(target)
-			continue
+			return
