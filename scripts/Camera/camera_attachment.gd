@@ -10,7 +10,8 @@ var max_lock_distance = 40.0
 var lock_on_targets : Array[Entity] = []
 var lock_on_main : Entity = null
 var locked_on = false
-var lock_on_rotation_speed = 1.0
+var lock_on_rotation_speed = 0.5
+var lock_on_rot_curve_mult = 32.0
 
 func _physics_process(delta: float) -> void:
 	var target_position = player.global_position
@@ -20,13 +21,13 @@ func _physics_process(delta: float) -> void:
 	global_position = global_position.lerp(target_position, player.speed * delta)
 	
 	if locked_on:
-		apply_lock_on_rotation()
+		apply_lock_on_rotation(delta)
 	
 	update_lock_on_targets()
 	update_reticle()
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("lock on"):
+	if Input.is_action_just_pressed("lock on") and is_instance_valid(lock_on_main):
 		locked_on = !locked_on
 
 func update_lock_on_targets() -> void:
@@ -62,7 +63,17 @@ func update_lock_on_targets() -> void:
 	for item in scored_targets:
 		lock_on_targets.append(item["node"])
 	if !locked_on and lock_on_targets.size() > 0:
-		lock_on_main = lock_on_targets[0]
+		set_lock_target(lock_on_targets[0])
+
+func set_lock_target(target: Entity) -> void:
+	if is_instance_valid(lock_on_main):
+		if lock_on_main.tree_exited.is_connected(_on_lock_target_exited):
+			lock_on_main.tree_exited.disconnect(_on_lock_target_exited)
+
+	lock_on_main = target
+
+	if is_instance_valid(lock_on_main):
+		lock_on_main.tree_exited.connect(_on_lock_target_exited)
 
 func update_reticle() -> void:
 	if lock_on_targets.is_empty():
@@ -79,17 +90,29 @@ func update_reticle() -> void:
 	
 	reticle.position = screen_pos - (reticle.size / 2.0)
 
-func apply_lock_on_rotation() -> void:
-	if lock_on_main == null:
-		for target in lock_on_targets:
-			if target != lock_on_main:
-				lock_on_main = target
-				continue
-
+func apply_lock_on_rotation(delta) -> void:
+	if !is_instance_valid(lock_on_main):
+		return
 	var target_pos = lock_on_main.global_position
 	target_pos.y = global_position.y # Ignore vertical difference
 
 	var dir = (target_pos - global_position).normalized()
-	var target_yaw = atan2(-dir.x, -dir.z)
+	var target_yaw = atan2(dir.x, dir.z)
+	
+	var angle_diff = abs(wrapf(target_yaw - rotation.y, -PI, PI))
+	
+	var t = pow(angle_diff / PI, 2.0)
+	
+	var speed = lerp(lock_on_rotation_speed, lock_on_rotation_speed * lock_on_rot_curve_mult, t)
+	
+	rotation.y = lerp_angle(
+		rotation.y,
+		target_yaw,
+		get_physics_process_delta_time() * speed
+	)
 
-	rotation.y = lerp_angle(rotation.y, target_yaw, get_physics_process_delta_time() * lock_on_rotation_speed)
+func _on_lock_target_exited() -> void:
+	for target in lock_on_targets:
+		if target != lock_on_main and is_instance_valid(target):
+			set_lock_target(target)
+			continue

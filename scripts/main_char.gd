@@ -870,7 +870,7 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	#camera input
-	if event is InputEventMouseMotion and camera_can_move: 
+	if event is InputEventMouseMotion and camera_can_move and !camera_controller.locked_on: 
 		camera_arm.rotation.y = (camera_arm.rotation.y - event.relative.x * sens)
 		camera_arm.rotation.x = (camera_arm.rotation.x - event.relative.y * sens) 
 		camera_arm.rotation.x = clampf(camera_arm.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
