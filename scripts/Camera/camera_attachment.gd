@@ -24,6 +24,8 @@ func update_lock_on_targets() -> void:
 	var camera_forward = -camera.global_transform.basis.z.normalized()
 	
 	for target in damageables:
+		if target.process_mode == Node.PROCESS_MODE_DISABLED:
+			continue
 		var distance = camera.global_position.distance_to(target.global_position)
 		if distance > max_lock_distance:
 			continue

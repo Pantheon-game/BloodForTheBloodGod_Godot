@@ -51,6 +51,7 @@ class_name Player
 @export var death_screen : Control
 
 @export_group("Other")
+@export var camera_controller : Node3D
 @export var camera : Camera3D
 @export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
@@ -644,7 +645,6 @@ var sec_attacking = false
 		"can_grapple": true,
 		"rope_node": null,
 		"active_physical": null,
-		"active_visual": null,
 		"start_pos": Vector3.ZERO,
 		#
 		"on_equip": func():
@@ -797,18 +797,16 @@ func _physics_process(delta: float) -> void:
 				grapple_retract()
 				
 		# Handle dynamic retrieval pulling
-		if secondary.is_pulling_back and is_instance_valid(secondary.active_physical) and is_instance_valid(secondary.active_visual):
+		if secondary.is_pulling_back and is_instance_valid(secondary.active_physical):
 			var target_pos = secondary_hand.global_transform.origin
 			var current_distance = secondary.active_physical.global_transform.origin.distance_to(target_pos)
 			var pull_dir = secondary.active_physical.global_transform.origin.direction_to(target_pos).normalized()
 			
 			secondary.active_physical.direction = pull_dir
-			secondary.active_visual.direction = pull_dir
 			
 			# SCALE SPEED: 
 			var dynamic_speed = max(secondary.speed, current_distance * secondary.retrival_speed)
 			secondary.active_physical.speed = dynamic_speed
-			secondary.active_visual.speed = dynamic_speed
 			
 			# Dynamic margin of error
 			var catch_margin = max(2.0, dynamic_speed * delta * 1.5)
@@ -816,14 +814,12 @@ func _physics_process(delta: float) -> void:
 			# Check if it reached the player
 			if current_distance < catch_margin:
 				secondary.active_physical.queue_free()
-				secondary.active_visual.queue_free()
 				if is_instance_valid(secondary.rope_node):
 					secondary.rope_node.queue_free()
 					secondary.rope_node = null
 					
 				secondary.is_pulling_back = false
 				secondary.active_physical = null
-				secondary.active_visual = null
 				secondary.node.visible = true
 				grapple_cd_timer.start(secondary.cooldown)
 	
@@ -840,9 +836,9 @@ func _process(delta: float) -> void:
 	camera.fov = lerp(camera.fov, target_fov, delta * 10.0)
 	# Update visual rope position
 	if current_secondary == "grapple":
-		if is_instance_valid(secondary.rope_node) and is_instance_valid(secondary.active_visual):
+		if is_instance_valid(secondary.rope_node):
 			var hand_pos = secondary_hand.global_transform.origin
-			var hook_pos = secondary.active_visual.global_transform.origin
+			var hook_pos = secondary.active_physical.global_transform.origin
 			var distance = hand_pos.distance_to(hook_pos)
 			
 			if distance > 0.5:
@@ -1141,49 +1137,54 @@ func grapple_start() -> void:
 	if !secondary.grappling and secondary.can_grapple:
 		secondary.grappling = true
 		var projectile_scene: PackedScene = secondary["projectile"]
-		var dir = -camera.global_transform.basis.z.normalized()
 		
 		var target_point: Vector3
-		if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
-			target_point = ray.get_collision_point()
+		
+		# --- 1. DETERMINE TARGET POINT ---
+		if not camera_controller.lock_on_targets.is_empty():
+			# Lock-on target found, aim for center of mass
+			var target = camera_controller.lock_on_targets[0]
+			target_point = target.global_position + Vector3(0, target.height / 2.0, 0)
 		else:
-			target_point = ray.global_position + (dir * 50.0)
+			# Fallback: Raycast aiming
+			var dir = -camera.global_transform.basis.z.normalized()
+			if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
+				target_point = ray.get_collision_point()
+			else:
+				target_point = ray.global_position + (dir * 50.0)
+				
+		# --- 2. CALCULATE THROW DIRECTION ---
+		var throw_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
+		
+		# --- 3. SPAWN SINGLE PROJECTILE ---
+		var grapple_hook = projectile_scene.instantiate()
+		grapple_hook.parent = self
+		get_tree().current_scene.add_child(grapple_hook)
+		
+		# Place at hand and aim
+		grapple_hook.global_transform.origin = secondary_hand.global_transform.origin
+		grapple_hook.look_at(grapple_hook.global_transform.origin + throw_dir, Vector3.UP)
+		
+		# Apply variables
+		grapple_hook.direction = throw_dir
+		grapple_hook.speed = secondary["speed"]
+		grapple_hook.thrown = true
+		
+		# Both visible and physical now
+		grapple_hook.visible = true
+		grapple_hook.col_box.disabled = false 
+		
+		if "visual_node" in grapple_hook:
+			grapple_hook.visual_node = grapple_hook
 			
-		var visual_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
-		
-		var proj_visual = projectile_scene.instantiate()
-		proj_visual.parent = self
-		get_tree().current_scene.add_child(proj_visual)
-		
-		proj_visual.global_transform.origin = secondary_hand.global_transform.origin
-		proj_visual.look_at(proj_visual.global_transform.origin + visual_dir, Vector3.UP)
-		proj_visual.direction = visual_dir
-		proj_visual.speed = secondary["speed"]
-		proj_visual.thrown = true
-		proj_visual.visible = true
-		proj_visual.col_box.disabled = true 
-		
-		var proj_physical = projectile_scene.instantiate()
-		proj_physical.parent = self
-		get_tree().current_scene.add_child(proj_physical)
-		
-		proj_physical.global_transform.origin = camera.global_transform.origin
-		proj_physical.look_at(proj_physical.global_transform.origin + dir, Vector3.UP)
-		proj_physical.direction = dir
-		proj_physical.speed = secondary["speed"]
-		proj_physical.thrown = true
-		proj_physical.visual_node = proj_visual
-		proj_physical.visible = false 
-		proj_physical.col_box.disabled = false 
-		
-		proj_physical.connect("hit", Callable(self, "_on_grapple_hit"))
+		grapple_hook.connect("hit", Callable(self, "_on_grapple_hit"))
 		
 		secondary.can_grapple = false
 		secondary.node.visible = false
 		
 		# --- STORE TRACKING VARIABLES ---
-		secondary.active_physical = proj_physical
-		secondary.active_visual = proj_visual
+		# Point both variables to the same node so your rope update logic doesn't break
+		secondary.active_physical = grapple_hook
 		secondary.start_pos = secondary_hand.global_transform.origin
 		
 		# --- CREATE THE ROPE ---
@@ -1191,9 +1192,7 @@ func grapple_start() -> void:
 		var cyl_mesh = CylinderMesh.new()
 		cyl_mesh.top_radius = 0.015 # Thickness of the rope
 		cyl_mesh.bottom_radius = 0.015
-		cyl_mesh.height = 1.0 # Base height, we scale this later
-		
-		# Optional: Add a dark material to the rope
+		cyl_mesh.height = 1.0
 		var mat = StandardMaterial3D.new()
 		mat.albedo_color = Color(0.1, 0.1, 0.1)
 		cyl_mesh.material = mat
@@ -1274,56 +1273,40 @@ func _on_dash_cooldown() -> void:
 	can_dash = true
 
 func _on_hatchet_throw_timeout() -> void:
-	# Disable the one in the hand
 	secondary.node.visible = false
 	secondaries["hatchet"]["visible"] = false
 	secondary.sound_node.play()
 	
 	var projectile_scene: PackedScene = secondary["projectile"]
-	var dir = -camera.global_transform.basis.z.normalized() # Shared direction for physical
-	
-	# Determine target point for the visual projectile based on raycast
 	var target_point: Vector3
-	# Check if colliding AND distance is at least 2 meters
-	if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
-		target_point = ray.get_collision_point()
+	
+	if not camera_controller.lock_on_targets.is_empty():
+		var target = camera_controller.lock_on_targets[0]
+		target_point = target.global_position + Vector3(0, target.height / 2.0, 0)
 	else:
-		# If hitting nothing or collision is too close, project 50 forward from the ray's position
-		target_point = ray.global_position + (dir * 50.0)
-		
-	# Calculate the direction from the hand to the target point
-	var visual_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
+		# Raycast, center of the screen
+		var dir = -camera.global_transform.basis.z.normalized()
+		if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
+			target_point = ray.get_collision_point()
+		else:
+			target_point = ray.global_position + (dir * 50.0)
+			
+	var throw_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
 	
-	# --- 1. VISUAL PROJECTILE (From Hand, No Collision) ---
-	var proj_visual = projectile_scene.instantiate()
-	proj_visual.parent = self
-	get_tree().current_scene.add_child(proj_visual)
+	# Actuly spawn it
+	var hatchet = projectile_scene.instantiate()
+	hatchet.parent = self
+	get_tree().current_scene.add_child(hatchet)
 	
-	proj_visual.global_transform.origin = secondary_hand.global_transform.origin
-	proj_visual.look_at(proj_visual.global_transform.origin + visual_dir, Vector3.UP)
-	proj_visual.direction = visual_dir
-	proj_visual.speed = secondary["speed"]
-	proj_visual.thrown = true
+	# Place at hand
+	hatchet.global_transform.origin = secondary_hand.global_transform.origin
+	hatchet.look_at(hatchet.global_transform.origin + throw_dir, Vector3.UP)
 	
-	# Specifics for Visual only:
-	proj_visual.visible = true
-	proj_visual.col_box.disabled = true # No physics for the visual representation
-	
-	# --- 2. PHYSICAL PROJECTILE (From Camera, Invisible, Has Collision) ---
-	var proj_physical = projectile_scene.instantiate()
-	proj_physical.parent = self
-	get_tree().current_scene.add_child(proj_physical)
-	
-	proj_physical.global_transform.origin = camera.global_transform.origin
-	proj_physical.look_at(proj_physical.global_transform.origin + dir, Vector3.UP)
-	proj_physical.direction = dir
-	proj_physical.speed = secondary["speed"]
-	proj_physical.thrown = true
-	proj_physical.visual_node = proj_visual
-	
-	# Specifics for Physical only:
-	proj_physical.visible = false # Invisible hitbox
-	proj_physical.col_box.disabled = false # Active physics
+	hatchet.direction = throw_dir
+	hatchet.speed = secondary["speed"]
+	hatchet.thrown = true
+	hatchet.visible = true
+	hatchet.col_box.disabled = false 
 	
 	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
