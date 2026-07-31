@@ -7,18 +7,27 @@ class_name Camera_Controller
 @export var reticle : TextureRect
 
 var max_lock_distance = 40.0
-var lock_on_targets : Array[Node] = []
+var lock_on_targets : Array[Entity] = []
+var lock_on_main : Entity = null
+var locked_on = false
+var lock_on_rotation_speed = 1.0
 
 func _physics_process(delta: float) -> void:
-	# Calculate where the camera SHOULD be
 	var target_position = player.global_position
 	target_position.y += Height
 	
 	# Smoothly interpolate towards the target
 	global_position = global_position.lerp(target_position, player.speed * delta)
 	
+	if locked_on:
+		apply_lock_on_rotation()
+	
 	update_lock_on_targets()
 	update_reticle()
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("lock on"):
+		locked_on = !locked_on
 
 func update_lock_on_targets() -> void:
 	var damageables = get_tree().get_nodes_in_group("enemy")
@@ -52,19 +61,35 @@ func update_lock_on_targets() -> void:
 	lock_on_targets.clear()
 	for item in scored_targets:
 		lock_on_targets.append(item["node"])
+	if !locked_on and lock_on_targets.size() > 0:
+		lock_on_main = lock_on_targets[0]
 
 func update_reticle() -> void:
 	if lock_on_targets.is_empty():
 		reticle.hide()
 		return
-		
+	
 	reticle.show()
-	var best_target = lock_on_targets[0]
 	
 	# 1. Add the height offset to the enemy's 3D position
-	var aim_point = best_target.global_position + Vector3(0, best_target.height/2, 0)
+	var aim_point = lock_on_main.global_position + Vector3(0, lock_on_main.height/2, 0)
 	
 	# 2. Unproject the NEW aim point instead of the base global_position
 	var screen_pos = camera.unproject_position(aim_point)
 	
 	reticle.position = screen_pos - (reticle.size / 2.0)
+
+func apply_lock_on_rotation() -> void:
+	if lock_on_main == null:
+		for target in lock_on_targets:
+			if target != lock_on_main:
+				lock_on_main = target
+				continue
+
+	var target_pos = lock_on_main.global_position
+	target_pos.y = global_position.y # Ignore vertical difference
+
+	var dir = (target_pos - global_position).normalized()
+	var target_yaw = atan2(-dir.x, -dir.z)
+
+	rotation.y = lerp_angle(rotation.y, target_yaw, get_physics_process_delta_time() * lock_on_rotation_speed)

@@ -25,6 +25,7 @@ const INPUT_ACTIONS : Dictionary = {
 	"right": "Move Right",
 	"jump": "Jump",
 	"dash": "Dash",
+	"lock on": "Lock on",
 	"attack": "Primary attack",
 	"attack secondary": "Secondary attack",
 	"switch primary": "Switch primary",

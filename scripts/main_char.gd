@@ -49,7 +49,7 @@ class_name Player
 @export var death_screen : Control
 
 @export_group("Other")
-@export var camera_controller : Node3D
+@export var camera_controller : Camera_Controller
 @export var camera : Camera3D
 @export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
@@ -1139,7 +1139,7 @@ func grapple_start() -> void:
 		# --- 1. DETERMINE TARGET POINT ---
 		if not camera_controller.lock_on_targets.is_empty():
 			# Lock-on target found, aim for center of mass
-			var target = camera_controller.lock_on_targets[0]
+			var target = camera_controller.lock_on_main
 			target_point = target.global_position + Vector3(0, target.height / 2.0, 0)
 		else:
 			# Fallback: Raycast aiming
@@ -1277,7 +1277,7 @@ func _on_hatchet_throw_timeout() -> void:
 	var target_point: Vector3
 	
 	if not camera_controller.lock_on_targets.is_empty():
-		var target = camera_controller.lock_on_targets[0]
+		var target = camera_controller.lock_on_main
 		target_point = target.global_position + Vector3(0, target.height / 2.0, 0)
 	else:
 		# Raycast, center of the screen
