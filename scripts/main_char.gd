@@ -65,7 +65,7 @@ var dashing := false
 var can_dash := true
 var running : bool = false
 var air_control := 3.0
-var jump_pow := 8.0
+var jump_pow := 16.0
 var jump_anim_time = 0.28
 var jumping = false
 
@@ -960,6 +960,9 @@ func set_secondary_anim_speed() -> void:
 			secondary.switch_bath[i],
 			secondary.switch_base_anim[i].length / secondary.switch_time
 		) 
+
+func set_animation_speed() -> void:
+	main_body_anim_tree.set("parameters/Movement/Jump/TimeScale/scale", main_body_anim.get("Jump").length / jump_anim_time)
 
 func add_wendigo_meter(action : Dictionary) -> void:
 	var action_name = action.keys()[0]

@@ -60,6 +60,7 @@ height = 5.5390625
 
 [node name="Sword" type="MeshInstance3D" unique_id=864533939 node_paths=PackedStringArray("col_box", "damage_node")]
 transform = Transform3D(-0.3, 4.5298744e-08, 0, -4.5298744e-08, -0.3, 0, 0, 0, 0.3, 0, 0, 0)
+layers = 3
 mesh = SubResource("ArrayMesh_jo8df")
 skeleton = NodePath("")
 script = ExtResource("4_sm8yt")

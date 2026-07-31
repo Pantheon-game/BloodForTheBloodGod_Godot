@@ -3,6 +3,7 @@ class_name Entity
 
 @export var weight : int = 3
 @export var health_comp : Health_comp
+@export var height : float = 2.0
 
 @export_group("Stair rays")
 @export var stair_ray_down : RayCast3D

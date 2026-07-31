@@ -42,7 +42,6 @@ project/assembly_name="Blood for the blood god"
 [global_group]
 
 pickup=""
-damagable=""
 player=""
 enemy=""
 block=""
@@ -51,6 +50,7 @@ save="This will be saved"
 nav-group=""
 environment=""
 enemy-spawner=""
+damageable=""
 
 [input]
 

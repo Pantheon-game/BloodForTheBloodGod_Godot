@@ -25,3 +25,4 @@ weapon = NodePath("../..")
 transform = Transform3D(1, 2.2484503e-08, 1.2968667e-07, -2.2484528e-08, 1, 1.960475e-07, -1.2968667e-07, -1.960475e-07, 1, -0.7663635, 12.563519, 7.517085)
 shape = SubResource("CapsuleShape3D_udnkw")
 disabled = true
+debug_color = Color(1, 0, 0.09803922, 0.5921569)

@@ -30,7 +30,7 @@ func _on_body_entered(body: Node3D) -> void:
 		if health_comp and !body.is_in_group(group):
 			health_comp.health = health_comp.health - (damage * damage_block_mult)
 	#If all above fail, just do damage
-	if body.is_in_group("damagable") and body != parent and !hit_list.has(body):
+	if body.is_in_group("damageable") and body != parent and !hit_list.has(body):
 		hit_list.push_back(body)
 		var health_comp = body.find_child("health_comp", true, false)
 		if health_comp and !body.is_in_group(group):

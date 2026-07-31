@@ -31,7 +31,7 @@ transform = Transform3D(0.99998355, 0.0020477974, 0.0053613614, -0.0020477972, -
 light_energy = 2.0
 
 [node name="Player" parent="." unique_id=282817453 instance=ExtResource("1_2venv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.58275, 23.13297, -4.294525)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.58275, 25.009989, -4.294525)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2108657819]
 navigation_mesh = SubResource("NavigationMesh_sj2c2")
