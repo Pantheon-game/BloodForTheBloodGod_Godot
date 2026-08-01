@@ -95,26 +95,46 @@ func update_reticle() -> void:
 	
 	reticle.position = screen_pos - (reticle.size / 2.0)
 
-func apply_lock_on_rotation(delta) -> void:
+func apply_lock_on_rotation(delta: float) -> void:
 	if !is_instance_valid(lock_on_main):
-		locked_on = false
 		return
-	var target_pos = lock_on_main.global_position
-	target_pos.y = global_position.y # Ignore vertical difference
 
-	var dir = (target_pos - global_position).normalized()
-	var target_yaw = atan2(dir.x, dir.z)
-	
-	var angle_diff = abs(wrapf(target_yaw - rotation.y, -PI, PI))
-	
-	var t = pow(angle_diff / PI, 2.0)
-	
-	var speed = lerp(lock_on_rotation_speed, lock_on_rotation_speed * lock_on_rot_curve_mult, t)
-	
+	# Aim from controller to target center-ish point
+	var target_pos = lock_on_main.global_position + Vector3(0, lock_on_main.height * 0.5, 0)
+	var to_target = target_pos - global_position
+	if to_target.length_squared() == 0.0:
+		return
+	to_target = to_target.normalized()
+
+	# --- YAW (around local/global Y) ---
+	var target_yaw = atan2(-to_target.x, -to_target.z)
+	var yaw_diff = abs(wrapf(target_yaw - rotation.y, -PI, PI))
+	var yaw_t = pow(yaw_diff / PI, 2.0)
+	var yaw_speed = lerp(lock_on_rotation_speed, lock_on_rotation_speed * lock_on_rot_curve_mult, yaw_t)
+
 	rotation.y = lerp_angle(
 		rotation.y,
 		target_yaw,
-		delta * speed
+		delta * yaw_speed
+	)
+
+	# --- PITCH (EXCLUSIVELY local X axis) ---
+	# Positive pitch up in Godot's convention here is negative angle from horizontal.
+	var horizontal_len = Vector2(to_target.x, to_target.z).length()
+	var target_pitch = atan2(to_target.y, horizontal_len)
+
+	# Optional clamp to avoid extreme looking straight up/down
+	var max_pitch := deg_to_rad(60.0)
+	target_pitch = clamp(target_pitch, -max_pitch, max_pitch)
+
+	var pitch_diff = abs(wrapf(target_pitch - rotation.x, -PI, PI))
+	var pitch_t = pow(pitch_diff / PI, 2.0)
+	var pitch_speed = lerp(lock_on_rotation_speed, lock_on_rotation_speed * lock_on_rot_curve_mult, pitch_t)
+
+	rotation.x = lerp_angle(
+		rotation.x,
+		target_pitch,
+		delta * pitch_speed
 	)
 
 func _on_lock_target_exited() -> void:

@@ -51,7 +51,7 @@ class_name Player
 @export_group("Other")
 @export var camera_controller : Camera_Controller
 @export var camera : Camera3D
-@export var camera_arm : SpringArm3D
+#@export var camera_arm : SpringArm3D
 @export var ray : RayCast3D
 @export var floor_ray : RayCast3D
 @export var parry_display : MeshInstance3D
@@ -741,11 +741,11 @@ func _physics_process(delta: float) -> void:
 		
 		#getting the direction to walk from camera
 		var _dir = Input.get_vector("left", "right", "down_back", "up_forward")
-		var forward = -camera_arm.global_transform.basis.z
+		var forward = -camera_controller.global_transform.basis.z
 		forward.y = 0
 		forward = forward.normalized()
 
-		var right = camera_arm.global_transform.basis.x
+		var right = camera_controller.global_transform.basis.x
 		right.y = 0
 		right = right.normalized()
 
@@ -856,24 +856,21 @@ func _process(delta: float) -> void:
 		add_wendigo_meter({str(current_weapon) + " " + str(current_state) + " attack": wendigo_bar_mult_base})
 		weapon["attack"].call()
 	#Secondary
-	if Input.is_action_pressed("attack secondary") and secondary.can_attack and sec_can_atk:
-		if !sec_attacking:
-			main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	if Input.is_action_pressed("attack secondary") and secondary.can_attack and sec_can_atk and !sec_attacking:
+		main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		secondary["attack"].call()
 	if Input.is_action_pressed("attack secondary") and can_sec_action:
 		weapon["sec_action"].call()
 	
 	if Input.is_action_just_released("attack secondary") and secondary.can_attack and sec_can_atk:
 		secondary["on_release"].call()
-		main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-		main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 func _input(event: InputEvent) -> void:
 	#camera input
 	if event is InputEventMouseMotion and camera_can_move and !camera_controller.locked_on: 
-		camera_arm.rotation.y = (camera_arm.rotation.y - event.relative.x * sens)
-		camera_arm.rotation.x = (camera_arm.rotation.x - event.relative.y * sens) 
-		camera_arm.rotation.x = clampf(camera_arm.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
+		camera_controller.rotation.y = (camera_controller.rotation.y - event.relative.x * sens)
+		camera_controller.rotation.x = (camera_controller.rotation.x - event.relative.y * sens) 
+		camera_controller.rotation.x = clampf(camera_controller.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
@@ -1065,6 +1062,8 @@ func hatchet_charge() -> void:
 	sec_attacking = true
 
 func hatchet_throw() -> void:
+	main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	add_wendigo_meter({str(current_secondary) + " attack": wendigo_bar_mult_base})
 	secondaries[current_secondary].can_attack = false
 	last_secondary = current_secondary
@@ -1099,6 +1098,8 @@ func shield_stop_block() -> void:
 		secondary.stop_block = true
 	else:
 		remove_from_group("block")
+		main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+		main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		secondary.blocking = false
 		shield_stop_block_timer.start(secondary.atk_time)
 
@@ -1127,10 +1128,13 @@ func end_block() -> void:
 	secondary.blocking = false
 	secondary.stop_block = false
 	remove_from_group("block")
+	main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	shield_stop_block_timer.start(secondary.atk_time)
 
 func grapple_start() -> void:
 	if !secondary.grappling and secondary.can_grapple:
+		sec_attacking = true
 		secondary.grappling = true
 		var projectile_scene: PackedScene = secondary["projectile"]
 		
@@ -1202,10 +1206,11 @@ func grapple_retract() -> void:
 		main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		secondary.grappling = false
 		secondary.is_pulling_back = true # Start physical return
+		main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+		main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		secondary.retriving = true       # Trigger animation
 		secondary.hit = false
 		secondary.active_physical.col_box.set_deferred("disabled", true)
-		
 		# Turn your retrieve timer back on so the animation state resets properly
 		grapple_retrive_timer.start(secondary.retrive_time)
 
@@ -1391,6 +1396,7 @@ func _on_parry_anim_timer_timeout() -> void:
 func _on_grapple_retrived_timeout() -> void:
 	secondary.can_grapple = false
 	secondary.retriving = false
+	sec_attacking = false
 	grapple_cd_timer.start(secondary.cooldown)
 	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
