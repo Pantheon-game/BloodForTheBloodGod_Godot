@@ -44,7 +44,7 @@ _subresources={
 "Falling": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/Falling.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://bjpnhpana8hdr",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -2100,7 +2100,7 @@ _subresources={
 "Idle": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/Idle.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://ciw4c0nx1d7mx",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -4156,7 +4156,7 @@ _subresources={
 "Jump": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/Jump.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://ds10wegbhsjr",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -6212,7 +6212,7 @@ _subresources={
 "Run back": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/Run back.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://cu8tpd2qstpml",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -8268,7 +8268,7 @@ _subresources={
 "Run forward": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/Run forward.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://txha71pnq0c8",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -10324,7 +10324,7 @@ _subresources={
 "Run left": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/Run left.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://df3eotkssjm7q",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -12380,7 +12380,7 @@ _subresources={
 "Run right": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/Run right.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://bg2jep7wj5kgy",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -14436,7 +14436,7 @@ _subresources={
 "grapple idle": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/grapple idle.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://c7yawm5orbxci",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -16492,7 +16492,7 @@ _subresources={
 "grapple launch": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/grapple launch.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://8i8cdi2jg4sm",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -18548,7 +18548,7 @@ _subresources={
 "grapple retrive": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/grapple retrive.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dst7y16pus1b4",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -20604,7 +20604,7 @@ _subresources={
 "hatchet charge": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/hatchet charge.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dhua6po3wsq26",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -22660,7 +22660,7 @@ _subresources={
 "hatchet throw": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/hatchet throw.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://b22554louu1ov",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -24716,7 +24716,7 @@ _subresources={
 "shield block": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/shield block.res",
-"save_to_file/keep_custom_tracks": false,
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://4nq4dxs3wda3",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -26772,7 +26772,7 @@ _subresources={
 "shield going block": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/shield going block.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://bf4pi8cdxfylb",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -28828,7 +28828,7 @@ _subresources={
 "shield going from block": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/shield going from block.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://cqjnbppm37ytm",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -30884,7 +30884,7 @@ _subresources={
 "shield idle": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/shield idle.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://4mpjl8blfsgx",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -32940,7 +32940,7 @@ _subresources={
 "shield parry": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/shield parry.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dhos6pwodqssl",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -34996,7 +34996,7 @@ _subresources={
 "spear attack 1": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/spear attack 1.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://055ystlht7j5",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -37052,7 +37052,7 @@ _subresources={
 "spear attack 2": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/spear attack 2.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://boomws06tovtk",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -39108,7 +39108,7 @@ _subresources={
 "spear idle": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/spear idle.res",
-"save_to_file/keep_custom_tracks": false,
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dfmuyos715vae",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -41164,7 +41164,7 @@ _subresources={
 "switch from primary": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/switch from primary.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://b4e1sdhju7dfj",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -43220,7 +43220,7 @@ _subresources={
 "switch from secondary": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/switch from secondary.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://twtve4p4dea1",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -45276,7 +45276,7 @@ _subresources={
 "switch to primary": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/switch to primary.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://c8y6701np80e1",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -47332,7 +47332,7 @@ _subresources={
 "switch to secondary": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/switch to secondary.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://xd2ew0ib4pv8",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -49388,7 +49388,7 @@ _subresources={
 "sword attack 1": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/sword attack 1.res",
-"save_to_file/keep_custom_tracks": false,
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://3dk4vv2eipup",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -51444,7 +51444,7 @@ _subresources={
 "sword attack 2": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/sword attack 2.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://bnn1rfpmbaahn",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -53500,7 +53500,7 @@ _subresources={
 "sword idle": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/sword idle.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://dblx0a1kifnep",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -55556,7 +55556,7 @@ _subresources={
 "two hand attack 1": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/two hand attack 1.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://lcuggo47gy62",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -57612,7 +57612,7 @@ _subresources={
 "two hand attack 2": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/two hand attack 2.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://b4a4xa4qoac4c",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -59668,7 +59668,7 @@ _subresources={
 "two hand idle": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/two hand idle.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://ggfia8oqksw4",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
@@ -61724,7 +61724,7 @@ _subresources={
 "two hand parry end": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/two hand parry end.res",
-"save_to_file/keep_custom_tracks": false,
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://d0tvqfpadfqux",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
@@ -63780,7 +63780,7 @@ _subresources={
 "two hand parry start": {
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/Editable Animations/Player/two hand parry start.res",
-"save_to_file/keep_custom_tracks": "",
+"save_to_file/keep_custom_tracks": true,
 "save_to_file/path": "uid://bwraerkehsxi1",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,

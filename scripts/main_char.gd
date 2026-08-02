@@ -114,6 +114,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			},
 		"spear" = {
 			"node": $Weapon_hand/Weapons/spear,
@@ -142,6 +144,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			},
 		"axe" = {
 			"node": $Weapon_hand/Weapons/axe,
@@ -170,6 +174,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			},
 		},
 	"two handing" = { #Holding primary with 2 hands, simple
@@ -200,6 +206,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				sword_sec_action(),
@@ -237,6 +245,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				spear_sec_action(),
@@ -268,6 +278,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				axe_sec_action(),
@@ -401,6 +413,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/special-spear",
@@ -429,6 +443,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			},
 		"axe" = {
 			"node": $"Weapon_hand/Weapons/special-axe",
@@ -456,6 +472,8 @@ var can_sec_action = false
 				basic_swing(),
 			"on_cd_end": func():
 				basic_swing_end(),
+			"damage_func": func():
+				basic_primary_damage(),
 			},
 		},
 }
@@ -1017,10 +1035,15 @@ func basic_swing() -> void:
 		combo_count = 0
 	
 	#Sets timers to end atk
-	damage_timer.start(weapon["damage_start"])
 	attacking = true
 	weapon.sound_node.play()
 	attack_timer.start(attack_cooldown)
+
+func on_weapon_damage() -> void: #called by animationplayer
+	weapon.damage_func.call()
+
+func basic_primary_damage() -> void: #For enableing/disabling weapon hitbox
+	weapon.node.col_box.disabled = !weapon.node.col_box.disabled
 
 func basic_swing_end() -> void:
 	weapon.node.col_box.disabled = true
@@ -1070,7 +1093,45 @@ func hatchet_throw() -> void:
 	last_secondary = current_secondary
 	can_sec_atk_timer.start(secondary["cooldown"])
 	secondary_atk_timer.start(secondary["atk_time"])
-	hatchet_throw_timer.start(secondary["throw_time"])
+	#hatchet_throw_timer.start(secondary["throw_time"])
+
+func on_hatchet_throw() -> void:
+	secondary.node.visible = false
+	secondaries["hatchet"]["visible"] = false
+	secondary.sound_node.play()
+	
+	var projectile_scene: PackedScene = secondary["projectile"]
+	var target_point: Vector3
+	
+	if not camera_controller.lock_on_targets.is_empty():
+		var target = camera_controller.lock_on_main
+		target_point = target.global_position + Vector3(0, target.height / 2.0, 0)
+	else:
+		# Raycast, center of the screen
+		var dir = -camera.global_transform.basis.z.normalized()
+		if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
+			target_point = ray.get_collision_point()
+		else:
+			target_point = ray.global_position + (dir * 50.0)
+			
+	var throw_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
+	
+	# Actuly spawn it
+	var hatchet = projectile_scene.instantiate()
+	hatchet.parent = self
+	get_tree().current_scene.add_child(hatchet)
+	
+	# Place at hand
+	hatchet.global_transform.origin = secondary_hand.global_transform.origin
+	hatchet.look_at(hatchet.global_transform.origin + throw_dir, Vector3.UP)
+	
+	hatchet.direction = throw_dir
+	hatchet.speed = secondary["speed"]
+	hatchet.thrown = true
+	hatchet.visible = true
+	hatchet.col_box.disabled = false 
+	
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func hatchet_cd_back() -> void:
 	if (current_secondary == "hatchet") and !sec_disabled:
@@ -1277,44 +1338,6 @@ func _on_dash_timer_timeout() -> void:
 func _on_dash_cooldown() -> void:
 	can_dash = true
 
-func _on_hatchet_throw_timeout() -> void:
-	secondary.node.visible = false
-	secondaries["hatchet"]["visible"] = false
-	secondary.sound_node.play()
-	
-	var projectile_scene: PackedScene = secondary["projectile"]
-	var target_point: Vector3
-	
-	if not camera_controller.lock_on_targets.is_empty():
-		var target = camera_controller.lock_on_main
-		target_point = target.global_position + Vector3(0, target.height / 2.0, 0)
-	else:
-		# Raycast, center of the screen
-		var dir = -camera.global_transform.basis.z.normalized()
-		if ray.is_colliding() and ray.global_position.distance_to(ray.get_collision_point()) >= 2.0:
-			target_point = ray.get_collision_point()
-		else:
-			target_point = ray.global_position + (dir * 50.0)
-			
-	var throw_dir = secondary_hand.global_transform.origin.direction_to(target_point).normalized()
-	
-	# Actuly spawn it
-	var hatchet = projectile_scene.instantiate()
-	hatchet.parent = self
-	get_tree().current_scene.add_child(hatchet)
-	
-	# Place at hand
-	hatchet.global_transform.origin = secondary_hand.global_transform.origin
-	hatchet.look_at(hatchet.global_transform.origin + throw_dir, Vector3.UP)
-	
-	hatchet.direction = throw_dir
-	hatchet.speed = secondary["speed"]
-	hatchet.thrown = true
-	hatchet.visible = true
-	hatchet.col_box.disabled = false 
-	
-	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-
 func _on_switch_to_timeout() -> void:
 	switching_to = false
 	main_body_anim_tree.set("parameters/Primary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
@@ -1370,9 +1393,6 @@ func _on_parry_timer_timeout() -> void:
 
 	if impact_mat:
 		impact_mat.set_shader_parameter("threshold", parry_original_threshold)
-	
-func _on_damage_timer_timeout() -> void:
-	weapon.node.col_box.disabled = false
 
 func _on_two_hand_to_timeout() -> void:
 	switching_to = false
