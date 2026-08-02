@@ -81,7 +81,7 @@ func set_lock_target(target: Entity) -> void:
 		lock_on_main.tree_exited.connect(_on_lock_target_exited)
 
 func update_reticle() -> void:
-	if lock_on_targets.is_empty() and !is_instance_valid(lock_on_main):
+	if lock_on_targets.is_empty() or !is_instance_valid(lock_on_main):
 		reticle.hide()
 		return
 	
@@ -97,6 +97,7 @@ func update_reticle() -> void:
 
 func apply_lock_on_rotation(delta: float) -> void:
 	if !is_instance_valid(lock_on_main):
+		locked_on = false
 		return
 
 	# Aim from controller to target center-ish point

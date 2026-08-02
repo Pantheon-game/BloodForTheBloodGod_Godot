@@ -574,10 +574,11 @@ var sec_attacking = false
 	"shield" = {
 		"node": $"secondary-hand/secondaries/shield",
 		"sound_node": $sounds/parry,
-		"bath": ["Secondary release state/Shield/", "Secondary press state/Shield/going block/"],
+		"bath": ["Secondary release state/Shield/", "Secondary press state/Shield/going block/", "Secondary release state/parried/"],
 		"base_animation": [
 			main_body_anim.get_animation("shield going from block"),
 			main_body_anim.get_animation("shield going block"),
+			main_body_anim.get_animation("shield parry")
 		],
 		"cooldown": 5,
 		"atk_time": 0.3, #in this cases amount of time parry lasts and time to put shield back
@@ -1110,7 +1111,8 @@ func _on_enemy_spawned(enemy) -> void:
 	connect_parry(enemy.weapon)
 
 func _on_parried() -> void:
-	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	secondary.sound_node.play()
 	parried = true
 	parry_anim = true
@@ -1123,6 +1125,8 @@ func _on_parried() -> void:
 	impact_mat.set_shader_parameter("threshold", parry_1_threshold)
 	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
 	impact_mat.set_shader_parameter("threshold", parry_2_threshold)
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func end_block() -> void:
 	secondary.blocking = false
@@ -1392,6 +1396,7 @@ func _on_parry_anim_timer_timeout() -> void:
 	parry_anim = false
 	sec_attacking = false
 	can_atk = true
+	remove_from_group("block")
 
 func _on_grapple_retrived_timeout() -> void:
 	secondary.can_grapple = false
