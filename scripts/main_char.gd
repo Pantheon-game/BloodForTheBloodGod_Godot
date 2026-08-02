@@ -1036,7 +1036,6 @@ func basic_swing() -> void:
 	
 	#Sets timers to end atk
 	attacking = true
-	weapon.sound_node.play()
 	attack_timer.start(attack_cooldown)
 
 func on_weapon_damage() -> void: #called by animationplayer
@@ -1073,6 +1072,12 @@ func spear_sec_action() -> void:
 func axe_sec_action() -> void:
 	pass
 
+func play_primary_sound_effect() -> void:
+	weapon.sound_node.play()
+
+func play_secondary_sound_effect() -> void:
+	secondary.sound_node.play()
+
 func wendigo_sword_sec_action() -> void:
 	pass
 
@@ -1098,7 +1103,7 @@ func hatchet_throw() -> void:
 func on_hatchet_throw() -> void:
 	secondary.node.visible = false
 	secondaries["hatchet"]["visible"] = false
-	secondary.sound_node.play()
+	
 	
 	var projectile_scene: PackedScene = secondary["projectile"]
 	var target_point: Vector3
