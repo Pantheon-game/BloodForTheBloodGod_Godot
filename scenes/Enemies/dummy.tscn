@@ -3336,7 +3336,7 @@ autostart = true
 
 [node name="swing" type="AudioStreamPlayer3D" parent="Sound" unique_id=573732938]
 stream = ExtResource("7_ixtrx")
-max_distance = 5.0
+max_distance = 20.0
 bus = &"Sound"
 
 [connection signal="link_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_link_reached"]
