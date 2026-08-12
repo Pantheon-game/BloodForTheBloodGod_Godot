@@ -67,6 +67,7 @@ var air_control := 3.0
 var jump_pow := 16.0
 var jump_anim_time = 0.28
 var jumping = false
+var cur_input : int = 0 #0 is no input, 1 is forward, 2 is backward
 
 #Camera
 var camera_can_move = true
@@ -890,6 +891,15 @@ func _input(event: InputEvent) -> void:
 		camera_controller.rotation.y = (camera_controller.rotation.y - event.relative.x * sens)
 		camera_controller.rotation.x = (camera_controller.rotation.x - event.relative.y * sens) 
 		camera_controller.rotation.x = clampf(camera_controller.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
+	
+	# The movement direction, for directional attacks
+	var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
+	if input_vec.y > 0.1:
+		cur_input = 1 # forward
+	elif input_vec.y < -0.1:
+		cur_input = 2 # backward
+	else:
+		cur_input = 0 # no forward/back input
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
