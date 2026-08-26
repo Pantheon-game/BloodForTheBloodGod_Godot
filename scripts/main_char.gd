@@ -90,6 +90,10 @@ var can_sec_action = false
 	"normal" = { #Normal state, 1 handed weapon and secondary
 		"sword" = {
 			"node": $Weapon_hand/Weapons/sword,
+			#Damage values and multipliers
+			"base_damage": 25,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
@@ -108,7 +112,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 0.6, #How fast the attack is
-			"damage_start": 0.2,
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				pass,
 			"attack": func(): 
@@ -120,6 +128,10 @@ var can_sec_action = false
 			},
 		"spear" = {
 			"node": $Weapon_hand/Weapons/spear,
+			#Damage values and multipliers
+			"base_damage": 20,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
@@ -138,7 +150,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 0.5,
-			"damage_start": 0.15,
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				pass,
 			"attack": func(): 
@@ -150,6 +166,10 @@ var can_sec_action = false
 			},
 		"axe" = {
 			"node": $Weapon_hand/Weapons/axe,
+			#Damage values and multipliers
+			"base_damage": 35,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
@@ -168,7 +188,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 0.8,
-			"damage_start": 0.25,
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				pass,
 			"attack": func(): 
@@ -182,6 +206,10 @@ var can_sec_action = false
 	"two handing" = { #Holding primary with 2 hands, simple
 		"sword" = {
 			"node": $"Weapon_hand/Weapons/two handed sword",
+			#Damage values and multipliers
+			"base_damage": 35,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
@@ -200,7 +228,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 1.0,
-			"damage_start": 0.4,
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				on_two_hand_sword(),
 			"attack": func(): 
@@ -218,9 +250,13 @@ var can_sec_action = false
 			"parrying": false,
 			"parry_start_animation": main_body_anim.get_animation("two hand parry start"),
 			"parry_end_animation": main_body_anim.get_animation("two hand parry end"),
-		},
+			},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/two handed spear",
+			#Damage values and multipliers
+			"base_damage": 30,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
@@ -239,7 +275,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 0.9,
-			"damage_start": 0.25,
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				pass,
 			"attack": func(): 
@@ -251,9 +291,13 @@ var can_sec_action = false
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				spear_sec_action(),
-		},
+			},
 		"axe" = {
 			"node": $"Weapon_hand/Weapons/two handed axe",
+			#Damage values and multipliers
+			"base_damage": 50,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
@@ -272,7 +316,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 1.1,
-			"damage_start": 0.3,
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				pass,
 			"attack": func(): 
@@ -289,6 +337,10 @@ var can_sec_action = false
 	"wendigo" = { #Transformation
 		"sword" = {
 			#"node": $"wendigo-weapon-hand/weapons/wendigo-sword",
+			#Damage values and multipliers
+			#"base_damage": 50,
+			#"lunge_mult": 2,
+			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
 			#"base_animation": [ #just for getting the length of the animation
@@ -304,7 +356,11 @@ var can_sec_action = false
 			#"switch_from_base_anim": wendigo_anim.get_animation("switch from primary/Armature"),
 			#"switch_from_anim": "switch from/sword",
 			#"cooldown": 1.0,
-			#"damage_start": 0.4,
+			# Lunge variables
+			#"lunge_speed": 50,
+			#"lunge_func": func():
+				#basic_lunge(),
+			#Functions
 			#"on_equip": func():
 				#pass,
 			#"attack": func(): 
@@ -321,6 +377,10 @@ var can_sec_action = false
 		},
 		"spear" = {
 			#"node": $"wendigo-weapon-hand/weapons/wendigo-spear",
+			#Damage values and multipliers
+			#"base_damage": 45,
+			#"lunge_mult": 2,
+			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
 			#"base_animation": [
@@ -336,7 +396,11 @@ var can_sec_action = false
 			#"switch_from_base_anim": wendigo_anim.get_animation("switch from primary/Armature"),
 			#"switch_from_anim": "switch from/spear",
 			#"cooldown": 0.9,
-			#"damage_start": 0.25,
+			# Lunge variables
+			#"lunge_speed": 50,
+			#"lunge_func": func():
+				#basic_lunge(),
+			#Functions
 			#"on_equip": func():
 				#pass,
 			#"attack": func(): 
@@ -353,6 +417,10 @@ var can_sec_action = false
 		},
 		"axe" = {
 			#"node": $"wendigo-weapon-hand/weapons/wendigo-axe",
+			#Damage values and multipliers
+			#"base_damage": 69,
+			#"lunge_mult": 2,
+			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
 			#"base_animation": [ #just for getting the length of the animation
@@ -370,7 +438,11 @@ var can_sec_action = false
 			#"switch_from_base_anim": wendigo_anim.get_animation("switch from primary/Armature"),
 			#"switch_from_anim": "switch from/axe",
 			#"cooldown": 1.1,
-			#"damage_start": 0.3,
+			# Lunge variables
+			#"lunge_speed": 50,
+			#"lunge_func": func():
+				#basic_lunge(),
+			#Functions
 			#"on_equip": func():
 				#pass,
 			#"attack": func(): 
@@ -389,6 +461,10 @@ var can_sec_action = false
 	"special stance" = { #either dual wield or something special
 		"sword" = {
 			"node": $"Weapon_hand/Weapons/special-sword",
+			#Damage values and multipliers
+			"base_damage": 25,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
@@ -407,7 +483,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 0.7,
-			"damage_start": 0.2,
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				pass,
 			"attack": func(): 
@@ -419,6 +499,10 @@ var can_sec_action = false
 			},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/special-spear",
+			#Damage values and multipliers
+			"base_damage": 25,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
@@ -437,7 +521,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 0.5,
-			"damage_start": 0.15,
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				pass,
 			"attack": func(): 
@@ -449,6 +537,10 @@ var can_sec_action = false
 			},
 		"axe" = {
 			"node": $"Weapon_hand/Weapons/special-axe",
+			#Damage values and multipliers
+			"base_damage": 25,
+			"lunge_mult": 2,
+			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
@@ -466,7 +558,11 @@ var can_sec_action = false
 				main_body_anim.get_animation("switch from primary")
 				],
 			"cooldown": 0.8,
-			"damage_start": [[0.2, 0.4]],
+			# Lunge variables
+			"lunge_speed": 50,
+			"lunge_func": func():
+				basic_lunge(),
+			#Functions
 			"on_equip": func():
 				pass,
 			"attack": func(): 
@@ -500,6 +596,7 @@ var current_weapon: String:
 		_current_weapon_index = weapon_index_to_string.find(value)
 		weapon = weapons[current_state][value]
 		attack_cooldown = weapon["cooldown"]
+		weapon.node.damage_node.damage = weapon.base_damage
 		
 		weapon.node.visible = true
 		
@@ -751,7 +848,7 @@ func _ready() -> void:
 	impact_mat = impact_mat.duplicate() as ShaderMaterial
 	parry_display.material_override = impact_mat
 
-func _physics_process(delta: float) -> void:	
+func _physics_process(delta: float) -> void:
 	if movement_enabled:
 		# Jump 
 		if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -778,36 +875,22 @@ func _physics_process(delta: float) -> void:
 		
 		if is_on_floor():
 			target_h_vel = target_h_vel.slide(get_floor_normal()).normalized() * speed
-		
-		if not dashing:
-			if is_on_floor():
-					current_h_vel = current_h_vel.lerp(target_h_vel, delta * 25)
+			current_h_vel = current_h_vel.lerp(target_h_vel, delta * 25)
+		else:
+			if current_h_vel.length() > speed:
+				# Air Drag: Bleed off momentum using your new variable
+				current_h_vel = current_h_vel.lerp(target_h_vel, delta * air_momentum_friction) 
 			else:
-				if current_h_vel.length() > speed:
-					# Air Drag: Bleed off momentum using your new variable
-					current_h_vel = current_h_vel.lerp(target_h_vel, delta * air_momentum_friction) 
-				else:
-					# Normal mid-air movement
-					current_h_vel = current_h_vel.lerp(target_h_vel, delta * air_control)
-			
-			velocity.x = current_h_vel.x
-			velocity.z = current_h_vel.z
-			if move_dir.length() > 0.01:
-				rotation.y = atan2(move_dir.x, move_dir.z)
+				# Normal mid-air movement
+				current_h_vel = current_h_vel.lerp(target_h_vel, delta * air_control)
 		
-		if Input.is_action_just_pressed("dash") and can_dash: #dashing
-			velocity.x = move_dir.x * dash_speed
-			velocity.z = move_dir.z * dash_speed
-			velocity.y = camera.rotation.x * dash_speed
-			dashing = true
-			dash_timer.start(0.1)
-			dash_cooldown_time.start(dash_cooldown)
-			can_dash = false
-		
-		super._physics_process(delta)
+		velocity.x = current_h_vel.x
+		velocity.z = current_h_vel.z
+		if move_dir.length() > 0.01:
+			rotation.y = atan2(move_dir.x, move_dir.z)
+	super._physics_process(delta)
 	
-		# Grapple hook
-	
+	# Grapple hook
 	if current_secondary == "grapple":
 		# Check max distance (69 meters)
 		if secondary.grappling and is_instance_valid(secondary.active_physical):
@@ -873,8 +956,13 @@ func _process(delta: float) -> void:
 	#attacking
 	#Primary
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
-		add_wendigo_meter({str(current_weapon) + " " + str(current_state) + " attack": wendigo_bar_mult_base})
-		weapon["attack"].call()
+		if cur_input == 1:
+			weapon.lunge_func.call()
+		else:
+			movement_enabled = false
+			velocity = Vector3.ZERO
+			add_wendigo_meter({str(current_weapon) + " " + str(current_state) + " attack": wendigo_bar_mult_base})
+			weapon["attack"].call()
 	#Secondary
 	if Input.is_action_pressed("attack secondary") and secondary.can_attack and sec_can_atk and !sec_attacking:
 		main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
@@ -900,6 +988,28 @@ func _input(event: InputEvent) -> void:
 		cur_input = 2 # backward
 	else:
 		cur_input = 0 # no forward/back input
+	
+	#Movement abilities
+	if Input.is_action_just_pressed("dash") and can_dash: #dashing
+		#getting the direction to walk from camera
+		var forward = -camera_controller.global_transform.basis.z
+		forward.y = 0
+		forward = forward.normalized()
+
+		var right = camera_controller.global_transform.basis.x
+		right.y = 0
+		right = right.normalized()
+
+		# Combine input with camera direction
+		var move_dir = (input_vec.x * right + input_vec.y * forward).normalized()
+		velocity.x = move_dir.x * dash_speed
+		velocity.z = move_dir.z * dash_speed
+		velocity.y = camera.rotation.x * dash_speed
+		dashing = true
+		movement_enabled = false
+		dash_timer.start(0.1)
+		dash_cooldown_time.start(dash_cooldown)
+		can_dash = false
 	
 	#two hand
 	if Input.is_action_just_pressed("two hand") and can_switch and !sec_attacking and !attacking:
@@ -1331,9 +1441,49 @@ func _on_grapple_hit(collider: Node3D) -> void:
 	# --- START RETRIEVING THE HOOK ---
 	grapple_retract()
 
+func basic_lunge() -> void:
+	movement_enabled = false
+	velocity = Vector3.ZERO
+	main_body_anim_tree.set("parameters/Lunge oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	weapon.node.damage_node.damage = weapon.base_damage * weapon.lunge_mult
+	
+func apply_lunge_speed() -> void:
+	var move_dir
+	if is_instance_valid(camera_controller.lock_on_main):
+		var target_pos = camera_controller.lock_on_main.global_position
+		target_pos.y = self.global_position.y
+		move_dir = self.global_position.direction_to(target_pos)
+	else:
+		var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
+		#getting the direction to walk from camera
+		var forward = -camera_controller.global_transform.basis.z
+		forward.y = 0
+		forward = forward.normalized()
+
+		var right = camera_controller.global_transform.basis.x
+		right.y = 0
+		right = right.normalized()
+
+		# Combine input with camera direction
+		move_dir = (input_vec.x * right + input_vec.y * forward).normalized()
+	
+	velocity.x = move_dir.x * weapon.lunge_speed
+	velocity.z = move_dir.z * weapon.lunge_speed
+	velocity.y = camera.rotation.x * dash_speed
+	
+	on_weapon_damage()
+
+func finish_lunge() -> void:
+	movement_enabled = true
+	velocity = Vector3.ZERO
+	main_body_anim_tree.set("parameters/Lunge oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	weapon.node.damage_node.damage = weapon.base_damage
+	on_weapon_damage()
+
 func _on_attack_timer_timeout() -> void:
 	can_combo_timer.start(combo_end)
 	attacking = false
+	movement_enabled = true
 	main_body_anim_tree.set("parameters/Primary attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	weapon["on_cd_end"].call()
 
@@ -1348,7 +1498,8 @@ func _on_can_secondary_atk_timeout() -> void:
 
 func _on_dash_timer_timeout() -> void:
 	velocity = Vector3(0.0, 0.0, 0.0) #reset momentum after dash
-	dashing = false 
+	dashing = false
+	movement_enabled = true
 
 func _on_dash_cooldown() -> void:
 	can_dash = true
