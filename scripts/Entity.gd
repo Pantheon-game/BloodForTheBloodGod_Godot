@@ -10,6 +10,7 @@ class_name Entity
 @export var stair_ray_front : RayCast3D
 
 var gravity := 20.0
+var gravity_enabled = true
 
 #Stairs
 const MAX_STEP_HEIGHT = 0.5
@@ -30,7 +31,8 @@ func better_move_and_slide(delta: float) -> void:
 		_snap_down_to_stairs_check()
 
 func _physics_process(delta: float) -> void: 
-	velocity.y -= gravity * delta 
+	if gravity_enabled:
+		velocity.y -= gravity * delta 
 	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
 	
 	better_move_and_slide(delta)

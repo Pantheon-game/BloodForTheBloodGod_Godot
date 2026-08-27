@@ -4,20 +4,11 @@ class_name Player
 @export_group("Timers")
 @export var dash_timer : Timer
 @export var dash_cooldown_time : Timer
-@export var attack_timer : Timer
-@export var damage_timer : Timer #when primary hitbox actuly becomes enabled
 @export var can_combo_timer : Timer
-@export var switch_to_timer : Timer
-@export var switch_from_timer : Timer
-@export var sec_switch_to_timer : Timer
-@export var sec_switch_from_timer : Timer
 @export var secondary_atk_timer : Timer
 @export var can_sec_atk_timer : Timer
-@export var hatchet_throw_timer : Timer
-@export var shield_start_block_timer : Timer
-@export var shield_stop_block_timer : Timer
-@export var parry_timer : Timer
 @export var parry_anim_timer : Timer
+@export var parry_timer : Timer
 @export var two_hand_to_timer : Timer
 @export var two_hand_from_timer : Timer
 @export var grapple_retrive_timer : Timer
@@ -644,7 +635,7 @@ var sec_disabled = false:
 		if (secondaries["hatchet"]["visible"]):
 			secondary.node.visible = not value
 var parry_slow_value = 0.05 #how much is the time slowed
-var parry_slow_duration_divider = 4
+var parry_slow_duration_divider = 3
 var parried = false
 var parry_anim = false
 var sec_can_atk = true
@@ -723,7 +714,7 @@ var sec_attacking = false
 		"on_cd_end": func():
 			pass,
 		"on_release": func():
-			shield_stop_block(),
+			shield_stop_block_input(),
 	},
 	"grapple" = {
 		"node": $"secondary-hand/secondaries/Grapple",
@@ -801,9 +792,9 @@ var last_secondary : String
 
 #Parry
 var impact_mat: ShaderMaterial
-var parry_original_threshold = 0.5
-var parry_1_threshold = 0.01
-var parry_2_threshold = 0.3
+var parry_original_threshold = 0.8
+var parry_1_threshold = 0.25
+var parry_2_threshold = 0.5
 
 #Wendigo mode
 signal wendigo_bar_change
@@ -1035,7 +1026,6 @@ func _input(event: InputEvent) -> void:
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_weapon_index:
 					main_body_anim_tree.set("parameters/Primary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-					switch_from_timer.start(weapon.switch_time)
 					switching_from = true
 					can_switch = false
 					switch_index = i
@@ -1048,7 +1038,6 @@ func _input(event: InputEvent) -> void:
 				var mapped_event = keys[i]
 				if event.physical_keycode == mapped_event.physical_keycode and i != current_secondary_index:
 					main_body_anim_tree.set("parameters/Secondary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-					sec_switch_from_timer.start(secondary.switch_time)
 					sec_switching_from = true
 					sec_can_switch = false
 					sec_switch_index = i
@@ -1057,7 +1046,6 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("switch primary") and can_switch and !attacking:
 		main_body_anim_tree.set("parameters/Primary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		can_switch = false
-		switch_from_timer.start(weapon.switch_time)
 		switching_from = true
 		switch_index = -1
 	if Input.is_action_just_pressed("switch secondary") and sec_can_switch and !sec_attacking:
@@ -1065,7 +1053,6 @@ func _input(event: InputEvent) -> void:
 		sec_can_switch = false
 		sec_switching_from = true
 		sec_switch_index = -1
-		sec_switch_from_timer.start(secondary.switch_time)
 
 func set_weapon_anim_speed() -> void:
 	for i in weapon["max_combo"] + 1: #setting the secondary atk animation speed
@@ -1156,7 +1143,7 @@ func basic_swing() -> void:
 	
 	#Sets timers to end atk
 	attacking = true
-	attack_timer.start(attack_cooldown)
+	gravity_enabled = false
 
 func on_weapon_damage() -> void: #called by animationplayer
 	weapon.damage_func.call()
@@ -1166,6 +1153,7 @@ func basic_primary_damage() -> void: #For enableing/disabling weapon hitbox
 
 func basic_swing_end() -> void:
 	weapon.node.col_box.disabled = true
+	gravity_enabled = true
 
 func on_two_hand_sword() -> void:
 	#Parry anim speed
@@ -1218,7 +1206,6 @@ func hatchet_throw() -> void:
 	last_secondary = current_secondary
 	can_sec_atk_timer.start(secondary["cooldown"])
 	secondary_atk_timer.start(secondary["atk_time"])
-	#hatchet_throw_timer.start(secondary["throw_time"])
 
 func on_hatchet_throw() -> void:
 	secondary.node.visible = false
@@ -1272,7 +1259,6 @@ func shield_block() -> void:
 	if !secondary.blocking and !sec_attacking:
 		add_to_group("parry")
 		secondary.parrying = true
-		shield_start_block_timer.start(secondary.atk_time)
 	sec_attacking = true
 	
 	if !secondary.can_atk_weapons.has(current_weapon):
@@ -1280,7 +1266,7 @@ func shield_block() -> void:
 	else:
 		can_atk = true
 
-func shield_stop_block() -> void:
+func shield_stop_block_input() -> void:
 	if secondary.parrying:
 		secondary.stop_block = true
 	else:
@@ -1288,7 +1274,6 @@ func shield_stop_block() -> void:
 		main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 		main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		secondary.blocking = false
-		shield_stop_block_timer.start(secondary.atk_time)
 
 func shield_parry_anim_speed() -> void:
 	pass
@@ -1307,11 +1292,11 @@ func _on_parried() -> void:
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
 	parry_anim_timer.start(main_body_anim.get_animation("shield parry").length)
 	
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider/3).timeout
 	impact_mat.set_shader_parameter("threshold", parry_1_threshold)
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider/3).timeout
 	impact_mat.set_shader_parameter("threshold", parry_2_threshold)
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider*3).timeout
+	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider/3).timeout
 	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func end_block() -> void:
@@ -1320,7 +1305,6 @@ func end_block() -> void:
 	remove_from_group("block")
 	main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	shield_stop_block_timer.start(secondary.atk_time)
 
 func grapple_start() -> void:
 	if !secondary.grappling and secondary.can_grapple:
@@ -1442,17 +1426,20 @@ func _on_grapple_hit(collider: Node3D) -> void:
 	grapple_retract()
 
 func basic_lunge() -> void:
+	attacking = true
 	movement_enabled = false
 	velocity = Vector3.ZERO
 	main_body_anim_tree.set("parameters/Lunge oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	weapon.node.damage_node.damage = weapon.base_damage * weapon.lunge_mult
-	
+
 func apply_lunge_speed() -> void:
 	var move_dir
 	if is_instance_valid(camera_controller.lock_on_main):
 		var target_pos = camera_controller.lock_on_main.global_position
 		target_pos.y = self.global_position.y
 		move_dir = self.global_position.direction_to(target_pos)
+		look_at(target_pos, Vector3.UP)
+		rotate_y(PI)
 	else:
 		var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
 		#getting the direction to walk from camera
@@ -1466,6 +1453,7 @@ func apply_lunge_speed() -> void:
 
 		# Combine input with camera direction
 		move_dir = (input_vec.x * right + input_vec.y * forward).normalized()
+		look_at(global_position - move_dir, Vector3.UP)
 	
 	velocity.x = move_dir.x * weapon.lunge_speed
 	velocity.z = move_dir.z * weapon.lunge_speed
@@ -1474,18 +1462,74 @@ func apply_lunge_speed() -> void:
 	on_weapon_damage()
 
 func finish_lunge() -> void:
+	attacking = false
 	movement_enabled = true
 	velocity = Vector3.ZERO
 	main_body_anim_tree.set("parameters/Lunge oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	weapon.node.damage_node.damage = weapon.base_damage
 	on_weapon_damage()
 
-func _on_attack_timer_timeout() -> void:
+func primary_attack_end() -> void:
 	can_combo_timer.start(combo_end)
 	attacking = false
 	movement_enabled = true
 	main_body_anim_tree.set("parameters/Primary attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	weapon["on_cd_end"].call()
+
+func switch_to_end() -> void:
+	switching_to = false
+	main_body_anim_tree.set("parameters/Primary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	can_switch = true
+
+func switch_from_end() -> void:
+	switching_from = false
+	if switch_index >= 0:
+		equip_weapon(switch_index)
+	else:
+		if current_weapon_index >= (weapon_index_to_string.size()-1):
+			current_weapon_index = 0
+		else:
+			current_weapon_index += 1
+	switching_to = true
+
+func sec_switch_to_end() -> void:
+	main_body_anim_tree.set("parameters/Secondary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	sec_switching_to = false
+	sec_can_switch = true
+
+func sec_switch_from_end() -> void:
+	sec_switching_from = false
+	if sec_switch_index >= 0:
+		current_secondary_index = sec_switch_index
+	else:
+		if current_secondary_index >= (secondary_index_to_string.size()-1):
+			current_secondary_index = 0
+		else:
+			current_secondary_index += 1
+	sec_switching_to = true
+
+func shield_start_block() -> void:
+	secondary.parrying = false
+	remove_from_group("parry")
+	if secondary.stop_block and !parry_anim:
+		end_block()
+	else:
+		add_to_group("block")
+		secondary.blocking = true
+
+func shield_stop_block() -> void:
+	sec_attacking = false
+	can_atk = true
+	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+
+func parry_impact_end() -> void:
+	Engine.time_scale = 1
+	parried = false
+	parry_display.visible = false
+	print("Triggered")
+
+	if impact_mat:
+		impact_mat.set_shader_parameter("threshold", parry_original_threshold)
 
 func _on_combo_end_timeout() -> void:
 	combo_count = -1 #just to end combo, combo 0 is first attack
@@ -1503,62 +1547,6 @@ func _on_dash_timer_timeout() -> void:
 
 func _on_dash_cooldown() -> void:
 	can_dash = true
-
-func _on_switch_to_timeout() -> void:
-	switching_to = false
-	main_body_anim_tree.set("parameters/Primary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-	can_switch = true
-
-func _on_switch_from_timeout() -> void:
-	switching_from = false
-	if switch_index >= 0:
-		equip_weapon(switch_index)
-	else:
-		if current_weapon_index >= (weapon_index_to_string.size()-1):
-			current_weapon_index = 0
-		else:
-			current_weapon_index += 1
-	switching_to = true
-	switch_to_timer.start(weapon.switch_time)
-
-func _on_sec_switch_to_timeout() -> void:
-	main_body_anim_tree.set("parameters/Secondary switch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-	sec_switching_to = false
-	sec_can_switch = true
-
-func _on_sec_switch_from_timeout() -> void:
-	sec_switching_from = false
-	if sec_switch_index >= 0:
-		current_secondary_index = sec_switch_index
-	else:
-		if current_secondary_index >= (secondary_index_to_string.size()-1):
-			current_secondary_index = 0
-		else:
-			current_secondary_index += 1
-	sec_switching_to = true
-	sec_switch_to_timer.start(weapon.switch_time)
-
-func _on_shield_start_block_timeout() -> void:
-	secondary.parrying = false
-	remove_from_group("parry")
-	if secondary.stop_block and !parry_anim:
-		end_block()
-	else:
-		add_to_group("block")
-		secondary.blocking = true
-
-func _on_shield_stop_block_timeout() -> void:
-	sec_attacking = false
-	can_atk = true
-	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-
-func _on_parry_timer_timeout() -> void:
-	Engine.time_scale = 1
-	parried = false
-	parry_display.visible = false
-
-	if impact_mat:
-		impact_mat.set_shader_parameter("threshold", parry_original_threshold)
 
 func _on_two_hand_to_timeout() -> void:
 	switching_to = false
