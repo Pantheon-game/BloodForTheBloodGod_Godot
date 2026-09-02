@@ -973,6 +973,10 @@ func _input(event: InputEvent) -> void:
 	
 	# The movement direction, for directional attacks
 	var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
+	if is_instance_valid(camera_controller.lock_on_main):
+		var to_target: Vector3 = camera_controller.lock_on_main.global_position - camera_controller.global_position
+		var yaw := wrapf(atan2(to_target.x, to_target.z) + PI, -PI, PI)
+		print(rad_to_deg(yaw))
 	if input_vec.y > 0.1:
 		cur_input = 1 # forward
 	elif input_vec.y < -0.1:
