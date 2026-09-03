@@ -59,11 +59,18 @@ var air_control := 3.0
 var jump_pow := 16.0
 var jump_anim_time = 0.28
 var jumping = false
+#Directional attack variables
 var cur_input : int = 0 #0 is no input, 1 is forward, 2 is backward
+var cur_input_released : bool = false #if the cur_input is released, for double press to work
+var cur_input_can_null = true
+const movement_direction_delay = 0.5
+var last_tap_input: int = 0          # 1 forward, 2 backward
+var last_tap_time: float = -999.0
+var double_tap_window: float = 0.5  # seconds; tune feel
+#Lunge variables
 const lunge_rot_change = 55 #at which degree it uses left & right inputs, not front and back
 const lunge_rot_change_end = 135 #at which degree it uses front and back again
-var cur_input_can_null = true
-const movement_direction_delay = 0.25
+var can_lunge = false
 
 #Camera
 var camera_can_move = true
@@ -71,7 +78,6 @@ var sens := 0.002
 const cam_clamp_down := -75
 const cam_clamp_up := 90
 var fov := 90
-const fov_mult := 1.5
 
 #Weapon variables
 #Primary
@@ -950,10 +956,12 @@ func _process(delta: float) -> void:
 				secondary.rope_node.rotate_object_local(Vector3.RIGHT, PI / 2.0)
 				secondary.rope_node.scale = Vector3(1, distance, 1)
 	#attacking
+	update_lunge()
 	#Primary
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
-		if cur_input == 1:
+		if cur_input == 1 and can_lunge:
 			weapon.lunge_func.call()
+			can_lunge = false
 		else:
 			movement_enabled = false
 			velocity = Vector3.ZERO
@@ -976,28 +984,9 @@ func _input(event: InputEvent) -> void:
 		camera_controller.rotation.x = (camera_controller.rotation.x - event.relative.y * sens) 
 		camera_controller.rotation.x = clampf(camera_controller.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
 	
-	# The movement direction, for directional attacks
-	var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
-	var trackable_num = input_vec.y
-	if is_instance_valid(camera_controller.lock_on_main):
-		var to_target: Vector3 = camera_controller.lock_on_main.global_position - camera_controller.global_position
-		var yaw := wrapf(atan2(to_target.x, to_target.z) + PI, -PI, PI)
-		yaw = rad_to_deg(yaw) #Easier to work with
-		if (abs(yaw) >= lunge_rot_change and abs(yaw) < lunge_rot_change_end):
-			trackable_num = input_vec.x
-	if trackable_num > 0.1:
-		cur_input = 1 # forward
-		cur_input_can_null = false
-		movement_direction_delay_timer.start(movement_direction_delay)
-	elif trackable_num < -0.1:
-		cur_input = 2 # backward
-		cur_input_can_null = false
-		movement_direction_delay_timer.start(movement_direction_delay)
-	elif cur_input_can_null:
-		cur_input = 0 # no forward/back input
-	
 	#Movement abilities
 	if Input.is_action_just_pressed("dash") and can_dash: #dashing
+		var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
 		#getting the direction to walk from camera
 		var forward = -camera_controller.global_transform.basis.z
 		forward.y = 0
@@ -1069,6 +1058,40 @@ func _input(event: InputEvent) -> void:
 		sec_can_switch = false
 		sec_switching_from = true
 		sec_switch_index = -1
+
+func update_lunge() -> void:
+	var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
+	var trackable_num = input_vec.y
+	
+	if is_instance_valid(camera_controller.lock_on_main):
+		var to_target: Vector3 = camera_controller.lock_on_main.global_position - camera_controller.global_position
+		var yaw := wrapf(atan2(to_target.x, to_target.z) + PI, -PI, PI)
+		yaw = rad_to_deg(yaw)
+		if abs(yaw) >= lunge_rot_change and abs(yaw) < lunge_rot_change_end:
+			trackable_num = input_vec.x
+	
+	# resolve desired input state
+	var new_input := 0
+	if trackable_num > 0.1:
+		new_input = 1
+	elif trackable_num < -0.1:
+		new_input = 2
+	
+	# detect tap edge: only when going from neutral to direction
+	var is_new_tap := (cur_input == 0 and new_input != 0)
+	
+	if is_new_tap:
+		var now := Time.get_ticks_msec() / 1000.0
+		if new_input == last_tap_input and (now - last_tap_time) <= double_tap_window:
+			can_lunge = true
+		else:
+			can_lunge = false
+	
+		last_tap_input = new_input
+		last_tap_time = now
+	
+	# keep your existing state update
+	cur_input = new_input
 
 func set_weapon_anim_speed() -> void:
 	for i in weapon["max_combo"] + 1: #setting the secondary atk animation speed
@@ -1449,7 +1472,7 @@ func basic_lunge() -> void:
 	weapon.node.damage_node.damage = weapon.base_damage * weapon.lunge_mult
 
 func apply_lunge_speed() -> void:
-	var move_dir
+	var move_dir : Vector3
 	if is_instance_valid(camera_controller.lock_on_main):
 		var target_pos = camera_controller.lock_on_main.global_position
 		target_pos.y = self.global_position.y
@@ -1462,14 +1485,21 @@ func apply_lunge_speed() -> void:
 		var forward = -camera_controller.global_transform.basis.z
 		forward.y = 0
 		forward = forward.normalized()
-
+		
 		var right = camera_controller.global_transform.basis.x
 		right.y = 0
 		right = right.normalized()
-
-		# Combine input with camera direction
-		move_dir = (input_vec.x * right + input_vec.y * forward).normalized()
-		look_at(global_position - move_dir, Vector3.UP)
+		
+		var input_move_dir = (input_vec.x * right + input_vec.y * forward)
+		
+		# If no input (released key), use player's current facing direction
+		if input_move_dir.length() < 0.01:
+			move_dir = global_transform.basis.z
+			move_dir.y = 0
+			move_dir = move_dir.normalized()
+		else:
+			move_dir = input_move_dir.normalized()
+			look_at(global_position - move_dir, Vector3.UP)
 	
 	velocity.x = move_dir.x * weapon.lunge_speed
 	velocity.z = move_dir.z * weapon.lunge_speed
@@ -1613,3 +1643,5 @@ func _on_jump_timer_timeout() -> void:
 
 func _on_movement_direction_delay_timeout() -> void:
 	cur_input_can_null = true
+	if can_lunge:
+		can_lunge = false
