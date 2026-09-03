@@ -16,6 +16,7 @@ class_name Player
 @export var two_hand_sword_parry_timer : Timer
 @export var two_hand_sword_parry_end_timer : Timer
 @export var jump_timer : Timer
+@export var movement_direction_delay_timer : Timer
 
 @export_group("Shaders")
 @export var wendigo_shader : MeshInstance3D
@@ -61,6 +62,8 @@ var jumping = false
 var cur_input : int = 0 #0 is no input, 1 is forward, 2 is backward
 const lunge_rot_change = 55 #at which degree it uses left & right inputs, not front and back
 const lunge_rot_change_end = 135 #at which degree it uses front and back again
+var cur_input_can_null = true
+const movement_direction_delay = 0.25
 
 #Camera
 var camera_can_move = true
@@ -984,9 +987,13 @@ func _input(event: InputEvent) -> void:
 			trackable_num = input_vec.x
 	if trackable_num > 0.1:
 		cur_input = 1 # forward
+		cur_input_can_null = false
+		movement_direction_delay_timer.start(movement_direction_delay)
 	elif trackable_num < -0.1:
 		cur_input = 2 # backward
-	else:
+		cur_input_can_null = false
+		movement_direction_delay_timer.start(movement_direction_delay)
+	elif cur_input_can_null:
 		cur_input = 0 # no forward/back input
 	
 	#Movement abilities
@@ -1603,3 +1610,6 @@ func _on_two_hand_sword_parry_end_timeout() -> void:
 
 func _on_jump_timer_timeout() -> void:
 	jumping = false
+
+func _on_movement_direction_delay_timeout() -> void:
+	cur_input_can_null = true
