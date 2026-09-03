@@ -59,6 +59,8 @@ var jump_pow := 16.0
 var jump_anim_time = 0.28
 var jumping = false
 var cur_input : int = 0 #0 is no input, 1 is forward, 2 is backward
+const lunge_rot_change = 55 #at which degree it uses left & right inputs, not front and back
+const lunge_rot_change_end = 135 #at which degree it uses front and back again
 
 #Camera
 var camera_can_move = true
@@ -973,13 +975,16 @@ func _input(event: InputEvent) -> void:
 	
 	# The movement direction, for directional attacks
 	var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
+	var trackable_num = input_vec.y
 	if is_instance_valid(camera_controller.lock_on_main):
 		var to_target: Vector3 = camera_controller.lock_on_main.global_position - camera_controller.global_position
 		var yaw := wrapf(atan2(to_target.x, to_target.z) + PI, -PI, PI)
-		print(rad_to_deg(yaw))
-	if input_vec.y > 0.1:
+		yaw = rad_to_deg(yaw) #Easier to work with
+		if (abs(yaw) >= lunge_rot_change and abs(yaw) < lunge_rot_change_end):
+			trackable_num = input_vec.x
+	if trackable_num > 0.1:
 		cur_input = 1 # forward
-	elif input_vec.y < -0.1:
+	elif trackable_num < -0.1:
 		cur_input = 2 # backward
 	else:
 		cur_input = 0 # no forward/back input
