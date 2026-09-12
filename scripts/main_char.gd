@@ -60,13 +60,13 @@ var jump_pow := 16.0
 var jump_anim_time = 0.28
 var jumping = false
 #Directional attack variables
-var cur_input : int = 0 #0 is no input, 1 is forward, 2 is backward
-var cur_input_released : bool = false #if the cur_input is released, for double press to work
-var cur_input_can_null = true
+var joystick_deadzone = 0.1
+var cur_dir_input : int = 0 #0 is no input, 1 is forward, 2 is backward
+var cur_dir_input_released : bool = false #if the cur_dir_input is released, for double press to work
+var cur_dir_input_can_null = true
 const movement_direction_delay = 0.5
-var last_tap_input: int = 0          # 1 forward, 2 backward
-var last_tap_time: float = -999.0
-var double_tap_window: float = 0.5  # seconds; tune feel
+var last_dir_input: int = 0          # 1 forward, 2 backward
+var double_tap_window: float = 0.69  # seconds; tune feel
 #Lunge variables
 const lunge_rot_change = 55 #at which degree it uses left & right inputs, not front and back
 const lunge_rot_change_end = 135 #at which degree it uses front and back again
@@ -959,7 +959,7 @@ func _process(delta: float) -> void:
 	update_lunge()
 	#Primary
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
-		if cur_input == 1 and can_lunge:
+		if cur_dir_input == 1 and can_lunge:
 			weapon.lunge_func.call()
 			can_lunge = false
 		else:
@@ -1063,35 +1063,36 @@ func update_lunge() -> void:
 	var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
 	var trackable_num = input_vec.y
 	
-	if is_instance_valid(camera_controller.lock_on_main):
-		var to_target: Vector3 = camera_controller.lock_on_main.global_position - camera_controller.global_position
-		var yaw := wrapf(atan2(to_target.x, to_target.z) + PI, -PI, PI)
-		yaw = rad_to_deg(yaw)
-		if abs(yaw) >= lunge_rot_change and abs(yaw) < lunge_rot_change_end:
-			trackable_num = input_vec.x
+	#if is_instance_valid(camera_controller.lock_on_main):
+		#var to_target: Vector3 = camera_controller.lock_on_main.global_position - camera_controller.global_position
+		#var yaw := wrapf(atan2(to_target.x, to_target.z) + PI, -PI, PI)
+		#yaw = rad_to_deg(yaw)
+		#if abs(yaw) >= lunge_rot_change and abs(yaw) < lunge_rot_change_end:
+			#trackable_num = input_vec.x
 	
-	# resolve desired input state
-	var new_input := 0
-	if trackable_num > 0.1:
-		new_input = 1
-	elif trackable_num < -0.1:
-		new_input = 2
+	if trackable_num > joystick_deadzone:
+		cur_dir_input = 1
+		cur_dir_input_can_null = false
+	elif trackable_num < -joystick_deadzone:
+		cur_dir_input = 2
+		cur_dir_input_can_null = false
+	else:
+		if cur_dir_input != 0:
+			last_dir_input = cur_dir_input #On release, it stores last pressed direction
+			movement_direction_delay_timer.stop()
+			movement_direction_delay_timer.start(movement_direction_delay)
+		cur_dir_input = 0
+		if cur_dir_input_can_null:
+			last_dir_input = 0
 	
-	# detect tap edge: only when going from neutral to direction
-	var is_new_tap := (cur_input == 0 and new_input != 0)
-	
-	if is_new_tap:
-		var now := Time.get_ticks_msec() / 1000.0
-		if new_input == last_tap_input and (now - last_tap_time) <= double_tap_window:
+	if last_dir_input != 0 and cur_dir_input != 0:
+		if last_dir_input == cur_dir_input: #same input pressed twice, enable lunge
+			movement_direction_delay_timer.stop()
 			can_lunge = true
-		else:
-			can_lunge = false
-	
-		last_tap_input = new_input
-		last_tap_time = now
-	
-	# keep your existing state update
-	cur_input = new_input
+			last_dir_input = 0
+			movement_direction_delay_timer.start(movement_direction_delay)
+		else: #different directions, drop the last direction
+			last_dir_input = 0
 
 func set_weapon_anim_speed() -> void:
 	for i in weapon["max_combo"] + 1: #setting the secondary atk animation speed
@@ -1642,6 +1643,6 @@ func _on_jump_timer_timeout() -> void:
 	jumping = false
 
 func _on_movement_direction_delay_timeout() -> void:
-	cur_input_can_null = true
+	cur_dir_input_can_null = true
 	if can_lunge:
 		can_lunge = false
