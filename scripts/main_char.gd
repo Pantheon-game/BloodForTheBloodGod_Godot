@@ -60,7 +60,7 @@ var jump_pow := 16.0
 var jump_anim_time = 0.28
 var jumping = false
 #Directional attack variables
-var joystick_deadzone = 0.1
+var joystick_deadzone = 0.1 #also used for camera
 var cur_dir_input : int = 0 #0 is no input, 1 is forward, 2 is backward
 var cur_dir_input_released : bool = false #if the cur_dir_input is released, for double press to work
 var cur_dir_input_can_null = true
@@ -78,6 +78,7 @@ var sens := 0.002
 const cam_clamp_down := -75
 const cam_clamp_up := 90
 var fov := 90
+var joy_sens = 5
 
 #Weapon variables
 #Primary
@@ -959,7 +960,7 @@ func _process(delta: float) -> void:
 	update_lunge()
 	#Primary
 	if Input.is_action_pressed("attack") and !attacking and can_atk: 
-		if cur_dir_input == 1 and can_lunge:
+		if can_lunge:
 			weapon.lunge_func.call()
 			can_lunge = false
 		else:
@@ -976,7 +977,17 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_released("attack secondary") and secondary.can_attack and sec_can_atk:
 		secondary["on_release"].call()
+	
+	if not camera_can_move or camera_controller.locked_on:
+		return
 
+	var look_vec := Input.get_vector("cam_left", "cam_right", "cam_up", "cam_down", joystick_deadzone)
+	
+	if look_vec != Vector2.ZERO:
+		camera_controller.rotation.y -= look_vec.x * joy_sens * delta
+		camera_controller.rotation.x -= look_vec.y * joy_sens * delta
+		camera_controller.rotation.x = clampf(camera_controller.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
+		
 func _input(event: InputEvent) -> void:
 	#camera input
 	if event is InputEventMouseMotion and camera_can_move and !camera_controller.locked_on: 
@@ -1474,33 +1485,33 @@ func basic_lunge() -> void:
 
 func apply_lunge_speed() -> void:
 	var move_dir : Vector3
-	if is_instance_valid(camera_controller.lock_on_main):
-		var target_pos = camera_controller.lock_on_main.global_position
-		target_pos.y = self.global_position.y
-		move_dir = self.global_position.direction_to(target_pos)
-		look_at(target_pos, Vector3.UP)
-		rotate_y(PI)
+	#if is_instance_valid(camera_controller.lock_on_main):
+		#var target_pos = camera_controller.lock_on_main.global_position
+		#target_pos.y = self.global_position.y
+		#move_dir = self.global_position.direction_to(target_pos)
+		#look_at(target_pos, Vector3.UP)
+		#rotate_y(PI)
+	#else:
+	var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
+	#getting the direction to walk from camera
+	var forward = -camera_controller.global_transform.basis.z
+	forward.y = 0
+	forward = forward.normalized()
+	
+	var right = camera_controller.global_transform.basis.x
+	right.y = 0
+	right = right.normalized()
+	
+	var input_move_dir = (input_vec.x * right + input_vec.y * forward)
+	
+	# If no input (released key), use player's current facing direction
+	if input_move_dir.length() < 0.01:
+		move_dir = global_transform.basis.z
+		move_dir.y = 0
+		move_dir = move_dir.normalized()
 	else:
-		var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
-		#getting the direction to walk from camera
-		var forward = -camera_controller.global_transform.basis.z
-		forward.y = 0
-		forward = forward.normalized()
-		
-		var right = camera_controller.global_transform.basis.x
-		right.y = 0
-		right = right.normalized()
-		
-		var input_move_dir = (input_vec.x * right + input_vec.y * forward)
-		
-		# If no input (released key), use player's current facing direction
-		if input_move_dir.length() < 0.01:
-			move_dir = global_transform.basis.z
-			move_dir.y = 0
-			move_dir = move_dir.normalized()
-		else:
-			move_dir = input_move_dir.normalized()
-			look_at(global_position - move_dir, Vector3.UP)
+		move_dir = input_move_dir.normalized()
+		look_at(global_position - move_dir, Vector3.UP)
 	
 	velocity.x = move_dir.x * weapon.lunge_speed
 	velocity.z = move_dir.z * weapon.lunge_speed
