@@ -7,6 +7,7 @@ extends Node3D
 
 @export var thrown = false
 @export var spin_speed := 20.0 # radians per second
+var max_distance = 250
 var gravity = 0.5
 var speed := 40.0
 
@@ -20,6 +21,8 @@ func _physics_process(delta: float) -> void:
 		rotate_object_local(Vector3.LEFT, spin_speed * delta)
 		#gravity
 		#direction.y -= gravity * delta
+		if global_transform.origin.distance_to(parent.global_transform.origin) >= max_distance:
+			on_atk()
 
 func on_atk() -> void:
 	if visual_node:
