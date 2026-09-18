@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw0dqvnwsvxbu"]
 
 [ext_resource type="Script" uid="uid://0phbsqjf24vi" path="res://scripts/UI/main_menu.gd" id="1_yonvy"]
-[ext_resource type="VideoStream" uid="uid://cax6eono8uom6" path="res://assets/Scenery/Main menu videos/main_vid_better.ogv" id="2_e2p27"]
+[ext_resource type="VideoStream" uid="uid://cax6eono8uom6" path="res://assets/Scenery/Temp level stuff/Main menu videos/main_vid_better.ogv" id="2_e2p27"]
 [ext_resource type="Texture2D" uid="uid://7rm1u4xm81uv" path="res://assets/UI/Icons/Better_to_die_with_honor_than_live_in_shame_5c30c0c7-7679-4c3b-bc45-7f5263c88ea8-removebg-preview.png" id="3_5jstl"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_e2p27"]
 [ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="6_ngj32"]

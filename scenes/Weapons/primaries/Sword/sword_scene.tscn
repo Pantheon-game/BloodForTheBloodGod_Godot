@@ -76,4 +76,4 @@ weapon = NodePath("..")
 transform = Transform3D(0.99999857, -0.0014268837, 0.0002055664, 0.0014267742, 0.99999857, 0.0005298884, -0.00020632244, -0.00052961975, 0.9999999, 0.012616069, -2.0100353, 0.008722212)
 shape = SubResource("CapsuleShape3D_fxphc")
 disabled = true
-debug_color = Color(0.034287, 0.6444126, 5.7756904e-07, 0.78039217)
+debug_color = Color(0.98039216, 0, 0, 1)

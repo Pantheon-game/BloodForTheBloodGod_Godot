@@ -35,6 +35,8 @@ var in_main_menu = true:
 func _ready() -> void:
 	confirm_label_base_text = confirm_label.text
 	global_script.in_main_menu = true
+	global_script.completed_spawners.clear()
+	print(global_script.completed_spawners)
 	global_script.connect("paused", Callable(self, "_on_pause"))
 	global_script.get_save_count()
 	create_new_save_button()

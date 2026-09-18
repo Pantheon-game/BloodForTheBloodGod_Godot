@@ -8,7 +8,7 @@ signal paused(value)
 signal tabbed(value)
 
 #Save vars
-var save_dir_path = "user://saves/"
+const save_dir_path = "user://saves/"
 var save_list : Array[String] = []
 var save_count = 0
 var in_main_menu = true
@@ -211,6 +211,9 @@ func load_game(save: int) -> void:
 	await get_tree().process_frame
 	
 	_on_level_entered()
-	
+	set_variables(data)
+
+
+func set_variables(data) -> void:
 	player.health_comp.max_health = data.max_hp
 	player.global_position = string_to_vector3(data.position)
