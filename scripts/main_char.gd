@@ -96,6 +96,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 25,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -134,6 +136,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 20,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -172,6 +176,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 35,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -212,6 +218,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 35,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -259,6 +267,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 30,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -300,6 +310,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 50,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -343,6 +355,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			#"base_damage": 50,
 			#"lunge_mult": 2,
+			#Stagger variables
+			#"base_stagger": 20,
 			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
@@ -383,6 +397,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			#"base_damage": 45,
 			#"lunge_mult": 2,
+			#Stagger variables
+			#"base_stagger": 20,
 			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
@@ -423,6 +439,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			#"base_damage": 69,
 			#"lunge_mult": 2,
+			#Stagger variables
+			#"base_stagger": 20,
 			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
@@ -467,6 +485,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 25,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -505,6 +525,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 25,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -543,6 +565,8 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 25,
 			"lunge_mult": 2,
+			#Stagger variables
+			"base_stagger": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,

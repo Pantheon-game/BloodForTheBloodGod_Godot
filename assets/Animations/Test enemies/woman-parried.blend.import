@@ -4,12 +4,12 @@ importer="animation_library"
 importer_version=1
 type="AnimationLibrary"
 uid="uid://dkrpf7d47dell"
-path="res://.godot/imported/woman-parried.blend-376805aefc82df75f8c59dbc82e255ce.res"
+path="res://.godot/imported/woman-parried.blend-bf912441222a6a3764a5790b8d136f40.res"
 
 [deps]
 
-source_file="res://assets/Animations/Test character/Woman/woman-parried.blend"
-dest_files=["res://.godot/imported/woman-parried.blend-376805aefc82df75f8c59dbc82e255ce.res"]
+source_file="res://assets/Animations/Test enemies/woman-parried.blend"
+dest_files=["res://.godot/imported/woman-parried.blend-bf912441222a6a3764a5790b8d136f40.res"]
 
 [params]
 

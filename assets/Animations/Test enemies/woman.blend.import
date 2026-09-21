@@ -4,12 +4,12 @@ importer="animation_library"
 importer_version=1
 type="AnimationLibrary"
 uid="uid://bfqtpe5jqpmdh"
-path="res://.godot/imported/woman.blend-e4bcf002a287835cf4030479495b83f8.res"
+path="res://.godot/imported/woman.blend-4d8753ee18236227b1d65b49bbec3137.res"
 
 [deps]
 
-source_file="res://assets/Animations/Test character/Woman/woman.blend"
-dest_files=["res://.godot/imported/woman.blend-e4bcf002a287835cf4030479495b83f8.res"]
+source_file="res://assets/Animations/Test enemies/woman.blend"
+dest_files=["res://.godot/imported/woman.blend-4d8753ee18236227b1d65b49bbec3137.res"]
 
 [params]
 

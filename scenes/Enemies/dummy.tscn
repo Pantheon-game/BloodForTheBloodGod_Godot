@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://b5homskbc8b4u" path="res://scripts/dummy.gd" id="1_8vic5"]
 [ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="2_c4rx4"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/primaries/Sword/sword_scene.tscn" id="3_1byby"]
-[ext_resource type="AnimationLibrary" uid="uid://bfqtpe5jqpmdh" path="res://assets/Animations/Test character/Woman/woman.blend" id="4_k0wm6"]
-[ext_resource type="AnimationLibrary" uid="uid://dkrpf7d47dell" path="res://assets/Animations/Test character/Woman/woman-parried.blend" id="5_p64pd"]
-[ext_resource type="AnimationLibrary" uid="uid://bjul2hy6vygkr" path="res://assets/Animations/Test character/Woman/woman_stand.blend" id="6_wtq3n"]
+[ext_resource type="AnimationLibrary" uid="uid://bfqtpe5jqpmdh" path="res://assets/Animations/Test enemies/woman.blend" id="4_k0wm6"]
+[ext_resource type="AnimationLibrary" uid="uid://dkrpf7d47dell" path="res://assets/Animations/Test enemies/woman-parried.blend" id="5_p64pd"]
+[ext_resource type="AnimationLibrary" uid="uid://bjul2hy6vygkr" path="res://assets/Animations/Test enemies/woman_stand.blend" id="6_wtq3n"]
 [ext_resource type="AudioStream" uid="uid://dxg1jim5umnc" path="res://assets/Sounds/minecraft-sword-swing.wav" id="7_ixtrx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w33u5"]

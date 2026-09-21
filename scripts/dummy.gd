@@ -5,6 +5,8 @@ extends Entity
 @export var anim_tree : AnimationTree
 @export var weapon : Node3D
 @export var sounds : Dictionary[String, AudioStreamPlayer3D]
+@export var flinch_treshold = 10
+@export var knockback_treshold = 30
 #Timers
 @export_group("Timers")
 @export var attack_timer : Timer
@@ -25,7 +27,7 @@ var leap_delay := 0.2
 var leap_land_delay := 0.2
 var leap_landing = false
 var leap_cancel = false
-var leaping := false # Changed to false by default
+var leaping := false
 var leap_duration := 1.3 # How long the jump takes
 var leap_height := 6.0 # How high the jump arc is
 var leap_start_pos := Vector3.ZERO
@@ -46,6 +48,10 @@ var parried = false
 var parry_time = 1
 var parry_base_anim = null
 var parry_anim = "parried"
+
+#Stagger
+var flinching := false
+var knocked_back := false
 
 func _ready() -> void:
 	super._ready()
@@ -100,7 +106,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3(0, 0, 0)
 	
 	super._physics_process(delta)
-	
+
 func _attack() -> void:
 	attack = true
 	can_move = false
