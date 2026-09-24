@@ -11,10 +11,6 @@ extends Entity
 @export var knockback_treshold = 30
 #Timers
 @export_group("Timers")
-@export var attack_timer : Timer
-@export var attack_end_timer : Timer
-@export var damage_end_timer : Timer
-@export var damage_start_timer : Timer
 @export var leap_delay_timer : Timer
 @export var leap_end_timer : Timer
 @export var leap_land_delay_timer : Timer
@@ -110,12 +106,13 @@ func _physics_process(delta: float) -> void:
 func _attack() -> void:
 	attacking = true
 	can_move = false
+	anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 func _on_parried() -> void:
 	weapon.col_box.set_deferred("disabled", true)
 	parried = true
-	attack_end_timer.stop()
-	damage_end_timer.stop()
+	anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	anim_tree.set("parameters/Parried oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 func _on_death() -> void:
 	emit_signal("enemy_died")
@@ -142,8 +139,6 @@ func _on_atk_end_timeout() -> void:
 func _on_attack_timeout() -> void:
 	attacking = true
 	sounds.swing.play()
-	attack_end_timer.start(anim_play.get_animation("attack").length)
-	damage_end_timer.start(anim_play.get_animation("attack").length * 0.6)
 
 func _on_damage_end_timeout() -> void:
 	weapon.col_box.set_deferred("disabled", true)
