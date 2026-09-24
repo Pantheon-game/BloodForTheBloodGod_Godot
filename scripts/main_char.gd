@@ -571,7 +571,7 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				main_body_anim.get_animation("special-axe/attack")
+				main_body_anim.get_animation("sword attack 1")
 			],
 			"bath": "Axe-State/special stance/regular atk/",
 			"switch_bath": [
