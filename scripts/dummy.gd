@@ -1,10 +1,12 @@
 extends Entity
 
+@export_group("Nodes")
 @export var nav_agent : NavigationAgent3D
 @export var anim_play : AnimationPlayer
 @export var anim_tree : AnimationTree
 @export var weapon : Node3D
 @export var sounds : Dictionary[String, AudioStreamPlayer3D]
+@export_group("Variables")
 @export var flinch_treshold = 10
 @export var knockback_treshold = 30
 #Timers
@@ -12,7 +14,6 @@ extends Entity
 @export var attack_timer : Timer
 @export var attack_end_timer : Timer
 @export var damage_end_timer : Timer
-@export var parry_over_timer : Timer
 @export var damage_start_timer : Timer
 @export var leap_delay_timer : Timer
 @export var leap_end_timer : Timer
@@ -43,7 +44,6 @@ var attacking := false:
 	set(value):
 		attacking = value
 		emit_signal("atk")
-var attack := false
 var parried = false
 var parry_time = 1
 var parry_base_anim = null
@@ -87,7 +87,7 @@ func _physics_process(delta: float) -> void:
 			velocity.z = horizontal_vel.z
 		else:
 			# Normal Pathfinding
-			if !attack and global_script.player:
+			if !attacking and global_script.player:
 				var next_pos = nav_agent.get_next_path_position()
 				var move_dir = (next_pos - global_position).normalized()
 				
@@ -108,17 +108,14 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 func _attack() -> void:
-	attack = true
+	attacking = true
 	can_move = false
-	attack_timer.start(atk_anim_start)
-	damage_start_timer.start(damage_start)
 
 func _on_parried() -> void:
 	weapon.col_box.set_deferred("disabled", true)
 	parried = true
 	attack_end_timer.stop()
 	damage_end_timer.stop()
-	parry_over_timer.start(parry_time)
 
 func _on_death() -> void:
 	emit_signal("enemy_died")
@@ -139,7 +136,6 @@ func jump(start_pos: Vector3, end_pos: Vector3) -> void:
 	leap_end_timer.start(leap_duration)
 
 func _on_atk_end_timeout() -> void:
-	attack = false
 	attacking = false
 	can_move = true
 
@@ -152,9 +148,8 @@ func _on_attack_timeout() -> void:
 func _on_damage_end_timeout() -> void:
 	weapon.col_box.set_deferred("disabled", true)
 
-func _on_parry_over_timeout() -> void:
+func parry_over() -> void:
 	parried = false
-	attack = false
 	attacking = false
 	can_move = true
 
@@ -162,7 +157,7 @@ func _on_damage_start_timeout() -> void:
 	weapon.col_box.set_deferred("disabled", false)
 
 func _on_navigation_agent_3d_target_reached() -> void:
-	if global_script.player and !attack:
+	if global_script.player and !attacking:
 		_attack()
 
 func _on_navigation_agent_3d_link_reached(details: Dictionary) -> void:
