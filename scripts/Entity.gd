@@ -115,3 +115,6 @@ func _snap_up_stairs_check(delta) -> bool:
 			_snapped_to_stairs_last_frame = true
 			return true
 	return false
+
+func stagger_check(stagger_force: float) -> void: 
+	pass #Just to say, the function is there

@@ -861,15 +861,14 @@ var can_do_anything := true:
 
 func _ready() -> void:
 	super._ready()
-	#get_tree().debug_collisions_hint = true #makes hitboxes visible
-	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned")) #when enemy spawns it triggers the function
+	global_script.connect("enemy_spawned", Callable(self, "_on_enemy_spawned"))
 	global_script._on_level_entered()
 	global_script.player = self
 	#global_script.connect("paused", Callable(self, "_on_pause")) #When the game is paused
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED) # move mouse = move camera
 	current_weapon = "sword"
 	current_secondary = "hatchet"
-	combo_count = -1 #just so that combo doesn't start at second anim
+	combo_count = -1 #attack functions adds +1, so it actuly starts at 0
 	
 	impact_mat = load("res://scenes/Char/main_char.tscn::ShaderMaterial_mkeho")
 	impact_mat = impact_mat.duplicate() as ShaderMaterial

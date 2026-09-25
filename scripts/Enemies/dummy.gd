@@ -146,6 +146,9 @@ func parry_over() -> void:
 	can_move = true
 	anim_tree.set("parameters/Parried oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
+func stagger_check(stagger_force: float) -> void: 
+	pass
+
 func _on_navigation_agent_3d_target_reached() -> void: #calls the attack function, when enemy reaches player
 	if global_script.player and !attacking:
 		attack()

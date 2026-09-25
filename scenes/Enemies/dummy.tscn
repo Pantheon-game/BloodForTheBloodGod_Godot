@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cn5r76ycvqseg"]
 
-[ext_resource type="Script" uid="uid://b5homskbc8b4u" path="res://scripts/dummy.gd" id="1_8vic5"]
+[ext_resource type="Script" uid="uid://b5homskbc8b4u" path="res://scripts/Enemies/dummy.gd" id="1_8vic5"]
 [ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="2_c4rx4"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/primaries/Sword/sword_scene.tscn" id="3_1byby"]
 [ext_resource type="Animation" uid="uid://buco60k3yqpgs" path="res://assets/Editable Animations/Test enemies/woman/attack.res" id="4_wtq3n"]
@@ -391,7 +391,7 @@ states/Parried/position = Vector2(541.3333, 99.77778)
 transitions = ["Start", "Parried", SubResource("AnimationNodeStateMachineTransition_3r1q2")]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8vic5"]
-graph_offset = Vector2(96.372475, 99.44352)
+graph_offset = Vector2(251.03914, 74.776855)
 nodes/output/position = Vector2(1780, 140)
 nodes/Movement/node = SubResource("AnimationNodeStateMachine_a41ss")
 nodes/Movement/position = Vector2(240, 120)
