@@ -10,10 +10,8 @@ extends Entity
 @export var flinch_treshold = 10
 @export var knockback_treshold = 30
 #Timers
-@export_group("Timers")
-@export var leap_delay_timer : Timer
-@export var leap_end_timer : Timer
-@export var leap_land_delay_timer : Timer
+#@export_group("Timers")
+
 
 signal enemy_died
 
@@ -21,6 +19,7 @@ signal enemy_died
 var walk_speed := 8.0
 #Jumping
 var leap_delay := 0.2
+var leap_land_anim : Animation
 var leap_land_delay := 0.2
 var leap_landing = false
 var leap_cancel = false
@@ -43,7 +42,6 @@ var attacking := false:
 var parried = false
 var parry_time = 1
 var parry_base_anim = null
-var parry_anim = "parried"
 
 #Stagger
 var flinching := false
@@ -54,13 +52,14 @@ func _ready() -> void:
 	
 	nav_agent.target_desired_distance = target_distance
 	
-	parry_base_anim = anim_play.get_animation("woman-parried/ArmatureAction")
+	parry_base_anim = anim_play.get_animation("parried")
+	leap_land_anim = anim_play.get_animation("land")
 	global_script.emit_signal("enemy_spawned", self)
 	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
 	
-	anim_tree.set("parameters/" + parry_anim + "/TimeScale/scale", parry_base_anim.length / parry_time)
-	anim_tree.set("parameters/leap-jump/Timescale/scale", leap_delay)
-	anim_tree.set("parameters/leap-land/Timescale/scale", leap_land_delay)
+	anim_tree.set("parameters/Parry state/Parried/TimeScale/scale", parry_base_anim.length / parry_time)
+	anim_tree.set("parameters/Leap state/leap/TimeScale/scale", leap_delay + leap_duration)
+	anim_tree.set("parameters/Leap state/leap land/TimeScale/scale", leap_land_anim.length / leap_land_delay)
 
 func _physics_process(delta: float) -> void:
 	if leaping:
@@ -68,7 +67,6 @@ func _physics_process(delta: float) -> void:
 			leap_cancel = false
 			leap_landing = true
 			velocity = Vector3.ZERO
-			leap_land_delay_timer.start(leap_land_delay)
 		else:
 			super._physics_process(delta)
 			return
@@ -103,10 +101,16 @@ func _physics_process(delta: float) -> void:
 	
 	super._physics_process(delta)
 
-func _attack() -> void:
+func attack() -> void:
 	attacking = true
 	can_move = false
 	anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func play_attack_sound() -> void:
+	sounds.swing.play()
+
+func damage_switch() -> void:
+	weapon.col_box.set_deferred("disabled", !weapon.col_box.disabled)
 
 func _on_parried() -> void:
 	weapon.col_box.set_deferred("disabled", true)
@@ -124,38 +128,29 @@ func _on_death() -> void:
 		remove_child(child)
 	queue_free()
 
-func jump(start_pos: Vector3, end_pos: Vector3) -> void:
-	var displacement = end_pos - start_pos
+func jump() -> void:
+	var displacement = leap_end_pos - leap_start_pos
 	var velocity_xz = Vector3(displacement.x, 0, displacement.z) / leap_duration
 	# Vertical velocity needs to account for gravity pulling it down over time
 	var velocity_y = (displacement.y / leap_duration) + (0.5 * gravity * leap_duration)
 	velocity = Vector3(velocity_xz.x, velocity_y, velocity_xz.z)
-	leap_end_timer.start(leap_duration)
 
-func _on_atk_end_timeout() -> void:
+func atk_end() -> void:
 	attacking = false
 	can_move = true
-
-func _on_attack_timeout() -> void:
-	attacking = true
-	sounds.swing.play()
-
-func _on_damage_end_timeout() -> void:
-	weapon.col_box.set_deferred("disabled", true)
+	anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func parry_over() -> void:
 	parried = false
 	attacking = false
 	can_move = true
+	anim_tree.set("parameters/Parried oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
-func _on_damage_start_timeout() -> void:
-	weapon.col_box.set_deferred("disabled", false)
-
-func _on_navigation_agent_3d_target_reached() -> void:
+func _on_navigation_agent_3d_target_reached() -> void: #calls the attack function, when enemy reaches player
 	if global_script.player and !attacking:
-		_attack()
+		attack()
 
-func _on_navigation_agent_3d_link_reached(details: Dictionary) -> void:
+func _on_navigation_agent_3d_link_reached(details: Dictionary) -> void: #Triggers the leap
 	if leaping:
 		return
 	# 1. Stop normal movement
@@ -170,24 +165,21 @@ func _on_navigation_agent_3d_link_reached(details: Dictionary) -> void:
 	if global_position.distance_to(look_target) > 0.1:
 		look_at(look_target)
 	
-	# 3. Start the delay timer
-	leap_delay_timer.start(leap_delay)
+	anim_tree.set("parameters/Leap oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
-func _on_leap_delay_timeout() -> void:
-	# Trigger the actual jump once the delay finishes
-	jump(leap_start_pos, leap_end_pos)
-
-func _on_leap_land_timeout() -> void:
+func leap_land() -> void:
 	if is_on_floor():
 		leap_landing = true
-		leap_land_delay_timer.start(leap_land_delay)
 		velocity = Vector3.ZERO
+		anim_tree.set("parameters/Leap oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	else:
 		leap_cancel = true
 
-func _on_leap_landing_anim_timeout() -> void:
+func leap_landing_anim_end() -> void:
 	leaping = false
 	leap_landing = false
+	anim_tree.set("parameters/Leap oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	print("Leap land ended")
 
 func _on_retarget_timeout() -> void:
 	nav_agent.set_target_position(global_script.player.global_position)

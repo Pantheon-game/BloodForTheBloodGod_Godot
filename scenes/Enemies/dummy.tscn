@@ -3,15 +3,15 @@
 [ext_resource type="Script" uid="uid://b5homskbc8b4u" path="res://scripts/dummy.gd" id="1_8vic5"]
 [ext_resource type="PackedScene" uid="uid://ckg7psrm6ao71" path="res://scenes/Components/Combat/health_comp.tscn" id="2_c4rx4"]
 [ext_resource type="PackedScene" uid="uid://b2btufocxde0p" path="res://scenes/Weapons/primaries/Sword/sword_scene.tscn" id="3_1byby"]
-[ext_resource type="Animation" uid="uid://cscirqxvwv1fh" path="res://assets/Editable Animations/Test enemies/woman/attack.res" id="4_wtq3n"]
-[ext_resource type="Animation" uid="uid://0a4ma21o73cc" path="res://assets/Editable Animations/Test enemies/woman/flinch1.res" id="5_ixtrx"]
-[ext_resource type="Animation" uid="uid://dly8nkd7l61wf" path="res://assets/Editable Animations/Test enemies/woman/flinch2.res" id="6_7u1ls"]
-[ext_resource type="Animation" uid="uid://lgvmiyn2k2fw" path="res://assets/Editable Animations/Test enemies/woman/idle.res" id="7_i2cdh"]
+[ext_resource type="Animation" uid="uid://buco60k3yqpgs" path="res://assets/Editable Animations/Test enemies/woman/attack.res" id="4_wtq3n"]
+[ext_resource type="Animation" uid="uid://rbj1tu1n13v6" path="res://assets/Editable Animations/Test enemies/woman/flinch1.res" id="5_ixtrx"]
+[ext_resource type="Animation" uid="uid://1mc3srrdy2p0" path="res://assets/Editable Animations/Test enemies/woman/flinch2.res" id="6_7u1ls"]
+[ext_resource type="Animation" uid="uid://c5g0t5ni2084y" path="res://assets/Editable Animations/Test enemies/woman/idle.res" id="7_i2cdh"]
 [ext_resource type="AudioStream" uid="uid://dxg1jim5umnc" path="res://assets/Sounds/minecraft-sword-swing.wav" id="7_ixtrx"]
-[ext_resource type="Animation" uid="uid://dm4llgax6yf5t" path="res://assets/Editable Animations/Test enemies/woman/jump.res" id="8_7kiww"]
-[ext_resource type="Animation" uid="uid://c8pr8hdp2yo4k" path="res://assets/Editable Animations/Test enemies/woman/land.res" id="9_y0bbp"]
-[ext_resource type="Animation" uid="uid://d0muuoujnr588" path="res://assets/Editable Animations/Test enemies/woman/parried.res" id="10_a41ss"]
-[ext_resource type="Animation" uid="uid://2ksg133t7wqd" path="res://assets/Editable Animations/Test enemies/woman/walking.res" id="11_m1ty6"]
+[ext_resource type="Animation" uid="uid://dawsm7u7iccbm" path="res://assets/Editable Animations/Test enemies/woman/jump.res" id="8_7kiww"]
+[ext_resource type="Animation" uid="uid://b8r2i7gv6r1d2" path="res://assets/Editable Animations/Test enemies/woman/land.res" id="9_y0bbp"]
+[ext_resource type="Animation" uid="uid://bwfs1b41sbll" path="res://assets/Editable Animations/Test enemies/woman/parried.res" id="10_a41ss"]
+[ext_resource type="Animation" uid="uid://8jxsa5v75pnm" path="res://assets/Editable Animations/Test enemies/woman/walking.res" id="11_m1ty6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w33u5"]
 radius = 0.35986328
@@ -289,7 +289,45 @@ transitions = ["Start", "atk1", SubResource("AnimationNodeStateMachineTransition
 fadein_time = 0.05
 fadeout_time = 0.05
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wtq3n"]
+animation = &"land"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ixtrx"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ixtrx"]
+nodes/output/position = Vector2(920, 133.33333)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_wtq3n")
+nodes/Animation/position = Vector2(520, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ixtrx")
+nodes/TimeScale/position = Vector2(706.6667, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7u1ls"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_i2cdh"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_i2cdh"]
+nodes/output/position = Vector2(946.6667, 93.333336)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_7u1ls")
+nodes/Animation/position = Vector2(493.33334, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_i2cdh")
+nodes/TimeScale/position = Vector2(706.6667, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a41ss"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m1ty6"]
+advance_mode = 2
+advance_expression = "leap_landing"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_k0wm6"]
+states/leap/node = SubResource("AnimationNodeBlendTree_i2cdh")
+states/leap/position = Vector2(532, 100)
+"states/leap land/node" = SubResource("AnimationNodeBlendTree_ixtrx")
+"states/leap land/position" = Vector2(533.11115, 236)
+transitions = ["Start", "leap", SubResource("AnimationNodeStateMachineTransition_a41ss"), "leap", "leap land", SubResource("AnimationNodeStateMachineTransition_m1ty6")]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p64pd"]
 animation = &"idle"
@@ -331,10 +369,29 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 fadein_time = 0.05
 fadeout_time = 0.05
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i2cdh"]
+animation = &"parried"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7kiww"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_y0bbp"]
+nodes/output/position = Vector2(986.6667, 106.666664)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_i2cdh")
+nodes/Animation/position = Vector2(506.66666, 66.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7kiww")
+nodes/TimeScale/position = Vector2(746.6667, 66.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3r1q2"]
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_3r1q2"]
+states/Parried/node = SubResource("AnimationNodeBlendTree_y0bbp")
+states/Parried/position = Vector2(541.3333, 99.77778)
+transitions = ["Start", "Parried", SubResource("AnimationNodeStateMachineTransition_3r1q2")]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8vic5"]
-graph_offset = Vector2(-57.363647, 113)
+graph_offset = Vector2(96.372475, 99.44352)
 nodes/output/position = Vector2(1780, 140)
 nodes/Movement/node = SubResource("AnimationNodeStateMachine_a41ss")
 nodes/Movement/position = Vector2(240, 120)
@@ -352,7 +409,7 @@ nodes/Movement/position = Vector2(240, 120)
 "nodes/Parry state/position" = Vector2(1200, 320)
 node_connections = [&"output", 0, &"Parried oneshot", &"Leap oneshot", 0, &"Movement", &"Leap oneshot", 1, &"Leap state", &"Attack oneshot", 0, &"Leap oneshot", &"Attack oneshot", 1, &"Attack state", &"Parried oneshot", 0, &"Attack oneshot", &"Parried oneshot", 1, &"Parry state"]
 
-[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "leap_delay_timer", "leap_end_timer", "leap_land_delay_timer", "health_comp", "stair_ray_down", "stair_ray_front") groups=["damageable", "enemy"]]
+[node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "health_comp", "stair_ray_down", "stair_ray_front") groups=["damageable", "enemy"]]
 script = ExtResource("1_8vic5")
 nav_agent = NodePath("NavigationAgent3D")
 anim_play = NodePath("woman/AnimationPlayer")
@@ -361,9 +418,6 @@ weapon = NodePath("woman/Armature/Skeleton3D/BoneAttachment3D/Weapons/Sword")
 sounds = {
 "swing": NodePath("Sound/swing")
 }
-leap_delay_timer = NodePath("Timers/leap_delay")
-leap_end_timer = NodePath("Timers/leap_delay/leap_land")
-leap_land_delay_timer = NodePath("Timers/leap_delay/leap_landing_anim")
 weight = 2
 health_comp = NodePath("health_comp")
 stair_ray_down = NodePath("Stair rays/Stair ray down")
@@ -799,21 +853,15 @@ anim_player = NodePath("../AnimationPlayer")
 "parameters/Attack oneshot/active" = false
 "parameters/Attack oneshot/internal_active" = false
 "parameters/Attack oneshot/request" = 0
+"parameters/Leap state/leap/TimeScale/scale" = 1.0
+"parameters/Leap state/leap land/TimeScale/scale" = 1.0
 "parameters/Parried oneshot/active" = false
 "parameters/Parried oneshot/internal_active" = false
 "parameters/Parried oneshot/request" = 0
 "parameters/Attack state/atk1/TimeScale/scale" = 1.0
+"parameters/Parry state/Parried/TimeScale/scale" = 1.0
 
 [node name="Timers" type="Node" parent="." unique_id=1345357264]
-
-[node name="leap_delay" type="Timer" parent="Timers" unique_id=234602775]
-one_shot = true
-
-[node name="leap_land" type="Timer" parent="Timers/leap_delay" unique_id=1967071770]
-one_shot = true
-
-[node name="leap_landing_anim" type="Timer" parent="Timers/leap_delay" unique_id=982864971]
-one_shot = true
 
 [node name="re-target" type="Timer" parent="Timers" unique_id=1183942440]
 wait_time = 0.15
@@ -828,7 +876,4 @@ bus = &"Sound"
 
 [connection signal="link_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_link_reached"]
 [connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
-[connection signal="timeout" from="Timers/leap_delay" to="." method="_on_leap_delay_timeout"]
-[connection signal="timeout" from="Timers/leap_delay/leap_land" to="." method="_on_leap_land_timeout"]
-[connection signal="timeout" from="Timers/leap_delay/leap_landing_anim" to="." method="_on_leap_landing_anim_timeout"]
 [connection signal="timeout" from="Timers/re-target" to="." method="_on_retarget_timeout"]
