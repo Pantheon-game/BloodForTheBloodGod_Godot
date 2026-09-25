@@ -14,7 +14,8 @@ class_name Entity
 @export var knockback_treshold = 30
 var flinch_anim_count_max = 1 #-1 of the actual max value
 var flinch_anim_count = 0 #it just picks a random number, so it doesn't repeat animation
-var flinch_dur : float = 0.7
+var base_flinch_dur : float = 0.4
+var flinch_over_mult := 1.03 #how much the flinch duration is multiplied by every unit over the flinch treshold
 var flinch_anim : Array[Animation]
 var flinch_anim_tree_bath : Array[String]
 

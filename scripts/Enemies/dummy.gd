@@ -65,7 +65,6 @@ func _ready() -> void:
 	#Leap anim speed
 	anim_tree.set("parameters/Leap state/leap/TimeScale/scale", leap_delay + leap_duration)
 	anim_tree.set("parameters/Leap state/leap land/TimeScale/scale", leap_land_anim.length / leap_land_delay)
-	#flinch anim speed
 
 func _physics_process(delta: float) -> void:
 	if flinching:
@@ -161,6 +160,10 @@ func stagger_check(stagger_force: float) -> void:
 		var old_flinch_count = flinch_anim_count
 		while flinch_anim_count == old_flinch_count:
 			flinch_anim_count = randi_range(0, flinch_anim_count_max)
+		var stagger_overflow = stagger_force - flinch_treshold
+		var flinch_dur = base_flinch_dur
+		for i in range(stagger_overflow):
+			flinch_dur = flinch_dur * flinch_over_mult
 		anim_tree.set(
 			"parameters/Flinch state/flinch" + str(flinch_anim_count) + "/TimeScale/scale", 
 			flinch_anim[flinch_anim_count].length / flinch_dur)

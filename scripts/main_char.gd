@@ -66,7 +66,7 @@ var cur_dir_input_released : bool = false #if the cur_dir_input is released, for
 var cur_dir_input_can_null = true
 const movement_direction_delay = 0.5
 var last_dir_input: int = 0          # 1 forward, 2 backward
-var double_tap_window: float = 0.69  # seconds; tune feel
+var double_tap_window: float = 0.3  # seconds; tune feel
 #Lunge variables
 const lunge_rot_change = 55 #at which degree it uses left & right inputs, not front and back
 const lunge_rot_change_end = 135 #at which degree it uses front and back again
@@ -95,9 +95,10 @@ var can_sec_action = false
 			"node": $Weapon_hand/Weapons/sword,
 			#Damage values and multipliers
 			"base_damage": 25,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 15,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -135,9 +136,10 @@ var can_sec_action = false
 			"node": $Weapon_hand/Weapons/spear,
 			#Damage values and multipliers
 			"base_damage": 20,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -175,9 +177,10 @@ var can_sec_action = false
 			"node": $Weapon_hand/Weapons/axe,
 			#Damage values and multipliers
 			"base_damage": 35,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -217,9 +220,10 @@ var can_sec_action = false
 			"node": $"Weapon_hand/Weapons/two handed sword",
 			#Damage values and multipliers
 			"base_damage": 35,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -266,9 +270,10 @@ var can_sec_action = false
 			"node": $"Weapon_hand/Weapons/two handed spear",
 			#Damage values and multipliers
 			"base_damage": 30,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -309,9 +314,10 @@ var can_sec_action = false
 			"node": $"Weapon_hand/Weapons/two handed axe",
 			#Damage values and multipliers
 			"base_damage": 50,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -354,9 +360,10 @@ var can_sec_action = false
 			#"node": $"wendigo-weapon-hand/weapons/wendigo-sword",
 			#Damage values and multipliers
 			#"base_damage": 50,
-			#"lunge_mult": 2,
+			#"damage_lunge_mult": 2,
 			#Stagger variables
 			#"base_stagger": 20,
+			#"stagger_lunge_mult": 2,
 			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
@@ -396,9 +403,10 @@ var can_sec_action = false
 			#"node": $"wendigo-weapon-hand/weapons/wendigo-spear",
 			#Damage values and multipliers
 			#"base_damage": 45,
-			#"lunge_mult": 2,
+			#"damage_lunge_mult": 2,
 			#Stagger variables
 			#"base_stagger": 20,
+			#"stagger_lunge_mult": 2,
 			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
@@ -438,9 +446,10 @@ var can_sec_action = false
 			#"node": $"wendigo-weapon-hand/weapons/wendigo-axe",
 			#Damage values and multipliers
 			#"base_damage": 69,
-			#"lunge_mult": 2,
+			#"damage_lunge_mult": 2,
 			#Stagger variables
 			#"base_stagger": 20,
+			#"stagger_lunge_mult": 2,
 			#Nodes
 			#"anim_tree": wendigo_anim_tree,
 			#"sound_node": $sounds/swing,
@@ -484,9 +493,10 @@ var can_sec_action = false
 			"node": $"Weapon_hand/Weapons/special-sword",
 			#Damage values and multipliers
 			"base_damage": 25,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -524,9 +534,10 @@ var can_sec_action = false
 			"node": $"Weapon_hand/Weapons/special-spear",
 			#Damage values and multipliers
 			"base_damage": 25,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -564,9 +575,10 @@ var can_sec_action = false
 			"node": $"Weapon_hand/Weapons/special-axe",
 			#Damage values and multipliers
 			"base_damage": 25,
-			"lunge_mult": 2,
+			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"stagger_lunge_mult": 2,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -624,6 +636,7 @@ var current_weapon: String:
 		weapon = weapons[current_state][value]
 		attack_cooldown = weapon["cooldown"]
 		weapon.node.damage_node.damage = weapon.base_damage
+		weapon.node.damage_node.stagger_force = weapon.base_stagger
 		
 		weapon.node.visible = true
 		
@@ -1504,19 +1517,12 @@ func basic_lunge() -> void:
 	movement_enabled = false
 	velocity = Vector3.ZERO
 	main_body_anim_tree.set("parameters/Lunge oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	weapon.node.damage_node.damage = weapon.base_damage * weapon.lunge_mult
+	weapon.node.damage_node.damage = weapon.base_damage * weapon.damage_lunge_mult
+	weapon.node.damage_node.stagger_force = weapon.base_stagger * weapon.stagger_lunge_mult
 
 func apply_lunge_speed() -> void:
 	var move_dir : Vector3
-	#if is_instance_valid(camera_controller.lock_on_main):
-		#var target_pos = camera_controller.lock_on_main.global_position
-		#target_pos.y = self.global_position.y
-		#move_dir = self.global_position.direction_to(target_pos)
-		#look_at(target_pos, Vector3.UP)
-		#rotate_y(PI)
-	#else:
 	var input_vec := Input.get_vector("left", "right", "down_back", "up_forward")
-	#getting the direction to walk from camera
 	var forward = -camera_controller.global_transform.basis.z
 	forward.y = 0
 	forward = forward.normalized()
@@ -1548,6 +1554,7 @@ func finish_lunge() -> void:
 	velocity = Vector3.ZERO
 	main_body_anim_tree.set("parameters/Lunge oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	weapon.node.damage_node.damage = weapon.base_damage
+	weapon.node.damage_node.stagger_force = weapon.base_stagger
 	on_weapon_damage()
 
 func primary_attack_end() -> void:

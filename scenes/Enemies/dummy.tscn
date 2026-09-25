@@ -438,7 +438,6 @@ states/Parried/position = Vector2(541.3333, 99.77778)
 transitions = ["Start", "Parried", SubResource("AnimationNodeStateMachineTransition_3r1q2")]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8vic5"]
-graph_offset = Vector2(928.04956, 137.92285)
 nodes/output/position = Vector2(2133.3333, 173.33333)
 nodes/Movement/node = SubResource("AnimationNodeStateMachine_a41ss")
 nodes/Movement/position = Vector2(240, 120)
@@ -471,6 +470,7 @@ sounds = {
 }
 weight = 2
 health_comp = NodePath("health_comp")
+height = null
 stair_ray_down = NodePath("Stair rays/Stair ray down")
 stair_ray_front = NodePath("Stair rays/Stair ray front")
 
