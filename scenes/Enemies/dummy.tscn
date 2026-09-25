@@ -285,6 +285,53 @@ states/atk1/node = SubResource("AnimationNodeBlendTree_1byby")
 states/atk1/position = Vector2(509, 100)
 transitions = ["Start", "atk1", SubResource("AnimationNodeStateMachineTransition_k0wm6")]
 
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_wtq3n"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7kiww"]
+animation = &"flinch1"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_y0bbp"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_a41ss"]
+nodes/output/position = Vector2(946.6667, 106.666664)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_7kiww")
+nodes/Animation/position = Vector2(506.66666, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_y0bbp")
+nodes/TimeScale/position = Vector2(733.3333, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y0bbp"]
+animation = &"flinch2"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_a41ss"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7kiww"]
+nodes/output/position = Vector2(906.6667, 120)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_y0bbp")
+nodes/Animation/position = Vector2(506.66666, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_a41ss")
+nodes/TimeScale/position = Vector2(706.6667, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lu453"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h4vot"]
+advance_mode = 2
+advance_expression = "flinch_anim_count > 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wtq3n"]
+advance_mode = 2
+advance_expression = "flinch_anim_count <= 1"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ixtrx"]
+states/flinch1/node = SubResource("AnimationNodeBlendTree_a41ss")
+states/flinch1/position = Vector2(529.55554, 101.33333)
+states/flinch2/node = SubResource("AnimationNodeBlendTree_7kiww")
+states/flinch2/position = Vector2(529.2593, 205.33333)
+transitions = ["Start", "flinch1", SubResource("AnimationNodeStateMachineTransition_lu453"), "flinch1", "flinch2", SubResource("AnimationNodeStateMachineTransition_h4vot"), "flinch2", "flinch1", SubResource("AnimationNodeStateMachineTransition_wtq3n")]
+graph_offset = Vector2(10, 76)
+
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_1byby"]
 fadein_time = 0.05
 fadeout_time = 0.05
@@ -391,8 +438,8 @@ states/Parried/position = Vector2(541.3333, 99.77778)
 transitions = ["Start", "Parried", SubResource("AnimationNodeStateMachineTransition_3r1q2")]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8vic5"]
-graph_offset = Vector2(251.03914, 74.776855)
-nodes/output/position = Vector2(1780, 140)
+graph_offset = Vector2(928.04956, 137.92285)
+nodes/output/position = Vector2(2133.3333, 173.33333)
 nodes/Movement/node = SubResource("AnimationNodeStateMachine_a41ss")
 nodes/Movement/position = Vector2(240, 120)
 "nodes/Leap oneshot/node" = SubResource("AnimationNodeOneShot_1byby")
@@ -407,7 +454,11 @@ nodes/Movement/position = Vector2(240, 120)
 "nodes/Attack state/position" = Vector2(780, 320)
 "nodes/Parry state/node" = SubResource("AnimationNodeStateMachine_3r1q2")
 "nodes/Parry state/position" = Vector2(1200, 320)
-node_connections = [&"output", 0, &"Parried oneshot", &"Leap oneshot", 0, &"Movement", &"Leap oneshot", 1, &"Leap state", &"Attack oneshot", 0, &"Leap oneshot", &"Attack oneshot", 1, &"Attack state", &"Parried oneshot", 0, &"Attack oneshot", &"Parried oneshot", 1, &"Parry state"]
+"nodes/Flinch oneshot/node" = SubResource("AnimationNodeOneShot_wtq3n")
+"nodes/Flinch oneshot/position" = Vector2(1853.3334, 120)
+"nodes/Flinch state/node" = SubResource("AnimationNodeStateMachine_ixtrx")
+"nodes/Flinch state/position" = Vector2(1600, 320)
+node_connections = [&"output", 0, &"Flinch oneshot", &"Leap oneshot", 0, &"Movement", &"Leap oneshot", 1, &"Leap state", &"Attack oneshot", 0, &"Leap oneshot", &"Attack oneshot", 1, &"Attack state", &"Parried oneshot", 0, &"Attack oneshot", &"Parried oneshot", 1, &"Parry state", &"Flinch oneshot", 0, &"Parried oneshot", &"Flinch oneshot", 1, &"Flinch state"]
 
 [node name="dummy" type="CharacterBody3D" unique_id=1641342381 node_paths=PackedStringArray("nav_agent", "anim_play", "anim_tree", "weapon", "sounds", "health_comp", "stair_ray_down", "stair_ray_front") groups=["damageable", "enemy"]]
 script = ExtResource("1_8vic5")
@@ -860,6 +911,11 @@ anim_player = NodePath("../AnimationPlayer")
 "parameters/Parried oneshot/request" = 0
 "parameters/Attack state/atk1/TimeScale/scale" = 1.0
 "parameters/Parry state/Parried/TimeScale/scale" = 1.0
+"parameters/Flinch oneshot/active" = false
+"parameters/Flinch oneshot/internal_active" = false
+"parameters/Flinch oneshot/request" = 0
+"parameters/Flinch state/flinch1/TimeScale/scale" = 1.0
+"parameters/Flinch state/flinch2/TimeScale/scale" = 1.0
 
 [node name="Timers" type="Node" parent="." unique_id=1345357264]
 

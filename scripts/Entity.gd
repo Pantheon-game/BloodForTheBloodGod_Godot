@@ -9,6 +9,15 @@ class_name Entity
 @export var stair_ray_down : RayCast3D
 @export var stair_ray_front : RayCast3D
 
+@export_group("Stagger variables")
+@export var flinch_treshold = 10
+@export var knockback_treshold = 30
+var flinch_anim_count_max = 1 #-1 of the actual max value
+var flinch_anim_count = 0 #it just picks a random number, so it doesn't repeat animation
+var flinch_dur : float = 0.7
+var flinch_anim : Array[Animation]
+var flinch_anim_tree_bath : Array[String]
+
 var gravity := 20.0
 var gravity_enabled = true
 

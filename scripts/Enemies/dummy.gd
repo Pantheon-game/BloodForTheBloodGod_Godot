@@ -6,13 +6,8 @@ extends Entity
 @export var anim_tree : AnimationTree
 @export var weapon : Node3D
 @export var sounds : Dictionary[String, AudioStreamPlayer3D]
-@export_group("Variables")
-@export var flinch_treshold = 10
-@export var knockback_treshold = 30
 #Timers
 #@export_group("Timers")
-
-
 signal enemy_died
 
 #movement
@@ -54,14 +49,28 @@ func _ready() -> void:
 	
 	parry_base_anim = anim_play.get_animation("parried")
 	leap_land_anim = anim_play.get_animation("land")
+	flinch_anim = [
+		anim_play.get_animation("flinch1"),
+		anim_play.get_animation("flinch2")
+		]
+	flinch_anim_tree_bath = [
+		"parameters/Flinch state/flinch1/TimeScale/scale",
+		"parameters/Flinch state/flinch2/TimeScale/scale"
+	]
 	global_script.emit_signal("enemy_spawned", self)
 	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
 	
+	#Parried anim speed
 	anim_tree.set("parameters/Parry state/Parried/TimeScale/scale", parry_base_anim.length / parry_time)
+	#Leap anim speed
 	anim_tree.set("parameters/Leap state/leap/TimeScale/scale", leap_delay + leap_duration)
 	anim_tree.set("parameters/Leap state/leap land/TimeScale/scale", leap_land_anim.length / leap_land_delay)
+	#flinch anim speed
 
 func _physics_process(delta: float) -> void:
+	if flinching:
+		return
+	
 	if leaping:
 		if is_on_floor() and leap_cancel:
 			leap_cancel = false
@@ -147,7 +156,23 @@ func parry_over() -> void:
 	anim_tree.set("parameters/Parried oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func stagger_check(stagger_force: float) -> void: 
-	pass
+	if stagger_force >= flinch_treshold:
+		flinching = true
+		var old_flinch_count = flinch_anim_count
+		while flinch_anim_count == old_flinch_count:
+			flinch_anim_count = randi_range(0, flinch_anim_count_max)
+		anim_tree.set(
+			"parameters/Flinch state/flinch" + str(flinch_anim_count) + "/TimeScale/scale", 
+			flinch_anim[flinch_anim_count].length / flinch_dur)
+		anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+		anim_tree.set("parameters/Flinch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		attacking = false
+		weapon.col_box.set_deferred("disabled", true)
+
+func reset_flinch() -> void:
+	can_move = true
+	flinching = false
+	anim_tree.set("parameters/Flinch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func _on_navigation_agent_3d_target_reached() -> void: #calls the attack function, when enemy reaches player
 	if global_script.player and !attacking:
@@ -182,7 +207,6 @@ func leap_landing_anim_end() -> void:
 	leaping = false
 	leap_landing = false
 	anim_tree.set("parameters/Leap oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
-	print("Leap land ended")
 
 func _on_retarget_timeout() -> void:
 	nav_agent.set_target_position(global_script.player.global_position)
