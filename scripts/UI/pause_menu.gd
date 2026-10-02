@@ -43,3 +43,8 @@ func _on_quit_to_main_menu_pressed() -> void:
 	get_tree().paused = false
 	#get_tree().reload_current_scene()
 	get_tree().change_scene_to_file(global_script.main_menu)
+
+func _on_continue_visibility_changed(button_path: NodePath) -> void:
+	var button: Button = get_node(button_path)
+	if button.is_visible_in_tree():
+		button.grab_focus()

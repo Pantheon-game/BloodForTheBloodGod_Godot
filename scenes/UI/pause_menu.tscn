@@ -130,6 +130,7 @@ audio_labels = {
 }
 
 [connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/Continue" to="Pause-Menu" method="_on_continue_pressed"]
+[connection signal="visibility_changed" from="Pause-Menu/Main pause screen/VBoxContainer/Continue" to="Pause-Menu" method="_on_continue_visibility_changed" binds= [NodePath("Main pause screen/VBoxContainer/Continue")]]
 [connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/Options" to="Pause-Menu" method="_on_options_pressed"]
 [connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/reset from last check" to="Pause-Menu" method="_on_reset_from_last_check_pressed"]
 [connection signal="pressed" from="Pause-Menu/Main pause screen/VBoxContainer/quit to desktop" to="Pause-Menu" method="_on_quit_to_desktop_pressed"]

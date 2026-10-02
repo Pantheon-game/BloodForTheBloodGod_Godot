@@ -150,16 +150,6 @@ func _on_save_delete_decline_visibility_changed(button_path: NodePath) -> void:
 	if button.is_visible_in_tree():
 		button.grab_focus()
 
-func _on_options_window_mode_visibility_changed(button_path: NodePath) -> void:
-	var button: OptionButton = get_node(button_path)
-	if button.is_visible_in_tree():
-		button.grab_focus()
-
-func _on_volume_masterslider_visibility_changed(button_path: NodePath) -> void:
-	var button: HSlider = get_node(button_path)
-	if button.is_visible_in_tree():
-		button.grab_focus()
-
 func _on_new_save_visibility_changed(button_path: NodePath) -> void:
 	var button: Button = get_node(button_path)
 	if button.is_visible_in_tree():

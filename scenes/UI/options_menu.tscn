@@ -6,7 +6,7 @@
 [ext_resource type="Theme" uid="uid://cvsjcv3nfejaf" path="res://Themes/UI-default-small.tres" id="4_6mmsa"]
 [ext_resource type="FontFile" uid="uid://d2ojdwj401txg" path="res://Fonts/Norse-KaWl.otf" id="4_ijsq6"]
 
-[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("background", "elements", "graphics_buttons", "sharpness_slider", "sharpness_label", "audio_sliders", "audio_labels")]
+[node name="Options" type="Control" unique_id=1755524459 node_paths=PackedStringArray("background", "elements", "graphics_buttons", "sharpness_slider", "sharpness_label", "controls_tab_button", "audio_sliders", "audio_labels")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,6 +37,7 @@ graphics_buttons = {
 }
 sharpness_slider = NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Sharpness/sharpness-slide")
 sharpness_label = NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Sharpness/Upscaling sharpness")
+controls_tab_button = NodePath("Top Bar/Controls")
 audio_sliders = {
 "Master": NodePath("Audio/ScrollContainer/GridContainer/Master/master-slider"),
 "Music": NodePath("Audio/ScrollContainer/GridContainer/Music/music-slider"),
@@ -561,3 +562,5 @@ mouse_filter = 2
 [connection signal="pressed" from="Top Bar/Graphics" to="." method="_on_graphics_pressed"]
 [connection signal="pressed" from="Top Bar/Controls" to="." method="_on_controls_pressed"]
 [connection signal="pressed" from="Top Bar/Audio" to="." method="_on_audio_pressed"]
+[connection signal="visibility_changed" from="Display/ScrollContainer/VBoxContainer/GridContainer/Window mode" to="." method="_on_window_mode_visibility_changed" binds= [NodePath("Display/ScrollContainer/VBoxContainer/GridContainer/Window mode")]]
+[connection signal="visibility_changed" from="Audio/ScrollContainer/GridContainer/Master/master-slider" to="." method="_on_masterslider_visibility_changed" binds= [NodePath("Audio/ScrollContainer/GridContainer/Master/master-slider")]]

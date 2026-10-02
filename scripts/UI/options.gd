@@ -5,6 +5,7 @@ extends Control
 @export var graphics_buttons : Dictionary[String, OptionButton]
 @export var sharpness_slider : HSlider
 @export var sharpness_label : Label
+@export var controls_tab_button : Button
 
 # Audio Exports
 @export var audio_sliders : Dictionary[String, HSlider]
@@ -36,6 +37,7 @@ const INPUT_ACTIONS : Dictionary = {
 	"wendigo": "Wendigo mode",
 	"special stance": "Special stance"
 }
+var first_remap_button : Button = null
 
 # ──────────────────────────────────────────────
 #  VARIABLES
@@ -324,6 +326,10 @@ func _setup_controls_tab() -> void:
 	reset_btn.custom_minimum_size = Vector2(200, 0) 
 	reset_btn.pressed.connect(_on_reset_controls_pressed)
 	grid.add_child(reset_btn)
+	
+	if controls_tab_button and first_remap_button:
+		controls_tab_button.focus_neighbor_bottom = controls_tab_button.get_path_to(first_remap_button)
+		first_remap_button.focus_neighbor_top = first_remap_button.get_path_to(controls_tab_button)
 
 func _create_control_row(parent: Control, _theme: Theme, action_name: String, readable_name: String, event_index: int) -> void:
 	var lbl = Label.new()
@@ -342,6 +348,9 @@ func _create_control_row(parent: Control, _theme: Theme, action_name: String, re
 	btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	btn.pressed.connect(_on_remap_button_pressed.bind(action_name, event_index, btn))
 	parent.add_child(btn)
+	if first_remap_button == null:
+		first_remap_button = btn
+		btn.visibility_changed.connect(_on_first_remap_button_visibility_changed)
 
 func _get_clean_event_text(event: InputEvent) -> String:
 	var txt = event.as_text()
@@ -1022,3 +1031,17 @@ func _on_controls_pressed() -> void:
 	current_tab = "Controls"
 func _on_audio_pressed() -> void:
 	current_tab = "Audio"
+
+func _on_window_mode_visibility_changed(button_path: NodePath) -> void:
+	var button: OptionButton = get_node(button_path)
+	if button.is_visible_in_tree():
+		button.grab_focus()
+
+func _on_masterslider_visibility_changed(button_path: NodePath) -> void:
+	var button: HSlider = get_node(button_path)
+	if button.is_visible_in_tree():
+		button.grab_focus()
+
+func _on_first_remap_button_visibility_changed() -> void:
+	if first_remap_button and first_remap_button.is_visible_in_tree():
+		first_remap_button.grab_focus()
