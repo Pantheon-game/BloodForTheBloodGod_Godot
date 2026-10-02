@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bn4jm8v1e4lqv"]
 
 [ext_resource type="Script" uid="uid://bj366vyi6dyqp" path="res://scripts/UI/options.gd" id="1_3t8k5"]
-[ext_resource type="FontFile" uid="uid://ctrerjy8pt4l6" path="res://Fonts/NorseBold-2Kge.otf" id="2_ijsq6"]
+[ext_resource type="Theme" uid="uid://gab20r5hfkyt" path="res://Themes/options_top_bar.tres" id="2_6mmsa"]
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="2_qgort"]
 [ext_resource type="Theme" uid="uid://cvsjcv3nfejaf" path="res://Themes/UI-default-small.tres" id="4_6mmsa"]
 [ext_resource type="FontFile" uid="uid://d2ojdwj401txg" path="res://Fonts/Norse-KaWl.otf" id="4_ijsq6"]
@@ -72,22 +72,19 @@ theme_override_constants/separation = 52
 [node name="Graphics" type="Button" parent="Top Bar" unique_id=1483760172]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("2_ijsq6")
-theme_override_font_sizes/font_size = 72
+theme = ExtResource("2_6mmsa")
 text = "Display"
 
 [node name="Controls" type="Button" parent="Top Bar" unique_id=1404959051]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("2_ijsq6")
-theme_override_font_sizes/font_size = 72
+theme = ExtResource("2_6mmsa")
 text = "Controls"
 
 [node name="Audio" type="Button" parent="Top Bar" unique_id=2019966492]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("2_ijsq6")
-theme_override_font_sizes/font_size = 72
+theme = ExtResource("2_6mmsa")
 text = "Audio"
 
 [node name="Display" type="Control" parent="." unique_id=782539]
