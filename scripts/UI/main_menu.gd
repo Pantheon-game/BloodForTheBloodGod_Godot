@@ -66,10 +66,10 @@ func create_new_save_button() -> void:
 		save_button_container.remove_child(child)
 	
 	for index in range(global_script.save_list.size()):
-		var new_save_btn = save_button.instantiate()
+		var new_save_btn : SaveButton = save_button.instantiate()
 		
-		var save_text = "Save " + str(global_script.save_list[index].to_int()+1)
-		new_save_btn.label.text = save_text
+		var save_text = "   Save " + str(global_script.save_list[index].to_int()+1)
+		new_save_btn.button.text = save_text
 		
 		new_save_btn.button.pressed.connect(func(): _load_selected_save(index))
 		new_save_btn.delete_button.pressed.connect(func(): _delete_selected_save(index))
@@ -77,8 +77,8 @@ func create_new_save_button() -> void:
 	
 	var has_saves = global_script.save_list.size() > 0
 	if has_saves:
-		print(save_button_container.get_children()[0])
-		save_button_container.get_children()[0].connect("visibility_changed", Callable(self, "_on_save_file_visibility_changed(save_button_container.get_children()[0]"))
+		var _save_button = save_button_container.get_children()[0]
+		_save_button.connect("visibility_changed", Callable(self, "_on_save_file_visibility_changed").bind(_save_button))
 	continue_button.disabled = !has_saves
 	choose_save_button.disabled = !has_saves
 	continue_button.modulate = Color(1, 1, 1, 1) if has_saves else Color(0.5, 0.5, 0.5, 1)
@@ -163,8 +163,13 @@ func _on_volume_masterslider_visibility_changed(button_path: NodePath) -> void:
 func _on_new_save_visibility_changed(button_path: NodePath) -> void:
 	var button: Button = get_node(button_path)
 	if button.is_visible_in_tree():
-		button.grab_focus()
+		if !continue_button.disabled:
+			continue_button.grab_focus()
+		else:
+			button.grab_focus()
 
 func _on_save_file_visibility_changed(button: SaveButton):
+	print("Save button visibility changed")
 	if button.is_visible_in_tree():
 		button.button.grab_focus()
+		print("Save button has focus")
