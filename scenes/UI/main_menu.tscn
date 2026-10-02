@@ -6,7 +6,7 @@
 [ext_resource type="Theme" uid="uid://cf4ne8b5k4nkg" path="res://Themes/UI-default.tres" id="3_e2p27"]
 [ext_resource type="PackedScene" uid="uid://bn4jm8v1e4lqv" path="res://scenes/UI/options_menu.tscn" id="6_ngj32"]
 
-[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("menus", "loading_screen", "save_button_container", "continue_button", "choose_save_button", "confirm_delete", "confirm_label", "confirm_button", "decline_button")]
+[node name="Main Menu" type="CanvasLayer" unique_id=1618535706 node_paths=PackedStringArray("menus", "loading_screen", "save_button_container", "continue_button", "choose_save_button", "new_save_button", "confirm_delete", "confirm_label", "confirm_button", "decline_button")]
 process_mode = 3
 script = ExtResource("1_yonvy")
 menus = {
@@ -19,6 +19,7 @@ loading_screen = NodePath("Loading screen")
 save_button_container = NodePath("Choose-save/ScrollContainer/VBoxContainer2/VBoxContainer")
 continue_button = NodePath("Main pause screen/VBoxContainer/Continue")
 choose_save_button = NodePath("Main pause screen/VBoxContainer/Choose save")
+new_save_button = NodePath("Main pause screen/VBoxContainer/New Save")
 confirm_delete = NodePath("Confirm delete")
 confirm_label = NodePath("Confirm delete/Confirmation label")
 confirm_button = NodePath("Confirm delete/Confirm")
@@ -290,8 +291,14 @@ text = "Yes"
 [connection signal="pressed" from="Main pause screen/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/Choose save" to="." method="_on_choose_save_pressed"]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/New Save" to="." method="_on_new_save_pressed"]
+[connection signal="visibility_changed" from="Main pause screen/VBoxContainer/New Save" to="." method="_on_new_save_visibility_changed" binds= [NodePath("Main pause screen/VBoxContainer/New Save")]]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Main pause screen/VBoxContainer/quit to desktop" to="." method="_on_quit_to_desktop_pressed"]
+[connection signal="visibility_changed" from="Options/Display/ScrollContainer/VBoxContainer/GridContainer/Window mode" to="." method="_on_options_window_mode_visibility_changed" binds= [NodePath("Options/Display/ScrollContainer/VBoxContainer/GridContainer/Window mode")]]
+[connection signal="visibility_changed" from="Options/Audio/ScrollContainer/GridContainer/Master/master-slider" to="." method="_on_volume_masterslider_visibility_changed" binds= [NodePath("Options/Audio/ScrollContainer/GridContainer/Master/master-slider")]]
 [connection signal="pressed" from="Choose-save/ScrollContainer/VBoxContainer2/back" to="." method="_on_choose_save_back_pressed"]
 [connection signal="pressed" from="Confirm delete/Decline" to="." method="_on_decline_pressed"]
+[connection signal="visibility_changed" from="Confirm delete/Decline" to="." method="_on_save_delete_decline_visibility_changed" binds= [NodePath("Confirm delete/Decline")]]
 [connection signal="pressed" from="Confirm delete/Confirm" to="." method="_on_confirm_pressed"]
+
+[editable path="Options"]
