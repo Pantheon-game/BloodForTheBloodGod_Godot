@@ -127,4 +127,13 @@ func _snap_up_stairs_check(delta) -> bool:
 	return false
 
 func stagger_check(stagger_force: float) -> void: 
-	pass #Just to say, the function is there
+	if stagger_force >= flinch_treshold:
+		flinch(stagger_force)
+	elif stagger_force >= knockback_treshold:
+		knockback(stagger_force)
+
+func flinch(stagger_force: float) -> void:
+	pass
+	
+func knockback(stagger_force: float) -> void:
+	pass

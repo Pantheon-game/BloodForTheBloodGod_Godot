@@ -40,7 +40,7 @@ func _ready() -> void:
 	if !DirAccess.dir_exists_absolute(save_dir_path):
 		DirAccess.make_dir_absolute(save_dir_path)
 
-func _input(_event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Pause"):
 		if can_pause and !cant_menu:
 			emit_signal("paused", get_tree().paused)

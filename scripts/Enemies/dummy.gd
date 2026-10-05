@@ -154,23 +154,22 @@ func parry_over() -> void:
 	can_move = true
 	anim_tree.set("parameters/Parried oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
-func stagger_check(stagger_force: float) -> void: 
-	if stagger_force >= flinch_treshold:
-		flinching = true
-		var old_flinch_count = flinch_anim_count
-		while flinch_anim_count == old_flinch_count:
-			flinch_anim_count = randi_range(0, flinch_anim_count_max)
-		var stagger_overflow = stagger_force - flinch_treshold
-		var flinch_dur = base_flinch_dur
-		for i in range(stagger_overflow):
-			flinch_dur = flinch_dur * flinch_over_mult
-		anim_tree.set(
-			"parameters/Flinch state/flinch" + str(flinch_anim_count) + "/TimeScale/scale", 
-			flinch_anim[flinch_anim_count].length / flinch_dur)
-		anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
-		anim_tree.set("parameters/Flinch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-		attacking = false
-		weapon.col_box.set_deferred("disabled", true)
+func flinch(stagger_force: float) -> void: 
+	flinching = true
+	var old_flinch_count = flinch_anim_count
+	while flinch_anim_count == old_flinch_count:
+		flinch_anim_count = randi_range(0, flinch_anim_count_max)
+	var stagger_overflow = stagger_force - flinch_treshold
+	var flinch_dur = base_flinch_dur
+	for i in range(stagger_overflow):
+		flinch_dur = flinch_dur * flinch_over_mult
+	anim_tree.set(
+		"parameters/Flinch state/flinch" + str(flinch_anim_count) + "/TimeScale/scale", 
+		flinch_anim[flinch_anim_count].length / flinch_dur)
+	anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	anim_tree.set("parameters/Flinch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	attacking = false
+	weapon.col_box.set_deferred("disabled", true)
 
 func reset_flinch() -> void:
 	can_move = true
