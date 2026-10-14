@@ -17,7 +17,11 @@ var flinch_anim_count = 0 #it just picks a random number, so it doesn't repeat a
 var base_flinch_dur : float = 0.4
 var flinch_over_mult := 1.03 #how much the flinch duration is multiplied by every unit over the flinch treshold
 var flinch_anim : Array[Animation]
-var flinch_anim_tree_bath : Array[String]
+var knockback_distance := 10
+var knockback_speed := 20
+var knockback_landing = false
+var knockback_rising = false
+var knockback_anim : Animation
 
 var gravity := 20.0
 var gravity_enabled = true
@@ -46,6 +50,9 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
 	
 	better_move_and_slide(delta)
+
+func toggle_gravity() -> void:
+	gravity_enabled = !gravity_enabled
 
 func _on_death() -> void:
 	pass
@@ -127,7 +134,7 @@ func _snap_up_stairs_check(delta) -> bool:
 	return false
 
 func stagger_check(stagger_force: float) -> void: 
-	if stagger_force >= flinch_treshold:
+	if stagger_force >= flinch_treshold && stagger_force < knockback_treshold:
 		flinch(stagger_force)
 	elif stagger_force >= knockback_treshold:
 		knockback(stagger_force)

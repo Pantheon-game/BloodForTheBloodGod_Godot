@@ -52,11 +52,8 @@ func _ready() -> void:
 	flinch_anim = [
 		anim_play.get_animation("flinch1"),
 		anim_play.get_animation("flinch2")
-		]
-	flinch_anim_tree_bath = [
-		"parameters/Flinch state/flinch1/TimeScale/scale",
-		"parameters/Flinch state/flinch2/TimeScale/scale"
 	]
+	knockback_anim = anim_play.get_animation("knockback")
 	global_script.emit_signal("enemy_spawned", self)
 	weapon.damage_node.connect("parried", Callable(self, "_on_parried"))
 	
@@ -95,6 +92,8 @@ func _physics_process(delta: float) -> void:
 				
 				# Smoothly transition to walking speed instead of overriding instantly
 				horizontal_vel = horizontal_vel.lerp(move_dir * walk_speed, delta * 10.0)
+				if attacking:
+					return
 				velocity.x = horizontal_vel.x
 				velocity.z = horizontal_vel.z
 				
@@ -104,14 +103,13 @@ func _physics_process(delta: float) -> void:
 				# Only look if the target isn't on top of us
 				if global_position.distance_to(look_target) > 0.1:
 					look_at(look_target)
-	else:
-		velocity = Vector3(0, 0, 0)
 	
 	super._physics_process(delta)
 
 func attack() -> void:
 	attacking = true
 	can_move = false
+	velocity = Vector3.ZERO
 	anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 func play_attack_sound() -> void:
@@ -171,10 +169,37 @@ func flinch(stagger_force: float) -> void:
 	attacking = false
 	weapon.col_box.set_deferred("disabled", true)
 
+func knockback(stagger_force: float) -> void:
+	can_move = false
+	toggle_gravity()
+	var temp_knockback_distance = knockback_distance + knockback_treshold - stagger_force
+	var dir = -(global_script.player.global_position - global_position).normalized()
+	velocity = dir * knockback_speed
+	var knockback_dur = temp_knockback_distance / knockback_speed
+	anim_tree.set(
+		"parameters/Knockback state/knockback/TimeScale/scale",
+		knockback_anim.length / knockback_dur)
+	weapon.col_box.set_deferred("disabled", true)
+	anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	anim_tree.set("parameters/Knockback oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func knockback_land() -> void:
+	knockback_landing = true
+	velocity = Vector3.ZERO
+
+func knockback_rise() -> void:
+	knockback_landing = false
+	knockback_rising = true
+ 
 func reset_flinch() -> void:
 	can_move = true
 	flinching = false
 	anim_tree.set("parameters/Flinch oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+
+func reset_knockback() -> void:
+	can_move = true
+	knockback_rising = false
+	anim_tree.set("parameters/Knockback oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func _on_navigation_agent_3d_target_reached() -> void: #calls the attack function, when enemy reaches player
 	if global_script.player and !attacking:
