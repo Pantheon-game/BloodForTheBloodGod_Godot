@@ -20,6 +20,7 @@ var flinch_anim : Array[Animation]
 var knockback_distance := 10
 var knockback_speed := 20
 var knockback_landing = false
+var knockback_can_land = false
 var knockback_rising = false
 var knockback_anim : Animation
 

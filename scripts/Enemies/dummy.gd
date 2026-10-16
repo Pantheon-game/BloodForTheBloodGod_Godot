@@ -104,6 +104,9 @@ func _physics_process(delta: float) -> void:
 				if global_position.distance_to(look_target) > 0.1:
 					look_at(look_target)
 	
+	if knockback_can_land and is_on_floor():
+		knockback_rise(true)
+	
 	super._physics_process(delta)
 
 func attack() -> void:
@@ -180,6 +183,7 @@ func knockback(stagger_force: float) -> void:
 		"parameters/Knockback state/knockback/TimeScale/scale",
 		knockback_anim.length / knockback_dur)
 	weapon.col_box.set_deferred("disabled", true)
+	anim_tree.set("parameters/Knockback state/knockback/blend_position", absf(dir.y))
 	anim_tree.set("parameters/Attack oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 	anim_tree.set("parameters/Knockback oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
@@ -187,9 +191,12 @@ func knockback_land() -> void:
 	knockback_landing = true
 	velocity = Vector3.ZERO
 
-func knockback_rise() -> void:
-	knockback_landing = false
-	knockback_rising = true
+func knockback_rise(ignore_check : bool) -> void:
+	if is_on_floor() or ignore_check:
+		knockback_rising = true
+		knockback_landing = false
+	else:
+		knockback_can_land = true
  
 func reset_flinch() -> void:
 	can_move = true
