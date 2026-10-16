@@ -55,6 +55,18 @@ func _physics_process(delta: float) -> void:
 func toggle_gravity() -> void:
 	gravity_enabled = !gravity_enabled
 
+func stagger_check(stagger_force: float, uplift_force: float) -> void: 
+	if stagger_force >= flinch_treshold && stagger_force < knockback_treshold:
+		flinch(stagger_force)
+	elif stagger_force >= knockback_treshold:
+		knockback(stagger_force, uplift_force)
+
+func flinch(stagger_force: float) -> void:
+	pass
+	
+func knockback(stagger_force: float, uplift_force: float) -> void:
+	pass
+
 func _on_death() -> void:
 	pass
 
@@ -134,14 +146,4 @@ func _snap_up_stairs_check(delta) -> bool:
 			return true
 	return false
 
-func stagger_check(stagger_force: float) -> void: 
-	if stagger_force >= flinch_treshold && stagger_force < knockback_treshold:
-		flinch(stagger_force)
-	elif stagger_force >= knockback_treshold:
-		knockback(stagger_force)
 
-func flinch(stagger_force: float) -> void:
-	pass
-	
-func knockback(stagger_force: float) -> void:
-	pass

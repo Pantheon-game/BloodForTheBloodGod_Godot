@@ -15,7 +15,7 @@
 [ext_resource type="Animation" uid="uid://bwfs1b41sbll" path="res://assets/Editable Animations/Test enemies/woman/parried.res" id="10_a41ss"]
 [ext_resource type="Animation" uid="uid://8jxsa5v75pnm" path="res://assets/Editable Animations/Test enemies/woman/walking.res" id="11_m1ty6"]
 [ext_resource type="Animation" uid="uid://4fj8m5335xw0" path="res://assets/Editable Animations/Test enemies/woman/knockback-rise.res" id="11_y0bbp"]
-[ext_resource type="Animation" uid="uid://nugw4iw514m1" path="res://assets/Editable Animations/Test enemies/woman/knockback-up.res" id="12_7kiww"]
+[ext_resource type="Animation" uid="uid://dsprhtk545c2h" path="res://assets/Editable Animations/Test enemies/woman/knockback-up.res" id="12_7kiww"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w33u5"]
 radius = 0.35986328

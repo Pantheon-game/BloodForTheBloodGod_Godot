@@ -172,12 +172,13 @@ func flinch(stagger_force: float) -> void:
 	attacking = false
 	weapon.col_box.set_deferred("disabled", true)
 
-func knockback(stagger_force: float) -> void:
+func knockback(stagger_force: float, uplift_force: float) -> void:
 	can_move = false
 	toggle_gravity()
 	var temp_knockback_distance = knockback_distance + knockback_treshold - stagger_force
 	var dir = -(global_script.player.global_position - global_position).normalized()
 	velocity = dir * knockback_speed
+	velocity.y += uplift_force
 	var knockback_dur = temp_knockback_distance / knockback_speed
 	anim_tree.set(
 		"parameters/Knockback state/knockback/TimeScale/scale",

@@ -98,7 +98,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 15,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -139,7 +142,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -180,7 +186,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -213,8 +222,8 @@ var can_sec_action = false
 				basic_swing_end(),
 			"damage_func": func():
 				basic_primary_damage(),
-			},
 		},
+	},
 	"two handing" = { #Holding primary with 2 hands, simple
 		"sword" = {
 			"node": $"Weapon_hand/Weapons/two handed sword",
@@ -223,7 +232,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -273,7 +285,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -317,7 +332,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -353,8 +371,8 @@ var can_sec_action = false
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				axe_sec_action(),
-			},
 		},
+	},
 	"wendigo" = { #Transformation
 		"sword" = {
 			#"node": $"wendigo-weapon-hand/weapons/wendigo-sword",
@@ -486,8 +504,8 @@ var can_sec_action = false
 				#basic_on_slam_end(),
 			#"sec_action": func():
 				#wendigo_axe_sec_action(),
-			},
 		},
+	},
 	"special stance" = { #either dual wield or something special
 		"sword" = {
 			"node": $"Weapon_hand/Weapons/special-sword",
@@ -496,7 +514,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -537,7 +558,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -578,7 +602,10 @@ var can_sec_action = false
 			"damage_lunge_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
+			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
+			"stagger_uppercut_mult": 2,
+			"uplift_uppdercut_mult": 15,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -610,8 +637,8 @@ var can_sec_action = false
 				basic_swing_end(),
 			"damage_func": func():
 				basic_primary_damage(),
-			},
 		},
+	},
 }
 var weapon : Dictionary:
 	set(value):
@@ -637,6 +664,7 @@ var current_weapon: String:
 		attack_cooldown = weapon["cooldown"]
 		weapon.node.damage_node.damage = weapon.base_damage
 		weapon.node.damage_node.stagger_force = weapon.base_stagger
+		weapon.node.damage_node.uplift_force = weapon.uplift
 		
 		weapon.node.visible = true
 		
