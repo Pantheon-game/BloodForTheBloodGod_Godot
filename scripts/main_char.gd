@@ -71,6 +71,7 @@ var double_tap_window: float = 0.3  # seconds; tune feel
 const lunge_rot_change = 55 #at which degree it uses left & right inputs, not front and back
 const lunge_rot_change_end = 135 #at which degree it uses front and back again
 var can_lunge = false
+var can_uppercut = false
 
 #Camera
 var camera_can_move = true
@@ -96,12 +97,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 25,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 15,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 15,
+			"uplift_uppercut_mult": 200,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -125,6 +127,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				pass,
@@ -140,12 +145,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 20,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 20,
+			"uplift_uppercut_mult": 20,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -169,6 +175,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				pass,
@@ -184,12 +193,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 35,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 15,
+			"uplift_uppercut_mult": 200,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -213,6 +223,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				pass,
@@ -230,12 +243,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 35,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 15,
+			"uplift_uppercut_mult": 200,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -259,6 +273,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				on_two_hand_sword(),
@@ -283,12 +300,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 30,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 15,
+			"uplift_uppercut_mult": 200,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -312,6 +330,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				pass,
@@ -330,12 +351,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 50,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 15,
+			"uplift_uppercut_mult": 200,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -359,6 +381,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				pass,
@@ -379,6 +404,7 @@ var can_sec_action = false
 			#Damage values and multipliers
 			#"base_damage": 50,
 			#"damage_lunge_mult": 2,
+			#"damage_uppercut_mult": 2,
 			#Stagger variables
 			#"base_stagger": 20,
 			#"stagger_lunge_mult": 2,
@@ -402,6 +428,9 @@ var can_sec_action = false
 			#"lunge_speed": 50,
 			#"lunge_func": func():
 				#basic_lunge(),
+			#Uppercut variables
+			#"uppercut_func": func():
+				#basic_uppercut(),
 			#Functions
 			#"on_equip": func():
 				#pass,
@@ -422,6 +451,7 @@ var can_sec_action = false
 			#Damage values and multipliers
 			#"base_damage": 45,
 			#"damage_lunge_mult": 2,
+			#"damage_uppercut_mult": 2,
 			#Stagger variables
 			#"base_stagger": 20,
 			#"stagger_lunge_mult": 2,
@@ -445,6 +475,9 @@ var can_sec_action = false
 			#"lunge_speed": 50,
 			#"lunge_func": func():
 				#basic_lunge(),
+			#Uppercut variables
+			#"uppercut_func": func():
+				#basic_uppercut(),
 			#Functions
 			#"on_equip": func():
 				#pass,
@@ -465,6 +498,7 @@ var can_sec_action = false
 			#Damage values and multipliers
 			#"base_damage": 69,
 			#"damage_lunge_mult": 2,
+			#"damage_uppercut_mult": 2,
 			#Stagger variables
 			#"base_stagger": 20,
 			#"stagger_lunge_mult": 2,
@@ -490,6 +524,9 @@ var can_sec_action = false
 			#"lunge_speed": 50,
 			#"lunge_func": func():
 				#basic_lunge(),
+			#Uppercut variables
+			#"uppercut_func": func():
+				#basic_uppercut(),
 			#Functions
 			#"on_equip": func():
 				#pass,
@@ -512,12 +549,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 25,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 15,
+			"uplift_uppercut_mult": 200,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -541,6 +579,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				pass,
@@ -556,12 +597,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 25,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 15,
+			"uplift_uppercut_mult": 200,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -585,6 +627,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				pass,
@@ -600,12 +645,13 @@ var can_sec_action = false
 			#Damage values and multipliers
 			"base_damage": 25,
 			"damage_lunge_mult": 2,
+			"damage_uppercut_mult": 2,
 			#Stagger variables
 			"base_stagger": 20,
 			"uplift": 0.1,
 			"stagger_lunge_mult": 2,
 			"stagger_uppercut_mult": 2,
-			"uplift_uppdercut_mult": 15,
+			"uplift_uppercut_mult": 200,
 			#Nodes
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
@@ -628,6 +674,9 @@ var can_sec_action = false
 			"lunge_speed": 50,
 			"lunge_func": func():
 				basic_lunge(),
+			#Uppercut variables
+			"uppercut_func": func():
+				basic_uppercut(),
 			#Functions
 			"on_equip": func():
 				pass,
@@ -1027,6 +1076,9 @@ func _process(delta: float) -> void:
 		if can_lunge:
 			weapon.lunge_func.call()
 			can_lunge = false
+		elif can_uppercut:
+			weapon.uppercut_func.call()
+			can_uppercut = false
 		else:
 			movement_enabled = false
 			velocity = Vector3.ZERO
@@ -1051,7 +1103,7 @@ func _process(delta: float) -> void:
 		camera_controller.rotation.y -= look_vec.x * joy_sens * delta
 		camera_controller.rotation.x -= look_vec.y * joy_sens * delta
 		camera_controller.rotation.x = clampf(camera_controller.rotation.x, deg_to_rad(cam_clamp_down), deg_to_rad(cam_clamp_up))
-		
+
 func _input(event: InputEvent) -> void:
 	#camera input
 	if event is InputEventMouseMotion and camera_can_move and !camera_controller.locked_on: 
@@ -1162,10 +1214,16 @@ func update_lunge() -> void:
 	
 	if last_dir_input != 0 and cur_dir_input != 0:
 		if last_dir_input == cur_dir_input: #same input pressed twice, enable lunge
-			movement_direction_delay_timer.stop()
-			can_lunge = true
-			last_dir_input = 0
-			movement_direction_delay_timer.start(movement_direction_delay)
+			if cur_dir_input == 1:
+				movement_direction_delay_timer.stop()
+				can_lunge = true
+				last_dir_input = 0
+				movement_direction_delay_timer.start(movement_direction_delay)
+			else: 
+				movement_direction_delay_timer.stop()
+				can_uppercut = true
+				last_dir_input = 0
+				movement_direction_delay_timer.start(movement_direction_delay)
 		else: #different directions, drop the last direction
 			last_dir_input = 0
 
@@ -1584,6 +1642,32 @@ func finish_lunge() -> void:
 	weapon.node.damage_node.damage = weapon.base_damage
 	weapon.node.damage_node.stagger_force = weapon.base_stagger
 	on_weapon_damage()
+
+func basic_uppercut() -> void:
+	attacking = true
+	movement_enabled = false
+	rotate_y(PI)
+	velocity = Vector3.ZERO
+	weapon.node.damage_node.damage = weapon.base_damage * weapon.damage_uppercut_mult
+	weapon.node.damage_node.stagger_force = weapon.base_stagger * weapon.stagger_uppercut_mult
+	weapon.node.damage_node.uplift_force = weapon.uplift * weapon.uplift_uppercut_mult
+	main_body_anim_tree.set("parameters/Uppercut oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func apply_uppercut_speed() -> void:
+	velocity.y = weapon.uplift * weapon.uplift_uppercut_mult
+	
+	on_weapon_damage()
+
+func finish_uppercut() -> void:
+	attacking = false
+	movement_enabled = true
+	velocity.y = 0
+	main_body_anim_tree.set("parameters/Uppercut oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	weapon.node.damage_node.damage = weapon.base_damage
+	weapon.node.damage_node.stagger_force = weapon.base_stagger
+	weapon.node.damage_node.uplift_force = weapon.uplift
+	on_weapon_damage()
+
 
 func primary_attack_end() -> void:
 	can_combo_timer.start(combo_end)

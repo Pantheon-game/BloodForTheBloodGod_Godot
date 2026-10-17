@@ -178,6 +178,8 @@ func knockback(stagger_force: float, uplift_force: float) -> void:
 	var temp_knockback_distance = knockback_distance + knockback_treshold - stagger_force
 	var dir = -(global_script.player.global_position - global_position).normalized()
 	velocity = dir * knockback_speed
+	if uplift_force > 2:
+		velocity = Vector3.ZERO
 	velocity.y += uplift_force
 	var knockback_dur = temp_knockback_distance / knockback_speed
 	anim_tree.set(
