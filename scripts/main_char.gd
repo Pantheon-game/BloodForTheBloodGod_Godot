@@ -1667,7 +1667,6 @@ func finish_uppercut() -> void:
 	weapon.node.damage_node.uplift_force = weapon.uplift
 	on_weapon_damage()
 
-
 func primary_attack_end() -> void:
 	can_combo_timer.start(combo_end)
 	attacking = false
