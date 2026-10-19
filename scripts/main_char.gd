@@ -1162,7 +1162,7 @@ func _input(event: InputEvent) -> void:
 					can_switch = false
 					switch_index = i
 					break
-	if event is InputEventKey and event.pressed and can_switch and !attacking:
+	if event is InputEventKey and event.pressed and sec_can_switch and !attacking:
 		# Is this key mapped to the "equip_weapon" action?
 		if InputMap.event_is_action(event, "equip secondary"):
 			var keys = InputMap.action_get_events("equip secondary") # keys is an Array of InputEventKey assigned to the action
@@ -1455,6 +1455,7 @@ func _on_enemy_spawned(enemy) -> void:
 	connect_parry(enemy.weapon)
 
 func _on_parried() -> void:
+	sec_can_switch = false
 	main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	secondary.sound_node.play()
@@ -1464,13 +1465,11 @@ func _on_parried() -> void:
 	Engine.time_scale = parry_slow_value
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
 	parry_anim_timer.start(main_body_anim.get_animation("shield parry").length)
-	
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider/3).timeout
-	impact_mat.set_shader_parameter("threshold", parry_1_threshold)
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider/3).timeout
-	impact_mat.set_shader_parameter("threshold", parry_2_threshold)
-	await get_tree().create_timer(parry_slow_value/parry_slow_duration_divider/3).timeout
+
+func end_parry() -> void:
+	sec_can_switch = true
 	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
+	remove_from_group("parry")
 
 func end_block() -> void:
 	secondary.blocking = false
@@ -1726,7 +1725,6 @@ func parry_impact_end() -> void:
 	Engine.time_scale = 1
 	parried = false
 	parry_display.visible = false
-	print("Triggered")
 
 	if impact_mat:
 		impact_mat.set_shader_parameter("threshold", parry_original_threshold)
