@@ -1094,6 +1094,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_released("attack secondary") and secondary.can_attack and sec_can_atk:
 		secondary["on_release"].call()
 	
+	#Past this point is camera code, if the camera can move it will continue
 	if not camera_can_move or camera_controller.locked_on:
 		return
 

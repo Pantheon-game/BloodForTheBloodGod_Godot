@@ -251,4 +251,6 @@ common/physics_interpolation=true
 
 [rendering]
 
+anti_aliasing/quality/smaa_edge_detection_threshold=0.01
+anti_aliasing/quality/screen_space_aa=2
 occlusion_culling/use_occlusion_culling=true
