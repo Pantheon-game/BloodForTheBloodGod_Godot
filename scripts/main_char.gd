@@ -93,7 +93,14 @@ var can_sec_action = false
 @onready var weapons = {
 	"normal" = { #Normal state, 1 handed weapon and secondary
 		"sword" = {
-			"node": $Weapon_hand/Weapons/sword,
+			"node": $Weapon_hand/Weapons/sword as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 3,
 			#Damage values and multipliers
 			"base_damage": 25,
 			"damage_lunge_mult": 2,
@@ -141,7 +148,14 @@ var can_sec_action = false
 				basic_primary_damage(),
 			},
 		"spear" = {
-			"node": $Weapon_hand/Weapons/spear,
+			"node": $Weapon_hand/Weapons/spear as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			"base_damage": 20,
 			"damage_lunge_mult": 2,
@@ -189,7 +203,14 @@ var can_sec_action = false
 				basic_primary_damage(),
 			},
 		"axe" = {
-			"node": $Weapon_hand/Weapons/axe,
+			"node": $Weapon_hand/Weapons/axe as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			"base_damage": 35,
 			"damage_lunge_mult": 2,
@@ -239,7 +260,14 @@ var can_sec_action = false
 	},
 	"two handing" = { #Holding primary with 2 hands, simple
 		"sword" = {
-			"node": $"Weapon_hand/Weapons/two handed sword",
+			"node": $"Weapon_hand/Weapons/two handed sword" as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			"base_damage": 35,
 			"damage_lunge_mult": 2,
@@ -296,7 +324,14 @@ var can_sec_action = false
 			"parry_end_animation": main_body_anim.get_animation("two hand parry end"),
 			},
 		"spear" = {
-			"node": $"Weapon_hand/Weapons/two handed spear",
+			"node": $"Weapon_hand/Weapons/two handed spear" as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			"base_damage": 30,
 			"damage_lunge_mult": 2,
@@ -347,7 +382,14 @@ var can_sec_action = false
 				spear_sec_action(),
 			},
 		"axe" = {
-			"node": $"Weapon_hand/Weapons/two handed axe",
+			"node": $"Weapon_hand/Weapons/two handed axe" as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			"base_damage": 50,
 			"damage_lunge_mult": 2,
@@ -400,7 +442,14 @@ var can_sec_action = false
 	},
 	"wendigo" = { #Transformation
 		"sword" = {
-			#"node": $"wendigo-weapon-hand/weapons/wendigo-sword",
+			#"node": $"wendigo-weapon-hand/weapons/wendigo-sword" as Weapon,
+			#col box manipulation
+			#"col_base_height": 5, #Will be changed by code, so this number means nothing
+			#"col_base_radius": 0.8, #Also will be changed by code
+			#"lunge_height_mult": 2, #These changes just so it would feel more fair
+			#"lunge_radius_mult": 4,
+			#"uppercut_height_mult": 4.5,
+			#"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			#"base_damage": 50,
 			#"damage_lunge_mult": 2,
@@ -447,7 +496,14 @@ var can_sec_action = false
 				#wendigo_sword_sec_action(),
 		},
 		"spear" = {
-			#"node": $"wendigo-weapon-hand/weapons/wendigo-spear",
+			#"node": $"wendigo-weapon-hand/weapons/wendigo-spear" as Weapon,
+			#col box manipulation
+			#"col_base_height": 5, #Will be changed by code, so this number means nothing
+			#"col_base_radius": 0.8, #Also will be changed by code
+			#"lunge_height_mult": 2, #These changes just so it would feel more fair
+			#"lunge_radius_mult": 4,
+			#"uppercut_height_mult": 4.5,
+			#"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			#"base_damage": 45,
 			#"damage_lunge_mult": 2,
@@ -494,7 +550,14 @@ var can_sec_action = false
 				#wendigo_spear_sec_action(),
 		},
 		"axe" = {
-			#"node": $"wendigo-weapon-hand/weapons/wendigo-axe",
+			#"node": $"wendigo-weapon-hand/weapons/wendigo-axe" as Weapon,
+			#col box manipulation
+			#"col_base_height": 5, #Will be changed by code, so this number means nothing
+			#"col_base_radius": 0.8, #Also will be changed by code
+			#"lunge_height_mult": 2, #These changes just so it would feel more fair
+			#"lunge_radius_mult": 4,
+			#"uppercut_height_mult": 4.5,
+			#"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			#"base_damage": 69,
 			#"damage_lunge_mult": 2,
@@ -545,7 +608,14 @@ var can_sec_action = false
 	},
 	"special stance" = { #either dual wield or something special
 		"sword" = {
-			"node": $"Weapon_hand/Weapons/special-sword",
+			"node": $"Weapon_hand/Weapons/special-sword" as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			"base_damage": 25,
 			"damage_lunge_mult": 2,
@@ -593,7 +663,14 @@ var can_sec_action = false
 				basic_primary_damage(),
 			},
 		"spear" = {
-			"node": $"Weapon_hand/Weapons/special-spear",
+			"node": $"Weapon_hand/Weapons/special-spear" as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			"base_damage": 25,
 			"damage_lunge_mult": 2,
@@ -641,7 +718,14 @@ var can_sec_action = false
 				basic_primary_damage(),
 			},
 		"axe" = {
-			"node": $"Weapon_hand/Weapons/special-axe",
+			"node": $"Weapon_hand/Weapons/special-axe" as Weapon,
+			#col box manipulation
+			"col_base_height": 5, #Will be changed by code, so this number means nothing
+			"col_base_radius": 0.8, #Also will be changed by code
+			"lunge_height_mult": 2, #These changes just so it would feel more fair
+			"lunge_radius_mult": 4,
+			"uppercut_height_mult": 4.5,
+			"uppercut_radius_mult": 2,
 			#Damage values and multipliers
 			"base_damage": 25,
 			"damage_lunge_mult": 2,
@@ -714,6 +798,8 @@ var current_weapon: String:
 		weapon.node.damage_node.damage = weapon.base_damage
 		weapon.node.damage_node.stagger_force = weapon.base_stagger
 		weapon.node.damage_node.uplift_force = weapon.uplift
+		weapon.col_base_height = weapon.node.col_box.shape.height
+		weapon.col_base_radius = weapon.node.col_box.shape.radius
 		
 		weapon.node.visible = true
 		
@@ -1605,6 +1691,8 @@ func basic_lunge() -> void:
 	main_body_anim_tree.set("parameters/Lunge oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	weapon.node.damage_node.damage = weapon.base_damage * weapon.damage_lunge_mult
 	weapon.node.damage_node.stagger_force = weapon.base_stagger * weapon.stagger_lunge_mult
+	weapon.node.col_box.shape.height = weapon.col_base_height * weapon.lunge_height_mult
+	weapon.node.col_box.shape.radius = weapon.col_base_radius * weapon.lunge_radius_mult
 
 func apply_lunge_speed() -> void:
 	var move_dir : Vector3
@@ -1641,6 +1729,8 @@ func finish_lunge() -> void:
 	main_body_anim_tree.set("parameters/Lunge oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	weapon.node.damage_node.damage = weapon.base_damage
 	weapon.node.damage_node.stagger_force = weapon.base_stagger
+	weapon.node.col_box.shape.height = weapon.col_base_height
+	weapon.node.col_box.shape.radius = weapon.col_base_radius
 	on_weapon_damage()
 
 func basic_uppercut() -> void:
@@ -1651,6 +1741,8 @@ func basic_uppercut() -> void:
 	weapon.node.damage_node.damage = weapon.base_damage * weapon.damage_uppercut_mult
 	weapon.node.damage_node.stagger_force = weapon.base_stagger * weapon.stagger_uppercut_mult
 	weapon.node.damage_node.uplift_force = weapon.uplift * weapon.uplift_uppercut_mult
+	weapon.node.col_box.shape.height = weapon.col_base_height * weapon.uppercut_height_mult
+	weapon.node.col_box.shape.radius = weapon.col_base_radius * weapon.uppercut_radius_mult
 	main_body_anim_tree.set("parameters/Uppercut oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 func apply_uppercut_speed() -> void:
@@ -1666,6 +1758,8 @@ func finish_uppercut() -> void:
 	weapon.node.damage_node.damage = weapon.base_damage
 	weapon.node.damage_node.stagger_force = weapon.base_stagger
 	weapon.node.damage_node.uplift_force = weapon.uplift
+	weapon.node.col_box.shape.height = weapon.col_base_height
+	weapon.node.col_box.shape.radius = weapon.col_base_radius
 	on_weapon_damage()
 
 func primary_attack_end() -> void:
