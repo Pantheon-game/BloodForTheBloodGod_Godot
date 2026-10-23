@@ -316,10 +316,13 @@ var can_sec_action = false
 			#Here are some variables for the secondary action
 			"sec_action": func():
 				sword_sec_action(),
+			"on_parry_hit": func():
+				sword_sec_parry(),
 			"parry_time": 0.2,
 			"parry_end_time": 0.5,
 			"parry_end_anim": false,
 			"parrying": false,
+			"parry_sound_node": $sounds/parry,
 			"parry_start_animation": main_body_anim.get_animation("two hand parry start"),
 			"parry_end_animation": main_body_anim.get_animation("two hand parry end"),
 			},
@@ -1432,7 +1435,10 @@ func sword_sec_action() -> void:
 	weapon.parrying = true
 	can_sec_action = false
 	add_to_group("parry")
-	two_hand_sword_parry_timer.start(weapon.parry_time)
+	main_body_anim_tree.set("parameters/Primary sec action oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func sword_sec_parry() -> void:
+	can_sec_action = true
 
 func spear_sec_action() -> void:
 	pass
@@ -1543,15 +1549,19 @@ func _on_enemy_spawned(enemy) -> void:
 
 func _on_parried() -> void:
 	sec_can_switch = false
-	main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
-	main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-	secondary.sound_node.play()
 	parried = true
 	parry_anim = true
 	parry_display.visible = true
 	Engine.time_scale = parry_slow_value
 	parry_timer.start(parry_slow_value/parry_slow_duration_divider)
 	parry_anim_timer.start(main_body_anim.get_animation("shield parry").length)
+	if can_sec_action: #primary secondary action
+		weapon.parry_sound_node.play()
+		
+	else: 
+		main_body_anim_tree.set("parameters/Secondary press oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+		main_body_anim_tree.set("parameters/Secondary release oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		secondary.sound_node.play()
 
 func end_parry() -> void:
 	sec_can_switch = true
@@ -1874,15 +1884,16 @@ func _on_grapple_retrived_timeout() -> void:
 func _on_grapple_cd_timeout() -> void:
 	secondary.can_grapple = true
 
-func _on_two_hand_sword_parry_timeout() -> void:
+func two_hand_sword_parry() -> void:
 	remove_from_group("parry")
 	weapon.parrying = false
 	weapon.parry_end_anim = true
-	two_hand_sword_parry_end_timer.start(weapon.parry_end_time)
+	can_sec_action = true
 
-func _on_two_hand_sword_parry_end_timeout() -> void:
+func two_hand_sword_parry_end() -> void:
 	weapon.parry_end_anim = false
 	can_sec_action = true
+	main_body_anim_tree.set("parameters/Primary sec action oneshot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 
 func _on_jump_timer_timeout() -> void:
 	jumping = false
