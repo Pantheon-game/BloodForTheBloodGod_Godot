@@ -98,7 +98,7 @@ func get_save_count() -> void:
 	if FileAccess.file_exists(last_used_save_dir):
 		var file = FileAccess.open(last_used_save_dir, FileAccess.READ)
 		var data = JSON.parse_string(file.get_as_text())
-		if !data and !data.has("save"):
+		if !data or !data.has("save"):
 			return
 		if data.save != []:
 			last_used_save_list.assign(data.save)
@@ -152,6 +152,13 @@ func make_new_save():
 	save_list.push_back(str(current_save) + "save.txt")
 	var file_name = "user://saves/" + str(current_save) + "save.txt"
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
+	var data = {
+		"max_hp": 0,
+		"level_scene_dir": "res://scenes/Levels/test_level.tscn",
+		"position": Vector3.ZERO,
+		"spawners": [],
+	}
+	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
 
 func save_game() -> void:
