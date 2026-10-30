@@ -115,8 +115,8 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				main_body_anim.get_animation("sword attack 1"), 
-				main_body_anim.get_animation("sword attack 2")
+				main_body_anim.get_animation("Sword/atk1"), 
+				main_body_anim.get_animation("Sword/atk2")
 				],
 			"bath": "Primary attack state/sword/regular",
 			"switch_bath": [
@@ -126,8 +126,8 @@ var can_sec_action = false
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 0.6, #How fast the attack is
 			# Lunge variables
@@ -170,8 +170,8 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
-				main_body_anim.get_animation("spear attack 1"), 
-				main_body_anim.get_animation("spear attack 2")
+				main_body_anim.get_animation("Spear/akt1"), #"akt1" matches the typo in the library
+				main_body_anim.get_animation("Spear/atk2")
 			],
 			"bath": "Primary attack state/spear/regular/playback",
 			"switch_bath": [
@@ -181,8 +181,8 @@ var can_sec_action = false
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 0.5,
 			# Lunge variables
@@ -225,8 +225,8 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				main_body_anim.get_animation("sword attack 1"), 
-				main_body_anim.get_animation("sword attack 2")
+				main_body_anim.get_animation("Sword/atk1"), 
+				main_body_anim.get_animation("Sword/atk2")
 				],
 			"bath": "Primary attack state/axe/regular/playback",
 			"switch_bath": [
@@ -236,8 +236,8 @@ var can_sec_action = false
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.15,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 0.8,
 			# Lunge variables
@@ -282,8 +282,8 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				main_body_anim.get_animation("two hand attack 1"), 
-				main_body_anim.get_animation("two hand attack 2")
+				main_body_anim.get_animation("Two-hand-Sword/atk1"), 
+				main_body_anim.get_animation("Two-hand-Sword/atk2")
 				],
 			"bath": "Primary attack state/sword/two hand/playback", 
 			"switch_bath": [
@@ -293,8 +293,8 @@ var can_sec_action = false
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 1.0,
 			# Lunge variables
@@ -323,8 +323,8 @@ var can_sec_action = false
 			"parry_end_anim": false,
 			"parrying": false,
 			"parry_sound_node": $sounds/parry,
-			"parry_start_animation": main_body_anim.get_animation("two hand parry start"),
-			"parry_end_animation": main_body_anim.get_animation("two hand parry end"),
+			"parry_start_animation": main_body_anim.get_animation("Two-hand-Sword/parry-start"),
+			"parry_end_animation": main_body_anim.get_animation("Two-hand-Sword/parry-end"),
 			},
 		"spear" = {
 			"node": $"Weapon_hand/Weapons/two handed spear" as Weapon,
@@ -349,8 +349,8 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
-				main_body_anim.get_animation("two hand attack 1"), 
-				main_body_anim.get_animation("two hand attack 2")
+				main_body_anim.get_animation("Two-hand-Sword/atk1"), 
+				main_body_anim.get_animation("Two-hand-Sword/atk2")
 			],
 			"bath": "Primary attack state/spear/two hand/playback",
 			"switch_bath": [
@@ -360,8 +360,8 @@ var can_sec_action = false
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.3,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 0.9,
 			# Lunge variables
@@ -407,8 +407,8 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				main_body_anim.get_animation("two hand attack 1"), 
-				main_body_anim.get_animation("two hand attack 2")
+				main_body_anim.get_animation("Two-hand-Sword/atk1"), 
+				main_body_anim.get_animation("Two-hand-Sword/atk2")
 			],
 			"bath": "Primary attack state/axe/two hand/playback",
 			"switch_bath": [
@@ -418,8 +418,8 @@ var can_sec_action = false
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 1.1,
 			# Lunge variables
@@ -633,8 +633,8 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				main_body_anim.get_animation("sword attack 1"), 
-				main_body_anim.get_animation("sword attack 2")
+				main_body_anim.get_animation("Sword/atk1"), 
+				main_body_anim.get_animation("Sword/atk2")
 			],
 			"bath": "Sword-State/atk state/regular atk/",
 			"switch_bath": [
@@ -644,8 +644,8 @@ var can_sec_action = false
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.1,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 0.7,
 			# Lunge variables
@@ -688,8 +688,8 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [
-				main_body_anim.get_animation("spear attack 1"),
-				main_body_anim.get_animation("spear attack 2"),
+				main_body_anim.get_animation("Spear/akt1"),
+				main_body_anim.get_animation("Spear/atk2"),
 			],
 			"bath": "Spear-State/atk state/regular atk/",
 			"switch_bath": [
@@ -699,8 +699,8 @@ var can_sec_action = false
 			"max_combo": 1, #-1 of the actual count (starts from 0)
 			"switch_time": 0.2,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 0.5,
 			# Lunge variables
@@ -743,7 +743,7 @@ var can_sec_action = false
 			"anim_tree": main_body_anim_tree,
 			"sound_node": $sounds/swing,
 			"base_animation": [ #just for getting the length of the animation
-				main_body_anim.get_animation("sword attack 1")
+				main_body_anim.get_animation("Sword/atk1")
 			],
 			"bath": "Axe-State/special stance/regular atk/",
 			"switch_bath": [
@@ -753,8 +753,8 @@ var can_sec_action = false
 			"max_combo": 0, #-1 of the actual count (starts from 0)
 			"switch_time": 0.15,
 			"switch_base_anim": [
-				main_body_anim.get_animation("switch to primary"), 
-				main_body_anim.get_animation("switch from primary")
+				main_body_anim.get_animation("Sword/switch-to"), 
+				main_body_anim.get_animation("Sword/switch-from")
 				],
 			"cooldown": 0.8,
 			# Lunge variables
@@ -863,7 +863,7 @@ var sec_attacking = false
 	"hatchet" = {
 		"node": $"secondary-hand/secondaries/hatchet",
 		"sound_node": $sounds/parry,
-		"base_animation": [main_body_anim.get_animation("hatchet throw")],
+		"base_animation": [main_body_anim.get_animation("Hatchet/throw")],
 		"bath": ["Secondary release state/Hatchet/"],
 		"cooldown": 5,
 		"atk_time": 0.69,
@@ -875,8 +875,8 @@ var sec_attacking = false
 			"parameters/Secondary switch state/Hatchet/switch from/TimeScale/scale"
 			],
 		"switch_base_anim": [
-			main_body_anim.get_animation("switch to secondary"),
-			main_body_anim.get_animation("switch from secondary"),
+			main_body_anim.get_animation("Hatchet/switch-to"),
+			main_body_anim.get_animation("Hatchet/switch-from"),
 			],
 		"switch_anim": ["switch to/hatchet", "switch from/hatchet"],
 		#Here are some hatchet specific variables
@@ -898,9 +898,9 @@ var sec_attacking = false
 		"sound_node": $sounds/parry,
 		"bath": ["Secondary release state/Shield/", "Secondary press state/Shield/going block/", "Secondary release state/parried/"],
 		"base_animation": [
-			main_body_anim.get_animation("shield going from block"),
-			main_body_anim.get_animation("shield going block"),
-			main_body_anim.get_animation("shield parry")
+			main_body_anim.get_animation("Shield/going-from-block"),
+			main_body_anim.get_animation("Shield/going-block"),
+			main_body_anim.get_animation("Shield/parry")
 		],
 		"cooldown": 5,
 		"atk_time": 0.3, #in this cases amount of time parry lasts and time to put shield back
@@ -912,8 +912,8 @@ var sec_attacking = false
 			"parameters/Secondary switch state/Shield/switch from/TimeScale/scale"
 			],
 		"switch_base_anim": [
-			main_body_anim.get_animation("switch to secondary"),
-			main_body_anim.get_animation("switch from secondary"),
+			main_body_anim.get_animation("Sword/switch-to"),
+			main_body_anim.get_animation("Sword/switch-from"),
 		],
 		"switch_anim": ["switch to/shield", "switch from/shield"],
 		#Here are some shield specific variables
@@ -934,7 +934,7 @@ var sec_attacking = false
 	"grapple" = {
 		"node": $"secondary-hand/secondaries/Grapple",
 		"sound_node": $sounds/swing,
-		"base_animation": [main_body_anim.get_animation("grapple retrive")],
+		"base_animation": [main_body_anim.get_animation("Grapple/retrive")], #"retrive" matches the typo in the library
 		"bath": ["Secondary release state/Grapple/"],
 		"cooldown": 0.25,
 		"atk_time": 0.69,
@@ -946,8 +946,8 @@ var sec_attacking = false
 			"parameters/Secondary switch state/Grapple/switch from/TimeScale/scale"
 			],
 		"switch_base_anim": [
-			main_body_anim.get_animation("switch to secondary"),
-			main_body_anim.get_animation("switch from secondary"),
+			main_body_anim.get_animation("Sword/switch-to"),
+			main_body_anim.get_animation("Sword/switch-from"),
 			],
 		"switch_anim": ["switch to/grapple", "switch from/grapple"],
 		# Here are some grapple specific variables for instant flinging
